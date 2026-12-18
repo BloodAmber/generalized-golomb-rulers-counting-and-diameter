@@ -23,7 +23,7 @@ $$
  P(iw)=\frac2{N^2}\int_{B_i}D_w(x)\,dx.
 $$
 
-The proof checks measurability, integrability, bin endpoints and normalization. The path law is specified by these finite integrals. No construction of an infinite stochastic process is required.
+The proof checks measurability, integrability, bin endpoints and normalization. [ChainSeed](ChainSeed.lean) constructs a continuous path of each positive length from an initial state of density $2y$ on $(0,1]$ and independent uniform seeds. [SeedStep](SeedStep.lean) proves equivalence to these finite integrals. Its `future` lemma identifies the subsequent-bin probability by substituting $z=N(1-y+yU)$ in the uniform seed integral. Its `initial_cell` lemma integrates the first state. The resulting measure works for all grid sizes simultaneously.
 
 ## A one-sided estimate on whole paths
 

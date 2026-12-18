@@ -20,4 +20,4 @@ $$
 
 [LMCounts](LMCounts.lean) proves the exact arc count and both degree formulas for $2\le K$ and $0\le t\le K$. [LMBEST](LMBEST.lean) gives $z\le B^2+B$ for integer cutoffs. It also builds the directed multigraph of any fixed pairing and uses [TourBEST](TourBEST.lean) to count readable routings by the number of spanning in-trees rooted at $K$.
 
-The inequality also holds when there are no readable circuits. To apply it in the asymptotic theorem one must use the actual arc count for $m$, estimate $W$ and $z$, prove a sufficiently large single-circuit probability and check the parameter ranges. No strict slack in $W$ is assumed or concluded by this finite theorem.
+The inequality also holds when there are no readable circuits. To apply it in the asymptotic theorem one must use the actual arc count for $m$, estimate $W$ and $z$, check the single-circuit bound from [CircuitEstimate](CircuitEstimate.lean) against the error terms and verify the parameter ranges. No strict slack in $W$ is assumed or concluded by this finite theorem.

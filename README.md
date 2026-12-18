@@ -16,6 +16,8 @@ The [single-circuit probability note](single-circuit.md) gives an exact recurren
 
 The [Lean proof for large minimum-diameter LM rulers](lean/attainment.md) covers every distance range and gives a finite lower bound on the number of distinct oriented minimizers. Its explicit size threshold is very conservative. [Williams](https://doi.org/10.5281/zenodo.24362078) treats the diameter question for all sizes.
 
+[Exponential concentration on a single optimal ruler](empirical.md) gives a tail bound for spatial averages of bounded tests of growing windows. For fixed tolerance the exceptional fraction is at most $2\exp(-c m/r)$. The [Lean proof](lean/Exponential.lean) covers arbitrary deterministic orientations and position-dependent tests against the exact rounded forecast.
+
 ## Overview
 
 An LM ruler is a set of integers in which distance $d$ occurs at most $d-1$ times. How many rulers are there, and how much freedom remains if the diameter must be as small as possible? We obtain the same entropy per gap, up to a vanishing additive error, for both ensembles at the corresponding size scale. The limiting process is explicit. Given a normalized gap $x$, the next gap is uniform between $1-x$ and $1$. Part II proves a discrete total variation approximation on growing windows even at the minimum diameter.

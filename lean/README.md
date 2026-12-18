@@ -1,14 +1,29 @@
 # Lean 4 verification scope
 
-Run these commands in this directory with Lean 4.19.0. All three files use only the bundled Lean libraries.
+The manuscript has six asymptotic theorems. None yet has an end-to-end Lean proof. The files below verify finite results and intermediate implications. In particular, the existence of sufficiently many successful tours is still open in this formalization.
+
+## Reproduce the checks
+
+Use Lean 4.19.0, Python 3 and a separate [Mathlib v4.19.0 checkout](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b). In that checkout run `lake exe cache get` to populate the dependencies. Then run this from the repository root.
 
 ```sh
-lean Greedy.lean
-lean ShortMass.lean
-lean TwoCandidates.lean
+python lean/rebuild.py /path/to/mathlib4
 ```
 
-Each file prints the axioms of the main results. The proof terms use only standard Lean foundations (propositional extensionality, quotient soundness and, in the first file, classical choice). No admitted proofs, custom axioms or native evaluation are used.
+The script checks the pinned Git revisions and tracked edits, compiles the project modules into an empty temporary directory, and checks the reported dependencies of the selected `#print axioms` declarations against `propext`, `Classical.choice` and `Quot.sound`. It relies on the installed compiler and Mathlib build artifacts. To check a subset, append module names such as `InventoryBridge ExactRuler`. The three original standalone files below also work with Lean alone.
+
+## Counting and probability
+
+| Modules | Checked result | Remaining application |
+| --- | --- | --- |
+| [Saturation](Saturation.lean), [Adjacency](Adjacency.lean), [ExactRuler](ExactRuler.lean) | Exact adjacency product for inventory words and decomposition into accepted and rejected words. When the accepted set is nonempty it gives precisely the minimizing gap lists. | Prove nonemptiness and estimate the rejected fraction in the stated regimes. |
+| [LastExit](LastExit.lean) | Fixed-first-edge BEST theorem, single-cycle and exit-list success counts on finite balanced directed multigraphs. | Instantiate the graph and bound the spanning tree factor. |
+| [TourFiber](TourFiber.lean), [PathMoment](PathMoment.lean), [Disjoint](Disjoint.lean) | Rooted word multiplicities, pinned bijection counts, a conditional moment bound and a cyclic disjoint-tuple bound. | Map actual hits to matching traces, control label counts and charges, and prove the base chain slack. |
+| [Concentration](Concentration.lean) | Finite conditional exponential tail estimates. | Verify the filtrations, drift and exceptional events for the paper's random constructions. |
+| [WindowTV](WindowTV.lean), [Mixing](Mixing.lean) | Finite KL chain rule, Pinsker inequality, window comparison, and mixing for the discrete reference chain. | Supply support and entropy estimates on minimizers, compare to the rounded continuous chain and pass to the limit. |
+| [Scaling](Scaling.lean), [WordMass](WordMass.lean), [BinomialMode](BinomialMode.lean), [Inventory](Inventory.lean), [InventoryCount](InventoryCount.lean), [InventoryBridge](InventoryBridge.lean) | Symmetric scaling, stationary word probabilities and [a finite transfer inequality](transfer.md) allowing zero multiplicities. | Derive the strict excess hypotheses and uniform estimates from the growth law, control distance violations and handle reinsertion. |
+
+The gap-list model retains both orientations. A complete formalization must also connect it to the paper's conventions for sets of marks and reflection, and prove the asymptotic estimates and limit laws of Part I. The Python experiments are separate finite tests.
 
 ## [Greedy.lean](Greedy.lean)
 
@@ -23,7 +38,3 @@ For d = T + u, the pair term uses x > u. In a triple the last letter is d − x 
 ## [TwoCandidates.lean](TwoCandidates.lean)
 
 Theorem `RulerLong.at_most_two` proves the deterministic packing bound used in the long-distance estimates in all three parts. If partial sums are strictly increasing and every two-gap sum is at least T, the list of earlier marks compatible with a new gap in an interval of width less than T has length at most two.
-
-## Limits
-
-These are partial formalizations. The existence of extremizers, probabilistic estimates, asymptotic counting and limit laws in Theorems 1–6 have human-readable proofs in the manuscript and are not claimed to be kernel-checked. The Python checks are independent finite tests.

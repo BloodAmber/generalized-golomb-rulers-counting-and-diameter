@@ -13,8 +13,10 @@
 | Growing-window empirical test, fixed tolerance | [Marks.exponential_windows](Exponential.lean) |
 | Continuous law of any fixed positive length, all grid sizes | [Marks.chain_law](SeedStep.lean) |
 | Exponential concentration around the continuous forecast | [Marks.continuous_test](SeedStep.lean) |
+| Invariance under a single continuous transition | [Marks.stationary](StationaryChain.lean) |
+| Nonempty sample, bijection and exceptional fractions | [Marks.window_probability and Marks.continuous_probability](RulerProbability.lean) |
 
-For the complete dependency chain of these declarations, run `python lean/rebuild.py /path/to/mathlib4 SeedStep`. The last module imports all five results transitively. [Revision 724d470](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/724d470c30a6e4a6a1b627ab61fb0204b6dfb81d/lean) pins the proof sources.
+For the complete dependency chain of these declarations, run `python lean/rebuild.py /path/to/mathlib4 RulerProbability StationaryChain`. [Revision 1d78d15](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/1d78d1545db8e28836f47140d60cad06ec764fc1/lean) pins the proof sources.
 
 ## Reproduce the checks
 

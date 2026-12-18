@@ -2,6 +2,12 @@
 
 Research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed.
 
+We study **linear-multiplicity rulers** and both counting questions in Gupta and O'Bryant, [arXiv:2605.14229, Section 7, Problem 5](https://arxiv.org/abs/2605.14229v2). [OEIS A400045](https://oeis.org/A400045) counts the rulers in a fixed interval, including the empty set and singletons. Theorem 1 gives a two-term asymptotic for the logarithm of this sequence. [Theorem 3](optimal.md) treats the second question, counting minimum-diameter rulers up to translation and reflection.
+
+For generalized Golomb rulers with superlinear power-law bounds on distance multiplicities, [Theorem 5](superlinear.md) gives an exact minimum diameter for all sufficiently large sizes.
+
+[Cite this draft](CITATION.bib) · [Versioned manuscript](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/blob/b520e9a938b5a4c92155d193d1f45a8300ee9457/rulers.pdf)
+
 [Exact minimum diameter and growing windows, Theorems 3–4](optimal.md) · [Superlinear capacities, Theorems 5–6](superlinear.md) · [Lean scope](lean/README.md) · [Full paper](rulers.pdf) · [Finite checks](verify.py) · [Scaling checks](check_scaling.py) · [中文摘要](summary-zh.md)
 
 ## Overview

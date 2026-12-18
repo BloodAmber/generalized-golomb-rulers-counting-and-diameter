@@ -21,3 +21,9 @@ $$
 [LMCounts](LMCounts.lean) proves the exact arc count and both degree formulas for $2\le K$ and $0\le t\le K$. [LMBEST](LMBEST.lean) gives $z\le B^2+B$ for integer cutoffs. It also builds the directed multigraph of any fixed pairing and uses [TourBEST](TourBEST.lean) to count readable routings by the number of spanning in-trees rooted at $K$.
 
 The inequality also holds when there are no readable circuits. To apply it in the asymptotic theorem one must use the actual arc count for $m$, estimate $W$ and $z$, check the single-circuit bound from [CircuitEstimate](CircuitEstimate.lean) against the error terms and verify the parameter ranges. No strict slack in $W$ is assumed or concluded by this finite theorem.
+
+## From linear counts to a probability bound
+
+[LinearHits](LinearHits.lean) counts each contiguous sum by its starting position. Strict positivity rules out a second length at the same start. Under the adjacent-sum constraint, $d<\lfloor(q+1)/2\rfloor(K+3)$ rules out all lengths greater than $q$. [LinearMoment](LinearMoment.lean) applies the cyclic estimate to the actual linear gap list read from the circuit and bounds the deleted starts using $z\le B^2+B$.
+
+[MomentSlack](MomentSlack.lean) proves the following conditional implication for $d>1$ in that length range. Suppose $0\le\xi\le1$, $W\le(1-\xi)(d-1)$, $2(q(B^2+B)+2qr)\le\xi(d-1)$, and both $(rq)^2/b^2$ and $(rq)^2/B$ are at most $1/2$. Then the probability of reading a circuit with at least $d$ occurrences of $d$ in the linear list is at most $4\exp(-r\xi/2)$. This is a joint probability in the pairing and routing experiment. The estimate on $W$ is a hypothesis of this implication.

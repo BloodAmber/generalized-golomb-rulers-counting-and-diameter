@@ -55,4 +55,4 @@ $$
 \frac{s}{m-r+1}+\sqrt{80(r+s)/K^{3/20}}+(3/4)^{\lfloor s/2\rfloor}.
 $$
 
-[WindowLimit](WindowLimit.lean), theorem `LMScale.growing_window`, proves convergence to zero along sequences with $K\to\infty$, $s\to\infty$ and $r,s=o(K^{3/20})$. The average assigns error one to starts earlier than $s$ and conditions on the prefix through position $i-s$ at later starts (zero-based indexing). Comparison to the rounded continuous chain remains separate.
+[WindowLimit](WindowLimit.lean), theorem `LMScale.growing_window`, proves convergence to zero along sequences with $K\to\infty$, $s\to\infty$ and $r,s=o(K^{3/20})$. The average assigns error one to starts earlier than $s$ and conditions on the prefix through position $i-s$ at later starts (zero-based indexing). The [integral comparison](rounding.md) transfers this result to the rounded continuous chain.

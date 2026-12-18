@@ -10,6 +10,8 @@ For generalized Golomb rulers with superlinear power-law bounds on distance mult
 
 [Exact minimum diameter and growing windows, Theorems 3–4](optimal.md) · [Superlinear capacities, Theorems 5–6](superlinear.md) · [Lean scope](lean/README.md) · [Full paper](rulers.pdf) · [Finite checks](verify.py) · [Scaling checks](check_scaling.py) · [中文摘要](summary-zh.md)
 
+A [separate note on sublinear multiplicities](sublinear.md) gives an asymptotic diameter argument for $1-10^{-9}\le p<1$. It is outside the PDF. The Lean development includes [joint path counts](lean/tour-hits.md) and [an inventory transfer inequality](lean/transfer.md). The full asymptotic theorems remain partially formalized.
+
 ## Overview
 
 An LM ruler is a set of integers in which distance $d$ occurs at most $d-1$ times. How many rulers are there, and how much freedom remains if the diameter must be as small as possible? We obtain the same entropy per gap, up to a vanishing additive error, for both ensembles at the corresponding size scale. The limiting process is explicit. Given a normalized gap $x$, the next gap is uniform between $1-x$ and $1$. Part II proves a discrete total variation approximation on growing windows even at the minimum diameter.

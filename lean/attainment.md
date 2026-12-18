@@ -43,4 +43,16 @@ Here is how the errors enter. Put $x=K^{1/120}$, $b=\lfloor x^{48}\rfloor$ and $
 * [RowEntropy](RowEntropy.lean) bounds the log of the reference denominator minus $\log W(\mathrm{src})$ by $m+4K+3$. The term $m$ cancels against the full-square estimate after the exterior loss is charged. [EntropyGap](EntropyGap.lean) proves that the log denominator exceeds $\log E$ by between zero and $40x^{222}$.
 * [MainTerm](MainTerm.lean) bounds the difference between the log denominator and the main term in absolute value by $10K(\log K+1)$. The last step uses $x^{222}=(K^2)^{37/40}\le 2m^{37/40}$. The layer decomposition covers every $m$, including triangular numbers.
 
-The result uses the gap-list formulation. The equivalence to integer point sets modulo translation still needs a separate Lean bridge. This count alone does not establish the local limit.
+## Normalized point sets
+
+[PointCount](PointCount.lean), theorem `Marks.optimal_ruler_count`, gives the same count and error for finite subsets of the natural numbers of size $m+1$ whose least element is zero. This is the translation convention for integer rulers. [PointLists](PointLists.lean) sorts out the correspondence by recovering positive gaps from a strictly increasing list. Its `differences` function pairs each mark with every later mark. The resulting list equals the contiguous sums, including multiplicity. [PointSets](PointSets.lean) checks the diameter and optimization predicates. Reflection sends $z$ to $D-z$ for diameter $D$. The image of each unordered pair of gap lists is precisely the corresponding point-set orbit, and distinct orbits have distinct images.
+
+## Discrete windows
+
+[OptimalWindow](OptimalWindow.lean) applies the entropy gap to any nonempty set of attaining words covering all reflection classes. In particular one may select a single orientation per class. For $2r\le m$ and $s\ge1$ the mean conditional TV distance to the stationary discrete reference chain is at most
+
+$$
+\frac{s}{m-r+1}+\sqrt{80(r+s)/K^{3/20}}+(3/4)^{\lfloor s/2\rfloor}.
+$$
+
+[WindowLimit](WindowLimit.lean), theorem `LMScale.growing_window`, proves convergence to zero along sequences with $K\to\infty$, $s\to\infty$ and $r,s=o(K^{3/20})$. The average assigns error one to starts earlier than $s$ and conditions on the prefix through position $i-s$ at later starts (zero-based indexing). Comparison to the rounded continuous chain remains separate.

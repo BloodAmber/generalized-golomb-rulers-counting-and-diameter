@@ -17,9 +17,9 @@ The script checks the pinned Git revisions and tracked edits, compiles the proje
 | Modules | Checked result | Remaining application |
 | --- | --- | --- |
 | [Saturation](Saturation.lean), [Adjacency](Adjacency.lean), [ExactRuler](ExactRuler.lean) | Exact adjacency product for inventory words and decomposition into accepted and rejected words. When the accepted set is nonempty it gives precisely the minimizing gap lists. | Prove nonemptiness and estimate the rejected fraction in the stated regimes. |
-| [LastExit](LastExit.lean), [TourBEST](TourBEST.lean), [LMBEST](LMBEST.lean) | Fixed-first-edge BEST, exit-list counts and the exact fraction of routings that give a readable circuit for each fixed square pairing in Part II. | Control the long-distance failure event on the exit-list experiment. |
+| [LastExit](LastExit.lean), [TourBEST](TourBEST.lean), [LMBEST](LMBEST.lean) | Fixed-first-edge BEST, exit-list counts and the exact fraction of routings that give a readable circuit for each fixed square pairing in Part II. | Combine the fixed-pairing estimates with the other distance ranges. |
 | [LMGraph](LMGraph.lean), [LMCounts](LMCounts.lean), [TourHits](TourHits.lean) and [supporting proofs](tour-hits.md) | The concrete arc inventory, block model and finite joint bound on single circuits with many hits, including label multiplicities and both falling-factorial losses. | Bound the base path mass, combine the distance ranges and prove the asymptotic estimates. |
-| [Concentration](Concentration.lean) | Finite conditional exponential tail estimates. | Verify the filtrations, drift and exceptional events for the paper's random constructions. |
+| [Concentration](Concentration.lean) | Finite conditional exponential tail estimates. | Apply the concentration estimates to the other constructions in Parts I and III. |
 | [WindowTV](WindowTV.lean), [Mixing](Mixing.lean), [RulerEntropy](RulerEntropy.lean) | Finite KL chain rule, Pinsker inequality, mixing, and a discrete conditional window bound for every nonempty family attaining the greedy diameter under the distance constraints. | Prove the asymptotic lower bound on the family size, compare to the rounded continuous chain and pass to the limit. |
 | [Scaling](Scaling.lean), [WordMass](WordMass.lean), [BinomialMode](BinomialMode.lean), [Inventory](Inventory.lean), [InventoryCount](InventoryCount.lean), [InventoryBridge](InventoryBridge.lean) | Symmetric scaling, stationary word probabilities and [a finite transfer inequality](transfer.md) allowing zero multiplicities. | Derive the strict excess hypotheses and uniform estimates from the growth law, control distance violations and handle reinsertion. |
 
@@ -48,3 +48,19 @@ For d = T + u, the pair term uses x > u. In a triple the last letter is d − x 
 ## [TwoCandidates.lean](TwoCandidates.lean)
 
 Theorem `RulerLong.at_most_two` proves the deterministic packing bound used in the long-distance estimates in all three parts. If partial sums are strictly increasing and every two-gap sum is at least T, the list of earlier marks compatible with a new gap in an interval of width less than T has length at most two.
+
+## Long distances in Part II
+
+[AllLong](AllLong.lean) proves the following bound for the actual gap list in [Part II](../optimal.md). Fix a block pairing with at most $M$ parallel arcs per ordered pair, and let $D>K+1$. With uniform local routings, the probability of a readable circuit with **any** distance $d\ge D$ occurring at least $d$ times is at most
+
+$$
+2\exp\left(-D+(e-1)2M|V|(1+\log K)\right).
+$$
+
+[LMLong](LMLong.lean) proves the single-distance estimate. [ExpUnion](ExpUnion.lean) selects one witness per violating sample and sums the resulting finite geometric bound. No cutoff on the diameter is needed.
+
+* [ExitExposure](ExitExposure.lean) swaps two unused exits of the same source. [ExitMean](ExitMean.lean) derives the conditional mean on the actual prefix fibers. [ExitBudget](ExitBudget.lean) includes walks that stop early. [ExitTail](ExitTail.lean) applies the exponential supermartingale to these histories.
+* [ExitLetters](ExitLetters.lean) and [DistanceEdges](DistanceEdges.lean) bound the number of eligible exits by $2M$. [SegmentEnd](SegmentEnd.lean) counts the new contiguous sums when one letter is appended. [LongTail](LongTail.lean) identifies this count with the adapted hits and bounds the original count by including the final return.
+* [ReadEvent](ReadEvent.lean) reads the source weights in orbit order. [CircuitEvent](CircuitEvent.lean) injects violating single circuits into violating exit lists. In this proof every outgoing order is random. Successful lists starting with the specified edge form a subset, and the total number of lists equals the number of all routings. The bound is on a joint event before conditioning on success. It does not require a lower bound on success for each pairing.
+
+The estimate assumes the multiplicity cap for the fixed pairing. The probability of exceeding that cap and the asymptotic comparison with the single-circuit probability are separate steps.

@@ -1,6 +1,6 @@
 # The rounded stationary chain and the moving window
 
-[WindowScale](WindowScale.lean), theorem **LMScale.theorem_four**, proves two limits for $m\to\infty$, $r=o(m^{3/40})$, $r\le m$, and $s=\lceil C\log m\rceil$ with any fixed $C>0$. The word family consists of attaining words and covers every reflection class. Sample a word uniformly.
+[OrientationRule](OrientationRule.lean), theorem **Marks.uniform_ruler_windows**, proves two limits for $m\to\infty$, $r=o(m^{3/40})$, $r\le m$, and $s=\lceil C\log m\rceil$ with any fixed $C>0$. Choose any representative point set from each minimizing reflection class, allowing the rule to depend on the size. [ReverseMinima](ReverseMinima.lean) checks reflection invariance of the difference counts and injectivity of the word encoding. The theorem proves an eventual bijection from the sampled words to the minimizing point-set classes. Sampling uniformly from these words therefore samples classes uniformly. [WindowScale](WindowScale.lean) also handles arbitrary attaining word families covering all classes.
 
 1. The mean conditional TV distance to the rounded chain tends to zero. The conditioning prefix ends $s$ positions before the start. The bound charges one for each start before $s$.
 2. The joint TV distance for the uniform start and its window tends to zero, with an independent uniform start on the comparison side.

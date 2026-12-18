@@ -1,6 +1,6 @@
 # Lean 4 verification scope
 
-[PointCount](PointCount.lean) proves the asymptotic count in Theorem 3 for normalized point sets modulo reflection, with explicit error at most $120m^{37/40}$. See the [proof guide](attainment.md) for definitions and intermediate estimates. [WindowScale](WindowScale.lean) proves both TV limits in Theorem 4 for attaining word families covering the reflection classes. The [rounded-chain proof](rounding.md) gives a direct integral comparison. The other manuscript theorems still have open formalization steps.
+[PointCount](PointCount.lean) proves the asymptotic count in Theorem 3 for normalized point sets modulo reflection, with explicit error at most $120m^{37/40}$. See the [proof guide](attainment.md) for definitions and intermediate estimates. [OrientationRule](OrientationRule.lean) proves both TV limits in Theorem 4 for an arbitrary representative from each optimal point-set reflection class. The [rounded-chain proof](rounding.md) gives a direct integral comparison. The other manuscript theorems still have open formalization steps.
 
 ## Reproduce the checks
 

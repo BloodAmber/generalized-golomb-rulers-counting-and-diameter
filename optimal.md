@@ -2,6 +2,8 @@
 
 Companion to [Counting linear-multiplicity rulers](README.md). Research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed.
 
+[Lean proof of the count](lean/PointCount.lean) · [Lean proof of the two TV limits](lean/OrientationRule.lean) · [Counting proof guide](lean/attainment.md) · [Integral comparison](lean/rounding.md)
+
 ## Result and scope
 
 An LM ruler is a finite set of integers in which each positive difference $d$ has at most $d-1$ representations. Write $L(n)$ for the minimum diameter of an $n$-mark LM ruler and $E(n)$ for the number attaining that diameter up to translation and reflection. This is the second counting question in [Gupta and O'Bryant, Section 7, Problem 5](https://arxiv.org/abs/2605.14229v2).

@@ -38,3 +38,9 @@ The inequality also holds when there are no readable circuits. To apply it in th
 
 * For $2K+4\le d\le2.1K$, [BandGain](BandGain.lean) uses the band $4K/5\le i<K$. It contains at least $K/6$ vertices, with every directed edge between them present. If the first three reversed letters lie in the band, only a history of length two can match. The resulting saving in $W$ is at least $K/216$. Higher distances only need the bound $2(K+1)$. This proves $W\le(1-1/1000)(d-1)$ throughout the upper range.
 * For $d=K+3+u$ with $1\le u\le K$, [SmallScore](SmallScore.lean) and [LowerRange](LowerRange.lean) show that the pair contribution is at most $K+2-u$. For old middle letter $i$, the fraction of predecessors with label below $u$ is at most $(u-1)/K$. The extra vertex contributes at most one, giving a triple contribution at most $u$. Hence $W\le K+2$.
+
+## Explicit scales and joint event
+
+[PowerBounds](PowerBounds.lean) and [ScaledIntermediate](ScaledIntermediate.lean) use $x=\exp((\log K)/120)$. The quantities $b,U,B$ are the floors of $x^{48},x^{102},x^{45}$, respectively, $r=\lceil x^{20}\rceil$, $q=\lceil50(\log K)^2\rceil$, and $\xi=1/(10x^{18})$. For $K\ge30$, $\log K\ge12\,000\,000$, $t\le K$, $m=K(K+1)/2+t$ and $K+4+U\le d\le20K(\log K)^2$, the joint violation probability is at most $4/K^{10}$. The deliberately large sufficient threshold allows $(\log K)^2\le x$ using a single term of the exponential series.
+
+[AboveShort](AboveShort.lean) sums over this intermediate interval and combines the result with the [long-distance estimate](README.md#long-distances-in-part-ii). The probability of reading a circuit violating **any** linear distance constraint at $d\ge K+4+U$ is at most $7/K^4$. Given a readable circuit the probability is at most $14/K^2$. The remaining distances through $K+3+U$ are outside this statement.

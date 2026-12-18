@@ -1,6 +1,6 @@
 # Lean 4 verification scope
 
-The manuscript has six asymptotic theorems. None yet has an end-to-end Lean proof. The files below verify finite results and intermediate implications. The single-circuit probability is now bounded explicitly. Showing that enough circuits pass every distance test remains open in this formalization.
+The manuscript has six asymptotic theorems. None yet has an end-to-end Lean proof. The files below verify finite results and intermediate implications. The [attainment and counting proof](attainment.md) now verifies all distance tests, existence at the greedy diameter for sufficiently large LM rulers, and a finite lower bound on the number of oriented minimizers.
 
 ## Reproduce the checks
 
@@ -16,9 +16,9 @@ The script checks the pinned Git revisions and tracked edits, compiles the proje
 
 | Modules | Checked result | Remaining application |
 | --- | --- | --- |
-| [Saturation](Saturation.lean), [Adjacency](Adjacency.lean), [ExactRuler](ExactRuler.lean) | Exact adjacency product for inventory words and decomposition into accepted and rejected words. When the accepted set is nonempty it gives precisely the minimizing gap lists. | Prove nonemptiness and estimate the rejected fraction in the stated regimes. |
+| [Saturation](Saturation.lean), [Adjacency](Adjacency.lean), [ExactRuler](ExactRuler.lean) | Exact adjacency product for inventory words and decomposition into accepted and rejected words. When the accepted set is nonempty it gives precisely the minimizing gap lists. | LM nonemptiness is proved in [Attainment](Attainment.lean) for large sizes. The other growth regimes remain. |
 | [LastExit](LastExit.lean), [TourBEST](TourBEST.lean), [LMBEST](LMBEST.lean) | Fixed-first-edge BEST, exit-list counts and the exact fraction of routings that give a readable circuit for each fixed square pairing in Part II. | Combine the fixed-pairing estimates with the other distance ranges. |
-| [LMGraph](LMGraph.lean), [LMCounts](LMCounts.lean), [TourHits](TourHits.lean) and [supporting proofs](tour-hits.md) | The concrete arc inventory, block model and finite joint bound on single circuits with many hits, including label multiplicities and both falling-factorial losses. | See the [strict mass and probability bounds](tour-hits.md). The [combined estimate](AboveShort.lean) covers every distance from $K+4+U$ onward at explicit scales. The short range remains. |
+| [LMGraph](LMGraph.lean), [LMCounts](LMCounts.lean), [TourHits](TourHits.lean) and [supporting proofs](tour-hits.md) | The concrete arc inventory, block model and finite joint bound on single circuits with many hits, including label multiplicities and both falling-factorial losses. | See the [strict mass and probability bounds](tour-hits.md). The [combined estimate](AboveShort.lean) covers every distance from $K+4+U$ onward at explicit scales. The [short range and combination](attainment.md) are also checked. |
 | [Concentration](Concentration.lean) | Finite conditional exponential tail estimates. | Apply the concentration estimates to the other constructions in Parts I and III. |
 | [WindowTV](WindowTV.lean), [Mixing](Mixing.lean), [RulerEntropy](RulerEntropy.lean) | Finite KL chain rule, Pinsker inequality, mixing, and a discrete conditional window bound for every nonempty family attaining the greedy diameter under the distance constraints. | Prove the asymptotic lower bound on the family size, compare to the rounded continuous chain and pass to the limit. |
 | [Scaling](Scaling.lean), [WordMass](WordMass.lean), [BinomialMode](BinomialMode.lean), [Inventory](Inventory.lean), [InventoryCount](InventoryCount.lean), [InventoryBridge](InventoryBridge.lean) | Symmetric scaling, stationary word probabilities and [a finite transfer inequality](transfer.md) allowing zero multiplicities. | Derive the strict excess hypotheses and uniform estimates from the growth law, control distance violations and handle reinsertion. |

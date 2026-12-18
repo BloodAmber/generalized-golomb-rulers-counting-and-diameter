@@ -14,6 +14,8 @@ A [separate note on sublinear multiplicities](sublinear.md) gives an asymptotic 
 
 The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof of the bound](lean/CircuitEstimate.lean) starts from the pairing and routing experiment for the partition in Part II. The note and its [exact checks](check_tree.py) are separate from the PDF.
 
+The [Lean proof for large minimum-diameter LM rulers](lean/attainment.md) covers every distance range and gives a finite lower bound on the number of distinct oriented minimizers. Its explicit size threshold is very conservative. [Williams](https://doi.org/10.5281/zenodo.24362078) treats the diameter question for all sizes.
+
 ## Overview
 
 An LM ruler is a set of integers in which distance $d$ occurs at most $d-1$ times. How many rulers are there, and how much freedom remains if the diameter must be as small as possible? We obtain the same entropy per gap, up to a vanishing additive error, for both ensembles at the corresponding size scale. The limiting process is explicit. Given a normalized gap $x$, the next gap is uniform between $1-x$ and $1$. Part II proves a discrete total variation approximation on growing windows even at the minimum diameter.

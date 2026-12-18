@@ -27,4 +27,20 @@ The Lean proof uses a switching argument for the tails in place of the generatin
 4. [ShortTail](ShortTail.lean) gives $\exp(-u/12)$ for $1\le u\le K$. For $4u\le K$, discard the new vertex as a middle letter. This removes at most $u-1$ hits for positive $u$, leaving at least $u+2$ required hits among at most $u^2$ candidates. Each has at least $K/2$ alternative ineligible slots. Four exchanges give $(2u^2/K)^4$ for $u\ge2$. The event is empty for $u=0,1$.
 5. [ShortEvent](ShortEvent.lean) transfers the bound to the experiment. [ScaledShort](ScaledShort.lean) bounds the joint probability at each such distance by $1/(K^3(U+1))$. Summing and adding the [intermediate and long ranges](tour-hits.md) gives at most $2/K^3$. The [single-circuit lower bound](AllLayers.lean) leaves enough successful experiments.
 
-This argument proves a finite counting inequality. The asymptotic estimates of its products, the match to the upper bound, and the growing-window limit require additional work.
+## Counting all minimizers
+
+[CountLayer](CountLayer.lean), theorem `LMScale.optimal_count`, proves that for all sufficiently large natural numbers $m$, the set of reflection classes of minimizing gap lists is finite and nonempty. Its cardinality $E$ satisfies
+
+$$
+\left|\log E-\frac m2(\log(2m)-1)\right|\le120m^{37/40}.
+$$
+
+The predicate defining this set quantifies over all valid lists of length $m$. The proof of `identify` equates the set to a finite image of the accepted words. [Reflection](Reflection.lean) identifies a list with its reversal by taking their unordered pair. A palindrome gives a singleton. The proof only uses a factor of at most two.
+
+Here is how the errors enter. Put $x=K^{1/120}$, $b=\lfloor x^{48}\rfloor$ and $U=\lfloor x^{102}\rfloor$.
+
+* [BlockInterior](BlockInterior.lean) bounds the number of arcs outside full squares by $(K+1)(U+4b+3)$. [FactorialLog](FactorialLog.lean) and [BlockCredit](BlockCredit.lean) distribute each log factorial over its fiber. Each full-square arc contributes at least $1-2(1+\log b)/b$ to the difference of the three block log products.
+* [RowEntropy](RowEntropy.lean) bounds the log of the reference denominator minus $\log W(\mathrm{src})$ by $m+4K+3$. The term $m$ cancels against the full-square estimate after the exterior loss is charged. [EntropyGap](EntropyGap.lean) proves that the log denominator exceeds $\log E$ by between zero and $40x^{222}$.
+* [MainTerm](MainTerm.lean) bounds the difference between the log denominator and the main term in absolute value by $10K(\log K+1)$. The last step uses $x^{222}=(K^2)^{37/40}\le 2m^{37/40}$. The layer decomposition covers every $m$, including triangular numbers.
+
+The result uses the gap-list formulation. The equivalence to integer point sets modulo translation still needs a separate Lean bridge. This count alone does not establish the local limit.

@@ -4,6 +4,18 @@
 
 [Exponential](Exponential.lean) proves [concentration of empirical averages](../empirical.md) at any fixed tolerance. [Typical](Typical.lean) gives an explicit tolerance tending to zero. Both compare to the exact rounded path law. [ChainSeed](ChainSeed.lean) constructs the continuous comparison law. [SeedStep](SeedStep.lean) verifies its cell probabilities at every resolution and proves exponential concentration for fixed bounded continuous tests via [ChainForecast](ChainForecast.lean).
 
+## Part II entry points
+
+| Claim | Declaration |
+| --- | --- |
+| Number of normalized optimal point sets modulo reflection | [Marks.optimal_ruler_count](PointCount.lean) |
+| Both moving-window limits with any choice of orientations | [Marks.uniform_ruler_windows](OrientationRule.lean) |
+| Growing-window empirical test, fixed tolerance | [Marks.exponential_windows](Exponential.lean) |
+| Continuous law of any fixed positive length, all grid sizes | [Marks.chain_law](SeedStep.lean) |
+| Exponential concentration around the continuous forecast | [Marks.continuous_test](SeedStep.lean) |
+
+For the complete dependency chain of these declarations, run `python lean/rebuild.py /path/to/mathlib4 SeedStep`. The last module imports all five results transitively. [Revision 724d470](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/724d470c30a6e4a6a1b627ab61fb0204b6dfb81d/lean) pins the proof sources.
+
 ## Reproduce the checks
 
 Use Lean 4.19.0, Python 3 and a separate [Mathlib v4.19.0 checkout](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b). In that checkout run `lake exe cache get` to populate the dependencies. Then run this from the repository root.

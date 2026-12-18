@@ -188,7 +188,7 @@ The error term yields more than the fixed-window limit. Use the stationary conti
 * $(I,X_I,\ldots,X_{I+r-1})$,
 * $(I,\lceil(K+1)Y_1\rceil,\ldots,\lceil(K+1)Y_r\rceil)$ with $I$ independent of the chain.
 
-In fact the same conclusion holds if the prefix ending $\lceil C\log m\rceil$ steps before the window is included on both sides, drawn jointly with $I$ as in the ruler experiment and independently of the comparison chain. Take an empty prefix when necessary. Thus even the conditional window law given this distant past is close on average.
+In fact the same conclusion holds if the prefix ending $\lceil C\log m\rceil$ steps before the window is included on both sides, drawn jointly with $I$ as in the ruler experiment and independently of the comparison chain. Here $C>0$ is any fixed constant. Take an empty prefix when necessary. Thus even the conditional window law given this distant past is close on average.
 
 **Proof.** Denote the word law by $\mu$ and the upper-bound chain from Section 5 by $Q$, with successors uniform on $[\max(1,K-i),K+1]$. The pointwise probability bound and Theorem 3 give the relative entropy estimate
 

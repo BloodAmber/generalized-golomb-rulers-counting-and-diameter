@@ -1,14 +1,16 @@
-# Counting linear-multiplicity rulers and the local law of their gaps
+# Counting rulers with distance-dependent multiplicities
 
 Research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed.
 
-[Exact minimum diameter and growing windows, Theorems 3–4](optimal.md) · [Full paper](rulers.pdf) · [Finite checks](verify.py) · [中文摘要](summary-zh.md)
+[Exact minimum diameter and growing windows, Theorems 3–4](optimal.md) · [Superlinear capacities, Theorems 5–6](superlinear.md) · [Lean scope](lean/README.md) · [Full paper](rulers.pdf) · [Finite checks](verify.py) · [Scaling checks](check_scaling.py) · [中文摘要](summary-zh.md)
 
 ## Overview
 
 An LM ruler is a set of integers in which distance $d$ occurs at most $d-1$ times. How many rulers are there, and how much freedom remains if the diameter must be as small as possible? We obtain the same entropy per gap, up to a vanishing additive error, for both ensembles at the corresponding size scale. The limiting process is explicit. Given a normalized gap $x$, the next gap is uniform between $1-x$ and $1$. Part II proves a discrete total variation approximation on growing windows even at the minimum diameter.
 
 The main difficulty is that fixing every gap count leaves no spare capacity at small distances. A single prescribed transition graph loses a factor exponential in the number of gaps. We recover this factor by randomizing the interior of the transition matrix in squares with fixed margins. An exact cancellation makes the resulting rooted words equiprobable. Counting disjoint paths before conditioning on a single Euler tour controls the intermediate distances without assuming independence of overlapping runs.
+
+Part III goes beyond the linear case. If $f(d)\sim cd^p$ with $p>1$, then for every sufficiently large size the cheapest gap inventory is exactly attainable. When its last layer is full we obtain a relative enumeration with exponentially small error. The mechanism changes at linear growth. Above it, an explicit scaling of the adjacency matrix gives a strict margin for short sums, and the probability cost of prescribing every letter count is small enough to preserve that margin.
 
 ## Statement
 

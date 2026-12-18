@@ -2,7 +2,7 @@
 
 [PointCount](PointCount.lean) proves the asymptotic count in Theorem 3 for normalized point sets modulo reflection, with explicit error at most $120m^{37/40}$. See the [proof guide](attainment.md) for definitions and intermediate estimates. [OrientationRule](OrientationRule.lean) proves both TV limits in Theorem 4 for an arbitrary representative from each optimal point-set reflection class. The [rounded-chain proof](rounding.md) gives a direct integral comparison. The other manuscript theorems still have open formalization steps.
 
-[Exponential](Exponential.lean) proves [concentration of empirical averages](../empirical.md) at any fixed tolerance. [Typical](Typical.lean) gives an explicit tolerance tending to zero. Both compare to the exact rounded path law.
+[Exponential](Exponential.lean) proves [concentration of empirical averages](../empirical.md) at any fixed tolerance. [Typical](Typical.lean) gives an explicit tolerance tending to zero. Both compare to the exact rounded path law. [ChainForecast](ChainForecast.lean) passes to fixed continuous tests for any comparison measure satisfying the stated grid probabilities.
 
 ## Reproduce the checks
 

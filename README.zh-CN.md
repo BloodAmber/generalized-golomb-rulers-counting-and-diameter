@@ -153,7 +153,7 @@ $$
 
 下界来自把两个阈值分别设在 $K-r$ 和 $K+r$，其中 $r=\lfloor K/(160\log K)\rfloor$。对两个图的边权取平均，能增加下一步间隙的选择，同时抵消跨度代价里关于 $r$ 的一次项。证明先控制每种间隙的访问次数，再处理共享刻度的距离事件。最后按平稳分布对每个起点的路径熵取平均。剔除不合格路径时，若其总概率至多为 $\varepsilon$，对数计数的损失至多为 $1+\varepsilon m\log k$，其中 $m$ 为间隙数，$k=K-r$。这个估计允许不同路径具有不同概率，也避免了重复计算起点不同但刻度集合相同的标尺。[熵计数定理](lean/Counting/LowerBounds/ShannonCount.lean)
 
-上界利用平滑权重，把每一行的和控制在两个错位序列之差以内。求和时中间项抵消，只需估计端点。在阈值两侧保留对数后，可以用同一个函数 $\log(1+e^{-t})$ 来估计误差。把它展开成级数，每一侧都能用平方倒数和的一半来控制。由此，归一化余项的上极限至多为 $\pi^2/6\approx1.644934$。这个结论只用于线性重数标尺，前面一般容量的估计仍然适用。
+上界利用平滑权重，把每一行的和控制在两个错位序列之差以内。求和时中间项抵消，只需估计端点。在阈值两侧保留对数后，可以用同一个函数 $\log(1+e^{-t})$ 来估计误差。把它展开成级数，每一侧都能用平方倒数和的一半来控制。由此，归一化余项的上极限至多为 $\pi^2/6\approx1.644934$。这一平滑权重证明使用了线性重数条件。下面的删点法可以把结果推广到更一般的容量。
 
 [平滑权重证明](paper/counting/interval-rulers.md#8-a-smooth-price-for-all-distances) · [改进后的双边界](lean/Counting/Interval/SoftRemainder.lean) · [正文第 7 节](paper/counting/interval-rulers.md#7-a-positive-third-term-for-interval-counts) · [有限参数证明](lean/Counting/LowerBounds/BlendParameters.lean) · [渐近双边界](lean/Counting/LowerBounds/BlendScale.lean)
 
@@ -174,6 +174,16 @@ $$
 如何把它变成标尺计数的下界？令 $\ell=\log K$，$D=\sum_i(2i+1)u_i$。取 $R=\lfloor aK/\ell\rfloor$，再把中心从 $K$ 下移 $\lfloor bK/\ell^2\rfloor$，其中 $b>2a^2D$。这个严格不等式为跨度留出余量。取最短间隙 $L=\lfloor K/\ell^2\rfloor$ 和偏差参数 $\eta=\ell^{-3}$ 后，固定网格的取整和概率损失在除以 $B$ 后都趋于零。让 $b$ 从上方逼近 $2a^2D$，就得到上述最大值作为归一化余项的下极限的一个下界。[整数构造](lean/Counting/LowerBounds/LayerApply.lean) · [固定网格下界](lean/Counting/LowerBounds/LayerLiminf.lean)
 
 最后，给定任意 $t<\pi^2/6$，先选有限个平方倒数，使其和超过 $t$。再选足够小的步长 $a$ 和足够大的有限层数 $N$，使上面的最大值也超过 $t$。此后保持网格不变，才让 $n$ 增大。这个顺序允许所需的区间长度依赖最外层的权重。[有限和逼近证明](lean/Counting/LowerBounds/LayerBasel.lean)
+
+### 改变距离限制后第三项是否保持不变
+
+[定理 1b](paper/counting/interval-rulers.md#11-stability-under-changes-of-capacity)证明，只要 $(f(d)-d)(\log d)^2/d\to0$，上面的第三项系数仍为 $\pi^2/6$。容量可以不单调，有限多个距离的限制也可以任意修改。例如，对所有 $d\ge3$，可以在奇数距离把容量提高到 $\lfloor d+d/(\log d)^3\rfloor$，在偶数距离把容量降低到 $\lfloor d-d/(\log d)^3\rfloor$。误差若达到 $d/(\log d)^2$ 的固定非零倍数，这个定理就不再适用。
+
+证明比较两种容量 $f,g$。给定一把满足 $f$ 的标尺，先删除所有短距离配对的左端点。对于剩下的距离，若某个距离的出现次数仍超过 $g$，就按超出的相对比例给它一个指数权重。把所有权重相加，每次都能找到一个刻度，删除它可让总权重按确定的比例下降。总权重小于 1 后，所有距离都符合 $g$。同一个刻度可能参与多个距离的配对，这些影响都计入了求和。
+
+每删一个点至多需要记录 $n$ 种位置，另留一个符号表示这一步没有删点。结合保留下来的集合就能还原原标尺。交换两种容量的角色，便能证明两个对数计数之差为 $o(K^2/\log K)$。这个误差是在对数尺度上估计的，不能据此断言两种计数之比趋于 1。
+
+[删点估计](lean/Counting/LowerBounds/DeletionStep.lean) · [有限计数比较](lean/Counting/LowerBounds/DeletionCompare.lean) · [Lean 极限定理](lean/Counting/LowerBounds/DeletionThird.lean)
 
 [三段容量界](lean/Counting/LowerBounds/LayerCapacity.lean) · [长距离尾界](lean/Counting/LowerBounds/LayerLongTail.lean) · [首次超限分组](lean/Counting/LowerBounds/LayerFirstFailure.lean)
 

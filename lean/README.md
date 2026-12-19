@@ -42,6 +42,7 @@ For example, `import Counting.Exact.ShortTotal` exposes the theorem `LMTransfer.
 
 | Statement | Lean entry point |
 | --- | --- |
+| Stability of the third coefficient, Section 11 | [Deletion.stable_third_term](Counting/LowerBounds/DeletionThird.lean), [logarithmic comparison](Counting/LowerBounds/DeletionRate.lean), [finite comparison](Counting/LowerBounds/DeletionCompare.lean), [deletion step](Counting/LowerBounds/DeletionStep.lean) |
 | LM interval counts, third coefficient | [Scale.count_third_term](Counting/LowerBounds/LayerThird.lean), [fixed grid](Counting/LowerBounds/LayerLiminf.lean), [integer construction](Counting/LowerBounds/LayerApply.lean), [Basel approximation](Counting/LowerBounds/LayerBasel.lean) |
 | Preliminary third-term bounds | [Soft.third_bounds](Counting/Interval/SoftRemainder.lean), [Soft.curve_sum](Counting/Interval/SoftBasel.lean), [Soft.upper](Counting/Interval/SoftUpper.lean), [RulerInterval.Blend.third_order](Counting/LowerBounds/BlendScale.lean), [finite parameters](Counting/LowerBounds/BlendParameters.lean), [stationary entropy](Counting/LowerBounds/ShannonCount.lean) |
 | Symmetric thresholds, Section 9 | [Moments](Counting/LowerBounds/LayerMoments.lean), [entropy](Counting/LowerBounds/LayerShellGain.lean), [Tail.optimal](Counting/LowerBounds/LayerOptimal.lean) |

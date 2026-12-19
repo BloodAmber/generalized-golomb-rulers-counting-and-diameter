@@ -32,7 +32,7 @@ $$
 
 In particular for $f(d)=d-1$ this gives
 $\log C_f(n)=\tfrac12(3n)^{2/3}(\tfrac13\log(3n)-\tfrac12)+o(n^{2/3})$.
-For [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2), Theorem 1 gives two terms for the logarithm of the interval count. [Theorem 1a](#10-the-exact-third-coefficient) adds the term $\pi^2 K^2/(6\log K)$ with error $o(K^2/\log K)$. Theorem 3 gives two terms for the logarithm of the count at minimum diameter with the number of marks fixed. Both estimates have Lean proofs. The separate [truncation theorem](relative-transfer.md) uses these lower bounds to obtain relative error $o(1)$ for both counts. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
+For [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2), Theorem 1 gives two terms for the logarithm of the interval count. [Theorem 1a](#10-the-exact-third-coefficient) adds the term $\pi^2 K^2/(6\log K)$ with error $o(K^2/\log K)$. [Theorem 1b](#11-stability-under-changes-of-capacity) extends this third term to $f(d)=d+o(d/(\log d)^2)$. Theorem 3 gives two terms for the logarithm of the count at minimum diameter with the number of marks fixed. Both estimates have Lean proofs. The separate [truncation theorem](relative-transfer.md) uses these lower bounds to obtain relative error $o(1)$ for both counts. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
 
 **Theorem 2.** [Lean probability limits](../../lean/Probability/Windows/IntervalProbability.lean) · [Window proof](../../lean/Guides/windows.md) · [Gap count](../../lean/Counting/Interval/GapLimit.lean)
 
@@ -574,6 +574,66 @@ $$
 $$
 
 Given $t<\pi^2/6$, first choose $m$ with $\sum_{j=1}^m j^{-2}>t$. Next choose $a>0$ sufficiently small that $\sum_{j=1}^m z_j/j^2>t$. Finally choose $N$ large enough that the displayed lower bound exceeds $t$. Each limit here involves only a [finite sum](../../lean/Counting/LowerBounds/LayerBasel.lean). Fix this grid before taking $n$ large. The lower limit is at least every such $t$, which completes the proof.
+
+## 11. Stability under changes of capacity
+
+**Theorem 1b.** Let $f$ be any function from the nonnegative integers to the nonnegative integers such that
+
+$$
+ \frac{(f(d)-d)(\log d)^2}{d}\longrightarrow 0.
+$$
+
+Then the expansion of Theorem 1a holds for $C_f(n)$ with the same $K$ and the same coefficient $\pi^2/6$. The [Lean theorem](../../lean/Counting/LowerBounds/DeletionThird.lean) allows arbitrary changes at finitely many distances and imposes no monotonicity. For example one may alternate between $\lfloor d+d/(\log d)^3\rfloor$ and $\lfloor d-d/(\log d)^3\rfloor$ according to parity for $d\ge3$. A perturbation asymptotic to a nonzero multiple of $d/(\log d)^2$ falls outside the hypothesis.
+
+### Finite comparison by deleting marks
+
+Let $f,g$ be two capacities. Suppose every set counted by $C_f(n)$ has size at most $M>0$. Fix a positive integer $L$ and reals $r>0$, $\delta\ge0$ with $g(d)\ge r$ and $f(d)\le(1+\delta)g(d)$ for $d\ge L$. For any nonnegative integer $m$ satisfying
+
+$$
+ \log(n+1)+r\delta\le \frac{rm}{2M},
+$$
+
+we have the [finite comparison](../../lean/Counting/LowerBounds/DeletionCompare.lean)
+
+$$
+ C_f(n)\le C_g(n)(n+1)^{m+\sum_{d=0}^{L-1}f(d)}.
+$$
+
+Take a set counted by $C_f(n)$. Delete all left endpoints of pairs at distances $1\le d<L$. This uses at most $\sum_{d<L} f(d)$ deletions. For the current set $A$, write $h_d=R_A(d)$ and assign weights to the remaining distances $L\le d<n$,
+
+$$
+ w_d(A)=\mathbf1_{h_d>g(d)}\exp\left(\frac r{g(d)}(h_d-g(d))\right),
+ \qquad \Phi(A)=\sum_{L\le d<n}w_d(A).
+$$
+
+Initially $\Phi(A)<(n+1)e^{r\delta}$. Every deletion weakly decreases every weight. For a violated distance $d$, there are exactly $h_d$ distinct [left endpoints](../../lean/Counting/LowerBounds/DeletionPairs.lean) of its pairs. Deleting any one of them reduces $h_d$ by at least one. The weight therefore falls by at least $w_d(A)r/(2g(d))$, using $1-e^{-t}\ge t/2$ for $0\le t\le1$. The bound also holds if the violation disappears. Summing these decreases over all choices of one mark and then over distances gives
+
+$$
+ \sum_{x\in A}\left(\Phi(A)-\Phi(A\setminus\{x\})\right)\ge\frac r2\Phi(A).
+$$
+
+If $\Phi(A)>0$, some choice of mark leaves potential at most $e^{-r/(2M)}\Phi(A)$ by [averaging](../../lean/Counting/LowerBounds/DeletionStep.lean). This uses all affected distances together, including pairs sharing a mark. After [at most $m$ further deletions](../../lean/Counting/LowerBounds/DeletionLong.lean) the potential is less than one. Every violation contributes at least one, so the remaining set obeys $g$. Each deletion can be reversed by specifying one of $n$ positions, with an extra symbol to pad unused steps. This [bounds the number of preimages](../../lean/Counting/LowerBounds/DeletionEncode.lean) and proves the comparison.
+
+### Cost on the third-term scale
+
+Suppose $f,g$ both satisfy the hypothesis of Theorem 1b. Put $\ell=\log K$, $X=K/\ell^2$, and fix $\varepsilon>0$. Use
+
+$$
+ L=\lfloor X\rfloor,\quad r=X/4,\quad M=3K^2,\quad
+ \delta=\varepsilon/\ell^2,\quad m=\lceil12\varepsilon KX\rceil.
+$$
+
+For large $K$, $L\ge X/2$ and $L^2\ge K$. Thus for $d\ge L$ we have $\log d\ge\ell/2$ and $g(d)\ge d/2\ge r$. Each of $f(d),g(d)$ differs from $d$ by at most $\varepsilon d/(16(\log d)^2)$. Hence $f(d)-g(d)\le\varepsilon d/(2\ell^2)\le\delta g(d)$. These estimates hold [uniformly above the cutoff](../../lean/Counting/LowerBounds/DeletionCut.lean).
+
+There is a fixed $C\ge0$ with $f(d)\le2d+C$ for every $d$. Consequently $\sum_{d<L}f(d)\le3X^2$ eventually. The [gap bound](../../lean/Counting/LowerBounds/GapCeiling.lean) with slope two gives at most $K^2+(6+C)K$ gaps since $n\le(K+1)^3/3$. In particular every set has size at most $M$ for large $K$.
+
+Now $\log(n+1)\le4\ell\le r\delta$ eventually, since $K/\ell^5\to\infty$, and $rm/(2M)\ge2r\delta$. Also $3X^2+m\le16\varepsilon KX$ eventually. The [comparison on taking logs](../../lean/Counting/LowerBounds/DeletionRate.lean) gives
+
+$$
+ \log C_f(n)-\log C_g(n)\le64\varepsilon K^2/\ell.
+$$
+
+Interchanging $f,g$ and then taking $\varepsilon$ arbitrarily small proves that the difference is $o(K^2/\ell)$. The choice $g(d)=d-1$ for $d>0$ transfers Theorem 1a to $f$.
 
 ## Related notes
 

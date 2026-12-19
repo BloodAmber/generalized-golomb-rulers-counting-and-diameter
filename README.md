@@ -58,6 +58,7 @@ These estimates use the [two-choice bound](paper/counting/relative-transfer.md#a
 ### Further results
 
 - **Third term of the LM interval count.** For $K=\lfloor(3n)^{1/3}\rfloor$, the difference $\log C(n)-K^2(\log K-1/2)/2$ divided by $K^2/\log K$ tends to $\pi^2/6$. [Proof](paper/counting/interval-rulers.md#10-the-exact-third-coefficient) · [Lean theorem](lean/Counting/LowerBounds/LayerThird.lean)
+- **Stability under changes of capacity.** The same third coefficient holds for $f(d)=d+o(d/(\log d)^2)$, even for nonmonotone capacities. A [finite comparison by deleting marks](paper/counting/interval-rulers.md#11-stability-under-changes-of-capacity) bounds the change in the logarithm of the count. [Lean theorem](lean/Counting/LowerBounds/DeletionThird.lean)
 - **Symmetric thresholds.** The [midpoint rule](paper/counting/interval-rulers.md#symmetric-thresholds-and-the-midpoint-rule) maximizes a finite auxiliary entropy objective. [Lean theorem](lean/Counting/LowerBounds/LayerOptimal.lean)
 - **Mixtures of thresholds.** A [finite entropy lower bound](paper/counting/interval-rulers.md#9-a-finite-counting-bound-for-mixtures-of-thresholds) allows a distribution of thresholds and a smaller gap cutoff. [Lean theorem](lean/Counting/LowerBounds/LayerFinite.lean)
 - **Exact counts.** [State and recurrence](paper/counting/exact-transfer.md) · [Interval proof](lean/Counting/Exact/ShortTotal.lean) · [Reflection classes](lean/Counting/Exact/ShortOrbit.lean) · [Small checks](tools/check_transfer.py)

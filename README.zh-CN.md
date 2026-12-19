@@ -95,6 +95,18 @@ $$
 
 [英文证明](paper/counting/relative-transfer.md#fixed-diameter-with-any-number-of-marks) · [点集和反射的 Lean 证明](lean/Counting/Relative/SpanOrbits.lean) · [回文计数上界](lean/Counting/Relative/MirrorHalf.lean)
 
+### 三种计数的递推规模
+
+区间计数和固定直径但不限刻度数的计数也能缩短检查距离。令 $B=K^2/\log K$，将这两种公式里的 $H$ 换为 $D=\lceil2400B/\log K\rceil$。下表给出缩短后的结果，误差界对充分大的规模成立。第一行的 $n$ 是区间长度，后两行的 $n$ 用于确定最小直径 $L(n)$。
+
+| 计数对象 | 递推表规模上界 | 相对误差上界 |
+| --- | --- | --- |
+| [区间中所有标尺](lean/Counting/Relative/IntervalTotal.lean) | $\exp(O(n^{2/3}/\log n))$ | $e^{-B}$ |
+| [直径为 $L(n)$ 且恰有 $n$ 个刻度](lean/Counting/Relative/ShorterOptimal.lean) | $\exp(O(n^{37/40}))$ | $e^{-10K^{37/20}}$ |
+| [直径为 $L(n)$ 且允许任意刻度数](lean/Counting/Relative/SpanTotal.lean) | $\exp(O(n/\log n))$ | $e^{-B}$ |
+
+放宽刻度数后，前面的“两种选择”不再有保证。替代办法是在一段长度为 $6K$ 的区间里数候选配对点。间隙很小时，每种间隙的使用次数受到限制。间隙大时，它们要占据更多长度。两项合起来，候选点不超过 $16K^{2/3}$ 个。再对更远的配对点使用指数衰减的权重，就能控制整个递推中多算的数量。[完整证明](paper/counting/relative-transfer.md#a-shorter-recurrence-without-a-prescribed-inventory) · [局部计数](lean/Counting/Relative/TargetBound.lean) · [状态数上界](lean/Counting/Relative/IntervalDepth.lean)
+
 ### 区间计数的定量误差
 
 更一般地，定理 1 允许距离 $d$ 出现至多 $f(d)=cd+O(d^{1-\alpha})$ 次，其中 $c,\alpha>0$。[第一部分正文](paper/counting/interval-rulers.md)给出完整假设和证明。
@@ -195,7 +207,7 @@ $$
 
 Lean 源码按主题分为[基础定义](lean/Foundations)、[计数](lean/Counting)、[概率](lean/Probability)和[直径](lean/Diameter)。[证明导读](lean/Guides)集中解释各部分的证明思路。以区间精确计数为例，文件 [ShortTotal.lean](lean/Counting/Exact/ShortTotal.lean) 的导入路径是 `Counting.Exact.ShortTotal`，定理名仍为 `LMTransfer.interval_count`。
 
-复编[总入口](lean/MainResults.lean)可查看关键定理的类型和 46 个主要声明的公理依赖。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
+复编[总入口](lean/MainResults.lean)可查看关键定理的类型和 52 个主要声明的公理依赖。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
 
 运行 [`python tools/check_tours.py`](tools/check_tours.py) 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
 

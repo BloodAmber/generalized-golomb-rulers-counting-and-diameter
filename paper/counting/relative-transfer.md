@@ -2,7 +2,7 @@
 
 [Exact recurrence](exact-transfer.md) · [Lean formulas](../../lean/Counting/Relative/Transfer.lean) · [State bound](../../lean/Counting/Relative/StateBudget.lean)
 
-A linear-multiplicity ruler has fewer than $d$ pairs at each positive integer distance $d$. How far must a counting algorithm look to recover almost all of the constraints' effect? For both counts (fixing the number of marks in the second) in [Problem 5](https://arxiv.org/abs/2605.14229v2), a distance horizon of order $K^2/\log K$ suffices. Here $K$ is of the order of the square root of the typical number of marks. The approximants below are finite recurrences. For minimizers of a prescribed size $n$, the last section reduces the state bound to $\exp(O(n^{37/40}))$.
+A linear-multiplicity ruler has fewer than $d$ pairs at each positive integer distance $d$. How far must a counting algorithm look to recover almost all of the constraints' effect? For both counts (fixing the number of marks in the second) in [Problem 5](https://arxiv.org/abs/2605.14229v2), a distance horizon of order $K^2/\log K$ suffices. Here $K$ is of the order of the square root of the typical number of marks. The approximants below are finite recurrences. The final section gives a smaller state bound of $\exp(O(K^2/\log K))$ for interval and unrestricted-size counts. For minimizers of a prescribed size $n$, the fixed-size argument reduces the state bound to $\exp(O(n^{37/40}))$.
 
 ## Two asymptotic equivalents
 
@@ -172,3 +172,82 @@ $$
 $$
 
 The relative excess is at most $\exp((40+10-60)R)$. Finally $(J+1)\log K\le122R$ and $J+1\le K^2$, giving the stated state bound. The argument requires the full cheapest inventory. We do not use this smaller horizon for the interval or unrestricted-size counts.
+
+## A shorter recurrence without a prescribed inventory
+
+The interval and unrestricted-size questions also admit a state bound subexponential in $K^2$. Set
+
+$$
+ B=K^2/\log K,\qquad D=\lceil2400B/\log K\rceil,\qquad
+ A=(K^2/2)(\log K-1/2).
+$$
+
+**Theorem.** With $K=\lfloor(3n)^{1/3}\rfloor$, for all sufficiently large $n$,
+
+$$
+ 1\le C_D(n)/C(n)\le1+e^{-B}.
+$$
+
+With $K,t,m,S$ as in the minimum-diameter formula, for all sufficiently large $K$ uniformly in $0\le t\le K$,
+
+$$
+ \left|\frac{\sum_{r=0}^m T_D(r,S)}{2U(S)}-1\right|\le e^{-B}.
+$$
+
+Both recurrences use at most $\exp(7206B)$ frontier and counter states, since $(D+1)\log K\le2402B$ and $D+1\le K^2$. This yields $\exp(O(n^{2/3}/\log n))$ table entries for intervals of length $n$ and $\exp(O(n/\log n))$ entries at diameter $L(n)$. See the [state bound](../../lean/Counting/Relative/IntervalDepth.lean), [interval limit](../../lean/Counting/Relative/IntervalTotal.lean) and [unrestricted-size limit](../../lean/Counting/Relative/SpanTotal.lean).
+
+### How many choices can hit one distance?
+
+Consider a suffix $g$ with positive gaps and the LM restrictions through $K$. When we prepend $x$, a new pair at distance $d$ requires a suffix mark at offset $d-x$. For $1\le x\le6K$, the corresponding marks lie in an interval of length $6K$. If $q$ marks are in that interval, the consecutive gaps between them have total length at most $6K$. For any integer $1\le b\le K$,
+
+$$
+ bq\le 6K+b+\sum_{i=1}^b i(b-i)\le6K+b+b^3.
+$$
+
+Indeed at most $i$ gaps have size $i$, and all other gaps of size at least $b$ incur no deficit. With $b=\lceil K^{1/3}\rceil$ we obtain $q\le16K^{2/3}$. The [formal proof](../../lean/Counting/Relative/TargetBound.lean) uses a [direct induction](../../lean/Counting/Relative/LocalChoices.lean) on the suffix.
+
+### A weighted row with room for hits
+
+Use $\delta=40/\log K$, $\beta=(\log K)/K$ and the [Part I weights](interval-rulers.md#1-upper-bound-for-theorem-1). Write $Y(x)=\min(K,x+\delta K)$, and let $w(x)=\log Y(x)+\delta-\beta x$ for $1\le x\le K$ and zero otherwise. For previous gap $y$ (default $K$) put
+
+$$
+ a_y(x)=Y(x)\exp(-\beta x-w(x)-w(x+y)).
+$$
+
+For $N\le K^4$, the [row reserve](../../lean/Counting/Relative/RowReserve.lean) is
+
+$$
+ \sum_{x=1}^N a_y(x)+1/\beta\le Y(y).
+$$
+
+In detail, the ranges through $K-y$ (empty if $y\ge K$), the remaining terms through $K$, and the tail contribute at most $4/\beta$, $\min(y,K)e^{-\delta}$ and $1/\beta$, respectively, by the geometric sums in Part I. [Ready.absorb](../../lean/Counting/Interval/IntervalRows.lean) allows twice the first and third bounds together with the middle one.
+
+Every term is at most one. For $x>6K$ it is at most $K e^{-6\log K}$, so the entire remote sum is at most one. Taking $u=(\log K)/6$, weighting every hit by $e^u$ adds at most
+
+$$
+ (16K^{2/3}+1)e^u\le1/\beta
+$$
+
+for large $K$. Thus the [weighted row](../../lean/Counting/Relative/IntervalTilt.lean) still sums to at most $Y(y)$ for every admissible history.
+
+### From the row to a relative error
+
+For a suffix $g$ let $s(g)$ be its total length. Use the weight
+
+$$
+ Y(y)\exp\left(-\beta s(g)-\sum_{i=1}^K r_i(g)w(i)+u r_d(g)\right).
+$$
+
+Prepending $x$ charges at least $w(x)+w(x+y)$, since all prices are nonnegative and the second term vanishes for the empty suffix. Each hit increments $r_d$ by exactly one. The weighted row therefore bounds the sum over children by the parent's weight. Every suffix of a truncated word satisfies the short constraints since $D\ge K$. Applying the prefix tree inequality to reversed words gives total weight at most $K$ at each fixed depth for each $d$.
+
+Take $S'\le N\le K^3/3+4K^2$ and $r+1\le K^4$. A spurious word has a witness $d\le r$ with $r_d>D$. Summing the bound over witnesses gives
+
+$$
+ T_D(r,S')-N(r,S')\le(r+1)K\exp\left(\beta N+\sum_{i=1}^K(i-1)w(i)-uD\right).
+$$
+
+Here $N(r,S')$ denotes the exact oriented count. At length $\lfloor K^3/3\rfloor$ the Part I cost estimate bounds the first two terms of the exponent by $A+80B+14K(\log K+1)$. Enlarging the length costs at most $5K\log K$. Thus these terms total at most $A+120B$ eventually. Since $uD\ge400B$, the [per-span excess](../../lean/Counting/Relative/ScaleTail.lean) is at most $\exp(A-270B)$ including the prefactor.
+
+For intervals there are at most $n^3$ choices of start, number of gaps and span. This gives excess at most $\exp(A-250B)$. The [lower precision bound](../../lean/Counting/LowerBounds/Precision.lean) with parameter $1/\log K$ gives $\log C(n)\ge A-B$ eventually.
+
+For fixed span $S$, the [oriented minimum count](../../lean/Counting/Relative/SpanLower.lean) gives $2U(S)\ge N(m,S)\ge\exp(A-70B)$. Indeed the log reference denominator differs from the leading term by at most $10K(\log K+1)$, and the entropy loss is at most $40K^{37/20}\le40B$ eventually. Summing the per-span excess over $m+1$ possible gap counts now gives the required upper bound. For the opposite inequality, the palindrome estimate above bounds the entire correction by $\exp(A-K^2/4-K^2/8)$ eventually. This is at most $2U(S)e^{-B}$ for large $K$.

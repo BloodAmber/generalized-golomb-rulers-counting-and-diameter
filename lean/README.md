@@ -2,7 +2,7 @@
 
 [Research overview](../README.md) · [Module map](#module-map) · [Rebuild instructions](#reproduce-the-checks) · [Part II entry points](#part-ii-entry-points)
 
-[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 46 main declarations. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
+[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 52 main declarations. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
 
 The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion with a variable distance horizon. See [interval](Counting/Relative/IntervalRelative.lean) and [optimal](Counting/Relative/OptimalRelative.lean) for error bounds, and [StateBudget](Counting/Relative/StateBudget.lean) for the finite encoding of legal states.
 
@@ -10,9 +10,11 @@ The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion 
 
 [ShorterOptimal](Counting/Relative/ShorterOptimal.lean) gives the smaller horizon for fixed-size minimizers, including the subexponential state bound. The proof combines [two choices](Counting/Relative/TwoChoices.lean), [the tilted counting tree](Counting/Relative/TiltTree.lean) and [the finite error estimate](Counting/Relative/TiltTail.lean).
 
+[IntervalTotal](Counting/Relative/IntervalTotal.lean) and [SpanTotal](Counting/Relative/SpanTotal.lean) handle the two counts without a prescribed inventory. The [candidate bound](Counting/Relative/TargetBound.lean) and [weighted row](Counting/Relative/IntervalTilt.lean) control overlapping pairs. See [IntervalDepth](Counting/Relative/IntervalDepth.lean) for the state budget.
+
 ## Module map
 
-[MainResults.lean](MainResults.lean) reaches all 473 local modules. Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.
+[MainResults.lean](MainResults.lean) reaches all 484 local modules. Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.
 
 | Topic | Modules and reading order |
 | --- | --- |

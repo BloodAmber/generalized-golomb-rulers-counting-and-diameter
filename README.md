@@ -19,9 +19,19 @@ We treat both readings of the second question. At diameter $L(4)=8$, for example
 | Minimum diameter | Exactly $n$ marks, up to translation and reflection | [Recurrence and symmetry correction](paper/counting/exact-transfer.md#minimum-diameter-with-a-fixed-number-of-marks) | [Theorem 3](paper/counting/optimal.md) |
 | Diameter $L(n)$ | Any number of marks, up to translation and reflection | [Sum over sizes](paper/counting/relative-transfer.md#fixed-diameter-with-any-number-of-marks) | [Relative error at most $\exp(-K^2/8)$ eventually](lean/Counting/Relative/SpanOrbits.lean) |
 
-The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances. Its worst-case speedup over enumeration is unknown. Theorems 1 and 3 give two terms in the **logarithm** of each count. A [truncated recurrence](paper/counting/relative-transfer.md) approximates the interval and fixed-size counts with relative error at most $\exp(-K^2/4)$ for sufficiently large layer parameter $K$. It keeps distances through $\lceil 2K^2/\log K\rceil$ and uses $\exp(O(K^2))$ states. A simple closed asymptotic formula remains open here. [Lean equivalents](lean/Counting/Relative/Transfer.lean) · [State bound](lean/Counting/Relative/StateBudget.lean)
+The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances. Its worst-case speedup over enumeration is unknown. Theorems 1 and 3 give two terms in the **logarithm** of each count. The [truncated recurrences](paper/counting/relative-transfer.md) give relative errors tending to zero. A simple closed asymptotic formula remains open here.
 
-**Subexponential approximation for $n$-mark minimizers.** A [shorter recurrence](paper/counting/relative-transfer.md#a-subexponential-recurrence-for-a-fixed-number-of-marks) uses $\exp(O(n^{37/40}))$ states with relative error tending to zero. The proof bounds the number of choices that can create a pair at a given distance, conditional on the entire existing suffix. [Lean error and state bounds](lean/Counting/Relative/ShorterOptimal.lean)
+### Smaller tables for relative enumeration
+
+Put $B=K^2/\log K$ and $R=K^{37/20}$. In the interval problem $K=\lfloor(3n)^{1/3}\rfloor$. At diameter $L(n)$ we take $K$ with $n-1=K(K+1)/2+t$ and $0\le t\le K$. The bounds hold for sufficiently large $K$.
+
+| Count | Table size bound | Relative error bound | Lean |
+| --- | --- | --- | --- |
+| Interval | $\exp(O(n^{2/3}/\log n))$ | $e^{-B}$ | [IntervalTotal](lean/Counting/Relative/IntervalTotal.lean) |
+| Exactly $n$ marks at $L(n)$ | $\exp(O(n^{37/40}))$ | $e^{-10R}$ | [ShorterOptimal](lean/Counting/Relative/ShorterOptimal.lean) |
+| All sizes at $L(n)$ | $\exp(O(n/\log n))$ | $e^{-B}$ | [SpanTotal](lean/Counting/Relative/SpanTotal.lean) |
+
+These estimates use the [two-choice bound](paper/counting/relative-transfer.md#a-subexponential-recurrence-for-a-fixed-number-of-marks) for fixed-size minimizers and [local counting with weighted transitions](paper/counting/relative-transfer.md#a-shorter-recurrence-without-a-prescribed-inventory) for the other two counts. Lean verifies the frontier and counter state bounds. The polynomial factors for span and gap count are detailed in the paper.
 
 **Prior work on diameter.** [Williams](https://doi.org/10.5281/zenodo.24362078) gives the exact LM diameter for every size (Problem 7). [Ivers](https://doi.org/10.5281/zenodo.25140821) also reports a Lean formalization for every size. [Van Doorn and Gupta, Theorem 1](https://arxiv.org/abs/2612.08564) give the leading diameter asymptotic for $p\ge1$. We use our own large-size attainment argument in the enumeration proofs. Part III studies eventual exact equality and enumeration for $p>1$.
 

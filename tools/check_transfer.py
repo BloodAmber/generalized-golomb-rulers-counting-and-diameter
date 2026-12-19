@@ -72,6 +72,14 @@ def check_choices(K, depth, offsets=(0,)):
     assert max(hits.values()) <= 2
 
 
+def check_local_choices(a, K):
+    # Only gaps through K are constrained. The whole suffix need not be legal.
+    for b in range(1, K+1):
+        for left in a:
+            q = sum(left <= x < left+6*K for x in a)
+            assert b*q <= 6*K+b+sum(i*(b-i) for i in range(1, b+1))
+
+
 def check_cutoffs(n):
     # A subset survives exactly until its first overfull distance.
     subsets = []
@@ -83,6 +91,9 @@ def check_cutoffs(n):
     for H in range(n+1):
         accepted = [a for a, first in subsets if H < first]
         assert interval(n, H) == len(accepted)
+        if 1 <= H <= 4:
+            for a in accepted:
+                check_local_choices(a, H)
         spans = Counter((len(a)-1, a[-1]) for a in accepted if a and a[0] == 0)
         for m in range(n):
             for D in range(n):

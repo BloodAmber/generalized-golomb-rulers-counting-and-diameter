@@ -1,17 +1,26 @@
 # Formal proof guide for Part III
 
-The two conclusions below are **conditional**. Both require a proof of
-[`Superlinear.rare`](LayerReduction.lean) for some fixed positive $a$.
-The [manuscript](../superlinear.md) gives the probabilistic argument.
-Its full verification in Lean remains open.
+[PowerMarks](PowerMarks.lean) proves both statements for normalized
+finite point sets. The hypotheses are $p>1$, $c>0$ and
+$f(i)/i^p\to c$. Here $m$ counts gaps, so a ruler has $m+1$ points.
+The first point is zero. Reflection is counted separately when it changes
+the set.
 
-* [AllSizesReduction](AllSizesReduction.lean) proves
-  `all_sizes_of_rare` for every sufficiently large number $m$ of gaps
-  ($m+1$ points). It exhibits a minimizing word with the greedy sum.
-* [ExactReduction](ExactReduction.lean) proves `enumeration_of_rare`.
-  On a full layer $K=n+1$ it identifies the optimal words, verifies the
-  candidate product formula and bounds the relative loss by
-  $\exp(-(a/2)n^p/\log n)$. Words retain their orientation.
+* `Superlinear.diameter_formula` proves greedy attainment for every
+  sufficiently large size.
+* `Superlinear.full_layer_count` counts the minimizers on full layers
+  and proves a relative error at most $\exp(-a K^p)$ for some $a>0$.
+  It verifies positivity of the denominator and the exact product for
+  the number of adjacency words. The intermediate theorem
+  `relative_enumeration` uses the shifted index $n=K-1$.
+
+[SuperlinearMain](SuperlinearMain.lean) gives the corresponding gap-word
+statements and proves the probability bound `strong_probability`.
+[StrongEnumeration](StrongEnumeration.lean) accounts for the transfer
+to uniform words. The earlier intermediate statements
+[`all_sizes_of_rare`](AllSizesReduction.lean) and
+[`enumeration_of_rare`](ExactReduction.lean) now have their required
+hypotheses discharged.
 
 ## Uniform estimates
 
@@ -38,12 +47,11 @@ The first letter uses $(Aa_1)v=A^2 b_1$ separately.
 ## From paths to optimal words
 
 [LayerSurvivors](LayerSurvivors.lean) requires at least $(n+2)f(1)$
-unused pairs at every distance $d\ge T$. The hypothesis `rare` bounds
-the sum of the stationary path masses of candidates failing this test
-by $\exp(-a n^p/\log n)$ uniformly over usable $v$. Candidates already
-have the prescribed inventory.
-[SuperTransfer](SuperTransfer.lean) absorbs the cost of passing to a
-uniform candidate into half the exponent.
+unused pairs at every distance $d\ge T$. The sum of the stationary path masses of candidates failing this
+test is at most $\exp(-a n^p)$ uniformly over usable $v$. Candidates
+already have the prescribed inventory. [PeakTransfer](PeakTransfer.lean)
+bounds the loss on passing to a uniform candidate by
+$\exp(O(n\log n))$, absorbed into half the exponent.
 
 For $K=n+1$, a full layer uses $v=f(K)$. For a partial layer above $K$
 with positive $t\ge(K+1)f(1)$ take $n=K$ and $v=t$.
@@ -93,6 +101,31 @@ bounds the conditional mean increment given letter $y$ by $2C/H_y$.
 prescribed inventory to obtain $2V$. The last letter contributes an
 extra nonnegative allowance even though it has no successor.
 
-These estimates control means. A proof of `rare` still needs concentration
-for the dependent windows and the predictable increments, followed by a
-simultaneous bound over distances.
+## Concentration with exact inventory
+
+[WindowBet](WindowBet.lean) evaluates the conditional factors for
+opening and closing a three-letter window. [WindowPotential](WindowPotential.lean)
+combines them by the arithmetic–geometric mean inequality at each
+transition. [WindowTree](WindowTree.lean) sums the resulting weights on
+the prefix tree and evaluates the sum of the conditional means over
+the inventory. [WindowTail](WindowTail.lean) gives the exponential tail.
+This argument allows overlapping windows and uses no mixing assumption.
+
+[LongExponential](LongExponential.lean) and [TiltStep](TiltStep.lean)
+give a one-step exponential bound and its iteration on the same
+[tree](PrefixTree.lean). [InventoryTail](InventoryTail.lean) applies the
+budget only at the selected leaves. [LongBreach](LongBreach.lean) then
+bounds the mass for a single long distance.
+
+[FullWindows](FullWindows.lean) loses at most one terminal pair.
+[ReserveCost](ReserveCost.lean) absorbs this and the reserve into half
+of the strict margin. [FailureWitness](FailureWitness.lean) locates a
+violating distance at most the inventory diameter.
+[DistanceUnion](DistanceUnion.lean), [DistanceCount](DistanceCount.lean)
+and [SingleDistance](SingleDistance.lean) sum the bounds over this
+finite range. [ShortReduction](ShortReduction.lean) combines the two
+distance regimes.
+
+Run `python lean/rebuild.py /path/to/mathlib PowerMarks` from the
+repository root with the [pinned dependencies](README.md). The audit
+includes all transitive local imports and checks the reported axioms.

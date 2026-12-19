@@ -2,7 +2,7 @@
 
 Part III. Research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed.
 
-The [Lean proof guide](lean/superlinear.md) describes an alternative discrete scaling argument and the remaining probability estimate for Theorems 5 and 6.
+[Theorems 5 and 6 in Lean](lean/PowerMarks.lean) use a [discrete scaling argument](lean/superlinear.md) and append small partial layers directly. The estimates below also allow the reinsertion construction in Section 5. The current proof for overlapping windows removes the logarithmic loss in the earlier PDF.
 
 For $f:\mathbb N_{>0}\to\mathbb Z_{\ge0}$ write $D_f(n)$ for the minimum diameter of an $n$-element set of integers having at most $f(d)$ pairs at each distance $d>0$. Assume only
 
@@ -25,7 +25,9 @@ $$
  \left(1-\varepsilon_K\right).
 $$
 
-Here $0\le\varepsilon_K\le \exp(-c_0 K^p/\log K)$ for some constant $c_0>0$ and all sufficiently large $K$. The fraction is the exact count of gap words with this inventory and adjacent sums at least $K+1$. The error bounds the proportion failing any other distance test. The implied positive constants can depend on $f$.
+Here $0\le\varepsilon_K\le \exp(-c_0 K^p)$ for some constant $c_0>0$ and all sufficiently large $K$. The fraction is the exact count of gap words with this inventory and adjacent sums at least $K+1$. The error bounds the proportion failing any other distance test. The implied positive constants can depend on $f$.
+
+A [separate sharpness argument](sharpness.md) gives a matching lower bound $\exp(-C K^p)$ for the rejected fraction. This lower bound is not part of the Lean statement of Theorem 6.
 
 ## 1. The adjacency model
 
@@ -85,7 +87,7 @@ To check the endpoints, $Aa_i=b_i/h_i$ is $O(K i^{p-1})$ at occupied small indic
 
 ## 3. Conditioning on the inventory
 
-All asymptotic estimates below are uniform over the admissible partial layers. On occupied letters start a stationary Markov chain with $\pi_i=b_i/M$ and $P_{ij}=\mathbf1_{i+j\ge T}a_j/H_i$. Detailed balance is immediate. The two-step kernel dominates a fixed positive multiple of the uniform law on the middle-high interval $[0.75K,0.85K]$ of integers. Indeed the first step reaches $[0.6K,B]$ with probability bounded below, since either all allowed letters are there or the indicated middle-high interval is allowed. Then use $a_j/A\gg1/K$ there. Thus the concentration argument of Part I, Section 2, applies uniformly.
+All asymptotic estimates below are uniform over the admissible partial layers. On occupied letters start a stationary Markov chain with $\pi_i=b_i/M$ and $P_{ij}=\mathbf1_{i+j\ge T}a_j/H_i$. Detailed balance is immediate.
 
 Every allowed word with the specified inventory has probability
 
@@ -99,7 +101,7 @@ $$
  \operatorname{per} C\ge(M!/M^M)\prod H_i^{2b_i}.
 $$
 
-By nested neighborhoods $\operatorname{per}C=\prod_j(R_j-j+1)$. By the dummy construction there are at least this many labelled linear words, hence at least $\operatorname{per}C/\prod b_i!$ ordinary words. Multiplying by the word probability leaves, apart from a polynomial factor, at least $(M!/M^M)\prod_{i:b_i>0}(b_i^{b_i}/b_i!)$. Stirling's bounds give the claim. In particular any event on words with this inventory of unconditioned probability at most $\exp(-\Omega(K^p/\log K))$ has at most that same order of probability under the uniform adjacency model, since $p>1$. Indeed conditioning costs at most $\exp(O(K\log K))$, and the ratio of the largest and smallest conditional word probabilities is polynomially bounded by the endpoint factors.
+By nested neighborhoods $\operatorname{per}C=\prod_j(R_j-j+1)$. By the dummy construction there are at least this many labelled linear words, hence at least $\operatorname{per}C/\prod b_i!$ ordinary words. Multiplying by the word probability leaves, apart from a polynomial factor, at least $(M!/M^M)\prod_{i:b_i>0}(b_i^{b_i}/b_i!)$. Stirling's bounds give the claim. In particular any event on words with this inventory of unconditioned probability at most $\exp(-\Omega(K^p))$ has at most that same order of probability under the uniform adjacency model, since $p>1$. Indeed conditioning costs at most $\exp(O(K\log K))$, and the ratio of the largest and smallest conditional word probabilities is polynomially bounded by the endpoint factors.
 
 ## 4. All other distances have slack
 
@@ -112,7 +114,44 @@ $$
 
 The combined bound is $a_* A\sim cK^p$. It has a fixed fractional saving for $0\le u\le K/10$. Indeed for pair starts $0.4K\le x\le0.5K$, the required second letter $d-x$ stays in a compact interior interval on the normalized scale, so $a_{d-x}\le(1-\epsilon)a_*$ by Section 2. The mass of these starts is $\gg A$. For $u>K/10$ the capacity itself is larger by a fixed factor. Thus at every such distance the expected count is below $f(d)$ by at least $\epsilon' K^p$ with $\epsilon'>0$ independent of $t,d$.
 
-The hit indicator at a start is a function of three consecutive letters and pairs and triples are mutually exclusive. Extend the chain by two letters for an upper bound. Split the $M$ starts into residue classes modulo $J=\lceil C_0\log K\rceil$. For each fixed distance, conditional on all earlier windows in one class the next hit probability differs from its stationary value by $O(e^{-\gamma(J-3)})$ by uniform mixing. Take $C_0$ large enough to make this $o(1/K)$. Iterating conditional exponential moments bounds each class as for independent Bernoulli variables with this upper probability. Since its mean bound is $O(K^p/J)$, exceeding it by $\epsilon' K^p/(3J)$ has probability $\exp(-\Omega(K^p/J))$. A union bound leaves slack at least a constant times $K^p$ at every distance in this range, except with probability $\exp(-\Omega(K^p/\log K))$.
+**Overlapping windows with prescribed counts.** We give a finite estimate since the inventory dependence matters. Write $s(x,y,z)$ for the indicator that $x+y=d$ or $x+y+z=d$. The two equalities are mutually exclusive. Put
+
+$
+ h(x,y)=\sum_z P_{yz}s(x,y,z),\qquad
+ q(x)=\sum_y P_{xy}h(x,y),\qquad S=\sum_x b_xq(x).
+$
+
+The preceding bound is precisely a bound on $S$. Let $F$ count hits in full three-letter windows. One final pair may be missed. For any $V\ge S$, $V>0$, and $\eta>0$ we claim
+
+$
+ \Pr\{\text{inventory }b,\ F>S+\eta V\}
+ \le \exp\left(-\tfrac12 V[(1+\eta)\log(1+\eta)-\eta]\right).
+$
+
+To prove this, fix $t>0$, write $\lambda=e^t-1$ and $L(x,y)=\log(1+\lambda h(x,y))$. On a prefix $w$ of length $j\ge1$ use the weight
+
+$
+ Z(w)=\exp\left(\frac{t F(w)+L(w_{j-1},w_j)
+                -\lambda\sum_{i<j}q(w_i)}2\right),
+$
+
+where the $L$ term is zero for $j=1$. Thus $Z=1$ initially. Conditional on a prefix ending in $x,y$, appending $z$ multiplies $Z$ by the geometric mean of
+
+$
+ \exp(t s(x,y,z)-L(x,y)),\qquad
+ \exp(L(y,z)-\lambda q(y)).
+$
+
+The first factor has conditional mean one by the indicator identity, and is replaced by one when $j=1$. The second has conditional mean $(1+\lambda q(y))e^{-\lambda q(y)}\le1$. Their geometric mean is bounded by their arithmetic mean even though both use the same $z$. Iteration gives $\mathbb E Z\le1$.
+
+On the inventory event the sum of $q$ over **all** letters equals $S$, so the truncated sum is at most $S$. The pending $L$ is nonnegative. On the event in the claim,
+
+$
+ 2\log Z \ge t\eta V-(\lambda-t)S
+ \ge [t(1+\eta)-\lambda]V.
+$
+
+Taking $t=\log(1+\eta)$ and applying Markov's inequality proves the estimate. In particular $V$ can be a constant multiple of $K^p$, and $\eta$ a fixed positive constant small enough to retain half the available slack, including the single omitted pair. The exponent is then $-\Omega(K^p)$. The proof never conditions the transition law on the final inventory.
 
 For $d\ge2T$ expose letters from left to right. At most two earlier partial sums can produce a new pair at distance $d$, as any two successive gaps sum to at least $T>B$. Given the previous letter $i$, the conditional probability is at most $2a_*/H_i$. On the event of the prescribed inventory the predictable total is bounded by
 

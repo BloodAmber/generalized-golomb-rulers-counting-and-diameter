@@ -1,0 +1,97 @@
+RulerInterval.linear_count {f : ℕ → ℕ} {c ε : ℝ} (hc : 0 < c) (hl : RulerInterval.LinearLower f c)
+  (hu : RulerInterval.LinearUpper f c) (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    |Real.log ↑(RulerInterval.sets n f).card - RulerInterval.mainTerm c (RulerInterval.layer c n)| ≤
+      ε * ↑(RulerInterval.layer c n) ^ 2
+'RulerInterval.linear_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerInterval.log_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Marks.optimal_ruler_count :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    (Marks.rulers m).Finite ∧
+      0 < (Marks.rulers m).ncard ∧
+        |Real.log ↑(Marks.rulers m).ncard - ↑m / 2 * (Real.log (2 * ↑m) - 1)| ≤ 120 * ↑m ^ (37 / 40)
+'Marks.optimal_ruler_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LMGraph.Partition.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Superlinear.diameter_formula {f : ℕ → ℕ} {p c : ℝ} (hp : 1 < p) (hc : 0 < c) (hf : Superlinear.Growth f p c) :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    ∃ K t,
+      m = Greedy.cap f K + t ∧
+        t < f (K + 1) ∧ ∃ A ∈ Superlinear.minimizers f m, Marks.diameter A = Greedy.greedySum f K t
+'Superlinear.diameter_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Superlinear.relative_enumeration {f : ℕ → ℕ} {p c : ℝ} (hp : 1 < p) (hc : 0 < c) (hf : Superlinear.Growth f p c) :
+  ∃ a,
+    0 < a ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        let W := Superlinear.candidates f n (f (n + 1));
+        let E := Superlinear.minimizers f (Greedy.cap f (n + 1));
+        E.Finite ∧
+          0 < E.ncard ∧
+            W.length * Adjacency.invFact f (n + 1) = Adjacency.adjProduct (n + 2) (Greedy.greedyList f (n + 1) 0) ∧
+              1 - ↑E.ncard / ↑W.length ∈ Set.Icc 0 (Real.exp (-(a * ↑n ^ p)))
+'Superlinear.relative_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharpness.sharp_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharpness.sharp_rejection_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerInterval.gap_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerInterval.window_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerInterval.growing_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Marks.uniform_ruler_windows {C : ℝ} (hc : 0 < C) (pick : ℕ → Marks.Rule)
+  (hp : ∀ (m : ℕ), ∀ A ∈ Marks.rulers m, pick m A ∈ A) (r : ℕ → ℕ) (hrm : ∀ (m : ℕ), r m ≤ m)
+  (hr : Filter.Tendsto (fun m => ↑(r m) / ↑m ^ (3 / 40)) Filter.atTop (nhds 0)) :
+  (∀ᶠ (m : ℕ) in Filter.atTop,
+      Set.BijOn (Marks.toSets ∘ Marks.codeClass) (↑(Marks.sample m (pick m))) (Marks.rulers m)) ∧
+    Filter.Tendsto (fun m => LMScale.continuousError (r m) (LMScale.separation C m) (Marks.sample m (pick m)))
+        Filter.atTop (nhds 0) ∧
+      Filter.Tendsto
+        (fun m =>
+          RulerWindowTV.tv (RulerMixing.jointRandWindow ⋯ (LMScale.uniformWords (Marks.sample m (pick m))))
+            (RulerMixing.indepRandWindow m (r m) (Rounding.target (Marks.index m) (r m))))
+        Filter.atTop (nhds 0)
+'Marks.uniform_ruler_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marks.distant_past_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Marks.exponential_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerInterval.Pairs.poisson_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerInterval.Pairs.pair_full_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+RulerInterval.all_lengths_tv {c ε : ℝ} {f : ℕ → ℕ} (hc : 0 < c) (hl : RulerInterval.LinearLower f c)
+  (hu : RulerInterval.LinearUpper f c) (he : 0 < ε) :
+  ∃ a C,
+    0 < a ∧
+      0 ≤ C ∧
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ↑(RulerInterval.tvFailures n f c ε).card / ↑(RulerInterval.sets n f).card ≤
+            C * Real.exp (-a * ↑(RulerInterval.layer c n) ^ 2)
+'RulerInterval.all_lengths_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sublinear.diameter_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+RulerGrid.diameter_formula {p c : ℝ} {f : ℕ → ℕ} (hp : 0 < p) (hp' : p ≤ 1) (hc : 0 < c)
+  (hf : Filter.Tendsto (fun i => ↑(f i) / ↑i ^ p) Filter.atTop (nhds c)) :
+  Filter.Tendsto (fun n => ↑(Sublinear.minimumSpan f n) / (↑n * (↑n / c) ^ (1 / (p + 1)))) Filter.atTop
+    (nhds (RulerGrid.constant p))
+'RulerGrid.diameter_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerGrid.finite_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+RulerGrid.precision {p M c t : ℝ} {W G : ℕ} {f : ℕ → ℕ} (hp : 0 < p) (hp' : p ≤ 1) (hc : 0 < c)
+  (hf : Filter.Tendsto (fun i => ↑(f i) / ↑i ^ p) Filter.atTop (nhds c)) (ht : 1 < t) (hw : 0 < W) (hm : 0 < M)
+  (hg : 1 ≤ G) (hmg : M ≤ ↑G ^ p) (hM : M + 5 ≤ t * M) (hW : ↑W + ↑G ≤ t * ↑W) :
+  0 < RulerGrid.lo p M W ∧
+    RulerGrid.lo p M W ≤ RulerGrid.constant p ∧
+      RulerGrid.constant p ≤ RulerGrid.hi p M W G ∧ RulerGrid.hi p M W G ≤ t ^ 3 * RulerGrid.lo p M W
+'RulerGrid.precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerGrid.arbitrary_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerGrid.log_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerGrid.zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RulerGrid.strict_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+RulerGrid.small_exponent_rulers {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (p : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ (c : ℝ) (f : ℕ → ℕ),
+      0 < c →
+        Filter.Tendsto (fun d => ↑(f d) / ↑d ^ p) Filter.atTop (nhds c) →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∃ A,
+              A.card = n ∧
+                Superlinear.optimal f (n - 1) A ∧
+                  |(1 - ↑(Marks.diameter A) / (↑n * (↑n / c) ^ (1 / (p + 1)))) / (p * Real.log (1 / p)) - 1| < ε
+'RulerGrid.small_exponent_rulers' depends on axioms: [propext, Classical.choice, Quot.sound]
+RulerGrid.first_order :
+  Filter.Tendsto (fun p => (1 - RulerGrid.constant p) / (p * Real.log (1 / p))) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)
+'RulerGrid.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+RulerGrid.linear_error {p : ℝ} (hp : 0 < p) (hp' : p ≤ 1 / 48) :
+  p * Real.log (1 / p) - 216 * p ≤ 1 - RulerGrid.constant p ∧ 1 - RulerGrid.constant p ≤ p * Real.log (1 / p) + p
+'RulerGrid.linear_error' depends on axioms: [propext, Classical.choice, Quot.sound]

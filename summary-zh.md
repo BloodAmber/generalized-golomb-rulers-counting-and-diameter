@@ -1,5 +1,7 @@
 # 线性重数标尺的计数与局部分布
 
+[Lean 总入口](lean/MainResults.lean)汇集全部本地证明模块。[编译器输出](lean/main-results.txt)列出关键定理的类型和 28 个主要声明的公理依赖。
+
 [窗口总变差定理](lean/WindowTransition.lean)对同一把标尺同时控制所有正整数长度。长度二时已[证明](lean/PairSup.lean)网格正亏损之和等于对所有事件取上确界的总变差距离。
 
 [零点展开的线性余项](grid-linear-error.md)给出 $C(p)=1-p\log(1/p)+O(p)$。在 $0<p\le1/48$ 上有显式双侧误差界。[Lean 证明](lean/CellLinearError.lean) · [最优点集陈述](lean/CellRulers.lean)

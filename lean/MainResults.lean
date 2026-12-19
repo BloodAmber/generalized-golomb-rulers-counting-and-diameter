@@ -1,0 +1,65 @@
+import ArbitraryTail
+import CellLinearError
+import CellRulers
+import CellStability
+import CellStrict
+import ConditionalLong
+import IntervalCount
+import IntervalRemainder
+import NonnegativeTest
+import PartitionLaw
+import PastLimit
+import Peak
+import RulerProbability
+import SharpRejection
+import ShortMass
+import SublinearAsymptotic
+import WindowTransition
+
+/- Each import is a terminal module in the local dependency graph. The
+declarations below expose the hypotheses at the main proof boundaries. -/
+
+-- Minimum diameter and counting
+#check RulerInterval.linear_count
+#print axioms RulerInterval.linear_count
+#print axioms RulerInterval.log_remainder
+#check Marks.optimal_ruler_count
+#print axioms Marks.optimal_ruler_count
+#print axioms LMGraph.Partition.uniform_error
+#check Superlinear.diameter_formula
+#print axioms Superlinear.diameter_formula
+#check Superlinear.relative_enumeration
+#print axioms Superlinear.relative_enumeration
+#print axioms Sharpness.sharp_rejection
+#print axioms Sharpness.sharp_rejection_joint
+
+-- Window laws and concentration
+#print axioms RulerInterval.gap_probability
+#print axioms RulerInterval.window_probability
+#print axioms RulerInterval.growing_interval
+#check Marks.uniform_ruler_windows
+#print axioms Marks.uniform_ruler_windows
+#print axioms Marks.distant_past_windows
+#print axioms Marks.exponential_windows
+#print axioms RulerInterval.Pairs.poisson_tv
+#print axioms RulerInterval.Pairs.pair_full_tv
+#check RulerInterval.all_lengths_tv
+#print axioms RulerInterval.all_lengths_tv
+
+-- The sublinear regime
+#print axioms Sublinear.diameter_asymptotic
+#check RulerGrid.diameter_formula
+#print axioms RulerGrid.diameter_formula
+#print axioms RulerGrid.finite_values
+#check RulerGrid.precision
+#print axioms RulerGrid.precision
+#print axioms RulerGrid.arbitrary_precision
+#print axioms RulerGrid.log_modulus
+#print axioms RulerGrid.zero_limit
+#print axioms RulerGrid.strict_upper
+#check RulerGrid.small_exponent_rulers
+#print axioms RulerGrid.small_exponent_rulers
+#check RulerGrid.first_order
+#print axioms RulerGrid.first_order
+#check RulerGrid.linear_error
+#print axioms RulerGrid.linear_error

@@ -26,4 +26,4 @@ $$
 
 For a word with endpoints $u,v$, multiplication of the transitions yields $P(w)=(H_uH_v/M)\prod_i(b_i/H_i^2)^{b_i}$. Since $AH_i\ge G_i\ge1$, each such word has mass at least $1/(|W|MA^2\prod_i(G_i+1))$. Summing proves the claim.
 
-In Part III, the additional estimates $n=O(K)$ and $M,A^2=O(K^{p+1})$ give a loss at most $\exp(O(K\log K))$. This last asymptotic application is outside the finite Lean statement.
+In Part III, the additional estimates $n=O(K)$ and $M,A^2=O(K^{p+1})$ give a loss at most $\exp(O(K\log K))$. For the application to thick inventories, [PeakTransfer](PeakTransfer.lean) bounds the loss by $\exp(4(p+2)n\log n)$ for sufficiently large $n$, with $n+1$ types in that module. [SuperTransfer](SuperTransfer.lean) absorbs it into the exceptional probability, and [LayerReduction](LayerReduction.lean) applies the estimate to failed words.

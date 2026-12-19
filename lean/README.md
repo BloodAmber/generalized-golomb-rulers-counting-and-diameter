@@ -1,5 +1,9 @@
 # Lean 4 verification scope
 
+[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 28 main declarations. [Compiler output](main-results.txt) records the types and axiom lists for this entry point. To reproduce it from the sources, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
+
+The current verification combined an isolated source rebuild and subsequent checks using those freshly built dependencies. Each additional batch checked the source hashes of its reused modules. All 435 local sources are reachable from MainResults. The audit accepts only `propext`, `Classical.choice` and `Quot.sound` in the printed axiom lists. Axiom checks concern the formal statements. They cannot establish priority or guarantee that informal formulations match every definition.
+
 [WindowTransition](WindowTransition.lean) proves one exceptional fraction bound simultaneously for all positive window lengths. [PairSup](PairSup.lean) identifies the critical distance with the supremum over all events, including windows outside the grid.
 
 [CellLinearError](CellLinearError.lean) proves the [linear remainder](../grid-linear-error.md) for the endpoint expansion. [CellRulers](CellRulers.lean) transfers the leading term to optimal point sets with the order of limits explicit.

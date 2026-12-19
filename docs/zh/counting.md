@@ -1,6 +1,6 @@
 # 如何精确计算线性重数标尺的数量
 
-[返回首页](README.md) · [中文研究导读](summary-zh.md) · [英文定义和证明](exact-transfer.md) · [Python 算例](check_transfer.py)
+[中文首页](../../README.zh-CN.md) · [英文定义和证明](../../paper/counting/exact-transfer.md) · [Python 算例](../../checks/check_transfer.py)
 
 把刻度按从小到大的顺序排好。同一个正整数距离 $d$ 最多只能在刻度对之间出现 $d-1$ 次。计算时要检查**所有刻度对**。例如，间距为 $(2,3,5)$ 的标尺有四个刻度 $0,2,5,10$。距离 5 出现两次，一次跨了两个间距，另一次只跨一个。
 
@@ -68,28 +68,30 @@ $$
 
 ## 复现与引用
 
+两份 PDF 均从当前 Markdown 文稿生成。[构建说明](../../tools/README.md)列出了排版工具和字体。在相同环境下运行 `python tools/build_pdf.py --check` 可检查 PDF 是否与重新生成的版本一致，不会覆盖现有文件。
+
 在仓库根目录使用 Python 3.10 或更新版本运行小规模核对。
 
 ```sh
-python -B check_transfer.py
+python -B checks/check_transfer.py
 ```
 
 输出中 `interval 4 8` 表示区间长度为 4 时有 8 个子集。`minimum 4 8 2` 表示四个刻度的最小直径为 8，共 2 个等价类。脚本用穷举交叉核对区间长度 0 到 14、刻度数 1 到 7 的情形。
 
 | 要核对的内容 | Lean 文件 |
 | --- | --- |
-| 短距离截断与状态转移 | [ShortState](lean/ShortState.lean) |
-| 各分支互不重复，叶子恰为合法序列 | [ShortTree](lean/ShortTree.lean) · [ShortWords](lean/ShortWords.lean) |
-| 区间集合按起点、间距数和直径分组 | [ShortInterval](lean/ShortInterval.lean) · [ShortTotal](lean/ShortTotal.lean) |
-| 反射去重与最小直径搜索上界 | [ShortOrbit](lean/ShortOrbit.lean) · [ShortWitness](lean/ShortWitness.lean) |
-| 在指定条件下可直接除以二 | [FreeReflection](lean/FreeReflection.lean) · [ShortSpan](lean/ShortSpan.lean) |
+| 短距离截断与状态转移 | [ShortState](../../lean/ShortState.lean) |
+| 各分支互不重复，叶子恰为合法序列 | [ShortTree](../../lean/ShortTree.lean) · [ShortWords](../../lean/ShortWords.lean) |
+| 区间集合按起点、间距数和直径分组 | [ShortInterval](../../lean/ShortInterval.lean) · [ShortTotal](../../lean/ShortTotal.lean) |
+| 反射去重与最小直径搜索上界 | [ShortOrbit](../../lean/ShortOrbit.lean) · [ShortWitness](../../lean/ShortWitness.lean) |
+| 在指定条件下可直接除以二 | [FreeReflection](../../lean/FreeReflection.lean) · [ShortSpan](../../lean/ShortSpan.lean) |
 
-按 [Lean 环境说明](lean/README.md#reproduce-the-checks)准备 Lean 4.19.0 和指定提交的 Mathlib。只复编本页两条证明链时，在仓库根目录运行以下命令，将路径替换为本机的 Mathlib 目录。
+按 [Lean 环境说明](../../lean/README.md#reproduce-the-checks)准备 Lean 4.19.0 和指定提交的 Mathlib。只复编本页两条证明链时，在仓库根目录运行以下命令，将路径替换为本机的 Mathlib 目录。
 
 ```sh
 python lean/rebuild.py /path/to/mathlib4 ShortTotal ShortWitness
 ```
 
-[总入口](lean/MainResults.lean)和[编译器输出](lean/main-results.txt)列出主要定理的假设与公理依赖。Lean 核验的是形式化陈述，Python 脚本用于独立核对小例子。
+[总入口](../../lean/MainResults.lean)和[编译器输出](../../lean/main-results.txt)列出主要定理的假设与公理依赖。Lean 核验的是形式化陈述，Python 脚本用于独立核对小例子。
 
-引用这组递推公式时，可使用 [BibTeX](CITATION.bib) 中的 `rulerTransfer2026`，指向[固定版本的英文证明](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/blob/fab1aed7a7d083d90cd69b86848ae98abd9d9514/exact-transfer.md)。稿件尚未经过同行评审。
+引用这组递推公式时，可使用 [BibTeX](../../CITATION.bib) 中的 `rulerTransfer2026`，指向[固定版本的英文证明](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/blob/fab1aed7a7d083d90cd69b86848ae98abd9d9514/exact-transfer.md)。稿件尚未经过同行评审。

@@ -23,7 +23,7 @@ for each pattern and site. Weighted Cauchy gives $(TM)^2\le (W+T)LQ$.
 
 Equal shifts contribute $TM$ to $Q$. For $v<u$ the overlap counts pairs
 at distance $u-v$, so its weighted sum is at most $(u-v)^p$ by that row
-of the program. Thus [the second moment](lean/ShiftMoment.lean) satisfies
+of the program. Thus [the second moment](../../lean/ShiftMoment.lean) satisfies
 
 $$
  Q\le TM+2\sum_{0\le v<u<T}(u-v)^p
@@ -33,13 +33,13 @@ $$
 
 Indeed the inner sum is at most $u^{p+1}/(p+1)+u^p$.
 Summing these terms uses $\sum_{u<T}u^a\le T^{a+1}/(a+1)$ for $a>0$.
-See [the triangular sum](lean/ShiftTriangle.lean).
+See [the triangular sum](../../lean/ShiftTriangle.lean).
 
 ## Passing to the constant
 
 Put $s=1+1/(p+1)$. Apply the finite program lower bound with the
 infimum of costs and let $W$ grow at fixed $T,M$. The factor
-$W/(W+T)$ tends to one, giving [the packing estimate](lean/ShiftPacking.lean)
+$W/(W+T)$ tends to one, giving [the packing estimate](../../lean/ShiftPacking.lean)
 
 $$
  C(p)\ge\frac{(M+5)^{-s}M^2}{M/T+T^p A_T}.
@@ -47,7 +47,7 @@ $$
 
 Take $M=bT^{p+1}$ for fixed $b>0$. Since $s\le2$, multiplying the
 inequality by $(1+5/M)^2$ allows replacement of $(M+5)^{-s}$ by
-$M^{-s}$. Cancel $T^p$ and let $T$ grow to obtain [the bound](lean/ShiftLower.lean)
+$M^{-s}$. Cancel $T^p$ and let $T$ grow to obtain [the bound](../../lean/ShiftLower.lean)
 
 $$
  C(p)\ge \frac{b^{p/(p+1)}}{b+2/((p+1)(p+2))}.
@@ -61,5 +61,5 @@ $$
 $$
 
 Dividing $1-D$ by $p$ gives the stated rational expression.
-[The Lean proof](lean/ShiftSecond.lean) concludes that for every $y<1/2$,
+[The Lean proof](../../lean/ShiftSecond.lean) concludes that for every $y<1/2$,
 all sufficiently small positive $p$ satisfy $B(p)>y$.

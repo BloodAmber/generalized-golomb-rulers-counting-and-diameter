@@ -142,7 +142,7 @@ and [InsertionWalk](InsertionWalk.lean) compare the insertion process
 with a Bernoulli walk on monotone functions. [FilterLabels](FilterLabels.lean)
 removes labels, and [ComplementTail](ComplementTail.lean) gives the finite
 probability bound. [LowerRate](LowerRate.lean) applies the growth
-estimates to the middle band. The [supplement](../sharpness.md) explains
+estimates to the middle band. The [supplement](../paper/diameter/sharpness.md) explains
 this proof and an alternative distributional identity.
 
 Run `python lean/rebuild.py /path/to/mathlib SharpRejection` from the

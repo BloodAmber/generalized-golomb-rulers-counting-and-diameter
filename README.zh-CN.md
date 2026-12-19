@@ -1,24 +1,33 @@
 # 广义 Golomb 标尺的计数、局部分布与直径
 
-[首页](README.md) · [递推算例](counting-zh.md) · [复现与引用](counting-zh.md#复现与引用) · [英文原题](https://arxiv.org/abs/2605.14229v2)
+[English](README.md) · [中文导读 PDF](pdf/guide-zh.pdf) · [英文论文集 PDF](pdf/rulers.pdf) · [递推算例](docs/zh/counting.md) · [复现与引用](docs/zh/counting.md#复现与引用) · [英文原题](https://arxiv.org/abs/2605.14229v2)
 
-本仓库收录 AI 生成的研究草稿，尚未经同行评审。阅读时建议以当前 Markdown 版本为准。[早期 PDF](rulers.pdf) 未收录后续全部结果。
+本仓库收录 AI 生成的研究草稿，尚未经同行评审。中文导读包含研究概览和递推算例。完整英文论文集收录计数、局部分布和直径三个主题的现行文稿。
 
 Gupta 和 O’Bryant 在第 7 节问题 5 中问了两个计数问题。所谓线性重数标尺，是一组互不相同的整数刻度，要求每个正整数距离 $d$ 最多出现 $d-1$ 次。例如距离 1 不能出现，距离 2 最多出现一次。下面的对数都取自然底。
 
 | 想了解的问题 | 建议从这里开始 |
 | --- | --- |
-| 如何算出一个具体整数？ | [四点标尺算例与递推](counting-zh.md) |
+| 如何算出一个具体整数？ | [四点标尺算例与递推](docs/zh/counting.md) |
 | 规模增大时，数量如何增长？ | [两种计数](#两种计数) · [为什么第二问更难](#为什么第二问更难) |
 | 随机标尺上相邻间距有什么规律？ | [最短标尺的间距](#随机选出的最短标尺是什么样) · [窗口频率](#单把标尺上窗口频率的三个极限) |
 | 改变每种距离允许出现的次数会怎样？ | [幂律容量和直径常数](#幂律容量和直径常数) |
 | 如何核对形式化的结论？ | [核验和范围](#核验和范围) |
 
+## 论文与证明索引
+
+| 研究主题 | 英文正文 | 形式化证明 |
+| --- | --- | --- |
+| 区间计数与局部极限 | [定理 1、2](paper/counting/interval-rulers.md) | [计数](lean/LinearCount.lean) · [窗口](lean/IntervalProbability.lean) |
+| 最短标尺计数与随机间距 | [定理 3、4](paper/counting/optimal.md) | [计数](lean/PointCount.lean) · [窗口](lean/OrientationRule.lean) |
+| 超线性容量下的最小直径与计数 | [定理 5、6](paper/diameter/superlinear.md) | [点集定理](lean/PowerMarks.lean) |
+| 精确有限递推 | [有限求和](paper/counting/exact-transfer.md) | [区间](lean/ShortTotal.lean) · [最短标尺](lean/ShortOrbit.lean) |
+
 ## 两种计数
 
 区间计数中，$n$ 表示可放刻度的整数位置数。最短标尺计数中，$n$ 表示必须放置的刻度数。两个问题使用同一套距离限制，样本空间不同。
 
-[精确有限求和](exact-transfer.md)覆盖区间内全部标尺和固定点数的最小直径标尺（按平移和反射去重）。回文修正项在满足文中条件时为零。尚未证明最坏情况下的复杂度改进。[区间计数](lean/ShortTotal.lean) · [反射计数](lean/ShortOrbit.lean)
+[精确有限求和](paper/counting/exact-transfer.md)覆盖区间内全部标尺和固定点数的最小直径标尺（按平移和反射去重）。回文修正项在满足文中条件时为零。尚未证明最坏情况下的复杂度改进。[区间计数](lean/ShortTotal.lean) · [反射计数](lean/ShortOrbit.lean)
 
 ### 规模增大时的对数渐近
 
@@ -40,7 +49,7 @@ $$
 
 ### 区间计数的定量误差
 
-更一般地，定理 1 允许距离 $d$ 出现至多 $f(d)=cd+O(d^{1-\alpha})$ 次，其中 $c,\alpha>0$。[第一部分正文](interval-rulers.md)给出完整假设和证明。
+更一般地，定理 1 允许距离 $d$ 出现至多 $f(d)=cd+O(d^{1-\alpha})$ 次，其中 $c,\alpha>0$。[第一部分正文](paper/counting/interval-rulers.md)给出完整假设和证明。
 
 在定理 1 的双侧容量假设下，令 $K=\lfloor(3n/c)^{1/3}\rfloor$。对充分大的 $n$，[区间计数误差定理](lean/IntervalRemainder.lean)把对数计数与 $\frac{cK^2}{2}(\log K-\frac12)$ 的绝对误差控制在 $81cK^2/\log K$ 以内。
 
@@ -56,11 +65,11 @@ $$
 
 把间距按 $\sqrt{2m}$ 缩放。单个典型间距在 $(0,1)$ 上的极限密度为 $2x$。已知当前间距为 $x$，下一个间距在 $(1-x,1)$ 上均匀分布。因此短间距之后通常会跟着长间距。定理 4 还证明，在适当取整后，即使连续观察 $o(m^{3/40})$ 个间距，随机位置的窗口分布与这个马尔可夫模型的总变差距离仍趋于零。
 
-[经验平均集中定理](empirical.md)研究随机抽到一把最优标尺后，在这把标尺上依次移动窗口所得的平均值。给定 $\varepsilon>0$，对 $1\le r=o(m^{3/40})$ 和任一预先确定、绝对值至多为 1 的检验函数，平均值偏离舍入链预测超过 $\varepsilon$ 的标尺比例至多为 $2\exp(-c_\varepsilon m/r)$。检验函数可依赖起点和窗口内容。这个结论已由 [Lean](lean/Exponential.lean) 验证。
+[经验平均集中定理](paper/statistics/empirical.md)研究随机抽到一把最优标尺后，在这把标尺上依次移动窗口所得的平均值。给定 $\varepsilon>0$，对 $1\le r=o(m^{3/40})$ 和任一预先确定、绝对值至多为 1 的检验函数，平均值偏离舍入链预测超过 $\varepsilon$ 的标尺比例至多为 $2\exp(-c_\varepsilon m/r)$。检验函数可依赖起点和窗口内容。这个结论已由 [Lean](lean/Exponential.lean) 验证。
 
 ## 单把标尺上窗口频率的三个极限
 
-令 $c$ 为距离容量的线性主项系数。在定理 1 的假设下，对抽到的一把标尺，统计所有完整滑动窗口的经验分布，并与舍入链的窗口分布计算总变差距离。[分类定理](window-transition.md)给出以下极限。
+令 $c$ 为距离容量的线性主项系数。在定理 1 的假设下，对抽到的一把标尺，统计所有完整滑动窗口的经验分布，并与舍入链的窗口分布计算总变差距离。[分类定理](paper/statistics/window-transition.md)给出以下极限。
 
 | 窗口长度 | 总变差距离的极限 | Lean |
 | --- | --- | --- |
@@ -74,7 +83,7 @@ $$
 
 ## 相邻间距对的泊松分布
 
-[补充定理](pair-occupancy.md)考虑 $f(d)=cd+O(d^{1-\alpha})$，$c,\alpha>0$，$K=\lfloor(3n/c)^{1/3}\rfloor$。均匀抽取一把区间标尺。对每个满足 $1\le i,j\le K+1$ 和 $i+j\ge K$ 的有序对，记录间距 $i$ 后面紧跟间距 $j$ 的次数，包括零次。给每种有序对相同的权重，得到一张出现次数的分布表。
+[补充定理](paper/statistics/pair-occupancy.md)考虑 $f(d)=cd+O(d^{1-\alpha})$，$c,\alpha>0$，$K=\lfloor(3n/c)^{1/3}\rfloor$。均匀抽取一把区间标尺。对每个满足 $1\le i,j\le K+1$ 和 $i+j\ge K$ 的有序对，记录间距 $i$ 后面紧跟间距 $j$ 的次数，包括零次。给每种有序对相同的权重，得到一张出现次数的分布表。
 
 [Lean 主定理](lean/PairPoisson.lean)证明这张表与参数为 $c$ 的泊松分布的总变差距离趋于零。任给固定容差 $\varepsilon>0$，距离至少为该容差的标尺比例至多为 $C e^{-aK^2}$，其中 $a>0$。例如当 $c=1$ 时，未出现的有序对所占比例趋于 $1/e$。这里按有序对类型等权统计，[下标证明](lean/PairIndex.lean)核对了实际标尺上的先后顺序与重叠窗口。
 
@@ -94,29 +103,29 @@ $$
 
 把距离上限改为 $f(d)\sim cd^p$，记 $D_f(n)$ 为放置 $n$ 个刻度所需的最小直径。对 $0<p\le1$，下面用 $C(p)$ 表示归一化直径的极限。这个符号与前文的区间计数 $C(n)$ 含义不同。
 
-对全部 $0<p\le1$ 和 $f(d)\sim cd^p$，[有限线性规划公式](grid-constant.md)给出 $D_f(n)/(n(n/c)^{1/(p+1)})$ 的极限，并能把理论相对误差压到任意小。规划规模可能很大。van Doorn 与 Gupta 已陈述极限存在且连续，这里的贡献是给出常数的双侧逼近。[Lean 极限](lean/CellConstant.lean) · [精度定理](lean/CellPrecision.lean)
+对全部 $0<p\le1$ 和 $f(d)\sim cd^p$，[有限线性规划公式](paper/diameter/grid-constant.md)给出 $D_f(n)/(n(n/c)^{1/(p+1)})$ 的极限，并能把理论相对误差压到任意小。规划规模可能很大。van Doorn 与 Gupta 已陈述极限存在且连续，这里的贡献是给出常数的双侧逼近。[Lean 极限](lean/CellConstant.lean) · [精度定理](lean/CellPrecision.lean)
 
-[有限线性规划与直径上下界](grid-program.md)适用于 $0<p\le1$ 的幂函数包络。下界用共同随机偏移压缩点集，上界将每个距离的候选点对分成四个匹配，避免假设共享端点的事件独立。[Lean 证明](lean/CellSpan.lean)
+[有限线性规划与直径上下界](paper/diameter/grid-program.md)适用于 $0<p\le1$ 的幂函数包络。下界用共同随机偏移压缩点集，上界将每个距离的候选点对分成四个匹配，避免假设共享端点的事件独立。[Lean 证明](lean/CellSpan.lean)
 
-[指数稳定性](grid-stability.md)给出 $0<p<q\le1$ 时 $|\log C(q)-\log C(p)|$ 的显式上界。[Lean 证明](lean/CellStability.lean)
+[指数稳定性](paper/diameter/grid-stability.md)给出 $0<p<q\le1$ 时 $|\log C(q)-\log C(p)|$ 的显式上界。[Lean 证明](lean/CellStability.lean)
 
 ### 指数接近零时
 
 这里先固定 $p>0$，让刻度数趋于无穷，得到 $C(p)$。再考察 $p$ 趋近于零时这个常数的变化。若 $p$ 随刻度数一起变化，不能直接套用这些结论。
 
-[小指数极限](grid-zero.md)为 $\lim_{p\downarrow0}C(p)=1$。[Lean 证明](lean/CellZero.lean)
+[小指数极限](paper/diameter/grid-zero.md)为 $\lim_{p\downarrow0}C(p)=1$。[Lean 证明](lean/CellZero.lean)
 
-[双网格构造](grid-mixture.md)证明 $0<p<1$ 时 $C(p)<1$。[Lean 证明](lean/CellStrict.lean)
+[双网格构造](paper/diameter/grid-mixture.md)证明 $0<p<1$ 时 $C(p)<1$。[Lean 证明](lean/CellStrict.lean)
 
-[小指数一阶渐近式](grid-first-order.md)为 $1-C(p)\sim p\log(1/p)$。正文与 Lean 均包含重复刻度、短距离冲突和取整误差。[Lean 证明](lean/CellFirstOrder.lean)
+[小指数一阶渐近式](paper/diameter/grid-first-order.md)为 $1-C(p)\sim p\log(1/p)$。正文与 Lean 均包含重复刻度、短距离冲突和取整误差。[Lean 证明](lean/CellFirstOrder.lean)
 
-[零点展开的线性余项](grid-linear-error.md)给出 $C(p)=1-p\log(1/p)+O(p)$。在 $0<p\le1/48$ 上有显式双侧误差界。[Lean 证明](lean/CellLinearError.lean) · [最优点集陈述](lean/CellRulers.lean)
+[零点展开的线性余项](paper/diameter/grid-linear-error.md)给出 $C(p)=1-p\log(1/p)+O(p)$。在 $0<p\le1/48$ 上有显式双侧误差界。[Lean 证明](lean/CellLinearError.lean) · [最优点集陈述](lean/CellRulers.lean)
 
-[加权平移下界](grid-second-order.md)证明 $\liminf_{p\downarrow0}(C(p)-1-p\log p)/p\ge 1/2$。尚未确定该比值的极限。[Lean 证明](lean/ShiftSecond.lean)
+[加权平移下界](paper/diameter/grid-second-order.md)证明 $\liminf_{p\downarrow0}(C(p)-1-p\log p)/p\ge 1/2$。尚未确定该比值的极限。[Lean 证明](lean/ShiftSecond.lean)
 
 ## 次线性幂律
 
-[次线性附稿](sublinear.md)证明，若 $f(d)\sim cd^p$、$c>0$ 且 $1-10^{-9}\le p<1$，则
+[次线性附稿](paper/diameter/sublinear.md)证明，若 $f(d)\sim cd^p$、$c>0$ 且 $1-10^{-9}\le p<1$，则
 
 $$
 D_f(n)\sim \frac{c}{p+2}\left(\frac{(p+1)n}{c}\right)^{(p+2)/(p+1)}.
@@ -126,21 +135,21 @@ $$
 
 ## 超线性情形的精确结论
 
-[第三部分](superlinear.md)研究更一般的上限 $f(d)\sim cd^p$，其中 $p>1$、$c>0$，不要求单调。[van Doorn 和 Gupta 的定理 1](https://arxiv.org/abs/2612.08564)给出了最小直径的渐近主项。这里的定理 5 证明对每个这样的函数，从某个规模起，最小直径恰好等于把最便宜的 $n-1$ 个间距相加的结果。若 $n-1=\sum_{i=1}^K f(i)+t$ 且 $0\le t<f(K+1)$，则
+[第三部分](paper/diameter/superlinear.md)研究更一般的上限 $f(d)\sim cd^p$，其中 $p>1$、$c>0$，不要求单调。[van Doorn 和 Gupta 的定理 1](https://arxiv.org/abs/2612.08564)给出了最小直径的渐近主项。这里的定理 5 证明对每个这样的函数，从某个规模起，最小直径恰好等于把最便宜的 $n-1$ 个间距相加的结果。若 $n-1=\sum_{i=1}^K f(i)+t$ 且 $0\le t<f(K+1)$，则
 
 $$
 D_f(n)=\sum_{i=1}^K i f(i)+(K+1)t.
 $$
 
-当 $t=0$ 时，定理 6 还给出了相对计数公式。对这些间距作均匀随机排列，条件是每两个相邻间距之和至少为 $K+1$。违反其他任何距离限制的比例至多为 $\exp(-\Omega(K^p))$。[定理 5、6 的点集证明](lean/PowerMarks.lean)已用 Lean 验证。这里按平移去重，互为镜像且不同的标尺分别计数。新证明直接控制重叠窗口，去掉了旧版 PDF 误差指数中的对数损失。[补充论证](sharpness.md)给出了同阶下界，[双侧界的 Lean 证明](lean/SharpRejection.lean)通过逐次插入来比较二项分布，不要求插入事件独立。拒绝比例为 $\exp(-\Theta(K^p))$，尚未确定最优指数常数。
+当 $t=0$ 时，定理 6 还给出了相对计数公式。对这些间距作均匀随机排列，条件是每两个相邻间距之和至少为 $K+1$。违反其他任何距离限制的比例至多为 $\exp(-\Omega(K^p))$。[定理 5、6 的点集证明](lean/PowerMarks.lean)已用 Lean 验证。这里按平移去重，互为镜像且不同的标尺分别计数。新证明直接控制重叠窗口，去掉了旧版 PDF 误差指数中的对数损失。[补充论证](paper/diameter/sharpness.md)给出了同阶下界，[双侧界的 Lean 证明](lean/SharpRejection.lean)通过逐次插入来比较二项分布，不要求插入事件独立。拒绝比例为 $\exp(-\Theta(K^p))$，尚未确定最优指数常数。
 
 ## 核验和范围
 
 [Lean 总入口](lean/MainResults.lean)汇集全部本地证明模块。[编译器输出](lean/main-results.txt)列出关键定理的类型和 35 个主要声明的公理依赖。
 
-[复现指南](counting-zh.md#复现与引用)说明如何运行有限算例、复编证明并引用固定版本。下面列出其他证明的入口。
+[复现指南](docs/zh/counting.md#复现与引用)说明如何运行有限算例、复编证明并引用固定版本。下面列出其他证明的入口。
 
-运行 [`python verify.py`](verify.py) 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
+运行 [`python checks/verify.py`](checks/verify.py) 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
 
 [Lean 4 形式化说明](lean/README.md)列出了已验证的定理和复现方法。[点集计数定理](lean/PointCount.lean)把最小坐标固定为零，再按反射取等价类，证明充分大时定理 3 的对数计数误差至多为 $120m^{37/40}$。[窗口定理](lean/OrientationRule.lean)证明了选向与抽样的双射，以及定理 4 的两个总变差极限。它允许每个等价类任选一个方向。
 

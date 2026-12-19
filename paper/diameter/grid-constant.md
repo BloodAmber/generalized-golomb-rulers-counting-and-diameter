@@ -75,10 +75,10 @@ under the stated choices, since $s\le2$. For any $y>C(p)$ take $t>1$ so close to
 
 ## Lean references
 
-* [Program bounds](lean/CellValues.lean), [eventual construction](lean/CellDecay.lean), [eventual compression](lean/CellTrim.lean).
-* [Scale limits](lean/CellScale.lean), [scale parameter tuning](lean/CellTune.lean), [strict endpoint estimates](lean/CellEndpoints.lean) and [passage to the infimum](lean/CellBracket.lean).
-* [Width control](lean/CellWidth.lean), [supremum and diameter limit](lean/CellConstant.lean), [explicit and arbitrary precision](lean/CellPrecision.lean).
+* [Program bounds](../../lean/CellValues.lean), [eventual construction](../../lean/CellDecay.lean), [eventual compression](../../lean/CellTrim.lean).
+* [Scale limits](../../lean/CellScale.lean), [scale parameter tuning](../../lean/CellTune.lean), [strict endpoint estimates](../../lean/CellEndpoints.lean) and [passage to the infimum](../../lean/CellBracket.lean).
+* [Width control](../../lean/CellWidth.lean), [supremum and diameter limit](../../lean/CellConstant.lean), [explicit and arbitrary precision](../../lean/CellPrecision.lean).
 
-Lean writes $H^{-s}$ as $(1/H)^{1/(p+1)}/H$. The final theorem uses the original point-set minimum. The LP definition indexes every positive distance, with the redundant rows vanishing by [finite row reduction](lean/CellFinite.lean). Run `python lean/rebuild.py PATH_TO_MATHLIB CellFinite` to rebuild the dependency chain.
+Lean writes $H^{-s}$ as $(1/H)^{1/(p+1)}/H$. The final theorem uses the original point-set minimum. The LP definition indexes every positive distance, with the redundant rows vanishing by [finite row reduction](../../lean/CellFinite.lean). Run `python lean/rebuild.py PATH_TO_MATHLIB CellFinite` to rebuild the dependency chain.
 
-[Fixed revision with Lean sources](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/7ccbaabe731a3a1b49cfb19e7dfe07ba18b87623) · [BibTeX](CITATION.bib)
+[Fixed revision with Lean sources](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/7ccbaabe731a3a1b49cfb19e7dfe07ba18b87623) · [BibTeX](../../CITATION.bib)

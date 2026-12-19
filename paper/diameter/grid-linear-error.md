@@ -8,7 +8,7 @@ $$
 
 In particular $C(p)=1-p\log(1/p)+O(p)$. The constant 216 is conservative. For most exponents the [strict upper bound](grid-mixture.md) gives a better numerical guarantee that $1-C(p)>0$. The result here concerns the order of the remainder.
 
-[Lean theorem](lean/CellLinearError.lean) · [Logarithmic estimate](lean/CellHarmonicBound.lean)
+[Lean theorem](../../lean/CellLinearError.lean) · [Logarithmic estimate](../../lean/CellHarmonicBound.lean)
 
 ## 1. Patterns at equal average density
 
@@ -20,14 +20,14 @@ $$
  D_m(x)=\frac{1-\min(1,x/m)}{m}.
 $$
 
-The [multi-sample estimates](lean/CellLayerCount.lean) imply
+The [multi-sample estimates](../../lean/CellLayerCount.lean) imply
 
 $$
  \mathbb E|P_m|\ge(1-3/K)W/K,\qquad
  \mathbb E r_{P_m}(d)\le \frac{W}{K^2}\bigl(1-D_m(x)\bigr).
 $$
 
-Indeed the untrimmed count before collisions is $mJ=W/K$. The expected loss from collisions is at most $m(m-1)J/h$ and the bound for deleting short distances with cutoff two is $2m^2J/h$. Together these cost at most $3W/K^2$. For the distance count, use $mJ/h$ times $m-1+\min(1,d/h)$ before deletions. This proves both bounds, including the effects of repeated samples. The [common-width lemma](lean/CellMenu.lean) uses $m\mid K!$ to ensure each grid fits exactly.
+Indeed the untrimmed count before collisions is $mJ=W/K$. The expected loss from collisions is at most $m(m-1)J/h$ and the bound for deleting short distances with cutoff two is $2m^2J/h$. Together these cost at most $3W/K^2$. For the distance count, use $mJ/h$ times $m-1+\min(1,d/h)$ before deletions. This proves both bounds, including the effects of repeated samples. The [common-width lemma](../../lean/CellMenu.lean) uses $m\mid K!$ to ensure each grid fits exactly.
 
 ## 2. A mixture covering all distances
 
@@ -49,11 +49,11 @@ For $K\le4x$ the claim follows by nonnegativity. At each integer step $m>4x$, $m
 
 For $x<1/2$ the first term of $D$ is at least $1/4$. Since $4x\ge1/K$, we have $p\log(K/(4x))\le2p\log K\le2pK\le1/4$.
 
-See [the harmonic inequality](lean/CellHarmonic.lean) and [the averaged weights](lean/CellAverage.lean).
+See [the harmonic inequality](../../lean/CellHarmonic.lean) and [the averaged weights](../../lean/CellAverage.lean).
 
 ## 3. Normalization
 
-Set $B=(K^2/4)^p$ and $\theta=1-3/K$. The mixture has every row at most $Wd^p/(K^2B)$. Multiply its weights by $K^2B/W$. The mass is at least $M=\theta KB$ and the cost is $K^2B/W$. Shrink to mass $M$. Thus $L_p(W,M)\le K^2B/W$ by [CellHarmonicLP](lean/CellHarmonicLP.lean).
+Set $B=(K^2/4)^p$ and $\theta=1-3/K$. The mixture has every row at most $Wd^p/(K^2B)$. Multiply its weights by $K^2B/W$. The mass is at least $M=\theta KB$ and the cost is $K^2B/W$. Shrink to mass $M$. Thus $L_p(W,M)\le K^2B/W$ by [CellHarmonicLP](../../lean/CellHarmonicLP.lean).
 
 Fix an integer $G$ with $G^p\ge M$ and let $N\to\infty$ in the [finite program upper bound](grid-constant.md). Writing $s=1+1/(p+1)$, this gives
 
@@ -77,7 +77,7 @@ $$
 
 where the right inequality follows from [shifted intersections](grid-zero.md). In detail $p(18-L)/(1+p)\le19p-pL$ since $pL\le1$.
 
-Finally write $C=C(p)$. The inequalities $-C\log C\le1-C\le-\log C$ give $(1-C)pL\le(pL+p)pL\le5p$. Since $C\le1$ by [CellOne](lean/CellOne.lean),
+Finally write $C=C(p)$. The inequalities $-C\log C\le1-C\le-\log C$ give $(1-C)pL\le(pL+p)pL\le5p$. Since $C\le1$ by [CellOne](../../lean/CellOne.lean),
 
 $$
  1-C\ge C(pL-211p)\ge pL-216p.
@@ -85,4 +85,4 @@ $$
 
 The other side follows from $1-C\le pL+p$. Rebuild with `python lean/rebuild.py PATH_TO_MATHLIB CellLinearError`.
 
-[Versioned source tree](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/85a5ffbd5688dda8d286bea232ac9191db74c63f) · [BibTeX](CITATION.bib)
+[Versioned source tree](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/85a5ffbd5688dda8d286bea232ac9191db74c63f) · [BibTeX](../../CITATION.bib)

@@ -1,6 +1,6 @@
 # Lean 4 verification scope
 
-[Research overview](../README.md) · [中文复现指南](../counting-zh.md#复现与引用) · [Rebuild instructions](#reproduce-the-checks) · [Part II entry points](#part-ii-entry-points)
+[Research overview](../README.md) · [Rebuild instructions](#reproduce-the-checks) · [Part II entry points](#part-ii-entry-points)
 
 [MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 35 main declarations. [Compiler output](main-results.txt) records the types and axiom lists for this entry point. To reproduce it from the sources, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
 
@@ -17,7 +17,7 @@ The current verification combined an isolated source rebuild and subsequent chec
 | 5. Eventual exact diameter for superlinear capacities | [Superlinear.diameter_formula](PowerMarks.lean) |
 | 6. Enumeration at full superlinear layers | [Superlinear.full_layer_count](PowerMarks.lean), [Sharpness.sharp_rejection](SharpRejection.lean) |
 
-The table tracks conclusions. Some formal proofs use different arguments from the earlier PDF. The window statements use explicit test inequalities or total variation as indicated. The formalization does not check every intermediate assertion in the manuscripts. The [sublinear note](../sublinear.md) has a separate proof of its main theorem in [Sublinear.diameter_asymptotic](SublinearAsymptotic.lean). [SublinearDensity](SublinearDensity.lean) proves the exact discrete marginals, symmetry, support and strip bounds. [SublinearTruncation](SublinearTruncation.lean) proves the retained row bounds. [SublinearMix](SublinearMix.lean) gives uniform window mixing. [SublinearAllWindows](SublinearAllWindows.lean) proves an explicit upper tail for Boolean window counts. [SublinearThroughTwo](SublinearThroughTwo.lean) gives a joint failure probability at most $3/K^4$ for every distance through $2K$ under the stated growth, truncation and sample size hypotheses. [SublinearBounded](SublinearBounded.lean) extends the finite tail bound to window statistics in $[0,1]$. [SublinearAllDistances](SublinearAllDistances.lean) proves a joint failure probability at most $4/K^4$ over all positive distances for sufficiently large $K$ under the sampling hypotheses. [SublinearConstruction](SublinearConstruction.lean) gives a valid gap list with an explicit diameter bound at each sufficiently large grid size. [SublinearPrice](SublinearPrice.lean) supplies the matching lower bound. [SublinearMinimum](SublinearMinimum.lean) defines the minimum over normalized point sets with $n-1$ gaps and proves eventual attainment. [SublinearAsymptotic](SublinearAsymptotic.lean) proves convergence of the diameter ratio to one for $1-10^{-9}\le p\le1$. Rebuild this dependency chain with `python lean/rebuild.py PATH_TO_MATHLIB SublinearAsymptotic`.
+The table tracks conclusions. The window statements use explicit test inequalities or total variation as indicated. The formalization does not check every intermediate assertion in the manuscripts. The [sublinear note](../paper/diameter/sublinear.md) has a separate proof of its main theorem in [Sublinear.diameter_asymptotic](SublinearAsymptotic.lean). [SublinearDensity](SublinearDensity.lean) proves the exact discrete marginals, symmetry, support and strip bounds. [SublinearTruncation](SublinearTruncation.lean) proves the retained row bounds. [SublinearMix](SublinearMix.lean) gives uniform window mixing. [SublinearAllWindows](SublinearAllWindows.lean) proves an explicit upper tail for Boolean window counts. [SublinearThroughTwo](SublinearThroughTwo.lean) gives a joint failure probability at most $3/K^4$ for every distance through $2K$ under the stated growth, truncation and sample size hypotheses. [SublinearBounded](SublinearBounded.lean) extends the finite tail bound to window statistics in $[0,1]$. [SublinearAllDistances](SublinearAllDistances.lean) proves a joint failure probability at most $4/K^4$ over all positive distances for sufficiently large $K$ under the sampling hypotheses. [SublinearConstruction](SublinearConstruction.lean) gives a valid gap list with an explicit diameter bound at each sufficiently large grid size. [SublinearPrice](SublinearPrice.lean) supplies the matching lower bound. [SublinearMinimum](SublinearMinimum.lean) defines the minimum over normalized point sets with $n-1$ gaps and proves eventual attainment. [SublinearAsymptotic](SublinearAsymptotic.lean) proves convergence of the diameter ratio to one for $1-10^{-9}\le p\le1$. Rebuild this dependency chain with `python lean/rebuild.py PATH_TO_MATHLIB SublinearAsymptotic`.
 
 [InventoryJoint](InventoryJoint.lean) proves the joint hypergeometric formula for complementary pairs by insertion, with feasibility checked in [PoolBounds](PoolBounds.lean). [PoolGrowth](PoolGrowth.lean) bounds the remaining population uniformly on the selected interval. [JointLower](JointLower.lean) proves the finite exponential lower bound under explicit parameter inequalities. [JointExcess](JointExcess.lean) proves that the specified counts force excess at the target distance. [JointRate](JointRate.lean) uses [BandUpper](BandUpper.lean) and [JointParameters](JointParameters.lean) to obtain the asymptotic estimate. In [SharpRejection](SharpRejection.lean), `sharp_rejection_joint` uses this bound while `sharp_rejection` uses the insertion comparison. Run `python lean/rebuild.py PATH_TO_MATHLIB SharpRejection` to check both proofs.
 
@@ -35,17 +35,17 @@ The script checks the pinned Git revisions and tracked edits, compiles the proje
 
 ### Finite counting
 
-[ShortTotal](ShortTotal.lean) and [ShortOrbit](ShortOrbit.lean) give the [exact finite sums](../exact-transfer.md). [ShortWitness](ShortWitness.lean) bounds the minimum search. [ShortSpan](ShortSpan.lean) proves the simplified formula conditional on the greedy layer being nonempty and $K\ge3$.
+[ShortTotal](ShortTotal.lean) and [ShortOrbit](ShortOrbit.lean) give the [exact finite sums](../paper/counting/exact-transfer.md). [ShortWitness](ShortWitness.lean) bounds the minimum search. [ShortSpan](ShortSpan.lean) proves the simplified formula conditional on the greedy layer being nonempty and $K\ge3$.
 
 ### Linear counting and window laws
 
 [PointCount](PointCount.lean) proves the asymptotic count in Theorem 3 for normalized point sets modulo reflection, with explicit error at most $120m^{37/40}$. See the [proof guide](attainment.md) for definitions and intermediate estimates. [OrientationRule](OrientationRule.lean) proves both TV limits in Theorem 4 for an arbitrary representative from each optimal point-set reflection class. The [rounded-chain proof](rounding.md) gives a direct integral comparison. [IntervalCount](IntervalCount.lean) proves Theorem 1 for linear-multiplicity rulers, including all translates in the interval. [LinearCount](LinearCount.lean) proves Theorem 1 for all power-saving errors around a linear capacity. See the [upper bound](interval.md) and the [truncated-chain proof](linear-lower.md). [GapLimit](GapLimit.lean) proves the gap-count assertion of Theorem 2. [IntervalProbability](IntervalProbability.lean) proves convergence and exponential concentration for each fixed bounded continuous window test. See the [proof guide](windows.md).
 
-[Exponential](Exponential.lean) proves [concentration of empirical averages](../empirical.md) at any fixed tolerance. [Typical](Typical.lean) gives an explicit tolerance tending to zero. Both compare to the exact rounded path law. [ChainSeed](ChainSeed.lean) constructs the continuous comparison law. [SeedStep](SeedStep.lean) verifies its cell probabilities at every resolution and proves exponential concentration for fixed bounded continuous tests via [ChainForecast](ChainForecast.lean).
+[Exponential](Exponential.lean) proves [concentration of empirical averages](../paper/statistics/empirical.md) at any fixed tolerance. [Typical](Typical.lean) gives an explicit tolerance tending to zero. Both compare to the exact rounded path law. [ChainSeed](ChainSeed.lean) constructs the continuous comparison law. [SeedStep](SeedStep.lean) verifies its cell probabilities at every resolution and proves exponential concentration for fixed bounded continuous tests via [ChainForecast](ChainForecast.lean).
 
-The [empirical TV transition](../window-transition.md) combines [FullEvent](FullEvent.lean), [PairProbability](PairProbability.lean) and [LongSupport](LongSupport.lean). The pair distance includes one extra state for all windows outside the rounded grid. The longer-window statement uses a separating event with empirical probability one, uniformly in the length.
+The [empirical TV transition](../paper/statistics/window-transition.md) combines [FullEvent](FullEvent.lean), [PairProbability](PairProbability.lean) and [LongSupport](LongSupport.lean). The pair distance includes one extra state for all windows outside the rounded grid. The longer-window statement uses a separating event with empirical probability one, uniformly in the length.
 
-[PairPoisson](PairPoisson.lean), theorem **RulerInterval.Pairs.poisson_tv**, proves the [Poisson law for counts of adjacent gap pairs](../pair-occupancy.md). [PairIndex](PairIndex.lean) checks the order of the two gaps and both endpoints. Rebuild the entire dependency chain with `python lean/rebuild.py PATH_TO_MATHLIB PairIndex`.
+[PairPoisson](PairPoisson.lean), theorem **RulerInterval.Pairs.poisson_tv**, proves the [Poisson law for counts of adjacent gap pairs](../paper/statistics/pair-occupancy.md). [PairIndex](PairIndex.lean) checks the order of the two gaps and both endpoints. Rebuild the entire dependency chain with `python lean/rebuild.py PATH_TO_MATHLIB PairIndex`.
 
 [WindowTransition](WindowTransition.lean) proves one exceptional fraction bound simultaneously for all positive window lengths. [PairSup](PairSup.lean) identifies the critical distance with the supremum over all events, including windows outside the grid.
 
@@ -53,21 +53,21 @@ The [empirical TV transition](../window-transition.md) combines [FullEvent](Full
 
 [Part III](superlinear.md) is proved in [PowerMarks](PowerMarks.lean). It covers eventual exact diameter and full-layer enumeration for normalized point sets, with relative error at most $\exp(-a K^p)$ for some $a>0$. [SharpRejection](SharpRejection.lean) gives the matching lower bound, proving that the logarithm of the rejected fraction has magnitude $\Theta(K^p)$.
 
-The [finite grid bounds](../grid-program.md) use [CellSandwich](CellSandwich.lean) for compression and expansion and [CellSpan](CellSpan.lean) for minimum diameter.
+The [finite grid bounds](../paper/diameter/grid-program.md) use [CellSandwich](CellSandwich.lean) for compression and expansion and [CellSpan](CellSpan.lean) for minimum diameter.
 
-The [power-law diameter formula](../grid-constant.md) uses [CellConstant](CellConstant.lean) for the normalized limit and [CellPrecision](CellPrecision.lean) for the two-sided relative approximation. [CellFinite](CellFinite.lean) removes the redundant distance constraints.
+The [power-law diameter formula](../paper/diameter/grid-constant.md) uses [CellConstant](CellConstant.lean) for the normalized limit and [CellPrecision](CellPrecision.lean) for the two-sided relative approximation. [CellFinite](CellFinite.lean) removes the redundant distance constraints.
 
-[CellStability](CellStability.lean) proves the [explicit logarithmic modulus](../grid-stability.md) for the power-law constant.
+[CellStability](CellStability.lean) proves the [explicit logarithmic modulus](../paper/diameter/grid-stability.md) for the power-law constant.
 
-[CellZero](CellZero.lean) proves the [small-exponent limit](../grid-zero.md). [CellPowerBound](CellPowerBound.lean) gives explicit global bounds.
+[CellZero](CellZero.lean) proves the [small-exponent limit](../paper/diameter/grid-zero.md). [CellPowerBound](CellPowerBound.lean) gives explicit global bounds.
 
-[CellOne](CellOne.lean) and [CellStrict](CellStrict.lean) prove the [single-grid and two-grid bounds](../grid-mixture.md).
+[CellOne](CellOne.lean) and [CellStrict](CellStrict.lean) prove the [single-grid and two-grid bounds](../paper/diameter/grid-mixture.md).
 
-[CellFirstOrder](CellFirstOrder.lean) proves the [first correction at zero](../grid-first-order.md) via [CellLogBounds](CellLogBounds.lean).
+[CellFirstOrder](CellFirstOrder.lean) proves the [first correction at zero](../paper/diameter/grid-first-order.md) via [CellLogBounds](CellLogBounds.lean).
 
-[CellLinearError](CellLinearError.lean) proves the [linear remainder](../grid-linear-error.md) for the endpoint expansion. [CellRulers](CellRulers.lean) transfers the leading term to optimal point sets with the order of limits explicit.
+[CellLinearError](CellLinearError.lean) proves the [linear remainder](../paper/diameter/grid-linear-error.md) for the endpoint expansion. [CellRulers](CellRulers.lean) transfers the leading term to optimal point sets with the order of limits explicit.
 
-[ShiftLower](ShiftLower.lean) retains the distance dependence in the second moment. [ShiftSecond](ShiftSecond.lean) proves the explicit [remainder bound](../grid-second-order.md) and its eventual form for every threshold below one half.
+[ShiftLower](ShiftLower.lean) retains the distance dependence in the second moment. [ShiftSecond](ShiftSecond.lean) proves the explicit [remainder bound](../paper/diameter/grid-second-order.md) and its eventual form for every threshold below one half.
 
 ## Part II entry points
 
@@ -86,7 +86,7 @@ For the complete dependency chain of these declarations, run `python lean/rebuil
 
 ## Counting and probability
 
-| Modules | Checked result | Remaining application |
+| Modules | Checked result | Related results |
 | --- | --- | --- |
 | [Saturation](Saturation.lean), [Adjacency](Adjacency.lean), [ExactRuler](ExactRuler.lean) | Exact adjacency product for inventory words and decomposition into accepted and rejected words. When the accepted set is nonempty it gives precisely the minimizing gap lists. | LM nonemptiness is proved in [Attainment](Attainment.lean) for large sizes. [PowerMarks](PowerMarks.lean) covers superlinear powers. |
 | [LastExit](LastExit.lean), [TourBEST](TourBEST.lean), [LMBEST](LMBEST.lean) | Fixed-first-edge BEST, exit-list counts and the exact fraction of routings that give a readable circuit for each fixed square pairing in Part II. | The [combined proof](attainment.md) uses the averaged circuit bound. |
@@ -97,7 +97,7 @@ For the complete dependency chain of these declarations, run `python lean/rebuil
 
 The [point-set proof](attainment.md) uses a minimum coordinate of zero to fix translations. The Python experiments are separate finite tests.
 
-## [Single-circuit probability](../single-circuit.md)
+## [Single-circuit probability](../paper/counting/single-circuit.md)
 
 The end-to-end finite statement [AllLayers.relative_error](CircuitEstimate.lean) concerns the actual sample space of square pairings and vertex routings in [LMGraph](LMGraph.lean). It gives an explicit bound on the relative error for every layer, with no hypotheses about graph regularity or concentration. [AllLayers.sharp_uniform](LayerMirror.lean) gives the lower bound $3/(4s)$.
 
@@ -109,11 +109,11 @@ The end-to-end finite statement [AllLayers.relative_error](CircuitEstimate.lean)
 
 ## [Greedy.lean](Greedy.lean)
 
-The input is a list of positive gaps. The function `segSums` lists sums of all nonempty contiguous segments with multiplicity. These are the differences of the corresponding partial sums. Theorems `greedy_lower_bound_of_segSums` and `greedy_eq_iff_perm_of_segSums` prove the diameter lower bound and characterize equality under arbitrary distance capacities. Theorems `lm_ruler_lower_bound` and `lm_ruler_eq_iff_perm` specialize this to the explicit cubic expression and inventory in [Part II](../optimal.md). The exact excess identity gives the sum of the two nonnegative penalties for unused cheap gaps and gaps above the cutoff.
+The input is a list of positive gaps. The function `segSums` lists sums of all nonempty contiguous segments with multiplicity. These are the differences of the corresponding partial sums. Theorems `greedy_lower_bound_of_segSums` and `greedy_eq_iff_perm_of_segSums` prove the diameter lower bound and characterize equality under arbitrary distance capacities. Theorems `lm_ruler_lower_bound` and `lm_ruler_eq_iff_perm` specialize this to the explicit cubic expression and inventory in [Part II](../paper/counting/optimal.md). The exact excess identity gives the sum of the two nonnegative penalties for unused cheap gaps and gaps above the cutoff.
 
 ## [ShortMass.lean](ShortMass.lean)
 
-Theorem `RulerMass.short_mass` proves the finite weighted pair-plus-triple inequality in [Part III, Section 4](../superlinear.md) in a denominator-cleared form. For its application take L to list the occupied letters once, a to vanish elsewhere and peak to bound a. Use a common integer scaling of the normalized rational weights h from Section 2 via the rational ratios $a_i/A=h_{T-i}-h_{T-i-1}$, with $h_0=0$. The two masses are homogeneous of degree two. D clears the remaining middle-letter denominators. The hypothesis clearDenom specifies the triple contribution r for each middle letter after that multiplication.
+Theorem `RulerMass.short_mass` proves the finite weighted pair-plus-triple inequality in [Part III, Section 4](../paper/diameter/superlinear.md) in a denominator-cleared form. For its application take L to list the occupied letters once, a to vanish elsewhere and peak to bound a. Use a common integer scaling of the normalized rational weights h from Section 2 via the rational ratios $a_i/A=h_{T-i}-h_{T-i-1}$, with $h_0=0$. The two masses are homogeneous of degree two. D clears the remaining middle-letter denominators. The hypothesis clearDenom specifies the triple contribution r for each middle letter after that multiplication.
 
 For d = T + u, the pair term uses x > u. In a triple the last letter is d − x − y. The restrictions x + y ≥ T and x ≤ u enforce the two adjacent-sum constraints. The program checks the algebraic inequality on lists of natural weights. The interpretation in terms of stationary paths and the normalization argument are in the manuscript.
 
@@ -123,7 +123,7 @@ Theorem `RulerLong.at_most_two` proves the deterministic packing bound used in t
 
 ## Long distances in Part II
 
-[AllLong](AllLong.lean) proves the following bound for the actual gap list in [Part II](../optimal.md). Fix a block pairing with at most $M$ parallel arcs per ordered pair, and let $D>K+1$. With uniform local routings, the probability of a readable circuit with **any** distance $d\ge D$ occurring at least $d$ times is at most
+[AllLong](AllLong.lean) proves the following bound for the actual gap list in [Part II](../paper/counting/optimal.md). Fix a block pairing with at most $M$ parallel arcs per ordered pair, and let $D>K+1$. With uniform local routings, the probability of a readable circuit with **any** distance $d\ge D$ occurring at least $d$ times is at most
 
 $$
 2\exp\left(-D+(e-1)2M|V|(1+\log K)\right).

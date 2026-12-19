@@ -1,6 +1,6 @@
 # From circuits to minimum-diameter LM rulers
 
-This guide covers the lower-bound construction in [Part II](../optimal.md). For $m=K(K+1)/2+t$ with $0\le t\le K$, use a gap list of length $m$. Its $m+1$ marks are the partial sums starting at zero. The Lean convention counts every contiguous sum with multiplicity. An admissible list is positive and has at most $d-1$ sums equal to $d$ for every positive $d$.
+This guide covers the lower-bound construction in [Part II](../paper/counting/optimal.md). For $m=K(K+1)/2+t$ with $0\le t\le K$, use a gap list of length $m$. Its $m+1$ marks are the partial sums starting at zero. The Lean convention counts every contiguous sum with multiplicity. An admissible list is positive and has at most $d-1$ sums equal to $d$ for every positive $d$.
 
 ## Checked conclusions
 

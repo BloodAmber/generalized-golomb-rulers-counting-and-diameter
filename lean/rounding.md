@@ -39,4 +39,4 @@ $$
  d_{\rm TV}(Q_r,P_r)\le 6r/N.
 $$
 
-[ContinuousWindow](ContinuousWindow.lean) changes the target inside the prefix average. [RoundedWindow](RoundedWindow.lean) takes limits, and [WindowScale](WindowScale.lean) converts both lengths to the paper's scales. The original PDF uses a coupling proof. This argument gives a direct bound for the same rounded law.
+[ContinuousWindow](ContinuousWindow.lean) changes the target inside the prefix average. [RoundedWindow](RoundedWindow.lean) takes limits, and [WindowScale](WindowScale.lean) converts both lengths to the paper's scales. This argument gives a direct bound for the same rounded law.

@@ -1,6 +1,6 @@
 # Exact finite sums for linear-multiplicity rulers
 
-[Research overview](README.md) · [中文推导与算例](counting-zh.md) · [Lean entry points](lean/MainResults.lean)
+[Research overview](../../README.md) · [Lean entry points](../../lean/MainResults.lean)
 
 [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2)
 asks two counting questions. We count all subsets of $[0,n)$ and, for
@@ -47,9 +47,9 @@ list is in reverse order, which preserves every distance multiplicity.
 This proves the recurrence and permits sharing a value for identical
 $(r,D,F,u)$ at fixed $m$.
 
-Lean checks [the state](lean/ShortState.lean), [the sum over disjoint
-branches](lean/ShortTree.lean), [the characterization of leaves](lean/ShortWords.lean)
-and [the span count](lean/ShortSpan.lean). The formal state includes
+Lean checks [the state](../../lean/ShortState.lean), [the sum over disjoint
+branches](../../lean/ShortTree.lean), [the characterization of leaves](../../lean/ShortWords.lean)
+and [the span count](../../lean/ShortSpan.lean). The formal state includes
 a redundant zero-distance counter, always zero on positive gaps.
 
 ## All interval rulers
@@ -62,8 +62,8 @@ $$
 The empty set contributes one. Every other ruler has a unique starting
 point $a$, gap count $m$ and span $D$. The gap list and $a$ recover
 the set. In particular $N(0,0)=1$ contributes all singletons. The sum
-over $a$ gives the factor $n-D$. See [the bijection](lean/ShortInterval.lean)
-and [the total](lean/ShortTotal.lean).
+over $a$ gives the factor $n-D$. See [the bijection](../../lean/ShortInterval.lean)
+and [the total](../../lean/ShortTotal.lean).
 
 ## Minimum diameter with a fixed number of marks
 
@@ -73,7 +73,7 @@ $$
  D_*=\min\{0\le D\le m(m+1): N(m,D)>0\}.
 $$
 
-This set is nonempty by the [constant gap witness](lean/ShortWitness.lean)
+This set is nonempty by the [constant gap witness](../../lean/ShortWitness.lean)
 with all gaps $m+1$. Let $P(m,D)$ be the sum of the indicator of equality
 with the reversed word over the accepted leaves of the recursion at $(m,D)$.
 Then the exact answer is
@@ -83,7 +83,7 @@ $$
 $$
 
 Each reversal orbit contributes two to the numerator, including a singleton
-orbit whose only word is fixed. The [orbit proof](lean/ShortOrbit.lean)
+orbit whose only word is fixed. The [orbit proof](../../lean/ShortOrbit.lean)
 also identifies the resulting classes with the point-set definition.
 The fixed-word term can require extra enumeration. It is not obtained
 from the scalar memoized count alone.
@@ -98,14 +98,14 @@ $$
  E(n)=N(m,D_0)/2.
 $$
 
-The [greedy equality criterion](lean/Greedy.lean) forces this inventory.
+The [greedy equality criterion](../../lean/Greedy.lean) forces this inventory.
 Gaps 2 and 4 occur once and three times respectively. A palindrome has
 at most one symbol of odd multiplicity, so every orbit has two elements.
 The condition on $N$ can be tested directly. No all-size attainment
-theorem is assumed. See [free reversal](lean/FreeReflection.lean),
-[the transfer identity](lean/ShortSpan.lean) and [the equivalent
-adjacency product with a rejection term](lean/FreeProduct.lean).
+theorem is assumed. See [free reversal](../../lean/FreeReflection.lean),
+[the transfer identity](../../lean/ShortSpan.lean) and [the equivalent
+adjacency product with a rejection term](../../lean/FreeProduct.lean).
 
-Run `python -B check_transfer.py` for small comparisons with exhaustive
+Run `python -B checks/check_transfer.py` for small comparisons with exhaustive
 point-set counts. The Python implementation is a separate check. The
 formal proofs concern the Lean definitions.

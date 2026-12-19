@@ -1,6 +1,6 @@
 # Joint bounds for cyclic hits
 
-[LMGraph.lm_joint_hits](LMGraph.lean) is a finite version of the transfer argument in [Part II, Section 3](../optimal.md). It counts a joint event in the original sample space. It does not divide by the probability of a single circuit.
+[LMGraph.lm_joint_hits](LMGraph.lean) is a finite version of the transfer argument in [Part II, Section 3](../paper/counting/optimal.md). It counts a joint event in the original sample space. It does not divide by the probability of a single circuit.
 
 At each selected square, pair outgoing slots to incoming slots by a bijection. At every vertex route incoming slots to outgoing slots by a second bijection. Let $\Omega$ be the resulting space of pairs of bijections. Fixed cells form singleton blocks. The distinguished loop roots a single circuit when one occurs.
 

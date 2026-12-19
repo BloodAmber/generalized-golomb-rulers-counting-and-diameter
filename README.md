@@ -21,6 +21,8 @@ We treat both readings of the second question. At diameter $L(4)=8$, for example
 
 The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances. Its worst-case speedup over enumeration is unknown. Theorems 1 and 3 give two terms in the **logarithm** of each count. A [truncated recurrence](paper/counting/relative-transfer.md) approximates the interval and fixed-size counts with relative error at most $\exp(-K^2/4)$ for sufficiently large layer parameter $K$. It keeps distances through $\lceil 2K^2/\log K\rceil$ and uses $\exp(O(K^2))$ states. A simple closed asymptotic formula remains open here. [Lean equivalents](lean/Counting/Relative/Transfer.lean) · [State bound](lean/Counting/Relative/StateBudget.lean)
 
+**Subexponential approximation for $n$-mark minimizers.** A [shorter recurrence](paper/counting/relative-transfer.md#a-subexponential-recurrence-for-a-fixed-number-of-marks) uses $\exp(O(n^{37/40}))$ states with relative error tending to zero. The proof bounds the number of choices that can create a pair at a given distance, conditional on the entire existing suffix. [Lean error and state bounds](lean/Counting/Relative/ShorterOptimal.lean)
+
 **Prior work on diameter.** [Williams](https://doi.org/10.5281/zenodo.24362078) gives the exact LM diameter for every size (Problem 7). [Ivers](https://doi.org/10.5281/zenodo.25140821) also reports a Lean formalization for every size. [Van Doorn and Gupta, Theorem 1](https://arxiv.org/abs/2612.08564) give the leading diameter asymptotic for $p\ge1$. We use our own large-size attainment argument in the enumeration proofs. Part III studies eventual exact equality and enumeration for $p>1$.
 
 ## Main theorems

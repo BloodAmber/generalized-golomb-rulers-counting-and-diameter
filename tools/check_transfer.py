@@ -61,6 +61,17 @@ def any_size(m, D):
     return twice//2
 
 
+def check_choices(K, depth, offsets=(0,)):
+    # Store all marks, including offsets beyond the transfer horizon.
+    hits = Counter()
+    for x in range(2, K+3):
+        shifted = tuple(x+y for y in offsets)
+        hits.update(shifted)
+        if depth and (len(offsets) == 1 or shifted[1] >= K+2):
+            check_choices(K, depth-1, (0,)+shifted)
+    assert max(hits.values()) <= 2
+
+
 def check_cutoffs(n):
     # A subset survives exactly until its first overfull distance.
     subsets = []
@@ -79,6 +90,8 @@ def check_cutoffs(n):
 
 
 if __name__ == "__main__":
+    for K in range(1, 7):
+        check_choices(K, 5)
     for n in range(15):
         check_cutoffs(n)
         brute = sum(valid(a) for k in range(n+1) for a in combinations(range(n), k))

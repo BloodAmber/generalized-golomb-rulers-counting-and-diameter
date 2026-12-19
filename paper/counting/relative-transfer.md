@@ -2,7 +2,7 @@
 
 [Exact recurrence](exact-transfer.md) · [Lean formulas](../../lean/Counting/Relative/Transfer.lean) · [State bound](../../lean/Counting/Relative/StateBudget.lean)
 
-A linear-multiplicity ruler has fewer than $d$ pairs at each positive integer distance $d$. How far must a counting algorithm look to recover almost all of the constraints' effect? For both counts (fixing the number of marks in the second) in [Problem 5](https://arxiv.org/abs/2605.14229v2), a distance horizon of order $K^2/\log K$ suffices. Here $K$ is of the order of the square root of the typical number of marks. The approximants below are finite recurrences.
+A linear-multiplicity ruler has fewer than $d$ pairs at each positive integer distance $d$. How far must a counting algorithm look to recover almost all of the constraints' effect? For both counts (fixing the number of marks in the second) in [Problem 5](https://arxiv.org/abs/2605.14229v2), a distance horizon of order $K^2/\log K$ suffices. Here $K$ is of the order of the square root of the typical number of marks. The approximants below are finite recurrences. For minimizers of a prescribed size $n$, the last section reduces the state bound to $\exp(O(n^{37/40}))$.
 
 ## Two asymptotic equivalents
 
@@ -125,3 +125,50 @@ $$
 Indeed $(H+1)\log K\le 3K^2$ and $H+1\le K^2$ eventually. The remaining gap count and span add at most $(N+1)^2$ choices. Each entry tries at most $N$ gaps. A table indexed by the bit mask and base-$(H+1)$ counter vector therefore uses $\exp(O(K^2))$ arithmetic operations. Entries count compositions of span at most $N$, so $O(N+1)$ bits suffice per entry. This implementation analysis follows from the state bound. Lean checks the recurrence, its interpretation, the error and the state bound. It does not verify a specific cache implementation or machine runtime.
 
 The true counts grow as $\exp(\Theta(K^2\log K))$. The saving over listing every ruler is asymptotic. The proof gives very conservative thresholds, and a simple closed asymptotic expression independent of this growing recurrence remains unknown here.
+
+## A subexponential recurrence for a fixed number of marks
+
+For the minimum-diameter count with $n=m+1$ marks, we can reduce the state bound from exponential to subexponential in $n$. This trades some accuracy for a smaller table. Put
+
+$$
+ R=K^{37/20},\qquad J=\left\lceil 120R/\log K\right\rceil.
+$$
+
+**Theorem.** For $K\ge30$, $\log K\ge 12000000$ and every $0\le t\le K$,
+
+$$
+ 1\le \frac{T_J(m,S)}{2E(m+1)}\le 1+\exp(-10R),
+ \qquad 2^{J+1}(J+1)^{J+1}\le \exp(366R).
+$$
+
+In particular the table has $\exp(O(n^{37/40}))$ entries including the polynomial factors for gaps and span. The [Lean theorem](../../lean/Counting/Relative/ShorterOptimal.lean) also gives the ratio limit and, for each $\varepsilon>0$, the eventual bound $\exp(\varepsilon m)$ on the number of frontier and counter states. The threshold inherited from the entropy argument precludes reading this as a practical accuracy guarantee for small inputs.
+
+**Why the shortest span matters.** Take any horizon $h\ge K+1$. At span $S$ with $m$ gaps, the truncated constraints still force the cheapest gap multiset $G$. It contains $i$ copies of $i+1$ for $1\le i\le K$ and $t$ copies of $K+2$. Indeed, relaxing capacities above $h$ to $m$ leaves the greedy lower bound and its equality case unchanged. Distances through $K+1$ are saturated by single gaps. Thus [each adjacent pair of gaps sums to at least $K+2$](../../lean/Counting/Relative/TiltInventory.lean).
+
+**At most two choices.** Generate a word from right to left. Let $g$ be the existing suffix and $y$ its first gap, taking $y=K+2$ if empty. Allow $2\le x\le K+2$ with $x+y\ge K+2$ as the next gap. There are at most $y+1$ choices. Fix any distance $d$. Prepending $x$ creates a new pair at $d$ exactly when $d-x$ is a point of the suffix measured from its left endpoint. The candidate offsets lie in an interval of length $K$. Any three suffix marks span at least $K+2$, so [at most two choices](../../lean/Counting/Relative/TwoChoices.lean) can contribute. This holds after every history, including histories with overlapping pairs.
+
+**Weighted count.** For $u\ge0$ let $p(y)=y+1+2e^u$ and $P(g)=\prod_{a\in g}p(a)$ with multiplicities. Write $r_d(g)$ for the number of occurrences of $d$ among the segment sums. Give $g$ weight
+
+$$
+ W_d(g)=\frac{p(y)\exp(u r_d(g))}{P(g)}.
+$$
+
+For each allowed $x$ the ratio $W_d(xg)/W_d(g)$ is $1/p(y)$ or $e^u/p(y)$. By the two-choice bound their sum is at most one. Starting with the empty word, the [total weight at depth $m$](../../lean/Counting/Relative/TiltTree.lean) is at most $p(K+2)$. Each excess word has some $h<d\le m$ with $r_d(g)\ge d$, since each starting mark contributes at most once. It has $P(g)=P(G)$ and contributes weight at least $e^{uh}/P(G)$ for that $d$. Summing over $0\le d\le m$ gives the [finite estimate](../../lean/Counting/Relative/TiltTail.lean)
+
+$$
+ 0\le T_h(m,S)-N(m,S)\le(m+1)p(K+2)P(G)e^{-uh}.
+$$
+
+**Comparison with the entropy bound.** Put $Q=(K+1)\prod_{a\in G}(a+1)$. Each distinct gap $a$ occurs at most $a$ times, so its contribution to $\log P(G)-\sum_{a\in G}\log(a+1)$ is at most $2e^u$. Including the initial factor gives the [price estimate](../../lean/Counting/Relative/TiltPrice.lean)
+
+$$
+ \log(p(K+2)P(G))\le \log Q+2+2(K+3)e^u.
+$$
+
+The [entropy estimate](../../lean/Counting/Optimal/EntropyGap.lean) and the two orientations of each genuine minimizer give $\log Q-\log N(m,S)\le40R$. Take $u=(\log K)/2$. The [scale inequalities](../../lean/Counting/Relative/TiltScale.lean) give $J\ge K+1$, $Ju\ge60R$ and
+
+$$
+ \log(m+1)+2+2(K+3)\sqrt K\le10R.
+$$
+
+The relative excess is at most $\exp((40+10-60)R)$. Finally $(J+1)\log K\le122R$ and $J+1\le K^2$, giving the stated state bound. The argument requires the full cheapest inventory. We do not use this smaller horizon for the interval or unrestricted-size counts.

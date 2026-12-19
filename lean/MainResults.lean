@@ -1,5 +1,5 @@
 import Counting.Relative.SpanOrbits
-import Counting.Relative.StateBudget
+import Counting.Relative.ShorterOptimal
 import Counting.Exact.ShortWitness
 import Diameter.SmallExponent.ShiftSecond
 import Diameter.Linear.ArbitraryTail
@@ -98,3 +98,11 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms RulerInterval.Relative.all_sizes_eq
 #check RulerInterval.Relative.any_size_rate
 #print axioms RulerInterval.Relative.any_size_rate
+#check RulerInterval.Relative.shorter_optimal
+#print axioms RulerInterval.Relative.shorter_optimal
+#check RulerInterval.Relative.shorter_limit
+#print axioms RulerInterval.Relative.shorter_limit
+#check RulerInterval.Relative.depth_budget
+#print axioms RulerInterval.Relative.depth_budget
+#check RulerInterval.Relative.subexponential
+#print axioms RulerInterval.Relative.subexponential

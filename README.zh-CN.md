@@ -69,6 +69,20 @@ $$
 
 递推需要记录附近刻度和各距离已使用的次数。这部分合法状态至多有 $\exp(9K^2)$ 种，逐个列出真实标尺的数量则达到 $\exp(\Theta(K^2\log K))$。这是渐近意义上的节省。现有证明需要的规模很大，公式仍需计算递推，尚未得到简洁闭式。
 
+### 固定刻度数时的次指数递推
+
+对恰好有 $n=m+1$ 个刻度的最短标尺，还可以缩短检查距离。令 $R=K^{37/20}$，取 $J=\lceil120R/\log K\rceil$，则对充分大的 $K$ 和全部 $0\le t\le K$，
+
+$$
+1\le\frac{T_J(m,S)}{2E(n)}\le 1+\exp(-10R).
+$$
+
+这样做放宽了误差上界，换来了更小的递推表。状态数上界从 $\exp(O(n))$ 降到 $\exp(O(n^{37/40}))$。换句话说，任取常数 $\varepsilon>0$，规模充分大后，所需状态数都小于 $\exp(\varepsilon n)$。
+
+关键是每两个相邻间隙之和至少为 $K+2$。从右向左添加间隙时，若想让某个指定距离再出现一次，需要在已有刻度中找到一个配对点。所有候选点都落在长度为 $K$ 的区间内，里面至多容纳两个刻度。即使前面已有的距离对互相重叠，这个限制也始终成立。
+
+[英文证明](paper/counting/relative-transfer.md#a-subexponential-recurrence-for-a-fixed-number-of-marks) · [两种选择的上界](lean/Counting/Relative/TwoChoices.lean) · [相对误差和次指数状态数](lean/Counting/Relative/ShorterOptimal.lean)
+
 ### 固定直径时允许任意刻度数
 
 例如 $L(4)=8$。只看四个刻度时有两种标尺，允许任意刻度数时共有六种，均已按平移和反射去重。记直径恰为 $S$ 的全部非空标尺类数为 $U(S)$。在上面的贪心跨度处，超过 $m$ 个间隙的标尺一定放不下。将各个刻度数的有向计数和回文修正项分别相加，再除以二，就得到精确计数。
@@ -181,7 +195,7 @@ $$
 
 Lean 源码按主题分为[基础定义](lean/Foundations)、[计数](lean/Counting)、[概率](lean/Probability)和[直径](lean/Diameter)。[证明导读](lean/Guides)集中解释各部分的证明思路。以区间精确计数为例，文件 [ShortTotal.lean](lean/Counting/Exact/ShortTotal.lean) 的导入路径是 `Counting.Exact.ShortTotal`，定理名仍为 `LMTransfer.interval_count`。
 
-复编[总入口](lean/MainResults.lean)可查看关键定理的类型和 42 个主要声明的公理依赖。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
+复编[总入口](lean/MainResults.lean)可查看关键定理的类型和 46 个主要声明的公理依赖。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
 
 运行 [`python tools/check_tours.py`](tools/check_tours.py) 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
 

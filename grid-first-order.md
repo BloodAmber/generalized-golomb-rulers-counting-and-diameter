@@ -14,7 +14,7 @@ $$
  \le -\log C(p)\le pL+p.
 $$
 
-[Lean limit theorem](lean/CellFirstOrder.lean) · [Finite logarithmic inequalities](lean/CellLogBounds.lean)
+[Point-set statement in Lean](lean/CellRulers.lean) · [Lean limit theorem](lean/CellFirstOrder.lean) · [Finite logarithmic inequalities](lean/CellLogBounds.lean)
 
 [Van Doorn and Gupta, Section 8](https://arxiv.org/abs/2612.08564) discuss the existence and continuity of the limit and the question of its value for small positive exponents. The result here quantifies the departure from the [right limit one](grid-zero.md). All limits in $p$ concern the asymptotic constant after taking the number of marks to infinity. We make no uniform claim for an exponent depending on the number of marks.
 
@@ -92,6 +92,14 @@ Then $2pm\le1/(2L)$, $-pm\log a=2pmL\le1/2$ and $8am\le2p/L\le2p$. The hypothese
 
 Finally $L\to\infty$ and $pL\to0$, so the parameter restrictions hold eventually. Dividing the logarithmic inequalities by $pL$ gives limit one. The inequalities $-C(p)\log C(p)\le1-C(p)\le-\log C(p)$ and $C(p)\to1$ finish the proof.
 
-Rebuild the Lean dependency chain with `python lean/rebuild.py PATH_TO_MATHLIB CellFirstOrder`.
+The point-set statement makes the quantifiers explicit. For every $\varepsilon>0$ and all sufficiently small positive $p$, for every $c>0$ and every capacity sequence with the stated asymptotic, all sufficiently large $n$ admit a normalized optimal ruler $A$ of size $n$ with
+
+$$
+ \left|\frac{1-\operatorname{diam}(A)/(n(n/c)^{1/(1+p)})}{p\log(1/p)}-1\right|<\varepsilon.
+$$
+
+The size threshold can depend on $p,c,f,\varepsilon$. This follows by applying the diameter limit at fixed $p$ to the open interval of radius $\varepsilon$ around one and using attainment of the minimum.
+
+Rebuild the Lean dependency chain with `python lean/rebuild.py PATH_TO_MATHLIB CellRulers`.
 
 [Fixed version and Lean sources](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/79780814040f2791625c1598d502faa466c26a8f) · [BibTeX](CITATION.bib)

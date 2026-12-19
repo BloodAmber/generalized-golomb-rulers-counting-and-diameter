@@ -1,5 +1,7 @@
 # Lean 4 verification scope
 
+[CellStability](CellStability.lean) proves the [explicit logarithmic modulus](../grid-stability.md) for the power-law constant.
+
 The [power-law diameter formula](../grid-constant.md) uses [CellConstant](CellConstant.lean) for the normalized limit and [CellPrecision](CellPrecision.lean) for the two-sided relative approximation. [CellFinite](CellFinite.lean) removes the redundant distance constraints.
 
 The [finite grid bounds](../grid-program.md) use [CellSandwich](CellSandwich.lean) for compression and expansion and [CellSpan](CellSpan.lean) for minimum diameter.

@@ -1,5 +1,7 @@
 # A finite linear programming formula for the power-law ruler constant
 
+[Quantitative stability under changes of exponent](grid-stability.md)
+
 For $0<p\le1$, $c>0$ and any integer-valued nonnegative capacity $f(d)\sim cd^p$, write $D_f(n)$ for the least diameter of an $n$-element integer set in which each positive difference $d$ occurs at most $f(d)$ times. Translation puts the first mark at zero. No monotonicity or convergence rate is required.
 
 [Van Doorn and Gupta, Section 8](https://arxiv.org/abs/2612.08564) state that the normalized limit exists and is continuous in the sublinear exponent, and ask about its value. We give a variational formula with finite two-sided approximations. Our proof establishes existence independently. The [greedy formula near one](sublinear.md) gives a simpler evaluation in its narrower range.

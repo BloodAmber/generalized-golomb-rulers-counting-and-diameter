@@ -305,25 +305,55 @@ Summing the numerator over $x$ from $1$ to $n$ leaves $\sum_{x=1}^y(q_x-q_{x+n})
 
 The counting argument of Section 1 with cutoff $2n$ contributes a factor at most $(n+1)^3$ including the empty set. Replacing $H(x)$ by $x$ inside the logarithm costs at most $e^{-ax}/a$ per distance after multiplication by $x$, by $\log(1+t)\le t$. Summing costs at most $1/a^2$. This proves the finite bound.
 
-Take $L=\log K$, $\beta=L/K$, $a=\beta/4$. For $1\le x\le K$ the summand in the finite bound is at most
+### Retaining the logarithm near the threshold
+
+Write $\Phi(t)=\log(1+e^{-t})$ and $D=\pi^2/12$. For $b>0$ and every nonnegative integer $m$, we use the [finite sum estimate](../../lean/Counting/Interval/SoftBasel.lean)
 
 $$
- x\log x-\beta x^2+e^{\beta x}.
+ \sum_{i=1}^m\Phi(bi)\le D/b.
 $$
 
-For $x>K$ it is at most $x^2e^{-\beta x}\le K\exp(-(\beta-2/K)(x-K))$, using $x/K\le\exp((x-K)/K)$. The two [geometric sums](../../lean/Counting/Interval/SoftTails.lean) cost at most $K(1+1/\beta)$ and $K/(\beta-2/K)$ respectively for $L\ge4$. The weighted logarithm estimate of Section 1, the square sum and $n\le(K+1)^3/3$ now give the [finite estimate](../../lean/Counting/Interval/SoftEstimate.lean)
+To prove it, subtract the logarithmic series at $z$ and $z^2$ to get $\log(1+z)=\sum_{j\ge1}(z^j-z^{2j})/j$ for $0<z<1$. The outer sum over $i$ is finite. For fixed $j$ put $q=e^{-bj}$. The [paired geometric sum](../../lean/Counting/Interval/SoftSeries.lean) satisfies
 
 $$
- \log C(n)-F\le20KL+K/\beta+K/(\beta-2/K)+1/a^2.
+ (1-q^2)\sum_{i=1}^m(q^i-q^{2i})=q-q^{m+1}(1+q-q^{m+1})\le q.
 $$
 
-For $L\ge4$ and $L^3\le K$, the first term is at most $20K^2/L^2$, and $1/(L-2)\le1/L+4/L^2$. Combining with Section 7 gives [Soft.third_bounds](../../lean/Counting/Interval/SoftRemainder.lean) for all sufficiently large $n$,
+Dividing by $1-q^2$ bounds the sum by $1/(2\sinh(bj))\le1/(2bj)$. With the series factor $1/j$, the Basel identity gives the estimate.
+
+Take $L=\log K\ge6$, $\beta=L/K$ and $a=\beta/4$. Write $p(x)=x\log(1+xe^{-\beta x})$. Our [two comparisons](../../lean/Counting/Interval/SoftSides.lean) are
 
 $$
- B/800000\le\log C(n)-F\le (2+40/L)B.
+ \begin{aligned}
+ p(x)&\le x\log x-\beta x^2+K\Phi(\beta(K-x)) &&(1\le x\le K),\\
+ p(x)&\le K\Phi((\beta-3/K)(x-K)) &&(x>K).
+ \end{aligned}
 $$
 
-The two geometric estimates discard the curvature of the logarithm near $K$. No matching lower coefficient is claimed.
+For the first, the remaining term is $x\log(1+c/x)$ with $c=e^{\beta x}$ fixed at the chosen $x$. Its value increases when $x$ outside $c$ is replaced by $K$. Indeed for $0<s\le t$, put $u=1+c/s$ and $v=1+c/t$. The inequalities $v\log(u/v)\le u-v$ and $v\log v\ge v-1$ imply $sv\log(u/v)\le(t-s)v\log v$.
+
+For the second, put $s=(x-K)/K$ and $z=\exp(-(\beta-1/K)(x-K))$. We have $xe^{-\beta x}\le z\le1$ since $1+s\le e^s$. The [logarithm inequality](../../lean/Counting/Interval/SoftCurve.lean)
+
+$$
+ (1+s)\log(1+z)\le\log(1+ze^{2s})
+$$
+
+follows by setting $R=(1+ze^{2s})/(1+z)$. Apply $\log u\le u-1$ at $1/R$ and $e^{2s}/R$ with weights $1,z$. The right sides cancel, giving $(1+z)\log R\ge2sz\ge s(1+z)\log(1+z)$. Substituting $z$ proves the second comparison.
+
+The two curve sums, including $\Phi(0)\le1$ on the left, contribute at most $K(1+D/\beta)$ and $KD/(\beta-3/K)$. Using the weighted logarithm estimate of Section 1, the square sum and $n\le(K+1)^3/3$ gives the [finite estimate](../../lean/Counting/Interval/SoftEstimate.lean)
+
+$$
+ \log C(n)-F\le20KL+KD/\beta+KD/(\beta-3/K)+1/a^2.
+$$
+
+Here the polynomial prefactor contributes at most $12L$ since $n+1\le K^4$, and the excess span charge is at most $2KL$. For $L^3\le K$, the first term is at most $20K^2/L^2$. Using $1/(L-3)\le1/L+6/L^2$ and $a^{-2}=16K^2/L^2$, [Soft.third_bounds](../../lean/Counting/Interval/SoftRemainder.lean) yields for all sufficiently large $n$
+
+$$
+ \frac{B}{800000}\le\log C(n)-F\le
+ \left(\frac{\pi^2}{6}+\frac{36+\pi^2/2}{L}\right)B.
+$$
+
+This bounds the upper limit of the normalized remainder. Existence of a limit and a matching lower bound remain unresolved.
 
 ## Related notes
 

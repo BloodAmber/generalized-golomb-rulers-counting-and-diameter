@@ -1,23 +1,23 @@
-import ShortTotal
-import ShortWitness
-import ShiftSecond
-import ArbitraryTail
-import CellLinearError
-import CellRulers
-import CellStability
-import CellStrict
-import ConditionalLong
-import IntervalCount
-import IntervalRemainder
-import NonnegativeTest
-import PartitionLaw
-import PastLimit
-import Peak
-import RulerProbability
-import SharpRejection
-import ShortMass
-import SublinearAsymptotic
-import WindowTransition
+import Counting.Exact.ShortTotal
+import Counting.Exact.ShortWitness
+import Diameter.SmallExponent.ShiftSecond
+import Diameter.Linear.ArbitraryTail
+import Diameter.SmallExponent.CellLinearError
+import Diameter.SmallExponent.CellRulers
+import Diameter.Grid.CellStability
+import Diameter.SmallExponent.CellStrict
+import Diameter.Linear.ConditionalLong
+import Counting.Interval.IntervalCount
+import Counting.Interval.IntervalRemainder
+import Probability.Windows.NonnegativeTest
+import Probability.Circuits.PartitionLaw
+import Probability.Windows.PastLimit
+import Probability.Circuits.Peak
+import Probability.Windows.RulerProbability
+import Diameter.Rejection.SharpRejection
+import Foundations.ShortMass
+import Diameter.SublinearBounds.SublinearAsymptotic
+import Probability.Windows.WindowTransition
 
 /- Each import is a terminal module in the local dependency graph. The
 declarations below expose the hypotheses at the main proof boundaries. -/

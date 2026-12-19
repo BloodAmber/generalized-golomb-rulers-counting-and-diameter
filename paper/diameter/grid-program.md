@@ -66,8 +66,8 @@ Sum these potentials over four colors and all $0\le d<Nh$. The expected sum is b
 
 ## Lean verification
 
-* [Pair counts](../../lean/CellEnergy.lean), [deletions](../../lean/CellThin.lean), [kernel interpolation](../../lean/CellInterpolation.lean), [phase transfer](../../lean/CellTransfer.lean) and [block weights](../../lean/CellProgram.lean) give the compression.
-* [Integer rounding](../../lean/CellRound.lean), [mean estimate](../../lean/CellDual.lean), [matching colors](../../lean/CellColor.lean), [simultaneous estimate](../../lean/CellPotential.lean) and [realization](../../lean/CellRealization.lean) give the construction.
-* [CellSandwich](../../lean/CellSandwich.lean) proves `compress_bound` and `expand_bound`. [CellSpan](../../lean/CellSpan.lean) proves `span_lower` and `span_upper` for the same minimum as [SublinearMinimum](../../lean/SublinearMinimum.lean). Apply the latter to the constructed set with at least $n$ marks. The lower statement uses membership of the minimum in the span set, which follows from nonemptiness by well-ordering.
+* [Pair counts](../../lean/Diameter/Grid/CellEnergy.lean), [deletions](../../lean/Diameter/Construction/CellThin.lean), [kernel interpolation](../../lean/Diameter/Grid/CellInterpolation.lean), [phase transfer](../../lean/Diameter/Construction/CellTransfer.lean) and [block weights](../../lean/Diameter/Grid/CellProgram.lean) give the compression.
+* [Integer rounding](../../lean/Diameter/Construction/CellRound.lean), [mean estimate](../../lean/Diameter/Grid/CellDual.lean), [matching colors](../../lean/Diameter/Construction/CellColor.lean), [simultaneous estimate](../../lean/Diameter/Grid/CellPotential.lean) and [realization](../../lean/Diameter/Construction/CellRealization.lean) give the construction.
+* [CellSandwich](../../lean/Diameter/Construction/CellSandwich.lean) proves `compress_bound` and `expand_bound`. [CellSpan](../../lean/Diameter/Construction/CellSpan.lean) proves `span_lower` and `span_upper` for the same minimum as [SublinearMinimum](../../lean/Diameter/SublinearBounds/SublinearMinimum.lean). Apply the latter to the constructed set with at least $n$ marks. The lower statement uses membership of the minimum in the span set, which follows from nonemptiness by well-ordering.
 
 Run `python lean/rebuild.py PATH_TO_MATHLIB CellSpan` with the pinned toolchain.

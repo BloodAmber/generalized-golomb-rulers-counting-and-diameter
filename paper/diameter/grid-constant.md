@@ -75,10 +75,10 @@ under the stated choices, since $s\le2$. For any $y>C(p)$ take $t>1$ so close to
 
 ## Lean references
 
-* [Program bounds](../../lean/CellValues.lean), [eventual construction](../../lean/CellDecay.lean), [eventual compression](../../lean/CellTrim.lean).
-* [Scale limits](../../lean/CellScale.lean), [scale parameter tuning](../../lean/CellTune.lean), [strict endpoint estimates](../../lean/CellEndpoints.lean) and [passage to the infimum](../../lean/CellBracket.lean).
-* [Width control](../../lean/CellWidth.lean), [supremum and diameter limit](../../lean/CellConstant.lean), [explicit and arbitrary precision](../../lean/CellPrecision.lean).
+* [Program bounds](../../lean/Diameter/Grid/CellValues.lean), [eventual construction](../../lean/Diameter/Grid/CellDecay.lean), [eventual compression](../../lean/Diameter/Construction/CellTrim.lean).
+* [Scale limits](../../lean/Diameter/Construction/CellScale.lean), [scale parameter tuning](../../lean/Diameter/Construction/CellTune.lean), [strict endpoint estimates](../../lean/Diameter/Grid/CellEndpoints.lean) and [passage to the infimum](../../lean/Diameter/Grid/CellBracket.lean).
+* [Width control](../../lean/Diameter/Construction/CellWidth.lean), [supremum and diameter limit](../../lean/Diameter/Grid/CellConstant.lean), [explicit and arbitrary precision](../../lean/Diameter/Grid/CellPrecision.lean).
 
-Lean writes $H^{-s}$ as $(1/H)^{1/(p+1)}/H$. The final theorem uses the original point-set minimum. The LP definition indexes every positive distance, with the redundant rows vanishing by [finite row reduction](../../lean/CellFinite.lean). Run `python lean/rebuild.py PATH_TO_MATHLIB CellFinite` to rebuild the dependency chain.
+Lean writes $H^{-s}$ as $(1/H)^{1/(p+1)}/H$. The final theorem uses the original point-set minimum. The LP definition indexes every positive distance, with the redundant rows vanishing by [finite row reduction](../../lean/Diameter/Grid/CellFinite.lean). Run `python lean/rebuild.py PATH_TO_MATHLIB CellFinite` to rebuild the dependency chain.
 
 [Fixed revision with Lean sources](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/7ccbaabe731a3a1b49cfb19e7dfe07ba18b87623) · [BibTeX](../../CITATION.bib)

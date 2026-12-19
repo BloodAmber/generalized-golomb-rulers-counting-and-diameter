@@ -12,7 +12,7 @@ $$
  \quad(0<p\le1).
 $$
 
-The [limit](../../lean/CellZero.lean) and [power bounds](../../lean/CellPowerBound.lean) are checked separately. The limit in the number of marks is taken first, for fixed positive exponent. No assertion about a varying exponent or a fixed integer multiplicity at $p=0$ is needed.
+The [limit](../../lean/Diameter/SmallExponent/CellZero.lean) and [power bounds](../../lean/Diameter/SmallExponent/CellPowerBound.lean) are checked separately. The limit in the number of marks is taken first, for fixed positive exponent. No assertion about a varying exponent or a fixed integer multiplicity at $p=0$ is needed.
 
 Write $a_p(M)=M^{-1-1/(1+p)}$ and $L=L_p(W,M)$. We use the finite LP bounds
 
@@ -24,7 +24,7 @@ $$
 
 From a uniform binary string of length $W+1$, take the pattern of starting positions of the word 10. Consecutive positions cannot both be selected. Each of the $W$ positions has probability $1/4$ of selection. Positions separated by at least two use disjoint bits, so each such pair has probability $1/16$ of joint selection. For each distance there are at most $W$ candidates, and hence at most $W/16$ expected pairs. Give each pattern weight $16/W$ times its probability. The mass is four and each positive-distance row is at most $1\le k^p$. Thus $L_p(W,4)\le16/W$. Fix $G$ with $G^p\ge4$ and let $W\to\infty$. This gives $C(p)\le16a_p(4)=4^{p/(1+p)}$.
 
-Lean checks [the bit probabilities](../../lean/CellBits.lean), [the pair sum](../../lean/CellCoin.lean), [the weights](../../lean/CellCoinUpper.lean) and [the width limit](../../lean/CellEdge.lean).
+Lean checks [the bit probabilities](../../lean/Diameter/Construction/CellBits.lean), [the pair sum](../../lean/Diameter/Construction/CellCoin.lean), [the weights](../../lean/Diameter/Construction/CellCoinUpper.lean) and [the width limit](../../lean/Diameter/Grid/CellEdge.lean).
 
 ## Shifted intersections
 
@@ -46,4 +46,4 @@ First let $p\downarrow0$ on the right, then $T\to\infty$, then $M\to\infty$. The
 
 For the explicit lower estimate, fix $p$ and set $M=pT^{1+p}$. We have $a_p(M)\le(1+5/M)^2a_p(M+5)$ and $a_p(M)M^2=M^{p/(1+p)}$. Consequently $p^{p/(1+p)}/(1+p)\le(1+5/M)^2 C(p)$ for every positive integer $T$. Let $T\to\infty$.
 
-Lean checks [the intersection identity](../../lean/CellShift.lean), [the diagonal and off-diagonal sums](../../lean/CellMoment.lean), [the square estimate](../../lean/CellPacking.lean) and [successive limits](../../lean/CellSmallLower.lean). Rebuild with `python lean/rebuild.py PATH_TO_MATHLIB CellPowerBound`.
+Lean checks [the intersection identity](../../lean/Diameter/Grid/CellShift.lean), [the diagonal and off-diagonal sums](../../lean/Diameter/Grid/CellMoment.lean), [the square estimate](../../lean/Diameter/Grid/CellPacking.lean) and [successive limits](../../lean/Diameter/SmallExponent/CellSmallLower.lean). Rebuild with `python lean/rebuild.py PATH_TO_MATHLIB CellPowerBound`.

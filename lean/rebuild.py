@@ -1,5 +1,8 @@
 """Rebuild each local module against a pinned, already populated Mathlib checkout."""
 import argparse
+from collections import deque
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+import graphlib
 import json
 import os
 from pathlib import Path
@@ -21,7 +24,10 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("mathlib", type=Path)
     cli.add_argument("modules", nargs="*", help="optional subset, including local dependencies")
+    cli.add_argument("-j", "--jobs", type=int, default=1, help="parallel Lean processes")
     args = cli.parse_args()
+    if args.jobs < 1:
+        cli.error("--jobs must be positive")
     lib = args.mathlib.resolve()
     if git(lib, "rev-parse", "HEAD") != REV or git(lib, "status", "--porcelain", "-uno"):
         sys.exit("Expected unmodified mathlib4 v4.19.0 at " + REV)
@@ -43,37 +49,72 @@ def main():
     if "4.19.0," not in version:
         sys.exit("Lean 4.19.0 required")
     paths = [str((lib / p).resolve()) for p in lean_path.split(os.pathsep) if p]
-    inputs = {p.stem: p for p in ROOT.glob("*.lean")}
-    checked = set()
+    inputs = {".".join(p.relative_to(ROOT).with_suffix("").parts): p
+              for p in ROOT.rglob("*.lean") if not p.relative_to(ROOT).parts[0].startswith(".")}
+    # A unique basename is still accepted for commands in earlier papers.
+    def resolve(name):
+        if name in inputs:
+            return name
+        hits = [k for k, p in inputs.items() if p.stem == name]
+        if len(hits) != 1:
+            cli.error(f"Unknown or ambiguous module {name!r}. Use a full dotted module name.")
+        return hits[0]
+
+    graph = {}
+
+    def include(name):
+        if name in graph:
+            return
+        source = inputs[name].read_text(encoding="utf-8")
+        deps = re.findall(r"^import[ \t]+([\w.]+)[ \t]*$", source, re.M)
+        graph[name] = [dep for dep in deps if dep in inputs]
+        for dep in graph[name]:
+            include(dep)
+
+    for name in args.modules or sorted(inputs):
+        include(resolve(name))
+
+    order = graphlib.TopologicalSorter(graph)
+    order.prepare()
     with tempfile.TemporaryDirectory(prefix=".audit-", dir=ROOT) as out:
         env["LEAN_PATH"] = os.pathsep.join([out, *paths])
 
-        def check(name):
-            if name in checked:
-                return
-            source = inputs[name].read_text(encoding="utf-8")
-            for dep in re.findall(r"^import\s+([A-Za-z0-9_]+)\s*$", source, re.M):
-                if dep in inputs:
-                    check(dep)
-            print("Checking", name, flush=True)
-            proc = subprocess.run([lean, "-o", str(Path(out) / (name + ".olean")), name + ".lean"],
-                                  cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        def compile_module(name):
+            src = inputs[name].relative_to(ROOT)
+            dest = Path(out) / src.with_suffix(".olean")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            return subprocess.run([lean, "-o", str(dest), str(src)], cwd=ROOT, env=env,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                   encoding="utf-8", errors="replace")
-            print(proc.stdout, end="", flush=True)
-            if proc.returncode or "sorryAx" in proc.stdout or "declaration uses 'sorry'" in proc.stdout:
-                sys.exit("Failed " + name)
-            audits = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", proc.stdout)
-            if not audits and "does not depend on any axioms" not in proc.stdout:
-                sys.exit("No exported theorem audit in " + name)
-            for audit in audits:
-                extra = {item.strip() for item in audit.split(",") if item.strip()} - TRUSTED
-                if extra:
-                    sys.exit("Unexpected axioms in " + name + ": " + str(extra))
-            checked.add(name)
 
-        for name in args.modules or sorted(inputs):
-            check(name)
-    print("Recompiled", len(checked), "modules. See README for the scope of the checked statements.")
+        # Only schedule a module after every local dependency has passed its audit.
+        ready = deque()
+        running = {}
+        checked = 0
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            while order.is_active():
+                ready.extend(sorted(order.get_ready()))
+                while ready and len(running) < args.jobs:
+                    name = ready.popleft()
+                    running[pool.submit(compile_module, name)] = name
+                done, _ = wait(running, return_when=FIRST_COMPLETED)
+                for future in done:
+                    name = running.pop(future)
+                    proc = future.result()
+                    print("Checking", name, flush=True)
+                    print(proc.stdout, end="", flush=True)
+                    if proc.returncode or "sorryAx" in proc.stdout or "declaration uses 'sorry'" in proc.stdout:
+                        sys.exit("Failed " + name)
+                    audits = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", proc.stdout)
+                    if not audits and "does not depend on any axioms" not in proc.stdout:
+                        sys.exit("No exported theorem audit in " + name)
+                    for audit in audits:
+                        extra = {item.strip() for item in audit.split(",") if item.strip()} - TRUSTED
+                        if extra:
+                            sys.exit("Unexpected axioms in " + name + ": " + str(extra))
+                    checked += 1
+                    order.done(name)
+    print("Recompiled", checked, "modules. See README for the scope of the checked statements.")
 
 
 if __name__ == "__main__":

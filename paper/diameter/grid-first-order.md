@@ -16,7 +16,7 @@ $$
  \le -\log C(p)\le pL+p.
 $$
 
-[Point-set statement in Lean](../../lean/CellRulers.lean) · [Lean limit theorem](../../lean/CellFirstOrder.lean) · [Finite logarithmic inequalities](../../lean/CellLogBounds.lean)
+[Point-set statement in Lean](../../lean/Diameter/SmallExponent/CellRulers.lean) · [Lean limit theorem](../../lean/Diameter/SmallExponent/CellFirstOrder.lean) · [Finite logarithmic inequalities](../../lean/Diameter/SmallExponent/CellLogBounds.lean)
 
 [Van Doorn and Gupta, Section 8](https://arxiv.org/abs/2612.08564) discuss the existence and continuity of the limit and the question of its value for small positive exponents. The result here quantifies the departure from the [right limit one](grid-zero.md). All limits in $p$ concern the asymptotic constant after taking the number of marks to infinity. We make no uniform claim for an exponent depending on the number of marks.
 
@@ -48,11 +48,11 @@ $$
  \le\frac{m^2N}{h}.
 $$
 
-To bound the number of distinct marks, use the fact that a position sampled $j\ge1$ times contributes $j(j-1)$ ordered overlaps, covering the loss of $j-1$ marks. Hence $\mathbb E|A|\ge mN-m(m-1)N/h$. These estimates require no independence between pair counts. Lean verifies [cross-index probabilities](../../lean/CellCross.lean), [union counting](../../lean/CellMultiSet.lean), [averaging](../../lean/CellLayerAvg.lean) and [both moment bounds](../../lean/CellLayerCount.lean).
+To bound the number of distinct marks, use the fact that a position sampled $j\ge1$ times contributes $j(j-1)$ ordered overlaps, covering the loss of $j-1$ marks. Hence $\mathbb E|A|\ge mN-m(m-1)N/h$. These estimates require no independence between pair counts. Lean verifies [cross-index probabilities](../../lean/Diameter/Construction/CellCross.lean), [union counting](../../lean/Diameter/SmallExponent/CellMultiSet.lean), [averaging](../../lean/Diameter/Grid/CellLayerAvg.lean) and [both moment bounds](../../lean/Diameter/Grid/CellLayerCount.lean).
 
 ### Deletion and all remaining distances
 
-Delete each mark of $A$ that has a later mark at distance less than $T$, obtaining $B$. At most $\sum_{1\le d<T}r_A(d)$ marks are deleted. Since $T+1\le2ah$, the [retained mass](../../lean/CellLayerTrim.lean) satisfies
+Delete each mark of $A$ that has a later mark at distance less than $T$, obtaining $B$. At most $\sum_{1\le d<T}r_A(d)$ marks are deleted. Since $T+1\le2ah$, the [retained mass](../../lean/Diameter/Grid/CellLayerTrim.lean) satisfies
 
 $$
  \mathbb E|B|\ge mN-(T+1)m^2N/h\ge \theta mN,
@@ -73,14 +73,14 @@ $$
 
 ### Conversion to diameter
 
-The outcomes $B$ are patterns of width $W=Nh$ with no consecutive marks. Weight each by its probability divided by $b$. The weights have cost $1/b$ and mass at least $M=\theta h^{1+p}/m$. Shrink them to mass exactly $M$. The [program rows](../../lean/CellLayerLP.lean) remain feasible. For fixed $m,a,h,p$, fix an integer $G$ with $G^p\ge M$ and let $N\to\infty$ in the [LP upper bound](grid-constant.md). With $s=1+1/(1+p)$ this gives
+The outcomes $B$ are patterns of width $W=Nh$ with no consecutive marks. Weight each by its probability divided by $b$. The weights have cost $1/b$ and mass at least $M=\theta h^{1+p}/m$. Shrink them to mass exactly $M$. The [program rows](../../lean/Diameter/Grid/CellLayerLP.lean) remain feasible. For fixed $m,a,h,p$, fix an integer $G$ with $G^p\ge M$ and let $N\to\infty$ in the [LP upper bound](grid-constant.md). With $s=1+1/(1+p)$ this gives
 
 $$
  C(p)\le M^{-s}\frac{h^{2+p}}{m^2}
  =\theta^{-s}m^{-p/(1+p)}.
 $$
 
-As $-\log\theta\le1/\theta-1\le4am$ and $s\le2$, this proves (1). See [the width limit](../../lean/CellMany.lean) and [the logarithmic bound](../../lean/CellManyLog.lean).
+As $-\log\theta\le1/\theta-1\le4am$ and $s\le2$, this proves (1). See [the width limit](../../lean/Diameter/SmallExponent/CellMany.lean) and [the logarithmic bound](../../lean/Diameter/SmallExponent/CellManyLog.lean).
 
 ## 2. Choosing the number of samples
 

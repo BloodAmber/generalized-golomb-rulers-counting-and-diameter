@@ -80,11 +80,11 @@ python -B tools/check_transfer.py
 
 | 要核对的内容 | Lean 文件 |
 | --- | --- |
-| 短距离截断与状态转移 | [ShortState](../../lean/ShortState.lean) |
-| 各分支互不重复，叶子恰为合法序列 | [ShortTree](../../lean/ShortTree.lean) · [ShortWords](../../lean/ShortWords.lean) |
-| 区间集合按起点、间距数和直径分组 | [ShortInterval](../../lean/ShortInterval.lean) · [ShortTotal](../../lean/ShortTotal.lean) |
-| 反射去重与最小直径搜索上界 | [ShortOrbit](../../lean/ShortOrbit.lean) · [ShortWitness](../../lean/ShortWitness.lean) |
-| 在指定条件下可直接除以二 | [FreeReflection](../../lean/FreeReflection.lean) · [ShortSpan](../../lean/ShortSpan.lean) |
+| 短距离截断与状态转移 | [ShortState](../../lean/Counting/Exact/ShortState.lean) |
+| 各分支互不重复，叶子恰为合法序列 | [ShortTree](../../lean/Counting/Exact/ShortTree.lean) · [ShortWords](../../lean/Counting/Exact/ShortWords.lean) |
+| 区间集合按起点、间距数和直径分组 | [ShortInterval](../../lean/Counting/Exact/ShortInterval.lean) · [ShortTotal](../../lean/Counting/Exact/ShortTotal.lean) |
+| 反射去重与最小直径搜索上界 | [ShortOrbit](../../lean/Counting/Exact/ShortOrbit.lean) · [ShortWitness](../../lean/Counting/Exact/ShortWitness.lean) |
+| 在指定条件下可直接除以二 | [FreeReflection](../../lean/Counting/Exact/FreeReflection.lean) · [ShortSpan](../../lean/Counting/Exact/ShortSpan.lean) |
 
 按 [Lean 环境说明](../../lean/README.md#reproduce-the-checks)准备 Lean 4.19.0 和指定提交的 Mathlib。只复编本页两条证明链时，在仓库根目录运行以下命令，将路径替换为本机的 Mathlib 目录。
 

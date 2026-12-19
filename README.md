@@ -22,17 +22,17 @@ The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances
 
 | Part | Paper and scope | Lean entry points |
 | --- | --- | --- |
-| I · Interval rulers | [Theorems 1–2](paper/counting/interval-rulers.md) on counting, gap counts and window laws | [Count](lean/LinearCount.lean) · [Probability](lean/IntervalProbability.lean) |
-| II · Minimum diameter | [Theorems 3–4](paper/counting/optimal.md) on the number and local structure of minimizers | [Count](lean/PointCount.lean) · [Windows](lean/OrientationRule.lean) |
-| III · Superlinear capacities | [Theorems 5–6](paper/diameter/superlinear.md) on eventual exact diameter and relative enumeration at full layers for $p>1$ | [Point sets](lean/PowerMarks.lean) · [Rejection rate](lean/SharpRejection.lean) |
+| I · Interval rulers | [Theorems 1–2](paper/counting/interval-rulers.md) on counting, gap counts and window laws | [Count](lean/Counting/Interval/LinearCount.lean) · [Probability](lean/Probability/Windows/IntervalProbability.lean) |
+| II · Minimum diameter | [Theorems 3–4](paper/counting/optimal.md) on the number and local structure of minimizers | [Count](lean/Counting/Optimal/PointCount.lean) · [Windows](lean/Probability/Windows/OrientationRule.lean) |
+| III · Superlinear capacities | [Theorems 5–6](paper/diameter/superlinear.md) on eventual exact diameter and relative enumeration at full layers for $p>1$ | [Point sets](lean/Diameter/Superlinear/PowerMarks.lean) · [Rejection rate](lean/Diameter/Rejection/SharpRejection.lean) |
 
 ### Further results
 
-- **Exact counts.** [State and recurrence](paper/counting/exact-transfer.md) · [Interval proof](lean/ShortTotal.lean) · [Reflection classes](lean/ShortOrbit.lean) · [Small checks](tools/check_transfer.py)
+- **Exact counts.** [State and recurrence](paper/counting/exact-transfer.md) · [Interval proof](lean/Counting/Exact/ShortTotal.lean) · [Reflection classes](lean/Counting/Exact/ShortOrbit.lean) · [Small checks](tools/check_transfer.py)
 - **Local statistics.** [Empirical total variation](paper/statistics/window-transition.md) has limits $0,1/e,1$ for one, two and at least three gaps in the LM interval model. See [Poisson pair counts](paper/statistics/pair-occupancy.md) and [concentration on an optimal ruler](paper/statistics/empirical.md).
 - **Diameter for power laws.** For $f(d)\sim cd^p$, $0<p\le1$, a [finite linear program](paper/diameter/grid-program.md) approximates the [normalized diameter constant](paper/diameter/grid-constant.md) to arbitrary relative precision. See [stability](paper/diameter/grid-stability.md) and [the explicit formula near one](paper/diameter/sublinear.md).
 - **Small exponents.** Follow the [limit at zero](paper/diameter/grid-zero.md), [strict upper bound](paper/diameter/grid-mixture.md), [first correction](paper/diameter/grid-first-order.md), [linear error](paper/diameter/grid-linear-error.md) and [lower bound for the remainder](paper/diameter/grid-second-order.md). The linear coefficient is still undetermined.
-- **Counting methods.** [Single-circuit probability](paper/counting/single-circuit.md) · [Joint path counts](lean/tour-hits.md) · [Inventory transfer](lean/transfer.md) · [Sharp superlinear rejection rate](paper/diameter/sharpness.md)
+- **Counting methods.** [Single-circuit probability](paper/counting/single-circuit.md) · [Joint path counts](lean/Guides/tour-hits.md) · [Inventory transfer](lean/Guides/transfer.md) · [Sharp superlinear rejection rate](paper/diameter/sharpness.md)
 
 ## Repository guide
 

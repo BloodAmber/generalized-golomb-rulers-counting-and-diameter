@@ -27,6 +27,8 @@ For every positive size, the [bounded search](lean/Counting/Exact/FirstSpan.lean
 
 The [arbitrary-span estimate](paper/counting/relative-transfer.md#arbitrary-integer-spans) also applies when the prescribed integer span $S$ is outside the sequence of minimum diameters. With $K=\lfloor(3S)^{1/3}\rfloor-2$ and $B=K^2/\log K$, the relative error is at most $e^{-B}$ for sufficiently large $S$. The [mirror correction](lean/Counting/Relative/MirrorCount.lean) has logarithm $\frac{K^2}{4}(\log K-1/2)+o(K^2)$. A [two-ended recurrence](lean/Counting/Relative/MirrorEquivalent.lean) approximates the symmetric subfamily itself with relative error tending to zero.
 
+For uniform interval rulers, the [short-distance saturation bound](paper/counting/interval-rulers.md#5-saturation-of-short-distances) controls all pair counts together. With $K=\lfloor(3n)^{1/3}\rfloor$ and $B=K^2/\log K$, fewer than $33B$ of the $K(K-1)/2$ available pairs at distances through $K$ are missing except on a fraction at most $e^{-5B}$ for sufficiently large $n$.
+
 ### Smaller tables for relative enumeration
 
 Put $B=K^2/\log K$ and $R=K^{37/20}$. In the interval problem $K=\lfloor(3n)^{1/3}\rfloor$. At diameter $L(n)$ we take $K$ with $n-1=K(K+1)/2+t$ and $0\le t\le K$. The bounds hold for sufficiently large $K$.

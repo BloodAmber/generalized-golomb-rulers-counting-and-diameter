@@ -92,6 +92,33 @@ The [window proof](../../lean/Guides/windows.md) compares the charged rows from 
 
 The [earlier argument with resets](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/blob/81ed003df724c1b5004f67525b6bc4318d4ba651/README.md#1-near-saturation-and-the-upper-bound) is preserved for comparison. The proof above and the linked derivations follow the current Lean modules.
 
+## 5. Saturation of short distances
+
+Specialize to $f(d)=d-1$ for $d\ge1$, and draw $A$ uniformly from the interval rulers counted by $C_f(n)$. Write $K=\lfloor(3n)^{1/3}\rfloor$, $B=K^2/\log K$ and
+
+$$
+ a_d=d-1-R_A(d),\qquad M=\sum_{d=1}^K a_d,\qquad
+ W=\frac{\log K}{2K}\sum_{d=1}^K (K-d)a_d.
+$$
+
+All pairs contribute to $R_A(d)$, including those separated by intervening marks. The total capacity in this range is $K(K-1)/2$.
+
+**Proposition.** [Lean proofs of both bounds](../../lean/Counting/Relative/Saturation.lean).
+For all sufficiently large $n$, simultaneously for all real $t,u$,
+
+$$
+ \Pr(W\ge t)\le \exp(123B-t),\qquad
+ \Pr(M\ge 33B+u)\le \exp(-5B-8u).
+$$
+
+In particular, except for a fraction at most $e^{-5B}$, the total unused capacity is less than $33B$. Individual distances can still have unused capacity.
+
+**Proof.** Use the certificate in §1 with $\delta=40/\log K$ and $\beta=\log K/K$. Group the exceptional sets $W\ge t$ by the vector of pair counts at $0\le d<K$. There are at most $K^K$ vectors. For each represented vector set the capacities below $K$ equal to its counts and keep the original capacities elsewhere. Every member of the group satisfies these reduced constraints. The price inequality $w(d)\ge\beta(K-d)/2$ on $1\le d\le K$ saves at least $W$ in the certificate cost. The omitted coordinate $K$ has zero weight in $W$.
+
+The [original cost](../../lean/Counting/Relative/ScaleTail.lean) is at most $F+120B$ with $F=K^2(\log K-1/2)/2$. Write $C'$ for the reduced cost. Since $C'\ge0$, the [certificate bound](../../lean/Counting/Interval/IntervalUpper.lean) gives at most $(1+n(n+1)K)e^{C'}$ sets in a group, including the possible empty set. For large $K$, $n\le K^4$ and $1+n(n+1)K\le K^{11}$, so the vector count times this prefactor is at most $e^{2B}$. Dividing by $C_f(n)\ge e^{F-B}$ from the [lower estimate](../../lean/Counting/Relative/IntervalTotal.lean) proves the first assertion. The grouping requires no independence between counts.
+
+For $j=\lceil16K/\log K\rceil$, each $a_d$ with $d\le K-j$ has coefficient at least $8$ in $W$. The remaining at most $j$ coordinates each have $a_d\le K$. Consequently $8M\le W+8jK\le W+136B$ for large $K$. Apply the first bound with $t=128B+8u$.
+
 ## Related notes
 
 The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof](../../lean/Probability/Circuits/PartitionLaw.lean) gives the same probability and error bound for every partition of the arcs into directed rectangles. See the [exact checks](../../tools/check_tree.py).

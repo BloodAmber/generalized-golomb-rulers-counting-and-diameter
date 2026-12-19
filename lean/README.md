@@ -18,6 +18,8 @@ The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion 
 
 [IntervalTotal](Counting/Relative/IntervalTotal.lean) and [SpanTotal](Counting/Relative/SpanTotal.lean) handle the two counts without a prescribed inventory. The [candidate bound](Counting/Relative/TargetBound.lean) and [weighted row](Counting/Relative/IntervalTilt.lean) control overlapping pairs. See [IntervalDepth](Counting/Relative/IntervalDepth.lean) for the state budget.
 
+[Saturation](Counting/Relative/Saturation.lean) proves the weighted tail `deficit_tail` and the unweighted bound `saturation` for unused short-distance capacity in interval rulers.
+
 ## Module map
 
 Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.

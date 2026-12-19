@@ -133,6 +133,16 @@ $$
 
 在定理 1 的双侧容量假设下，令 $K=\lfloor(3n/c)^{1/3}\rfloor$。对充分大的 $n$，[区间计数误差定理](lean/Counting/Interval/IntervalRemainder.lean)把对数计数与 $\frac{cK^2}{2}(\log K-\frac12)$ 的绝对误差控制在 $81cK^2/\log K$ 以内。
 
+### 短距离的容量用了多少
+
+从区间内所有合法标尺中等概率抽一把。距离 $d$ 最多允许出现 $d-1$ 次，实际出现次数 $R_A(d)$ 包括中间隔着其他刻度的点对。令 $K=\lfloor(3n)^{1/3}\rfloor$，$B=K^2/\log K$。前 $K$ 个距离总共有 $K(K-1)/2$ 个可用名额。对充分大的 $n$ 和任意 $u\ge0$，有
+
+$$
+ \Pr\left(\sum_{d=1}^K(d-1-R_A(d))\ge 33B+u\right)\le e^{-5B-8u}.
+$$
+
+因此，除去比例至多为 $e^{-5B}$ 的例外，未用名额占比小于 $66K/((K-1)\log K)$，随区间增大趋于零。这个估计允许个别距离仍有较多空余，也没有假设不同距离的出现次数相互独立。[正文证明](paper/counting/interval-rulers.md#5-saturation-of-short-distances) · [Lean 定理](lean/Counting/Relative/Saturation.lean)
+
 ## 为什么第二问更难
 
 一旦要求直径最短，相邻刻度的间距就必须尽可能小。对充分大的 $n$，间距 2 要用一次，3 要用两次，4 要用三次，依此类推，最后一种可能用不满。难点在于排列这些间距。连续几段的和同样是两个刻度之间的距离，也会消耗该距离的次数限额。

@@ -47,9 +47,26 @@ $$
 
 Only rows $i>K-L$ lose any mass. There $g_i=0$, and the loss is at most $2L+\sum_j g_j\le 2L+2\delta K<10^{-5}i$. See [SublinearTruncation](lean/SublinearTruncation.lean).
 
-Use a stationary Markov chain with probabilities $H_i/Z$ and transitions $J_{ij}/H_i$. Take $m=\lfloor(1-\epsilon)cK^{p-1} Z\rfloor$ gaps for fixed small $\epsilon>0$. Two steps minorize a common measure with uniformly positive mass: the first step reaches the upper half with probability bounded below, and from there every letter strictly above half has probability at least a constant times $1/K$. The bounded-window concentration argument of [Part I](README.md) applies. In particular, any bounded fixed-window statistic summed over the sample differs from its expectation by $o(m)$ in probability. For fixed $\tau$ the bound on the statistic may depend on $\tau$.
+Use the stationary Markov chain with probabilities $\pi_i=H_i/Z$ and transitions $P_{ij}=J_{ij}/H_i$. Take $m=\lfloor(1-\epsilon)cK^{p-1} Z\rfloor$ gaps with $0<\epsilon<1$, and put $\eta=\epsilon/4$. [SublinearChain](lean/SublinearChain.lean) proves $\pi_i P_{ij}=J_{ij}/Z=\pi_j P_{ji}$ and verifies the transition support.
 
-For counts of rare fixed-window hits with stationary probability $O(1/K)$ one has simultaneous deviations $o(K^p)$ in probability over polynomially many tests. Split into residue classes modulo $C\log K$ rounded up. Conditional on earlier windows of a class the hit probability differs from stationarity by $O(K^{-3})$ for $C$ large, by mixing. Iterating conditional exponential moments as for independent Bernoulli trials gives tails $\exp(-\Omega(K^p/\log K))$ for deviations by any fixed fraction of $K^p$. Throughout, fix $\epsilon,\tau$ before taking $K$ large. This proves the constraints through $d=K$ since only singles contribute and their means are at most $(1-\epsilon)c d^p+o(K^p)$ uniformly for retained gaps.
+Write $S=\{i:2i>K\}$ and let $\nu$ be uniform on $S$. Each allowed transition has probability at least $4/(5K)$ by the bounds on $J$ and $H_i\le i+2\delta K$. A lower-half letter must move to $S$, and an upper-half letter moves there with probability at least $2/5$. Since all transitions within $S$ are allowed and $|S|\ge K/2$, [SublinearMix](lean/SublinearMix.lean) gives $P^2(i,\cdot)\ge(4/25)\nu$. From any start, after skipping $g$ steps the total variation distance of the next $r$ letters from the stationary window law is at most $(21/25)^{\lfloor(g+1)/2\rfloor}$. This is at most $K^{-3}$ for $g=\lceil40\log K\rceil$.
+
+### A finite window bound
+
+Let $E$ be any Boolean test on $r\ge1$ letters with stationary mass $q$. Let $X$ count its hits at the first $n$ starts, with $n+r\le m+1$, and put $b=r+g$. For $t>0$, [SublinearAllWindows](lean/SublinearAllWindows.lean) proves
+
+$$
+ \Pr\{X\ge g+1+n(1+\eta)(q+2K^{-3})+t\}
+ \le b\exp\left(-\frac{\log(1+\eta)t}{b}\right).
+$$
+
+Charge the first $g+1$ starts deterministically. Split the others by their zero-based start modulo $b$. In one class of size $N$, the conditional exponential moment of the next indicator at $\theta=\log(1+\eta)$ is at most $\exp(\eta(q+2K^{-3}))$, by the window bound from any restart. [SublinearSparse](lean/SublinearSparse.lean) factors the path weight at the prefix ending $g$ steps before the last window. Summing over continuations and iterating bounds the moment of the class count by $\exp(N\eta(q+2K^{-3}))$. Empty classes cause no problem. Since $\eta\le(1+\eta)\theta$, a violation requires a class with count at least $N(1+\eta)(q+2K^{-3})+t/b$. Apply the exponential bound and sum over the classes. This step uses no independence across classes.
+
+For $0\le F\le1$, replace $q$ by its stationary mean and $X$ by the sum of $F$ over the same windows. [SublinearBounded](lean/SublinearBounded.lean) proves the same upper tail after adding $n/N$ to the threshold and multiplying the probability bound by $N$, for each positive integer $N$. Indeed, the $N$ tests $k<\lfloor NF\rfloor$, $0\le k<N$, sum to $\lfloor NF\rfloor$. Their combined mean is at most $N\mathbb EF$, and rounding loses at most one per start before division by $N$. A violation forces a violation for one of the tests. Applying this also to $1-F$ and rescaling gives $o(m)$ fluctuations in probability for any uniformly bounded fixed-window statistic with $n\le m$ and $m$ of order $K^{p+1}$. For fixed $\tau$ the uniform bound may depend on $\tau$. For a prescribed accuracy take $N$ large, $\eta$ small and $t$ a sufficiently small fixed multiple of $m$.
+
+### Distances through $K$
+
+Only single gaps contribute by [SublinearGaps](lean/SublinearGaps.lean). For every retained $i$, $m(1+\eta)H_i/Z\le(1-3\eta)c i^p$, while $f(i)\ge(1-\eta)c i^p$ eventually, uniformly since $i\ge\tau K$. The mixing correction $2m(1+\eta)/K^3$ is at most $8c$ since $Z\le2K^2$. Choose $t=\eta c\tau K^p$. Then $i^p\ge\tau K^p$ and $g+1+8c\le t$ eventually. Thus the window threshold is at most $f(i)$. The union over all letters costs at most $K^{-4}$ for large $K$ by [SublinearRate](lean/SublinearRate.lean), since $(\log K)^2=o(K^p)$.
 
 ## 3. Two or three gaps
 
@@ -59,7 +76,7 @@ $$
  (1+\beta)(K-u+1)+4\delta K.
 $$
 
-For $v\le0.04$ the stronger bound is $(1+12\delta)(K-u+1)+4\delta K-\lambda(0.1K-2)$ by the strip construction.
+For $v\le0.04$ the stronger bound is $(1+12\delta)(K-u+1)+4\delta K-\lambda(0.1K-2)$ by the strip construction. [SublinearPairBounds](lean/SublinearPairBounds.lean) sums over the full diagonal $u\le i\le K$ using nonnegativity for omitted endpoints.
 
 Triples $(x,y,z)$, now integer letters, contribute $J_{xy}J_{yz}/H_y$ each. With $D_i=(K/i)^\delta$, each such weight is bounded above by
 
@@ -67,19 +84,27 @@ $$
  (1+0.00018)D_xD_y^2D_z/y
 $$
 
-because $1+g_i\le D_i$. With all $D_i$ replaced by one, the sum of $1/y$ is at most $u-1$: $x,z\le u-1$, and summing first over $y>K-x$ gives $a_x=\sum_{y=K-x+1}^K 1/y$ as an upper bound. These $a_x$ increase, and $\sum_{x=1}^K a_x=K$ by reversing the summation. The first $u-1$ terms therefore sum to at most $u-1$.
+because $1+g_i\le D_i$. For fixed $y$, a contributing triple has $K-y<x\le u-1$. Its first letter determines its last. Thus the number $N_y$ of triples is at most $\max(0,u-1+y-K)\le y(u-1)/K$, using $(K-y)(K-u+1)\ge0$. Summing $N_y/y$ gives at most $u-1$.
 
-The excess from the powers is at most $10\delta K$. Indeed for fixed $y$ the possible $x$ are distinct and number at most $y$, and likewise for $z$. By Cauchy–Schwarz and the decreasing-power sum estimate of Section 1,
+For the excess, $2D_x D_z\le D_x^2+D_z^2$. The maps $x\mapsto x+y-K$ and $z\mapsto z+y-K$ each inject the contributing triples into $[1,y]$ at fixed $y$. Their values are at most the corresponding original letters. By monotonicity and nonnegativity, [SublinearTriplePower](lean/SublinearTriplePower.lean) and [SublinearExcess](lean/SublinearExcess.lean) give
 
 $$
  \sum_{x,z}(D_xD_y^2D_z-1)
- \le D_y^2\sum_{i=1}^y (K/i)^{2\delta}-y
+ \le \sum_{i=1}^y(D_y^2D_i^2-1)
  \le y\left(\frac{(K/y)^{4\delta}}{1-2\delta}-1\right).
 $$
 
-In the first inequality pad the two lists to length $y$ by distinct unused indices on each side: each added summand is nonnegative. Divide by $y$ and sum, using $((1-2\delta)(1-4\delta))^{-1}-1\le10\delta$.
+Divide by $y$ and sum, using $((1-2\delta)(1-4\delta))^{-1}-1\le10\delta$. The triple contribution is at most $(1+0.00018)(u-1+10\delta K)$.
 
-Consequently the total divided by $K$ is at most $1+0.00018v+27\delta-0.1\lambda+o(1)$ for $v\le0.04$, and at most $1+0.0003+o(1)$ otherwise. Both are below $(1+v)^p$ by a fixed margin since the latter is at least $1+0.9v$. Four gaps already exceed $2K$. Apply rare-window concentration, extending the sequence by two extra letters to handle the last starts.
+For $K\ge100$, the two bounds together give the explicit margin
+
+$$
+ Z(q_2+q_3)+K/2000000\le K(1+u/K)^p,
+$$
+
+where $q_r$ is the stationary mass of an $r$-letter sum equal to $K+u$. [SublinearMargin](lean/SublinearMargin.lean) uses $(1+v)^p\ge1+0.9v$ and separates $25u\le K$ from $25u>K$. Four consecutive gaps exceed $2K$. [SublinearSegments](lean/SublinearSegments.lean) identifies the distance count exactly with the sum of the two window counts at $m-1$ and $m-2$ starts, respectively.
+
+For each count use the window bound with $t=\eta cK^p/2$. The two main terms together are at most $(1-3\eta)c(K+u)^p$. Each remaining charge is at most $g+1+8c+t\le2t$ eventually, so the sum of thresholds is at most $f(K+u)$. Taking the union over $u$ and both lengths costs at most $2/K^4$. Including the single gaps, [Sublinear.through_two](lean/SublinearThroughTwo.lean) bounds the probability of any violation through $2K$ by $3/K^4$ for all sufficiently large $K$. This statement holds for every integer $m\ge2$ up to the chosen sample length.
 
 ## 4. Long distances
 

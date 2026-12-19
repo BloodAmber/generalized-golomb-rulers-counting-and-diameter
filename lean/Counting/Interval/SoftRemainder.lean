@@ -37,7 +37,7 @@ lemma refine_bound {K : ℕ} (hk : 4 ≤ (K:ℝ)) (hl : 6 ≤ log K)
   linarith only [ht,h5,h2,h3]
 
 theorem third_bounds : ∀ᶠ n : ℕ in atTop, let K := layer 1 n
-    (K:ℝ)^2/log K/800000 ≤ log (sets n lmCap).card - mainTerm 1 K ∧
+    (K:ℝ)^2/log K/250 ≤ log (sets n lmCap).card - mainTerm 1 K ∧
     log (sets n lmCap).card - mainTerm 1 K ≤
       (π^2/6)*((K:ℝ)^2/log K) + (36+π^2/2)*((K:ℝ)^2/(log K)^2) := by
   have hh := layer_limit one_pos
@@ -49,7 +49,7 @@ theorem third_bounds : ∀ᶠ n : ℕ in atTop, let K := layer 1 n
   rw [one_mul] at hn
   let K := layer 1 n
   change 6 ≤ log K at hl
-  change 1536*40000^5*(log K)^6 ≤ (K:ℝ) at hb
+  change 1536*161^5*(log K)^6 ≤ (K:ℝ) at hb
   have hs : log K ^ 3 ≤ (K:ℝ) := by
     have h : 1 ≤ log K ^ 3 := one_le_pow₀ (by linarith : 1 ≤ log K)
     nlinarith only [hb,h,sq_nonneg (log K ^ 3 - 1)]

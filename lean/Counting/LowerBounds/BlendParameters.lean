@@ -1,4 +1,4 @@
-import Counting.LowerBounds.BlendFinite
+import Counting.LowerBounds.BlendRate
 
 noncomputable section
 namespace RulerInterval.Blend
@@ -8,12 +8,12 @@ variable {k r i j d : ℕ}
 
 set_option maxHeartbeats 2000000 in
 theorem parameters {n : ℕ} (hr : 100 ≤ r) (hs : 10000*r ≤ k)
-    (hw : (r:ℝ)*log (k+r:ℕ) ≤ (k:ℝ)/10000)
+    (hw : (r:ℝ)*log (k+r:ℕ) ≤ (k:ℝ)/158)
     (hd : ((k+r:ℕ):ℝ) ≤ (r:ℝ)^2)
     (hn : ((k+r:ℕ):ℝ)^3/3 ≤ n) (hu : (n:ℝ) ≤ (k:ℝ)^4)
     (hl : 1 ≤ log k)
     (ht : 1536*((k+r:ℕ):ℝ)^4*log k ≤ (r:ℝ)^5) :
-    mainTerm 1 (k+r) + (r:ℝ)*k/10 ≤ log (sets n lmCap).card := by
+    mainTerm 1 (k+r) + 2*(r:ℝ)*k/3 ≤ log (sets n lmCap).card := by
   let X : ℝ := (k+r:ℕ)
   let R : ℝ := r
   let η := R^2/(4*X^2)
@@ -51,7 +51,11 @@ theorem parameters {n : ℕ} (hr : 100 ≤ r) (hs : 10000*r ≤ k)
   change X^2/2-72*R^2 ≤ _ at hmass
   have herr := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Nat.cast_nonneg (α:=ℝ) k)
     (show (k:ℝ) ≤ X by linarith) 2) he.le
-  refine (quantitative hr hs hw hm').trans (finite_lower ⟨by omega,by omega⟩ he
+  have hmk : (m:ℝ) ≤ (k:ℝ)^2 := by
+    rw [hx] at hm
+    nlinarith only [hm,sq_nonneg ((k:ℝ)-R),sq_nonneg R]
+  have hmz : (m:ℝ) ≤ ∑ i ∈ letters k r, mass k r i := by linarith [sq_nonneg R]
+  refine improved hr hs hw hm' hmk hmz (shannon_lower ⟨by omega,by omega⟩ he
     (lt_of_lt_of_le (by norm_num : (0:ℝ) < 1/2) hc : 0 < c) hlow ?_ m ?_ ?_ ?_ ?_)
   · linarith [sq_pos_of_pos hp]
   · have hb := mul_le_mul_of_nonneg_left hmass (le_trans (by norm_num : (0:ℝ) ≤ 1/2) hc : 0 ≤ c)
@@ -79,7 +83,7 @@ theorem parameters {n : ℕ} (hr : 100 ≤ r) (hs : 10000*r ≤ k)
     rw [Nat.cast_sub (by omega),Nat.cast_one]
     unfold c
     linarith only [hlow,mul_le_mul_of_nonneg_left hx' he.le,show 0 ≤ η^2*x by positivity]
-  · exact prob_bound (by linarith) (by positivity) hu hp.le (by linarith) he
+  · exact scaled_prob (by linarith) (by positivity) hu hp.le (by linarith) he
       (by linarith) (by norm_num) (by norm_num) hc htail
 
 end RulerInterval.Blend

@@ -179,7 +179,7 @@ For [any event](../../lean/Counting/Relative/GapEvents.lean) $D$, we have $Q\nu_
 For the LM capacity $f(a)=a-1$ at positive distances, put $K=\lfloor(3n)^{1/3}\rfloor$, $F=K^2(\log K-1/2)/2$ and $B=K^2/\log K$. For all sufficiently large $n$,
 
 $$
- B/800000\le \log C(n)-F\le 81B.
+ B/250\le \log C(n)-F\le 81B.
 $$
 
 The upper bound follows from Section 1. We prove the lower bound by averaging two threshold graphs. This spreads the transition probability across more edges at a cost quadratic in the separation of the thresholds. The constants do not identify a limiting coefficient. See [third_order](../../lean/Counting/LowerBounds/BlendScale.lean).
@@ -192,13 +192,13 @@ $$
  e=(G_k+G_{k+2r})/2,\quad d_i=\sum_j e_{ij},\quad P_{ij}=e_{ij}/d_i,\quad Z=\sum_i d_i.
 $$
 
-Start at the virtual letter $k$ and use the next $m$ letters as the gaps. Write $N_i$ for their multiplicities. Set
+Start at any virtual letter in $I$ and use the next $m$ letters as the gaps. Write $N_i$ for their multiplicities. Set
 
 $$
  \eta=r^2/(4K^2),\quad c=1-40\eta,\quad m=\lfloor K^2/2-95r^2\rfloor.
 $$
 
-Assume $K\le r^2$, $r\log K\le k/10000$, $K^3/3\le n\le k^4$ and $1536K^4\log k\le r^5$.
+Assume $K\le r^2$, $r\log K\le k/158$, $K^3/3\le n\le k^4$ and $1536K^4\log k\le r^5$.
 
 The degree in layer $b$ is zero above $b$ and otherwise $\min(i,b+1-6r)$. Thus $r\le d_i\le\min(i,k)$. Removing letters below $6r$ from a full layer loses at most twice the sum of their degrees. Averaging gives $Z\ge K^2/2-72r^2$. With $M(b)=b(b+1)(2b+1)/6$, the event $N_i\le cd_i$ for every $i$ implies
 
@@ -250,35 +250,54 @@ See [the window potential](../../lean/Counting/LowerBounds/BlendWindows.lean) an
 
 For $a\ge2(k+1)$ the possible suffix sums before appending a gap lie in an interval of width $k-4r$. Three such sums would span at least $k+1$. Thus at most two letters complete a hit and the conditional probability is at most $2/d_i$ after letter $i$. The first letter cannot hit. On the visit event the accumulated bounds are at most $2ck$, giving the same tail estimate by the one-step exponential argument. See [long distances](../../lean/Counting/LowerBounds/BlendLong.lean).
 
-Since $48\log k\le\eta^2 r/2$, the visit error plus $n$ distance errors is at most $1/2$ by [the probability bound](../../lean/Counting/LowerBounds/LowerProbability.lean). For $a\ge6r$ we have $(1+\eta)ca+1\le a-1$, and smaller distances never occur. Hence good words have mass at least $1/2$. Their partial sums starting at zero give distinct admissible sets in the interval after translating the origin to its first site.
+### Counting by stationary entropy
 
-### Counting by squared probabilities
+The preceding probability estimates hold for every virtual starting letter $i\in I$. Write $p_i(g)$ for the probability of a length $m$ gap word from $i$. Since $48\log k\le\eta^2 r/2$, both exponents in the error bounds are at least $6\log k$ in absolute value. There are at most $k$ letters and at most $n\le k^4$ distances to check. Thus the total error is at most $\varepsilon=2/k^2$ by [scaled_prob](../../lean/Counting/LowerBounds/LowerProbability.lean). For $a\ge6r$ we have $(1+\eta)ca+1\le a-1$, and smaller distances never occur. For each fixed $i$, the good words therefore have mass at least $1-\varepsilon$. Taking partial sums from zero gives an injection of those words into the admissible sets.
 
-Put $b_i=\min(i,k-6r)$ and $g=r/(2k)$. The key [collision inequality](../../lean/Counting/LowerBounds/BlendCollision.lean) is
-
-$$
- b_i\sum_j P_{ij}^2\le1-g.
-$$
-
-For $i\le k$, $b_i\le d_i$ and the top $2r$ edges of weight $1/2$ save $r/2$ in passing from the row sum to the sum of squares. For $i>k$ every nonzero edge has weight $1/2$ and $b_i+r\le2d_i$.
-
-For a word of probability $p$ ending at $i$, assign weight $p^2 e^{mg}\prod_{s=1}^m b_{X_s}/b_i$ at depth $m$. Summing over children multiplies this by at most $e^g(1-g)\le1$, and the root has weight $1/b_k\le1$. On good words,
+Put $J(p)=-p\log p$ with $J(0)=0$, and let $H_i(m)=\sum_g J(p_i(g))$. For any group of at most $N\ge1$ words with total mass $u$, its entropy contribution is at most $u\log N+1-u$. Indeed $J(p)\le p\log N+1/N-p$ follows from $\log t\le t-1$ at $t=1/(Np)$ for $p>0$, and the inequality also holds at zero. Apply this separately with $N=C(n)$ for good words and $N=k^m$ for the rest. The [loss estimate](../../lean/Counting/LowerBounds/ShannonLoss.lean) is
 
 $$
- \sum_i N_i\log(K/b_i)\le K(K+1)/4+114r^2.
+ H_i(m)\le\log C(n)+1+\varepsilon m\log k.
 $$
 
-Indeed $N_i\le i$, the sum of $i\log(K/i)$ through $K$ is at most $K(K+1)/4$ by the logarithmic loss bound, and the last $8r$ letters each cost at most $14r$ using $\log u\le u-1$. See [penalty](../../lean/Counting/LowerBounds/BlendPenalty.lean) and [tree sum](../../lean/Counting/LowerBounds/BlendTree.lean).
-
-Cauchy–Schwarz applied to the good mass gives
+The identity $J(pq)=qJ(p)+pJ(q)$ gives the recursion $H_i(m+1)=\sum_j J(P_{ij})+\sum_j P_{ij}H_j(m)$. Since $\sum_i d_i P_{ij}=d_j$, summing with weights $d_i$ and iterating from $H_i(0)=0$ gives
 
 $$
- \log C(n)\ge m(\log K+g)-K(K+1)/4-114r^2-\log(4k)\ge F+rk/10.
+ \sum_i d_i H_i(m)=mQ,\qquad
+ Q=\sum_i\left(d_i\log d_i+\sum_j J(e_{ij})\right).
 $$
 
-The last step uses $m\ge K^2/2-100r^2$ and $r\log K\le k/10000$ as in [the entropy estimate](../../lean/Counting/LowerBounds/BlendEntropy.lean).
+Here $d_i P_{ij}=e_{ij}$ gives the formula for $Q$. We average the entropy bounds over starting letters, so the same word may occur for several starts without affecting the injection. See [the chain rule](../../lean/Counting/LowerBounds/ShannonWalk.lean), [the finite counting inequality](../../lean/Counting/LowerBounds/ShannonCount.lean) and [its application to rulers](../../lean/Counting/LowerBounds/BlendShannon.lean).
 
-Finally take $r=\lfloor K/(20000\log K)\rfloor$. Eventually $1536\cdot40000^5(\log K)^6\le K$, so $r\ge K/(40000\log K)$ and $r^5\ge1536K^4\log K$. This also implies $r^2\ge K$ since $r\le K$. The remaining size conditions follow from $k\ge K/2$ and $K^3/3\le n\le(K+1)^3/3$. Thus $rk/10\ge B/800000$, as claimed.
+Put $b_i=\min(i,k-6r)$. For $i\le k$, $d_i\ge b_i$. For $i>k$, all nonzero edges have weight $1/2$ and $2d_i\ge b_i$, so the row contributes $d_i\log(2d_i)\ge d_i\log b_i$. In the interior $6r\le i\le k-6r$ there are two disjoint intervals of half-weight edges,
+
+$$
+ k<j\le k+2r,\qquad k-i<j\le k+2r-i.
+$$
+
+Each contains $2r$ letters. Together they add $2r\log 2$ to the row bound. Also
+
+$$
+ \sum_i d_i\log(K/b_i)\le\sum_i i\log(K/b_i)
+ \le A,\qquad A=K(K+1)/4+114r^2.
+$$
+
+Indeed the sum of $i\log(K/i)$ through $K$ is at most $K(K+1)/4$, and the last $8r$ letters each cost at most $14r$ using $\log u\le u-1$. Combining the [two intervals](../../lean/Counting/LowerBounds/BlendBands.lean) with this [penalty](../../lean/Counting/LowerBounds/BlendPenalty.lean) gives the [entropy gain](../../lean/Counting/LowerBounds/BlendFlow.lean)
+
+$$
+ Q\ge Z\log K-A+2r(k-12r)\log 2\ge Z\log K-A+1.37rk.
+$$
+
+Since $m\le Z$, $m\le k^2$ and $A\ge1.37rk$, we obtain
+
+$$
+ \log C(n)\ge mQ/Z-1-\varepsilon m\log k
+ \ge m\log K-A+1.37rk-1-2k.
+$$
+
+Use $m\ge K^2/2-100r^2$, $r\log K\le k/158$ and $K/4+114r^2+1+2k\le rk/20$. The [finite lower estimate](../../lean/Counting/LowerBounds/BlendRate.lean) becomes $\log C(n)\ge F+2rk/3$.
+
+Finally take $r=\lfloor K/(160\log K)\rfloor$. Eventually $\log K\ge125$ and $1536\cdot161^5(\log K)^6\le K$. These imply $r\ge K/(161\log K)$, $r^5\ge1536K^4\log K$ and $20000r\le K$. Thus $K\le r^2$, $100K\le101k$ and $r\log K\le k/158$. The remaining size conditions follow from $K^3/3\le n\le(K+1)^3/3$. Hence $2rk/3\ge B/250$.
 
 ## 8. A smooth price for all distances
 
@@ -349,7 +368,7 @@ $$
 Here the polynomial prefactor contributes at most $12L$ since $n+1\le K^4$, and the excess span charge is at most $2KL$. For $L^3\le K$, the first term is at most $20K^2/L^2$. Using $1/(L-3)\le1/L+6/L^2$ and $a^{-2}=16K^2/L^2$, [Soft.third_bounds](../../lean/Counting/Interval/SoftRemainder.lean) yields for all sufficiently large $n$
 
 $$
- \frac{B}{800000}\le\log C(n)-F\le
+ \frac{B}{250}\le\log C(n)-F\le
  \left(\frac{\pi^2}{6}+\frac{36+\pi^2/2}{L}\right)B.
 $$
 

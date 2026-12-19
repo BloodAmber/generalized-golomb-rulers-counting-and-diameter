@@ -29,6 +29,8 @@ The [arbitrary-span estimate](paper/counting/relative-transfer.md#arbitrary-inte
 
 For uniform interval rulers, the [short-distance saturation bound](paper/counting/interval-rulers.md#5-saturation-of-short-distances) controls all pair counts together. With $K=\lfloor(3n)^{1/3}\rfloor$ and $B=K^2/\log K$, fewer than $33B$ of the $K(K-1)/2$ available pairs at distances through $K$ are missing except on a fraction at most $e^{-5B}$ for sufficiently large $n$.
 
+The [gap histogram theorem](paper/counting/interval-rulers.md#6-a-quantitative-law-for-the-entire-gap-histogram) gives a total variation bound of $159/\log K$ against the discrete law proportional to $i-1$ on $1\le i\le K$. The same exceptional probability bound $e^{-5B}$ covers deviations of the gap count from $K^2/2$ larger than $513K^2/\log^2 K$.
+
 ### Smaller tables for relative enumeration
 
 Put $B=K^2/\log K$ and $R=K^{37/20}$. In the interval problem $K=\lfloor(3n)^{1/3}\rfloor$. At diameter $L(n)$ we take $K$ with $n-1=K(K+1)/2+t$ and $0\le t\le K$. The bounds hold for sufficiently large $K$.

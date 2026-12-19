@@ -119,6 +119,61 @@ The [original cost](../../lean/Counting/Relative/ScaleTail.lean) is at most $F+1
 
 For $j=\lceil16K/\log K\rceil$, each $a_d$ with $d\le K-j$ has coefficient at least $8$ in $W$. The remaining at most $j$ coordinates each have $a_d\le K$. Consequently $8M\le W+8jK\le W+136B$ for large $K$. Apply the first bound with $t=128B+8u$.
 
+## 6. A quantitative law for the entire gap histogram
+
+Continue with uniform LM rulers in $[0,n)$. Let $m=\max(|A|-1,0)$ and let $g_i$ count consecutive gaps of length $i$. Write $\mu_A(i)=g_i/m$ when $m>0$ and take the zero measure otherwise. Set $Q=K(K-1)/2$ and let $\nu_K$ assign mass $(i-1)/Q$ at $1\le i\le K$, with zero mass elsewhere.
+
+**Theorem.** [Lean statement and proof](../../lean/Counting/Relative/GapLaw.lean).
+For sufficiently large $n$, outside a single exceptional family of probability at most $\exp(-5B)$,
+
+$$
+ |m-K^2/2|\le 513K^2/\log^2 K,\qquad
+ \sup_D |\mu_A(D)-\nu_K(D)|\le 159/\log K.
+$$
+
+Here $B=K^2/\log K$. The supremum is over finite sets of positive integers, which suffices for total variation since both supports are finite. In particular $D$ can depend on the realized ruler. The estimate compares two discrete laws on the original integer lattice.
+
+### A separate charge for each gap
+
+Put $T=n+\sum_{i=1}^K(i-1)(K-i)=n+K(K-1)(K-2)/6$. We first prove the [length estimate](../../lean/Counting/Relative/LengthTail.lean), valid for every real $b$ once $n$ is sufficiently large,
+
+$$
+ \Pr(m\le b)\le \exp\left(123B-\frac{\log K}{4K}(T-Kb)\right).
+$$
+
+Use $H,w,\beta,\delta$ from §5 and §1. Replace the span price $\beta$ by $3\beta/4$, charge $\beta K/4$ per gap, and replace $w(i)$ by $v(i)=w(i)-\beta(K-i)/4$ on $[1,K]$ and zero elsewhere. The lower bound on $w$ gives $v\ge w/2\ge0$.
+
+For an existing first gap $y$ (use $K$ at the root), the [row sum](../../lean/Counting/Relative/LengthTilt.lean) over $1\le x\le n$ of
+
+$$
+ H(x)\exp\big(-3\beta x/4-\beta K/4-v(x)-v(x+y)\big)
+$$
+
+is at most $H(y)$. Indeed for $x\le K$ the term equals $\exp(-\delta-v(x+y))$. For $x+y\le K$ sum the backward geometric bound with rate $\beta/4$ to get at most $8/\beta$. The remaining $x\le K$ contribute at most $\min(y,K)e^{-\delta}$. For $x>K$, sum $K\exp(-\beta K/4-3\beta x/4)$ to get at most $2Ke^{-\beta K}/\beta$. These three bounds fit the [row allowance](../../lean/Counting/Interval/IntervalRows.lean) in Ready.absorb.
+
+The [prefix tree](../../lean/Counting/Relative/LengthTree.lean) charges $v$ on every contiguous sum. Prepending $x$ adds at least the two displayed charges. For $b\ge0$, summing over lengths at most $b$ and accounting for [placements and the empty set](../../lean/Counting/Relative/LengthCount.lean) gives the prefactor $1+n(n+1)K$ times the exponential of
+
+$$
+ \frac{3\beta n}{4}+\sum_{i=1}^K(i-1)v(i)+\frac{\beta Kb}{4}
+ =\beta n+\sum_{i=1}^K(i-1)w(i)-\frac{\beta}{4}(T-Kb).
+$$
+
+The cost, prefactor and denominator bounds of §5 give the length estimate. For $b<0$ the event is empty.
+
+### From length to total variation
+
+Take $b=T/K-512B/\log K$. The length estimate excludes $m\le b$ with probability at most $e^{-5B}$. Since $T/K\ge K^2/2-K$, $K\le B/\log K$ eventually, and §3 gives $m\le K^2/2+3K$, the length assertion follows. In particular $m\ge K^2/3$ eventually.
+
+The [gap counts](../../lean/Counting/Relative/GapSlack.lean) satisfy $g_i\le i-1$ and
+
+$$
+ \sum_{i=1}^K (i-1-g_i)(K-i)\le T-Km.
+$$
+
+Indeed each gap $x$ contributes at least $K$ to $x+\max(K-x,0)$ and their sum of lengths is at most $n$. Thus the weighted deficit for gaps with coefficient $\beta/2$ is at most $256B$. Applying the same strip estimate as in §5 gives $8\sum_{i=1}^K(i-1-g_i)\le256B+136B$, hence at most $49B$ missing gaps.
+
+For [any event](../../lean/Counting/Relative/GapEvents.lean) $D$, we have $Q\nu_K(D)\le m\mu_A(D)+49B$. Since $m\le Q+4B$, this implies $m(\nu_K(D)-\mu_A(D))\le53B$. Apply the same bound to $[1,K]\setminus D$ for the reverse inequality, using that the two empirical masses sum to at most one. Divide by $m\ge K^2/3$.
+
 ## Related notes
 
 The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof](../../lean/Probability/Circuits/PartitionLaw.lean) gives the same probability and error bound for every partition of the arcs into directed rectangles. See the [exact checks](../../tools/check_tree.py).

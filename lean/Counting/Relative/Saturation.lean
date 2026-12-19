@@ -132,9 +132,10 @@ theorem deficit_tail : ∀ᶠ n : ℕ in atTop,
 def missingPairs (K : ℕ) (A : Finset ℕ) : ℝ :=
   ∑ d ∈ Icc 1 K, ((lmCap d:ℝ) - freq A d)
 
-private lemma strip (hk : 30 ≤ K) (hl : 12000000 ≤ log K)
-    {A : Finset ℕ} (ha : A ∈ sets n lmCap) :
-    8 * missingPairs K A ≤ rate K (40/log K) / 2 * weightedDeficit K A + 136 * loss K := by
+lemma strip_bound (hk : 30 ≤ K) (hl : 12000000 ≤ log K)
+    (f : ℕ → ℕ) (hf : ∀ d, f d ≤ lmCap d) :
+    8 * (∑ d ∈ Icc 1 K, ((lmCap d:ℝ) - f d)) ≤ rate K (40/log K) / 2 *
+      (∑ d ∈ Icc 1 K, ((lmCap d:ℝ) - f d) * ((K:ℝ) - d)) + 136 * loss K := by
   have hk' : (30:ℝ) ≤ K := by exact_mod_cast hk
   have hp : 0 < log K := by linarith
   let r := rate K (40/log K) / 2
@@ -162,16 +163,15 @@ private lemma strip (hk : 30 ≤ K) (hl : 12000000 ≤ log K)
     rw [le_div_iff₀ hp] at hu
     linarith
   apply le_trans _ (add_le_add le_rfl hh)
-  unfold missingPairs weightedDeficit
   rw [mul_sum,mul_sum,← sum_add_distrib]
   refine sum_le_sum fun d hd => ?_
-  have h1 : (freq A d:ℝ) ≤ lmCap d := Nat.cast_le.mpr ((mem_filter.mp ha).2 d)
+  have h1 : (f d:ℝ) ≤ lmCap d := Nat.cast_le.mpr (hf d)
   have h2 : (lmCap d:ℝ) ≤ K := Nat.cast_le.mpr ((Nat.sub_le d 1).trans (mem_Icc.mp hd).2)
   have h3 : (d:ℝ) ≤ K := Nat.cast_le.mpr (mem_Icc.mp hd).2
   by_cases ht : d ∈ T
   · rw [if_pos ht]
     exact le_add_of_nonneg_of_le (mul_nonneg hr.le
-      (mul_nonneg (sub_nonneg.mpr h1) (sub_nonneg.mpr h3))) (by linarith [Nat.cast_nonneg (α:=ℝ) (freq A d)])
+      (mul_nonneg (sub_nonneg.mpr h1) (sub_nonneg.mpr h3))) (by linarith [Nat.cast_nonneg (α:=ℝ) (f d)])
   rw [if_neg ht,add_zero]
   have he : j + d ≤ K := by
     simp only [T,mem_Ioc] at ht
@@ -198,8 +198,10 @@ theorem saturation : ∀ᶠ n : ℕ in atTop,
       using ht (128*loss K + 8*u) : ((exceptional K n (128*loss K + 8*u)).card:ℝ) ≤ _)
   refine Nat.cast_le.mpr (card_le_card fun A ha => ?_)
   obtain ⟨hm,h⟩ := mem_filter.mp ha
-  exact mem_filter.mpr ⟨hm,by linarith [strip (K:=K) hk hl hm]⟩
+  unfold missingPairs at h
+  exact mem_filter.mpr ⟨hm,by unfold weightedDeficit; linarith [strip_bound (K:=K) hk hl (freq A) (mem_filter.mp hm).2]⟩
 
 end RulerInterval.Relative
 #print axioms RulerInterval.Relative.deficit_tail
+#print axioms RulerInterval.Relative.strip_bound
 #print axioms RulerInterval.Relative.saturation

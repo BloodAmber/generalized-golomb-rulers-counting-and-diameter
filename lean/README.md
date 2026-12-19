@@ -20,6 +20,8 @@ The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion 
 
 [Saturation](Counting/Relative/Saturation.lean) proves the weighted tail `deficit_tail` and the unweighted bound `saturation` for unused short-distance capacity in interval rulers.
 
+[GapLaw](Counting/Relative/GapLaw.lean) gives simultaneous concentration for the length and the empirical distribution of individual gaps. [LengthTail](Counting/Relative/LengthTail.lean) proves a lower-tail inequality for every threshold. [GapEvents](Counting/Relative/GapEvents.lean) handles all finite events, including events chosen after observing the ruler.
+
 ## Module map
 
 Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.

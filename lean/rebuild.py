@@ -21,6 +21,9 @@ def git(path, *args):
 
 
 def main():
+    # Redirected Windows output can default to GBK. Lean prints types such as ℕ.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("mathlib", type=Path)
     cli.add_argument("modules", nargs="*", help="optional subset, including local dependencies")

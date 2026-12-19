@@ -1,5 +1,7 @@
 # Exact finite sums for linear-multiplicity rulers
 
+[Research overview](README.md) · [中文推导与算例](counting-zh.md) · [Lean entry points](lean/MainResults.lean)
+
 [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2)
 asks two counting questions. We count all subsets of $[0,n)$ and, for
 the second question, minimum-diameter rulers with **exactly $n$ marks**

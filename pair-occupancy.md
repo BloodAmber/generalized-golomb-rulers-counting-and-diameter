@@ -1,6 +1,6 @@
 # A Poisson law for adjacent gap counts in interval rulers
 
-AI-generated research draft, not peer reviewed. [Lean theorem](lean/PairPoisson.lean) · [Indexing of actual gaps](lean/PairIndex.lean) · [Interval model](README.md)
+AI-generated research draft, not peer reviewed. [Lean theorem](lean/PairPoisson.lean) · [Indexing of actual gaps](lean/PairIndex.lean) · [Interval model](interval-rulers.md)
 
 Choose a subset of $\{0,\ldots,n-1\}$ uniformly among those with at most $f(d)$ representations of each positive difference $d$. Assume $f(d)=cd+O(d^{1-\alpha})$ for fixed $c,\alpha>0$ and integer nonnegative capacities. Set
 

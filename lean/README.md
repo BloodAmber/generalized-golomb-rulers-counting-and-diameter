@@ -1,38 +1,10 @@
 # Lean 4 verification scope
 
+[Research overview](../README.md) · [中文复现指南](../counting-zh.md#复现与引用) · [Rebuild instructions](#reproduce-the-checks) · [Part II entry points](#part-ii-entry-points)
+
 [MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 35 main declarations. [Compiler output](main-results.txt) records the types and axiom lists for this entry point. To reproduce it from the sources, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
 
 The current verification combined an isolated source rebuild and subsequent checks using those freshly built dependencies. Each additional batch checked the source hashes of its reused modules. All 450 local sources are reachable from MainResults. The audit accepts only `propext`, `Classical.choice` and `Quot.sound` in the printed axiom lists. Axiom checks concern the formal statements. They cannot establish priority or guarantee that informal formulations match every definition.
-
-[ShortTotal](ShortTotal.lean) and [ShortOrbit](ShortOrbit.lean) give the [exact finite sums](../exact-transfer.md). [ShortWitness](ShortWitness.lean) bounds the minimum search. [ShortSpan](ShortSpan.lean) proves the simplified formula conditional on the greedy layer being nonempty and $K\ge3$.
-
-[ShiftLower](ShiftLower.lean) retains the distance dependence in the second moment. [ShiftSecond](ShiftSecond.lean) proves the explicit [remainder bound](../grid-second-order.md) and its eventual form for every threshold below one half.
-
-[WindowTransition](WindowTransition.lean) proves one exceptional fraction bound simultaneously for all positive window lengths. [PairSup](PairSup.lean) identifies the critical distance with the supremum over all events, including windows outside the grid.
-
-[CellLinearError](CellLinearError.lean) proves the [linear remainder](../grid-linear-error.md) for the endpoint expansion. [CellRulers](CellRulers.lean) transfers the leading term to optimal point sets with the order of limits explicit.
-
-[CellFirstOrder](CellFirstOrder.lean) proves the [first correction at zero](../grid-first-order.md) via [CellLogBounds](CellLogBounds.lean).
-
-[CellOne](CellOne.lean) and [CellStrict](CellStrict.lean) prove the [single-grid and two-grid bounds](../grid-mixture.md).
-
-[CellZero](CellZero.lean) proves the [small-exponent limit](../grid-zero.md). [CellPowerBound](CellPowerBound.lean) gives explicit global bounds.
-
-[CellStability](CellStability.lean) proves the [explicit logarithmic modulus](../grid-stability.md) for the power-law constant.
-
-The [power-law diameter formula](../grid-constant.md) uses [CellConstant](CellConstant.lean) for the normalized limit and [CellPrecision](CellPrecision.lean) for the two-sided relative approximation. [CellFinite](CellFinite.lean) removes the redundant distance constraints.
-
-The [finite grid bounds](../grid-program.md) use [CellSandwich](CellSandwich.lean) for compression and expansion and [CellSpan](CellSpan.lean) for minimum diameter.
-
-[Part III](superlinear.md) is proved in [PowerMarks](PowerMarks.lean). It covers eventual exact diameter and full-layer enumeration for normalized point sets, with relative error at most $\exp(-a K^p)$ for some $a>0$. [SharpRejection](SharpRejection.lean) gives the matching lower bound, proving that the logarithm of the rejected fraction has magnitude $\Theta(K^p)$.
-
-[PointCount](PointCount.lean) proves the asymptotic count in Theorem 3 for normalized point sets modulo reflection, with explicit error at most $120m^{37/40}$. See the [proof guide](attainment.md) for definitions and intermediate estimates. [OrientationRule](OrientationRule.lean) proves both TV limits in Theorem 4 for an arbitrary representative from each optimal point-set reflection class. The [rounded-chain proof](rounding.md) gives a direct integral comparison. [IntervalCount](IntervalCount.lean) proves Theorem 1 for linear-multiplicity rulers, including all translates in the interval. [LinearCount](LinearCount.lean) proves Theorem 1 for all power-saving errors around a linear capacity. See the [upper bound](interval.md) and the [truncated-chain proof](linear-lower.md). [GapLimit](GapLimit.lean) proves the gap-count assertion of Theorem 2. [IntervalProbability](IntervalProbability.lean) proves convergence and exponential concentration for each fixed bounded continuous window test. See the [proof guide](windows.md).
-
-[Exponential](Exponential.lean) proves [concentration of empirical averages](../empirical.md) at any fixed tolerance. [Typical](Typical.lean) gives an explicit tolerance tending to zero. Both compare to the exact rounded path law. [ChainSeed](ChainSeed.lean) constructs the continuous comparison law. [SeedStep](SeedStep.lean) verifies its cell probabilities at every resolution and proves exponential concentration for fixed bounded continuous tests via [ChainForecast](ChainForecast.lean).
-
-The [empirical TV transition](../window-transition.md) combines [FullEvent](FullEvent.lean), [PairProbability](PairProbability.lean) and [LongSupport](LongSupport.lean). The pair distance includes one extra state for all windows outside the rounded grid. The longer-window statement uses a separating event with empirical probability one, uniformly in the length.
-
-[PairPoisson](PairPoisson.lean), theorem **RulerInterval.Pairs.poisson_tv**, proves the [Poisson law for counts of adjacent gap pairs](../pair-occupancy.md). [PairIndex](PairIndex.lean) checks the order of the two gaps and both endpoints. Rebuild the entire dependency chain with `python lean/rebuild.py PATH_TO_MATHLIB PairIndex`.
 
 ## Main statements and limits of verification
 
@@ -49,6 +21,54 @@ The table tracks conclusions. Some formal proofs use different arguments from th
 
 [InventoryJoint](InventoryJoint.lean) proves the joint hypergeometric formula for complementary pairs by insertion, with feasibility checked in [PoolBounds](PoolBounds.lean). [PoolGrowth](PoolGrowth.lean) bounds the remaining population uniformly on the selected interval. [JointLower](JointLower.lean) proves the finite exponential lower bound under explicit parameter inequalities. [JointExcess](JointExcess.lean) proves that the specified counts force excess at the target distance. [JointRate](JointRate.lean) uses [BandUpper](BandUpper.lean) and [JointParameters](JointParameters.lean) to obtain the asymptotic estimate. In [SharpRejection](SharpRejection.lean), `sharp_rejection_joint` uses this bound while `sharp_rejection` uses the insertion comparison. Run `python lean/rebuild.py PATH_TO_MATHLIB SharpRejection` to check both proofs.
 
+## Reproduce the checks
+
+Use Lean 4.19.0, Python 3 and a separate [Mathlib v4.19.0 checkout](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b). In that checkout run `lake exe cache get` to populate the dependencies. Then run this from the repository root.
+
+```sh
+python lean/rebuild.py /path/to/mathlib4
+```
+
+The script checks the pinned Git revisions and tracked edits, compiles the project modules into an empty temporary directory, and checks the reported dependencies of the selected `#print axioms` declarations against `propext`, `Classical.choice` and `Quot.sound`. It relies on the installed compiler and Mathlib build artifacts. To check a subset, append module names such as `InventoryBridge ExactRuler`. The standalone files Greedy, ShortMass and TwoCandidates also work with Lean alone.
+
+## Proof guides by topic
+
+### Finite counting
+
+[ShortTotal](ShortTotal.lean) and [ShortOrbit](ShortOrbit.lean) give the [exact finite sums](../exact-transfer.md). [ShortWitness](ShortWitness.lean) bounds the minimum search. [ShortSpan](ShortSpan.lean) proves the simplified formula conditional on the greedy layer being nonempty and $K\ge3$.
+
+### Linear counting and window laws
+
+[PointCount](PointCount.lean) proves the asymptotic count in Theorem 3 for normalized point sets modulo reflection, with explicit error at most $120m^{37/40}$. See the [proof guide](attainment.md) for definitions and intermediate estimates. [OrientationRule](OrientationRule.lean) proves both TV limits in Theorem 4 for an arbitrary representative from each optimal point-set reflection class. The [rounded-chain proof](rounding.md) gives a direct integral comparison. [IntervalCount](IntervalCount.lean) proves Theorem 1 for linear-multiplicity rulers, including all translates in the interval. [LinearCount](LinearCount.lean) proves Theorem 1 for all power-saving errors around a linear capacity. See the [upper bound](interval.md) and the [truncated-chain proof](linear-lower.md). [GapLimit](GapLimit.lean) proves the gap-count assertion of Theorem 2. [IntervalProbability](IntervalProbability.lean) proves convergence and exponential concentration for each fixed bounded continuous window test. See the [proof guide](windows.md).
+
+[Exponential](Exponential.lean) proves [concentration of empirical averages](../empirical.md) at any fixed tolerance. [Typical](Typical.lean) gives an explicit tolerance tending to zero. Both compare to the exact rounded path law. [ChainSeed](ChainSeed.lean) constructs the continuous comparison law. [SeedStep](SeedStep.lean) verifies its cell probabilities at every resolution and proves exponential concentration for fixed bounded continuous tests via [ChainForecast](ChainForecast.lean).
+
+The [empirical TV transition](../window-transition.md) combines [FullEvent](FullEvent.lean), [PairProbability](PairProbability.lean) and [LongSupport](LongSupport.lean). The pair distance includes one extra state for all windows outside the rounded grid. The longer-window statement uses a separating event with empirical probability one, uniformly in the length.
+
+[PairPoisson](PairPoisson.lean), theorem **RulerInterval.Pairs.poisson_tv**, proves the [Poisson law for counts of adjacent gap pairs](../pair-occupancy.md). [PairIndex](PairIndex.lean) checks the order of the two gaps and both endpoints. Rebuild the entire dependency chain with `python lean/rebuild.py PATH_TO_MATHLIB PairIndex`.
+
+[WindowTransition](WindowTransition.lean) proves one exceptional fraction bound simultaneously for all positive window lengths. [PairSup](PairSup.lean) identifies the critical distance with the supremum over all events, including windows outside the grid.
+
+### Power-law diameter and enumeration
+
+[Part III](superlinear.md) is proved in [PowerMarks](PowerMarks.lean). It covers eventual exact diameter and full-layer enumeration for normalized point sets, with relative error at most $\exp(-a K^p)$ for some $a>0$. [SharpRejection](SharpRejection.lean) gives the matching lower bound, proving that the logarithm of the rejected fraction has magnitude $\Theta(K^p)$.
+
+The [finite grid bounds](../grid-program.md) use [CellSandwich](CellSandwich.lean) for compression and expansion and [CellSpan](CellSpan.lean) for minimum diameter.
+
+The [power-law diameter formula](../grid-constant.md) uses [CellConstant](CellConstant.lean) for the normalized limit and [CellPrecision](CellPrecision.lean) for the two-sided relative approximation. [CellFinite](CellFinite.lean) removes the redundant distance constraints.
+
+[CellStability](CellStability.lean) proves the [explicit logarithmic modulus](../grid-stability.md) for the power-law constant.
+
+[CellZero](CellZero.lean) proves the [small-exponent limit](../grid-zero.md). [CellPowerBound](CellPowerBound.lean) gives explicit global bounds.
+
+[CellOne](CellOne.lean) and [CellStrict](CellStrict.lean) prove the [single-grid and two-grid bounds](../grid-mixture.md).
+
+[CellFirstOrder](CellFirstOrder.lean) proves the [first correction at zero](../grid-first-order.md) via [CellLogBounds](CellLogBounds.lean).
+
+[CellLinearError](CellLinearError.lean) proves the [linear remainder](../grid-linear-error.md) for the endpoint expansion. [CellRulers](CellRulers.lean) transfers the leading term to optimal point sets with the order of limits explicit.
+
+[ShiftLower](ShiftLower.lean) retains the distance dependence in the second moment. [ShiftSecond](ShiftSecond.lean) proves the explicit [remainder bound](../grid-second-order.md) and its eventual form for every threshold below one half.
+
 ## Part II entry points
 
 | Claim | Declaration |
@@ -63,15 +83,6 @@ The table tracks conclusions. Some formal proofs use different arguments from th
 
 For the complete dependency chain of these declarations, run `python lean/rebuild.py /path/to/mathlib4 RulerProbability StationaryChain PastLimit NonnegativeTest`. [Revision 1d78d15](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/1d78d1545db8e28836f47140d60cad06ec764fc1/lean) pins an earlier version of the proof sources.
 
-## Reproduce the checks
-
-Use Lean 4.19.0, Python 3 and a separate [Mathlib v4.19.0 checkout](https://github.com/leanprover-community/mathlib4/tree/c44e0c8ee63ca166450922a373c7409c5d26b00b). In that checkout run `lake exe cache get` to populate the dependencies. Then run this from the repository root.
-
-```sh
-python lean/rebuild.py /path/to/mathlib4
-```
-
-The script checks the pinned Git revisions and tracked edits, compiles the project modules into an empty temporary directory, and checks the reported dependencies of the selected `#print axioms` declarations against `propext`, `Classical.choice` and `Quot.sound`. It relies on the installed compiler and Mathlib build artifacts. To check a subset, append module names such as `InventoryBridge ExactRuler`. The three original standalone files below also work with Lean alone.
 
 ## Counting and probability
 

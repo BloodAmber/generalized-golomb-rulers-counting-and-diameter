@@ -1,6 +1,6 @@
 # Entropy at the exact minimum diameter
 
-Companion to [Counting linear-multiplicity rulers](README.md). Research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed.
+Companion to [Counting linear-multiplicity rulers](interval-rulers.md). Research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed.
 
 [Lean proof of the count](lean/PointCount.lean) · [Random-start TV limit](lean/OrientationRule.lean) · [Joint TV with a distant prefix](lean/PastLimit.lean) · [Counting proof guide](lean/attainment.md) · [Integral comparison](lean/rounding.md)
 

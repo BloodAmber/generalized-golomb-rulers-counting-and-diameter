@@ -6,7 +6,7 @@ We study **linear-multiplicity rulers** and both counting questions in Gupta and
 
 For generalized Golomb rulers with superlinear power-law bounds on distance multiplicities, [Theorem 5](superlinear.md) gives an exact minimum diameter for all sufficiently large sizes. Theorem 6 counts the minimizers at full layers with relative error $\exp(-\Omega(K^p))$. The [Lean proof](lean/PowerMarks.lean) covers both statements for point sets. The [versioned Part III](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/blob/a0ee9bd3aae0171cafefb6520221f512df6d483f/superlinear.md) strengthens the error bound in the archived PDF. The [matching lower bound](sharpness.md) is also [proved in Lean](lean/SharpRejection.lean). The fraction of adjacency words rejected by the remaining constraints is $\exp(-\Theta(K^p))$.
 
-[Cite this draft](CITATION.bib) · [Versioned manuscript](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/blob/b520e9a938b5a4c92155d193d1f45a8300ee9457/rulers.pdf)
+[Cite this draft](CITATION.bib) · [Proof sources at 299bbe7](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/299bbe7c9bbdc8fbc05268cee2b3edbd2d045d84) · [Archived manuscript](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/blob/b520e9a938b5a4c92155d193d1f45a8300ee9457/rulers.pdf)
 
 [Exact minimum diameter and growing windows, Theorems 3–4](optimal.md) · [Superlinear capacities, Theorems 5–6](superlinear.md) · [Lean scope](lean/README.md) · [Earlier PDF](rulers.pdf) · [Finite checks](verify.py) · [Scaling checks](check_scaling.py) · [中文摘要](summary-zh.md)
 

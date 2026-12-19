@@ -1,6 +1,6 @@
 # 线性重数标尺的计数与局部分布
 
-[问题出处](https://arxiv.org/abs/2605.14229v2) · [区间计数](README.md) · [最短标尺](optimal.md) · [合并版论文](rulers.pdf)
+[问题出处](https://arxiv.org/abs/2605.14229v2) · [区间计数](README.md) · [最短标尺](optimal.md) · [早期合并版 PDF](rulers.pdf)
 
 Gupta 和 O’Bryant 在第 7 节问题 5 中问了两个计数问题。所谓线性重数标尺，是一组互不相同的整数刻度，要求每个正整数距离 $d$ 最多出现 $d-1$ 次。例如距离 1 不能出现，距离 2 最多出现一次。下面的对数都取自然底。
 
@@ -42,6 +42,16 @@ $$
 
 当 $t=0$ 时，定理 6 还给出了相对计数公式。对这些间距作均匀随机排列，条件是每两个相邻间距之和至少为 $K+1$。违反其他任何距离限制的比例至多为 $\exp(-\Omega(K^p))$。[定理 5、6 的点集证明](lean/PowerMarks.lean)已用 Lean 验证。这里按平移去重，互为镜像且不同的标尺分别计数。新证明直接控制重叠窗口，去掉了旧版 PDF 误差指数中的对数损失。[补充论证](sharpness.md)给出了同阶下界，[双侧界的 Lean 证明](lean/SharpRejection.lean)通过逐次插入来比较二项分布，不要求插入事件独立。拒绝比例为 $\exp(-\Theta(K^p))$，尚未确定最优指数常数。
 
+## 次线性幂律
+
+[次线性附稿](sublinear.md)证明，若 $f(d)\sim cd^p$、$c>0$ 且 $1-10^{-9}\le p<1$，则
+
+$$
+D_f(n)\sim \frac{c}{p+2}\left(\frac{(p+1)n}{c}\right)^{(p+2)/(p+1)}.
+$$
+
+[Lean 证明](lean/SublinearAsymptotic.lean)也包含端点 $p=1$。这里仅处理 1 左侧的一个很小区间，更小的正指数不在本定理范围内。
+
 ## 核验和范围
 
 运行 `python verify.py` 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
@@ -50,6 +60,10 @@ $$
 
 [新增的经验平均集中定理](empirical.md)研究随机抽到一把最优标尺后，在这把标尺上依次移动窗口所得的平均值。给定 $\varepsilon>0$，对 $1\le r=o(m^{3/40})$ 和任一预先确定、绝对值至多为 1 的检验函数，平均值偏离舍入链预测超过 $\varepsilon$ 的标尺比例至多为 $2\exp(-c_\varepsilon m/r)$。检验函数可依赖起点和窗口内容。这个结论已由 [Lean](lean/Exponential.lean) 验证。
 
-[连续链构造](lean/ChainSeed.lean)从初始密度 $2x$ 和独立均匀随机变量出发。[连续检验定理](lean/SeedStep.lean)证明每个固定正窗口长度对应的同一个概率测度满足所有网格概率公式。对固定有界连续检验和固定正容差，例外比例至多为 $2e^{-cm}$。第一部分的 [Lean 证明](lean/LinearCount.lean) 已覆盖定理 1 的全部容量假设。证明分为[区间计数上界](lean/interval.md)和[截断链下界](lean/linear-lower.md)。[定理 2 的概率极限](lean/IntervalProbability.lean) 涵盖间距个数和每个固定有界连续窗口检验。[窗口公式](lean/WindowIdentity.lean) 核对了顺序和分母。六项主结论的 [Lean 入口与覆盖范围](lean/README.md) 单独列出。次线性补充论文、一般分区的单回路推广和补充的联合分布恒等式仍无完整形式化。
+[连续链构造](lean/ChainSeed.lean)从初始密度 $2x$ 和独立均匀随机变量出发。[连续检验定理](lean/SeedStep.lean)证明每个固定正窗口长度对应的同一个概率测度满足所有网格概率公式。对固定有界连续检验和固定正容差，例外比例至多为 $2e^{-cm}$。第一部分的 [Lean 证明](lean/LinearCount.lean) 已覆盖定理 1 的全部容量假设。证明分为[区间计数上界](lean/interval.md)和[截断链下界](lean/linear-lower.md)。[定理 2 的概率极限](lean/IntervalProbability.lean) 涵盖间距个数和每个固定有界连续窗口检验。[窗口公式](lean/WindowIdentity.lean) 核对了顺序和分母。六项主结论的 [Lean 入口与覆盖范围](lean/README.md) 单独列出。
+
+[分区定理](lean/PartitionLaw.lean)证明有向矩形分区的选取不影响单回路概率，并给出统一误差界。[联合分布公式](lean/InventoryJoint.lean)在合法排列非空、所选指标均满足 $1\le i$ 和 $2i<K+1$ 时，给出互补对计数的乘积公式。[远端前缀定理](lean/PastLimit.lean)证明，在定理 4 的尺度下，保留起点与远端前缀的联合分布、独立重抽目标窗口，所得联合分布与原分布的总变差距离趋于零。
+
+[区间模型的增长窗口定理](lean/GrowingInterval.lean)适用于 $f(d)=cd+O(d^{1-\alpha})$，其中 $c,\alpha>0$。记 $K=\lfloor(3n/c)^{1/3}\rfloor$、$z=(\log K)^{1/6}$。固定 $\varepsilon>0$，充分大的 $n$ 和 $1\le r\le\min(\varepsilon,1)z/400$ 下，间距不足 $r$ 个或滑动平均与舍入链期望相差超过 $\varepsilon$ 的比例至多为 $3\exp(-9cK^2/(4z^2))$。检验函数取值于 $[-1,1]$，可随 $n$ 改变，须在抽样前选定。不同检验可以有不同的例外集。
 
 本稿使用 AI 推导和检查，尚未经过正式同行评审。Williams 的工作已给出最短直径，本稿研究达到该直径的标尺有多少，以及它们通常具有怎样的局部结构。

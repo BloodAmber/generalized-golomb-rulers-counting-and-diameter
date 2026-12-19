@@ -95,3 +95,11 @@ RulerGrid.first_order :
 RulerGrid.linear_error {p : ℝ} (hp : 0 < p) (hp' : p ≤ 1 / 48) :
   p * Real.log (1 / p) - 216 * p ≤ 1 - RulerGrid.constant p ∧ 1 - RulerGrid.constant p ≤ p * Real.log (1 / p) + p
 'RulerGrid.linear_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+RulerGrid.shift_lower {p b : ℝ} (hp : 0 < p) (hp' : p ≤ 1) (hb : 0 < b) :
+  b ^ (p / (p + 1)) / (b + RulerGrid.triFactor p) ≤ RulerGrid.constant p
+'RulerGrid.shift_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RulerGrid.remainder_lower {p : ℝ} (hp : 0 < p) (hp' : p ≤ 1) :
+  (1 - 2 * p - p ^ 2) / ((p + 1) * (p + 2)) ≤ RulerGrid.remainderRatio p
+'RulerGrid.remainder_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+RulerGrid.half_lower {y : ℝ} (hy : y < 1 / 2) : ∀ᶠ (p : ℝ) in nhdsWithin 0 (Set.Ioi 0), y < RulerGrid.remainderRatio p
+'RulerGrid.half_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

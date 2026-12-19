@@ -1,3 +1,4 @@
+import ShiftSecond
 import ArbitraryTail
 import CellLinearError
 import CellRulers
@@ -63,3 +64,9 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms RulerGrid.first_order
 #check RulerGrid.linear_error
 #print axioms RulerGrid.linear_error
+#check RulerGrid.shift_lower
+#print axioms RulerGrid.shift_lower
+#check RulerGrid.remainder_lower
+#print axioms RulerGrid.remainder_lower
+#check RulerGrid.half_lower
+#print axioms RulerGrid.half_lower

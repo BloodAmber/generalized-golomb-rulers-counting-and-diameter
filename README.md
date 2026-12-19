@@ -4,6 +4,8 @@ Research draft, 19 December 2026. AI-generated mathematical work, not peer revie
 
 **Power-law diameter constant.** For every $0<p\le1$ and $f(d)\sim cd^p$, a [finite linear programming formula](grid-constant.md) brackets the limit of $D_f(n)/(n(n/c)^{1/(p+1)})$ to arbitrary relative precision. The size of the program may be very large. [Lean limit](lean/CellConstant.lean) · [Relative error](lean/CellPrecision.lean)
 
+**Linear remainder.** The [weighted shift bound](grid-second-order.md) gives $\liminf_{p\downarrow0}(C(p)-1-p\log p)/p\ge 1/2$. [Lean proof](lean/ShiftSecond.lean)
+
 **First correction at zero.** We prove $C(p)=1-p\log(1/p)+O(p)$ as $p\downarrow0$. [Explicit remainder](grid-linear-error.md) · [Lean proof](lean/CellLinearError.lean) · [First-order limit](grid-first-order.md) · [Point-set theorem](lean/CellRulers.lean). The same constant satisfies $C(p)<1$ for $0<p<1$ and tends to one as $p$ decreases to zero. [Two-grid construction](grid-mixture.md) · [Endpoint proof](grid-zero.md) · [Quantitative stability](grid-stability.md)
 
 [Finite diameter bounds from a linear program](grid-program.md) apply to power envelopes with $0<p\le1$. A common random grid shift yields the lower bound. Four matchings per distance suffice for the reverse construction. [Lean proofs](lean/CellSandwich.lean)
@@ -56,7 +58,7 @@ $$
 
 In particular for $f(d)=d-1$ this gives
 $\log C_f(n)=\tfrac12(3n)^{2/3}(\tfrac13\log(3n)-\tfrac12)+o(n^{2/3})$.
-This answers the interval-counting part of [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2) to two orders in the logarithm. Theorem 3 addresses the second part separately. Neither estimate gives relative error $o(1)$ in the count. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
+For [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2), Theorem 1 gives two terms for the logarithm of the interval count. Theorem 3 gives two terms for the logarithm of the count at minimum diameter with the number of marks fixed. Both estimates have Lean proofs. Neither estimate gives relative error $o(1)$ in the count. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
 
 **Theorem 2.** [Lean probability limits](lean/IntervalProbability.lean) · [Window proof](lean/windows.md) · [Gap count](lean/GapLimit.lean)
 

@@ -1,5 +1,7 @@
 # A finite linear programming formula for the power-law ruler constant
 
+[First-order asymptotics at zero](grid-first-order.md)
+
 [Two-grid upper bound](grid-mixture.md)
 
 [Small-exponent limit and global bounds](grid-zero.md)

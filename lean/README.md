@@ -1,5 +1,7 @@
 # Lean 4 verification scope
 
+[CellFirstOrder](CellFirstOrder.lean) proves the [first correction at zero](../grid-first-order.md) via [CellLogBounds](CellLogBounds.lean).
+
 [CellOne](CellOne.lean) and [CellStrict](CellStrict.lean) prove the [single-grid and two-grid bounds](../grid-mixture.md).
 
 [CellZero](CellZero.lean) proves the [small-exponent limit](../grid-zero.md). [CellPowerBound](CellPowerBound.lean) gives explicit global bounds.

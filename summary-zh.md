@@ -1,5 +1,7 @@
 # 线性重数标尺的计数与局部分布
 
+[小指数一阶渐近式](grid-first-order.md)为 $1-C(p)\sim p\log(1/p)$。正文与 Lean 均包含重复刻度、短距离冲突和取整误差。[Lean 证明](lean/CellFirstOrder.lean)
+
 [双网格构造](grid-mixture.md)证明 $0<p<1$ 时 $C(p)<1$。[Lean 证明](lean/CellStrict.lean)
 
 [小指数极限](grid-zero.md)为 $\lim_{p\downarrow0}C(p)=1$。先固定正指数取标尺规模极限，再令指数趋近零。[Lean 证明](lean/CellZero.lean)

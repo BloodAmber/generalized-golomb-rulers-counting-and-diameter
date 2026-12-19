@@ -1,5 +1,7 @@
 # The small-exponent limit
 
+[First-order asymptotics at zero](grid-first-order.md)
+
 The [two-grid upper bound](grid-mixture.md) improves the binary-pattern estimate to $C(p)<1$ throughout $0<p<1$.
 
 For the [normalized ruler diameter constant](grid-constant.md) we have

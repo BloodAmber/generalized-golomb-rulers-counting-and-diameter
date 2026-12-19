@@ -280,6 +280,51 @@ The last step uses $m\ge K^2/2-100r^2$ and $r\log K\le k/10000$ as in [the entro
 
 Finally take $r=\lfloor K/(20000\log K)\rfloor$. Eventually $1536\cdot40000^5(\log K)^6\le K$, so $r\ge K/(40000\log K)$ and $r^5\ge1536K^4\log K$. This also implies $r^2\ge K$ since $r\le K$. The remaining size conditions follow from $k\ge K/2$ and $K^3/3\le n\le(K+1)^3/3$. Thus $rk/10\ge B/800000$, as claimed.
 
+## 8. A smooth price for all distances
+
+The LM upper bound in Section 7 can be sharpened. For every $a>0$ and every interval length $n$, [Soft.upper](../../lean/Counting/Interval/SoftUpper.lean) gives
+
+$$
+ \log C(n)\le 4an+\sum_{x=1}^{2n}x\log(1+xe^{-4ax})+a^{-2}+3\log(n+1).
+$$
+
+The main feature is a difference of shifted sequences that controls the entire row in one sum. Set $\beta=4a$ and
+
+$$
+ H(x)=x+e^{-ax}/a,\quad u_x=H(x)e^{-\beta x},\quad q_x=u_x/(1+u_x).
+$$
+
+Use height $H(x)$ on $[1,n]$ and $n+1$ elsewhere. Charge $w(x)=\log(1+u_x)$ on $[1,2n]$ and zero elsewhere. All heights are at least one. Since $aH(x)\ge1$ and $H(x+y)\le H(x)+y$, we have $H(x+y)\le H(x)e^{ay}$. Consequently $u_{x+y}\le u_x e^{-3ay}$. For $1\le x,y\le n$ the row term in Section 1 becomes
+
+$$
+ H(x)e^{-\beta x-w(x)-w(x+y)}=\frac{q_x}{1+u_{x+y}}
+ \le \frac{q_x-q_{x+y}}{1-e^{-3ay}}.
+$$
+
+Summing the numerator over $x$ from $1$ to $n$ leaves $\sum_{x=1}^y(q_x-q_{x+n})\le y$. Also $y\le H(y)(1-e^{-3ay})$ since $ay\le e^{2ay}-e^{-ay}$. For $y$ outside $[1,n]$ every term is at most $q_x\le1$. This proves the [row condition](../../lean/Counting/Interval/SoftRows.lean) including the initial state.
+
+The counting argument of Section 1 with cutoff $2n$ contributes a factor at most $(n+1)^3$ including the empty set. Replacing $H(x)$ by $x$ inside the logarithm costs at most $e^{-ax}/a$ per distance after multiplication by $x$, by $\log(1+t)\le t$. Summing costs at most $1/a^2$. This proves the finite bound.
+
+Take $L=\log K$, $\beta=L/K$, $a=\beta/4$. For $1\le x\le K$ the summand in the finite bound is at most
+
+$$
+ x\log x-\beta x^2+e^{\beta x}.
+$$
+
+For $x>K$ it is at most $x^2e^{-\beta x}\le K\exp(-(\beta-2/K)(x-K))$, using $x/K\le\exp((x-K)/K)$. The two [geometric sums](../../lean/Counting/Interval/SoftTails.lean) cost at most $K(1+1/\beta)$ and $K/(\beta-2/K)$ respectively for $L\ge4$. The weighted logarithm estimate of Section 1, the square sum and $n\le(K+1)^3/3$ now give the [finite estimate](../../lean/Counting/Interval/SoftEstimate.lean)
+
+$$
+ \log C(n)-F\le20KL+K/\beta+K/(\beta-2/K)+1/a^2.
+$$
+
+For $L\ge4$ and $L^3\le K$, the first term is at most $20K^2/L^2$, and $1/(L-2)\le1/L+4/L^2$. Combining with Section 7 gives [Soft.third_bounds](../../lean/Counting/Interval/SoftRemainder.lean) for all sufficiently large $n$,
+
+$$
+ B/800000\le\log C(n)-F\le (2+40/L)B.
+$$
+
+The two geometric estimates discard the curvature of the logarithm near $K$. No matching lower coefficient is claimed.
+
 ## Related notes
 
 The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof](../../lean/Probability/Circuits/PartitionLaw.lean) gives the same probability and error bound for every partition of the arcs into directed rectangles. See the [exact checks](../../tools/check_tree.py).

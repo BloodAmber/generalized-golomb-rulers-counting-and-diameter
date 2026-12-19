@@ -30,7 +30,7 @@ lemma forecast_bound (K y : ℕ) {F : ℕ → ℝ} (hf : ∀ x, |F x| ≤ 1) :
   rw [abs_mul,abs_of_nonneg hn]
   exact mul_le_of_le_one_right hn (hf _)
 
-theorem row_bet (h : Ready K δ) (hs : 3 ≤ δ^2*K) (n y : ℕ)
+theorem row_bet (h : Ready K δ) (_hs : 3 ≤ δ^2*K) (n y : ℕ)
     {F : ℕ → ℝ} (hf : ∀ x, |F x| ≤ 1)
     {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 1/4) :
     (∑ x ∈ Icc 1 n, term K δ y x * exp (t*(F x-forecastRow K y F))) ≤
@@ -55,9 +55,7 @@ theorem row_bet (h : Ready K δ) (hs : 3 ≤ δ^2*K) (n y : ℕ)
     rw [show ∑ z, p z = 1 from (isProb_refTrans K _).sum_eq_one]
     change 1 + t*(forecastRow K y F - 1*forecastRow K y F) = 1
     ring
-  have hh := transfer_row h hs n y G h1 h2
-  change _ ≤ H y * (forecastRow K y G+δ*2) at hh
-  rw [h3] at hh
+  have hh := transfer_row h n y G h1 h2 h3
   calc
     _ ≤ (∑ x ∈ Icc 1 n, term K δ y x * G x) * exp (8*t^2) := by
       rw [sum_mul]
@@ -72,9 +70,8 @@ theorem row_bet (h : Ready K δ) (hs : 3 ≤ δ^2*K) (n y : ℕ)
       nlinarith [sq_le_sq.mpr ((hu x).trans (le_abs_self _))]
     _ ≤ _ := by
       apply le_trans (mul_le_mul_of_nonneg_right hh (exp_pos _).le)
-      rw [exp_add,mul_assoc,mul_comm (exp _)]
-      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
-        (by linarith [add_one_le_exp (2*δ)]) (exp_pos _).le) (zero_le_one.trans (h.hp y).le)
+      apply mul_le_mul_of_nonneg_left _ (zero_le_one.trans (h.hp y).le)
+      exact exp_le_exp.mpr (by linarith [h.pos])
 
 end
 end RulerInterval

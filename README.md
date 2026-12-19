@@ -58,14 +58,14 @@ $$
 
 In particular two successive normalized gaps are asymptotically uniform on the upper triangle of the unit square. For each fixed [bounded continuous test function on the nonnegative orthant](lean/NonnegativeTest.lean) $[0,\infty)^r$ and fixed positive tolerance the exceptional probability is at most $3\exp(-aK^2)$ for some $a>0$ and all sufficiently large $n$. Too few gaps to form a window counts as exceptional.
 
-A [growing-window extension](lean/windows.md#growing-windows-of-integer-gaps) allows $r=o((\log K)^{1/6})$ and arbitrary tests of the integer gaps bounded by one. Each test may vary with $n$ and must be fixed before sampling the set. The empirical average concentrates about its expectation under the rounded continuous chain. [Lean proof](lean/GrowingInterval.lean). The [two sampling results](lean/windows.md#two-sampling-results) distinguish the law of one randomly located window from the empirical frequencies on one ruler. The former converges in total variation. For the latter we prove simultaneous event bounds after grouping windows into at most $cK^2/(\log K)^{1/3}$ classes chosen before sampling. This restriction matters even at length three. For **every** admissible ruler, the full empirical triple distribution has TV distance tending uniformly to one from the rounded law. See the [proof and quantifiers](lean/windows.md#separation-at-length-three) and [Lean theorem](lean/TripleSupport.lean).
+A [growing-window extension](lean/windows.md#growing-windows-of-integer-gaps) allows $r=o(\sqrt{\log K})$ and arbitrary tests of the integer gaps bounded by one. Each test may vary with $n$ and must be fixed before sampling the set. The empirical average concentrates about its expectation under the rounded continuous chain. [Lean proof](lean/GrowingInterval.lean). The [two sampling results](lean/windows.md#two-sampling-results) distinguish the law of one randomly located window from the empirical frequencies on one ruler. The former converges in total variation. For the latter we prove simultaneous event bounds after grouping windows into at most $25cK^2/\log K$ classes chosen before sampling. At length one the [full empirical TV distance](lean/windows.md#full-empirical-tv-at-length-one) tends to zero with exponentially small exceptional fractions for each fixed tolerance. The behavior changes at length three. For **every** admissible ruler, the full empirical triple distribution has TV distance tending uniformly to one from the rounded law. See the [proof and quantifiers](lean/windows.md#separation-at-length-three) and [Lean theorem](lean/TripleSupport.lean).
 
 ## 1. Upper bound for Theorem 1
 
-We use a weight for every contiguous gap sum. For fixed $0<\delta\le1$ and $K$ large enough that $\delta^3\log(\delta K)\ge6$, put
+We use a weight for every contiguous gap sum. For fixed $0<\delta\le1$ and $K$ large enough that $\delta\log K\ge40$, put
 
 $$
-H(x)=\max(\delta K,\min(x,K)),\qquad \beta=K^{-1}\log(\delta K).
+H(x)=\min(K,x+\delta K),\qquad \beta=K^{-1}\log K.
 $$
 
 Charge $w(x)=\log H(x)+\delta-\beta x$ for $1\le x\le K$ and zero otherwise. [The row estimate and counting argument](lean/interval.md#upper-bound-by-charging-contiguous-sums) give
@@ -75,6 +75,12 @@ C_f(n)\le1+n(n+1)K\exp\left(\beta n+\sum_{i\le K}f(i)w(i)\right).
 $$
 
 For an envelope $f(i)\le ci+E$ on $[1,K]$, [Ready.cost_bound](lean/IntervalEstimate.lean) bounds the exponent plus $10\log K$ by the desired main term plus $2c\delta K^2+(4c+10+E)K(\log K+1)$. For $K\ge3$ and $n\le K^4$, both eventually automatic for fixed $c$, the polynomial prefactor and empty set fit in that allowance by [Ready.log_card](lean/IntervalCost.lean). [IntervalAsymptotic](lean/IntervalAsymptotic.lean) handles the finitely many exceptions in the envelope and chooses $\delta$ before taking $K$ large.
+
+A [quantitative version](lean/IntervalRemainder.lean) uses $\delta=40/\log K$ instead. Under the two-sided hypotheses of Theorem 1, for all sufficiently large $n$,
+
+$$
+\left|\log C_f(n)-\frac{cK^2}{2}\left(\log K-\frac12\right)\right|\le\frac{81cK^2}{\log K}.
+$$
 
 ## 2. Lower bound for Theorem 1
 

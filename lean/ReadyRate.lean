@@ -6,26 +6,19 @@ noncomputable section
 variable {c : ℝ} {f : ℕ → ℕ}
 
 lemma ready_log {K : ℕ} {δ : ℝ} (hk : 1 ≤ (K:ℝ)) (hd : 0 < δ) (hu : δ ≤ 1)
-    (ht : 7 ≤ δ^3*log K) : Ready K δ ∧ 3 ≤ δ^2*K ∧ 1 ≤ δ*(log K+1) := by
+    (ht : 40 ≤ δ*log K) : Ready K δ ∧ 3 ≤ δ^2*K ∧ 1 ≤ δ*(log K+1) := by
   have hp : 0 < (K:ℝ) := by linarith
-  have hd2 : δ^2 ≤ δ := by nlinarith
-  have hd3 : δ^3 ≤ δ^2 := by nlinarith [mul_le_mul_of_nonneg_left hu (sq_nonneg δ)]
-  have hg : 7 ≤ δ^2*log K :=
-    ht.trans (mul_le_mul_of_nonneg_right hd3 (log_nonneg hk))
-  have h1 : 3 ≤ δ^2*K := by
-    linarith [mul_le_mul_of_nonneg_left (log_le_sub_one_of_pos hp) (sq_nonneg δ),sq_nonneg δ]
-  have h2 : 1 < δ*K := by linarith [mul_le_mul_of_nonneg_right hd2 hp.le]
-  refine ⟨⟨hd,hu,h2,?_⟩,h1,?_⟩
-  · rw [log_mul hd.ne' hp.ne']
-    have hh := log_le_sub_one_of_pos (inv_pos.mpr hd)
-    rw [log_inv] at hh
-    have hb := mul_le_mul_of_nonneg_right hh hd.le
-    rw [sub_mul,inv_mul_cancel₀ hd.ne'] at hb
-    linarith [mul_le_mul_of_nonneg_right hb (sq_nonneg δ),show 0 ≤ δ^3 by positivity]
-  · linarith [mul_le_mul_of_nonneg_right hd2 (log_nonneg hk)]
+  have h2 : 1 < δ*K := by
+    linarith [mul_le_mul_of_nonneg_left (log_le_sub_one_of_pos hp) hd.le]
+  have hv := log_le_sub_one_of_pos (sqrt_pos.mpr hp)
+  rw [Real.log_sqrt hp.le] at hv
+  have hh : 20 ≤ δ*√(K:ℝ) := by linarith [mul_le_mul_of_nonneg_left hv hd.le]
+  have hh' := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 20) hh 2
+  rw [mul_pow,Real.sq_sqrt hp.le] at hh'
+  exact ⟨⟨hd,hu,h2,ht⟩,by linarith,by linarith⟩
 
 theorem uniform_rate (hc : 0 < c) (hl : LinearLower f c) (hu : LinearUpper f c) :
-    ∀ᶠ n : ℕ in atTop, ∀ δ : ℝ, 0 < δ → δ ≤ 1 → 7 ≤ δ^3*log (layer c n) → ∀ (S : Finset (Finset ℕ)), S ⊆ sets n f →
+    ∀ᶠ n : ℕ in atTop, ∀ δ : ℝ, 0 < δ → δ ≤ 1 → 40 ≤ δ*log (layer c n) → ∀ (S : Finset (Finset ℕ)), S ⊆ sets n f →
       (∀ A ∈ S, A.Nonempty) → ∀ (F : List ℕ → ℕ → ℝ), (∀ g x, |F g x| ≤ 1) →
       ∀ t : ℝ, 0 ≤ t → t ≤ 1/4 →
       (∀ A ∈ S, 5*c*δ*(layer c n:ℝ)^2 ≤

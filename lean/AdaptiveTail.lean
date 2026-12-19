@@ -25,7 +25,7 @@ lemma empiricalRaw_neg (u : (Fin r → ℕ) → ℝ) (g : List ℕ) :
 
 theorem adaptive_tail (hc : 0 < c) (hl : LinearLower f c) (hu : LinearUpper f c) :
     ∀ᶠ n : ℕ in atTop, ∀ t : ℝ, 0 < t → t ≤ 1/4 →
-      7 ≤ (t^2/4)^3*log (layer c n) → ∀ r s : ℕ, 1 ≤ r →
+      40 ≤ (t^2/4)*log (layer c n) → ∀ r s : ℕ, 1 ≤ r →
       (r:ℝ) ≤ c/8*(layer c n:ℝ)^2 → ∀ u : (Fin r → ℕ) → ℝ, (∀ w, |u w| ≤ 1) →
       ((rawExceptions n f c s t u).card:ℝ) ≤
         3*(sets n f).card*exp (-(c*(t^2/4))*(layer c n:ℝ)^2) := by

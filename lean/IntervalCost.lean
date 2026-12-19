@@ -12,9 +12,7 @@ lemma Ready.logK (h : Ready K δ) : 0 ≤ log K := by
   exact log_nonneg ((h.hp K).le.trans (h.hcap K))
 
 lemma Ready.beta_log (h : Ready K δ) : β*K ≤ log K := by
-  rw [h.be]
-  exact log_le_log (lt_trans zero_lt_one h.scale)
-    (mul_le_of_le_one_left h.kpos.le h.small)
+  exact h.be.le
 
 lemma Ready.price_le (h : Ready K δ) {i : ℕ} (hi : i ∈ Icc 1 K) :
     W i ≤ log K+1 := by
@@ -32,8 +30,7 @@ lemma Ready.clipped (h : Ready K δ) {i : ℕ} (hi : i ∈ Icc 1 K) :
   have hm := mul_le_mul_of_nonneg_right ht hip.le
   rw [sub_mul (H i / i), div_mul_cancel₀ _ hip.ne'] at hm
   have hu : H i ≤ δ*K + i := by
-    rw [height,min_eq_left hik]
-    exact max_le (by simp) (le_add_of_nonneg_left (mul_nonneg h.pos.le h.kpos.le))
+    exact (min_le_right _ _).trans_eq (add_comm _ _)
   rw [price,if_pos hi]
   linarith
 

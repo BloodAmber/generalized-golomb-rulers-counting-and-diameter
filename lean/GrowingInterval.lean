@@ -11,12 +11,12 @@ def discreteExceptions (n : ℕ) (f : ℕ → ℕ) (c ε : ℝ)
   (sets n f).filter fun A =>
     gaps A < r ∨ ε < |empiricalRaw u (code A).2 - roundedMean (layer c n) u|
 
-theorem growing_interval (hc : 0 < c) (hl : LinearLower f c) (hu : LinearUpper f c)
+theorem flexible_interval (hc : 0 < c) (hl : LinearLower f c) (hu : LinearUpper f c)
     (he : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop, ∀ r : ℕ, 1 ≤ r → (r:ℝ) ≤ min ε 1/400*width (layer c n) →
+    ∃ z₀ : ℝ, ∀ᶠ n : ℕ in atTop, ∀ z : ℝ, z₀ ≤ z → z ≤ width (layer c n) → ∀ r : ℕ, 1 ≤ r → (r:ℝ) ≤ min ε 1/400*z →
       ∀ u : (Fin r → ℕ) → ℝ, (∀ w, |u w| ≤ 1) →
       ((discreteExceptions n f c ε u).card:ℝ)/(sets n f).card ≤
-        3*exp (-(9*c*(layer c n:ℝ)^2/(4*width (layer c n)^2))) := by
+        3*exp (-(9*c*(layer c n:ℝ)^2/(4*z^2))) := by
   have hpow := tendsto_pow_atTop_nhds_zero_of_lt_one
     (by norm_num : (0:ℝ) ≤ 3/4) (by norm_num)
   obtain ⟨b,hb⟩ := (hpow.eventually (gt_mem_nhds (show 0 < ε/16 by positivity))).exists
@@ -24,44 +24,60 @@ theorem growing_interval (hc : 0 < c) (hl : LinearLower f c) (hu : LinearUpper f
   have hs : 4*(3/4:ℝ)^((s+1)/2) ≤ ε/4 := by
     rw [show (s+1)/2=b by unfold s; omega]
     linarith
-  have htop := width_top.comp (layer_limit hc)
+  refine ⟨max 12 ((s:ℝ)/(ε/400)),?_⟩
   have hK : Tendsto (fun n => (layer c n:ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp (layer_limit hc)
-  filter_upwards [adaptive_tail hc hl hu,htop.eventually (eventually_ge_atTop 12),
-    htop.eventually (eventually_ge_atTop ((s:ℝ)/(ε/400))),
+  filter_upwards [adaptive_tail hc hl hu,
     hK.eventually (eventually_ge_atTop 1),hK.eventually (eventually_ge_atTop (8/c))]
-    with n htail hz hsz hk hck r hr hr' u hb'
+    with n htail hk hck z hz0 hzw r hr hr' u hb'
+  obtain ⟨hz,hsz⟩ := max_le_iff.mp hz0
   let K := layer c n
-  change 12 ≤ width K at hz
   change 1 ≤ (K:ℝ) at hk
   have hck' : 8 ≤ c*K := by
     have h : 8/c ≤ (K:ℝ) := hck
     linarith [(div_le_iff₀ hc).mp h]
-  have hp : 0 < width K := by linarith
-  have ht : 3/width K ≤ 1/4 := by rw [div_le_iff₀ hp]; linarith
-  obtain ⟨hready,hk2⟩ := width_ready hk hz
+  have hp : 0 < z := by linarith
+  have ht : 3/z ≤ 1/4 := by rw [div_le_iff₀ hp]; linarith
+  obtain ⟨hw,hk2'⟩ := width_ready hk (hz.trans hzw)
+  have hk2 := (pow_le_pow_left₀ hp.le hzw 2).trans hk2'
+  have hready : 40 ≤ ((3/z)^2/4)*log K := by
+    apply hw.trans
+    have hw' : 0 < width K := hp.trans_le hzw
+    have hlog := log_nonneg hk
+    change z ≤ width K at hzw
+    gcongr
   have hlen : (r:ℝ) ≤ c/8*(K:ℝ)^2 := by
-    have h : (r:ℝ) ≤ 1/400*width K := hr'.trans
+    have h : (r:ℝ) ≤ 1/400*z := hr'.trans
       (mul_le_mul_of_nonneg_right (by gcongr; exact min_le_right _ _) hp.le)
     nlinarith [mul_le_mul_of_nonneg_right hck' (Nat.cast_nonneg K (α:=ℝ))]
-  have hsize : ((s+r:ℕ):ℝ) ≤ ε/200*width K := by
-    have h : (r:ℝ) ≤ ε/400*width K := hr'.trans
+  have hsize : ((s+r:ℕ):ℝ) ≤ ε/200*z := by
+    have h : (r:ℝ) ≤ ε/400*z := hr'.trans
       (mul_le_mul_of_nonneg_right (by gcongr; exact min_le_left _ _) hp.le)
-    have h' : (s:ℝ)/(ε/400) ≤ width K := hsz
+    have h' : (s:ℝ)/(ε/400) ≤ z := hsz
     rw [Nat.cast_add]
     linarith [(div_le_iff₀ (by positivity : 0 < ε/400)).mp h']
-  have htol := width_tolerance hc hk hck' hz he hs hsize
+  have htol := scale_tolerance hk2 hc hk hck' hz he hs hsize
   have hcard := htail _ (by positivity) ht hready r s hr hlen u hb'
-  have hsub : discreteExceptions n f c ε u ⊆ rawExceptions n f c s (3/width K) u := by
+  have hsub : discreteExceptions n f c ε u ⊆ rawExceptions n f c s (3/z) u := by
     intro A ha
     obtain ⟨ha,h⟩ := mem_filter.mp ha
     exact mem_filter.mpr ⟨ha,h.imp_right (fun h' => htol.trans_lt h')⟩
   rw [div_le_iff₀ (sets_pos n f)]
   refine (Nat.cast_le.mpr (card_le_card hsub)).trans (hcard.trans_eq ?_)
-  unfold K
-  rw [show -(c*((3/width (layer c n))^2/4))*(layer c n:ℝ)^2 =
-      -(9*c*(layer c n:ℝ)^2/(4*width (layer c n)^2)) by ring]
+  rw [show -(c*((3/z)^2/4))*(layer c n:ℝ)^2 =
+      -(9*c*(layer c n:ℝ)^2/(4*z^2)) by ring]
   ring
+
+theorem growing_interval (hc : 0 < c) (hl : LinearLower f c) (hu : LinearUpper f c)
+    (he : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop, ∀ r : ℕ, 1 ≤ r → (r:ℝ) ≤ min ε 1/400*width (layer c n) →
+      ∀ u : (Fin r → ℕ) → ℝ, (∀ w, |u w| ≤ 1) →
+      ((discreteExceptions n f c ε u).card:ℝ)/(sets n f).card ≤
+        3*exp (-(9*c*(layer c n:ℝ)^2/(4*width (layer c n)^2))) := by
+  obtain ⟨z₀,h⟩ := flexible_interval hc hl hu he
+  filter_upwards [h,(width_top.comp (layer_limit hc)).eventually (eventually_ge_atTop z₀)]
+    with n ht hz
+  exact ht _ hz le_rfl
 
 lemma empiricalRaw_eq {g : List ℕ} (hr : 1 ≤ r) (hg : r ≤ g.length)
     (u : (Fin r → ℕ) → ℝ) :
@@ -118,3 +134,4 @@ end RulerInterval
 #print axioms RulerInterval.growing_probability
 #print axioms RulerInterval.empiricalRaw_eq
 #print axioms RulerInterval.growing_interval
+#print axioms RulerInterval.flexible_interval

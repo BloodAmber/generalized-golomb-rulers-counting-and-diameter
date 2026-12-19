@@ -15,16 +15,24 @@ $$
 Fix $0<\delta\le1$. For sufficiently large $K$, let
 
 $$
-H(x)=\max(\delta K,\min(x,K)),\qquad \beta=\log(\delta K)/K.
+H(x)=\min(K,x+\delta K),\qquad \beta=\log K/K.
 $$
 
-Set $w(x)=\log H(x)+\delta-\beta x$ for $1\le x\le K$ and zero elsewhere. Prices are nonnegative since $H(x)\ge\delta K$. [IntervalRows](IntervalRows.lean) proves for each $y\ge0$
+Set $w(x)=\log H(x)+\delta-\beta x$ for $1\le x\le K$ and zero elsewhere. Assume $\delta\log K\ge40$. Then $\beta H(x)\ge40$ and $x\le H(x)$ on this range. Consequently
+$$
+\log(K/H(x))\le (K-H(x))/H(x)\le \beta(K-x)/2,
+$$
+so $w(x)\ge\beta(K-x)/2$. [IntervalRows](IntervalRows.lean) proves for each $y\ge0$
 
 $$
 \sum_{x=1}^n H(x)e^{-\beta x-w(x)-w(x+y)}\le H(y).
 $$
 
-For $x+y\le K$ the summand is at most $e^{-\beta(K-x-y)}$, giving at most $2/\beta$ by a geometric sum. For $x\le K<x+y$ there are at most $\min(y,K)$ terms of size at most $e^{-\delta}$. For $x>K$ the tail costs at most $K e^{-\beta K}/\beta$. The two outer bounds together fit inside $H(y)(1-e^{-\delta})$ once $\delta^3\log(\delta K)\ge6$.
+For $x+y\le K$ the summand is at most $e^{-\beta(K-x-y)/2}$, giving at most $4/\beta$ by a geometric sum. For $x\le K<x+y$ there are at most $\min(y,K)$ terms of size at most $e^{-\delta}$. For $x>K$ the tail costs at most $K e^{-\beta K}/\beta$. The two outer bounds sum to $5/\beta$. In fact the estimate allows for both a factor two on those tails and three extra central successors,
+$$
+10/\beta+(\min(y,K)+3)e^{-\delta}\le H(y).
+$$
+Indeed $10/\beta+3\le\delta K/2$ since $\beta\le1$ and $\delta\beta K\ge40$. Using $e^{-\delta}\le1$ bounds the left side by $y+\delta K$, and using $e^{-\delta}\le1-\delta/2$ on the $\min(y,K)$ term bounds it by $K$.
 
 Give a gap word of sum $s$ and first letter $y$ weight $H(y)\exp(-\beta s-\sum_I w(s_I))$, where $I$ ranges over nonempty contiguous blocks and $s_I$ is their sum. Use $y=K$ for the empty word. Prepending $x$ adds charges for $x$ and $x+y$ whenever the latter block exists. For an empty parent the second price vanishes. All further charges are nonnegative. Thus total weight at each length is at most $K$ by the row bound. On admissible words each distance $i$ contributes at most $f(i)w(i)$. Accounting for starts, lengths and the empty set, [IntervalUpper](IntervalUpper.lean) yields
 
@@ -38,7 +46,7 @@ $$
 2c\delta K^2+(4c+10+E)K(\log K+1).
 $$
 
-[IntervalAsymptotic](IntervalAsymptotic.lean) absorbs finitely many exceptional capacities into the envelope, so $E=O(1+K^{1-\alpha})$. Choose $\delta$ first and then take $K$ sufficiently large.
+[IntervalAsymptotic](IntervalAsymptotic.lean) absorbs finitely many exceptional capacities into the envelope, so $E=O(1+K^{1-\alpha})$. For the quantitative estimate take $\delta=40/\log K$. The envelope remainder above is eventually at most $cK^2/\log K$ by [Precision](Precision.lean). Under the lower capacity hypothesis the lower error is also at most $cK^2/\log K$, by applying lower_precision with parameter $1/\log K$. Thus [IntervalRemainder](IntervalRemainder.lean) gives absolute error at most $81cK^2/\log K$.
 
 ## Lower bound for linear-multiplicity rulers
 

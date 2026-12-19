@@ -1,5 +1,7 @@
 # A finite linear programming formula for the power-law ruler constant
 
+[Linear remainder in the endpoint expansion](grid-linear-error.md)
+
 [First-order asymptotics at zero](grid-first-order.md)
 
 [Two-grid upper bound](grid-mixture.md)

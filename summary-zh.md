@@ -1,5 +1,7 @@
 # 线性重数标尺的计数与局部分布
 
+[零点展开的线性余项](grid-linear-error.md)给出 $C(p)=1-p\log(1/p)+O(p)$。在 $0<p\le1/48$ 上有显式双侧误差界。[Lean 证明](lean/CellLinearError.lean) · [最优点集陈述](lean/CellRulers.lean)
+
 [小指数一阶渐近式](grid-first-order.md)为 $1-C(p)\sim p\log(1/p)$。正文与 Lean 均包含重复刻度、短距离冲突和取整误差。[Lean 证明](lean/CellFirstOrder.lean)
 
 [双网格构造](grid-mixture.md)证明 $0<p<1$ 时 $C(p)<1$。[Lean 证明](lean/CellStrict.lean)

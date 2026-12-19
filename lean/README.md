@@ -1,5 +1,7 @@
 # Lean 4 verification scope
 
+[CellLinearError](CellLinearError.lean) proves the [linear remainder](../grid-linear-error.md) for the endpoint expansion. [CellRulers](CellRulers.lean) transfers the leading term to optimal point sets with the order of limits explicit.
+
 [CellFirstOrder](CellFirstOrder.lean) proves the [first correction at zero](../grid-first-order.md) via [CellLogBounds](CellLogBounds.lean).
 
 [CellOne](CellOne.lean) and [CellStrict](CellStrict.lean) prove the [single-grid and two-grid bounds](../grid-mixture.md).

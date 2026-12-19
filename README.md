@@ -4,7 +4,7 @@ Research draft, 19 December 2026. AI-generated mathematical work, not peer revie
 
 **Power-law diameter constant.** For every $0<p\le1$ and $f(d)\sim cd^p$, a [finite linear programming formula](grid-constant.md) brackets the limit of $D_f(n)/(n(n/c)^{1/(p+1)})$ to arbitrary relative precision. The size of the program may be very large. [Lean limit](lean/CellConstant.lean) · [Relative error](lean/CellPrecision.lean)
 
-**First correction at zero.** We prove $1-C(p)\sim p\log(1/p)$ as $p\downarrow0$. [Proof and explicit error bounds](grid-first-order.md) · [Lean theorem](lean/CellFirstOrder.lean). The same constant satisfies $C(p)<1$ for $0<p<1$ and tends to one as $p$ decreases to zero. [Two-grid construction](grid-mixture.md) · [Endpoint proof](grid-zero.md) · [Quantitative stability](grid-stability.md)
+**First correction at zero.** We prove $C(p)=1-p\log(1/p)+O(p)$ as $p\downarrow0$. [Explicit remainder](grid-linear-error.md) · [Lean proof](lean/CellLinearError.lean) · [First-order limit](grid-first-order.md) · [Point-set theorem](lean/CellRulers.lean). The same constant satisfies $C(p)<1$ for $0<p<1$ and tends to one as $p$ decreases to zero. [Two-grid construction](grid-mixture.md) · [Endpoint proof](grid-zero.md) · [Quantitative stability](grid-stability.md)
 
 [Finite diameter bounds from a linear program](grid-program.md) apply to power envelopes with $0<p\le1$. A common random grid shift yields the lower bound. Four matchings per distance suffice for the reverse construction. [Lean proofs](lean/CellSandwich.lean)
 

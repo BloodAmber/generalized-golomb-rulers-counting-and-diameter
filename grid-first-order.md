@@ -1,5 +1,7 @@
 # The first correction to the diameter constant at zero
 
+[Stronger remainder of order $p$](grid-linear-error.md)
+
 Let $C(p)$ denote the [normalized minimum diameter constant](grid-constant.md) for integer rulers with capacity $f(d)\sim cd^p$, where $c>0$ and $0<p\le1$. Thus $D_f(n)/(n(n/c)^{1/(1+p)})\to C(p)$ for fixed $p$. We prove
 
 $$

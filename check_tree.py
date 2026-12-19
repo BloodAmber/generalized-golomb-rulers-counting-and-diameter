@@ -1,6 +1,6 @@
 """Exact checks for the averaged tree formula. Only Python's standard library."""
 from fractions import Fraction as Q
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 from math import factorial, prod
 
 
@@ -76,7 +76,27 @@ def count_routes(a):
     return Q(good, prod(factorial(len(out)) for out in outputs))
 
 
+def check_balanced_graphs():
+    """Include disconnected graphs and roots whose outgoing arcs share a block."""
+    graphs = blocks = 0
+    for cells in product(range(2), repeat=9):
+        a = [list(cells[i:i+3]) for i in range(0, 9, 3)]
+        degrees = list(map(sum, a))
+        if not min(degrees) or degrees != list(map(sum, zip(*a))):
+            continue
+        graphs += 1
+        value = count_routes(a)
+        for root in range(3):
+            assert tree(a, root) == value * prod(degrees)
+        for rows, cols in product(combinations(range(3), 2), repeat=2):
+            if all(a[i][j] for i in rows for j in cols):
+                blocks += 1
+                assert sum(count_routes(b) for b in reroute(a, list(rows), list(cols))) == 24*value
+    print(f"Checked {graphs} balanced three-vertex graphs and {blocks} randomized squares.")
+
+
 def main():
+    check_balanced_graphs()
     for k in range(2, 15):
         s = k*(k+1)//2
         assert formula(k, 0) == (Q(k+1, k) if k % 2 == 0 else 1)

@@ -17,7 +17,9 @@
 | 5. Eventual exact diameter for superlinear capacities | [Superlinear.diameter_formula](PowerMarks.lean) |
 | 6. Enumeration at full superlinear layers | [Superlinear.full_layer_count](PowerMarks.lean), [Sharpness.sharp_rejection](SharpRejection.lean) |
 
-The table tracks conclusions. Some formal proofs use different arguments from the earlier PDF. The window statements use explicit test inequalities or total variation as indicated. The formalization does not check every intermediate assertion in the manuscripts. In particular, the [sublinear note](../sublinear.md), the general partition extension and Section 4 in the [circuit note](../single-circuit.md), and the separate joint distribution identity in the [sharpness note](../sharpness.md) have no complete Lean derivation here. None of those extensions is required by the six entries above.
+The table tracks conclusions. Some formal proofs use different arguments from the earlier PDF. The window statements use explicit test inequalities or total variation as indicated. The formalization does not check every intermediate assertion in the manuscripts. In particular, the [sublinear note](../sublinear.md) has no complete Lean derivation here. [SublinearDensity](SublinearDensity.lean) proves the exact discrete marginals, symmetry, support and strip bounds. [SublinearTruncation](SublinearTruncation.lean) proves the retained row bounds. The sampling, distance estimates and diameter asymptotics still require formalization.
+
+[InventoryJoint](InventoryJoint.lean) proves the joint hypergeometric formula for complementary pairs by insertion, with feasibility checked in [PoolBounds](PoolBounds.lean). [PoolGrowth](PoolGrowth.lean) bounds the remaining population uniformly on the selected interval. [JointLower](JointLower.lean) proves the finite exponential lower bound under explicit parameter inequalities. [JointExcess](JointExcess.lean) proves that the specified counts force excess at the target distance. [JointRate](JointRate.lean) uses [BandUpper](BandUpper.lean) and [JointParameters](JointParameters.lean) to obtain the asymptotic estimate. In [SharpRejection](SharpRejection.lean), `sharp_rejection_joint` uses this bound while `sharp_rejection` uses the insertion comparison. Run `python lean/rebuild.py PATH_TO_MATHLIB SharpRejection` to check both proofs.
 
 ## Part II entry points
 
@@ -64,7 +66,7 @@ The end-to-end finite statement [AllLayers.relative_error](CircuitEstimate.lean)
 * [ThresholdSpectrum](ThresholdSpectrum.lean), [TreeDerivative](TreeDerivative.lean), [ParityProduct](ParityProduct.lean) and [FullLayer](FullLayer.lean) evaluate the full layer from the characteristic polynomial.
 * [PartialTrees](PartialTrees.lean), [LayerRows](LayerRows.lean), [LayerDet](LayerDet.lean), [LayerRatio](LayerRatio.lean) and [AllLayers](AllLayers.lean) give the exact recurrence including the middle case. The matrix definitions in the first two files agree by definitional equality.
 
-The final probability theorem uses the specific partition in Part II. The determinant averaging lemma works for general rectangles. [Peak](Peak.lean) proves the location of the maximum and an explicit logarithmic estimate. The extension of the probability statement to every rectangle partition and the application to long distances in Section 4 of the note are outside the final theorem.
+[GridCircuit](GridCircuit.lean) proves the cofactor formula for a balanced finite simple digraph with positive degrees and any rectangle partition. [PartitionLaw](PartitionLaw.lean) proves partition independence and the explicit error bound for the threshold graph, including partitions in which the root loop shares its label with other arcs. [Peak](Peak.lean) proves the location of the maximum and an explicit logarithmic estimate. [ArbitraryTail](ArbitraryTail.lean) proves the uniform superpolynomial joint bound and the limit in Section 4 for the Part II block experiment.
 
 ## [Greedy.lean](Greedy.lean)
 

@@ -1,3 +1,4 @@
+import JointRate
 import PowerMarks
 import LowerRate
 
@@ -49,8 +50,11 @@ lemma exclude_many (f : ℕ → ℕ) (K : ℕ) :
   exact (Nat.add_le_add_right hw _).trans (he W).le
 
 /-- Both bounds apply to the very same rejection fraction. -/
-theorem sharp_rejection {f : ℕ → ℕ} {p c : ℝ} (hp : 1 < p) (hc : 0 < c)
-    (hf : Growth f p c) :
+private theorem sharp_of_lower {f : ℕ → ℕ} {p c : ℝ} (hp : 1 < p) (hc : 0 < c)
+    (hf : Growth f p c)
+    (lower : ∃ D : ℝ, 0 < D ∧ ∀ᶠ K : ℕ in atTop,
+      let L := validWords (K+1) (inventoryList f K)
+      (L.length:ℝ)*exp (-(D*(K:ℝ)^p)) ≤ ((L.filter (many (K+1) (f (K+1)+1))).length:ℝ)) :
     ∃ a D : ℝ, 0 < a ∧ a < D ∧ ∀ᶠ K : ℕ in atTop,
       let W := validWords (K+1) (inventoryList f K)
       let E := minimizers f (cap f K)
@@ -58,7 +62,7 @@ theorem sharp_rejection {f : ℕ → ℕ} {p c : ℝ} (hp : 1 < p) (hc : 0 < c)
       W.length * invFact f K = adjProduct (K+1) (greedyList f K 0) ∧
       1 - (E.ncard:ℝ)/W.length ∈ Set.Icc (exp (-(D*(K:ℝ)^p))) (exp (-(a*(K:ℝ)^p))) := by
   obtain ⟨a,ha,hu⟩ := full_layer_count hp hc hf
-  obtain ⟨D,hD,hl⟩ := many_lower hp hc hf
+  obtain ⟨D,hD,hl⟩ := lower
   obtain ⟨_,_,he⟩ := enumeration hp hc hf
   obtain ⟨N,hN⟩ := eventually_atTop.mp he
   refine ⟨a,D+a,ha,by linarith,?_⟩
@@ -82,5 +86,29 @@ theorem sharp_rejection {f : ℕ → ℕ} {p c : ℝ} (hp : 1 < p) (hc : 0 < c)
     ((W.filter (many (K+1) (f (K+1)+1))).length:ℝ) at hlow
   linarith
 
+/-- Both bounds apply to the very same rejection fraction. -/
+theorem sharp_rejection {f : ℕ → ℕ} {p c : ℝ} (hp : 1 < p) (hc : 0 < c)
+    (hf : Growth f p c) :
+    ∃ a D : ℝ, 0 < a ∧ a < D ∧ ∀ᶠ K : ℕ in atTop,
+      let W := validWords (K+1) (inventoryList f K)
+      let E := minimizers f (cap f K)
+      E.Finite ∧ 0 < E.ncard ∧ 0 < W.length ∧
+      W.length * invFact f K = adjProduct (K+1) (greedyList f K 0) ∧
+      1 - (E.ncard:ℝ)/W.length ∈ Set.Icc (exp (-(D*(K:ℝ)^p))) (exp (-(a*(K:ℝ)^p))) :=
+  sharp_of_lower hp hc hf (many_lower hp hc hf)
+
+/-- Both bounds apply to the very same rejection fraction. -/
+theorem sharp_rejection_joint {f : ℕ → ℕ} {p c : ℝ} (hp : 1 < p) (hc : 0 < c)
+    (hf : Growth f p c) :
+    ∃ a D : ℝ, 0 < a ∧ a < D ∧ ∀ᶠ K : ℕ in atTop,
+      let W := validWords (K+1) (inventoryList f K)
+      let E := minimizers f (cap f K)
+      E.Finite ∧ 0 < E.ncard ∧ 0 < W.length ∧
+      W.length * invFact f K = adjProduct (K+1) (greedyList f K 0) ∧
+      1 - (E.ncard:ℝ)/W.length ∈ Set.Icc (exp (-(D*(K:ℝ)^p))) (exp (-(a*(K:ℝ)^p))) :=
+  sharp_of_lower hp hc hf (ComplementPairs.many_lower_joint hp hc hf)
+
 end Sharpness
 #print axioms Sharpness.sharp_rejection
+
+#print axioms Sharpness.sharp_rejection_joint

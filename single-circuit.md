@@ -10,13 +10,13 @@ $$
  p_{K,t}=\frac{1+O(\log K/K)}{m}.
 $$
 
-For the block experiment of Part II, [AllLayers.relative_error](lean/CircuitEstimate.lean) gives an explicit bound valid even for small $K$,
+For every such partition, [Partition.uniform_error](lean/PartitionLaw.lean) gives an explicit bound valid even for small $K$,
 
 $$
  |m p_{K,t}-1|\le\frac{19+6\log K}{K}.
 $$
 
-The finite Lean proof uses the precise partition and distinguished loop in Part II. It derives the [full-layer formula](lean/FullLayer.lean), [partial-layer recurrence](lean/AllLayers.lean), [endpoint and lower bound](lean/LayerMirror.lean) and [peak estimate](lean/Peak.lean) from that model. The general partition argument in Section 1 and the application in Section 4 are stated separately.
+The proof first identifies the probability with that of the Part II experiment via [Partition.probability_eq](lean/PartitionLaw.lean). In the latter model Lean derives the [full-layer formula](lean/FullLayer.lean), [partial-layer recurrence](lean/AllLayers.lean), [endpoint and lower bound](lean/LayerMirror.lean) and [peak estimate](lean/Peak.lean). Section 4 gives a separate Lean proof of the long-distance estimate for the block experiment.
 
 At $t=0$ the exact value is $1/s$ for odd $K$ and $(1+1/K)/s$ for even $K$. The same formulas hold at $t=1$, with denominator $s$ in both cases.
 
@@ -28,17 +28,15 @@ $$
  p=\frac{\tau}{\prod_i b_i}.
 $$
 
-To see this, form a bipartite directed multigraph by inserting a vertex $c$ for every rectangle $R_c\times C_c$. Connect each $i\in R_c$ to $c$ by $|C_c|$ labelled arcs, and $c$ to each $j\in C_c$ by $|R_c|$ labelled arcs. The new vertex has degree $d_c=|R_c||C_c|$. Its local bijection is exactly the rectangle pairing. Following two successive arcs recovers the original successor permutation on outgoing slots. Every cycle alternates, so the single-cycle events agree.
+**Proof.** Label each arc by its rectangle. The only condition on labels is closure under crossing. If $(i,j)$ and $(k,l)$ have the same label then $(i,l)$ exists with that label. Interchanging the arcs gives the other corner. [GridAverage](lean/GridAverage.lean) identifies each label class with the product of its row and column sets.
 
-Let $X,Y$ be the two rectangular adjacency blocks of this graph, $F=\operatorname{diag}(d_c)$. The identity $XF^{-1}Y=A$ holds entrywise. Delete an original root row and column from the expanded Laplacian
+Fix a root and an outgoing arc $a$ there. In [GridCircuit](lean/GridCircuit.lean), a sample is a pair $(p,r)$ consisting of a label-preserving permutation of the arcs and a bijection from incoming slots to outgoing slots preserving the vertex. The successor is $r\circ p$. It is one cycle precisely when every arc is reached from $a$. There is no restriction on the label of $a$ or on $p(a)$.
 
-$$
- \begin{pmatrix}D&-X\\-Y&F\end{pmatrix}.
-$$
+For fixed $p$, assign to each arc $e$ the destination of $p(e)$ and keep its source. The graph stays balanced with unchanged degrees. Composition with $p$ identifies routings with successor permutations compatible with this graph, with inverse given by composition with $p^{-1}$. By [BEST](lean/LastExit.lean) the fraction giving one cycle equals the number of spanning in-trees at the root divided by $\prod_i b_i$. [MatrixTrees](lean/MatrixTrees.lean) identifies the numerator with the determinant of the Laplacian with its root row replaced by the root unit row. Expanding at this row gives the principal cofactor, also when the determinant vanishes.
 
-Eliminating $F$ gives the corresponding cofactor of $D-A$ times $\prod_c d_c$. By the directed matrix-tree theorem and BEST, the single-cycle probability for independent local bijections is the cofactor divided by the product of all degrees. The extra factors cancel. This also works when the graph has no spanning in-tree, in which case the probability is zero.
+Average the determinant one rectangle at a time. The mean number of arcs in each cell of the rectangle is one. Expand the determinant multilinearly in the centered row contributions from this rectangle. A term using a single centered row has mean zero. In a term using at least two, interchange the two corresponding rows of outgoing slots before pairing. This bijection exchanges the two selected centered rows and leaves all other rows of the term unchanged. The determinant changes sign. The fixed root row is never selected, even when the rectangle meets it. Thus only the constant term survives. [AveragedTree](lean/AveragedTree.lean) iterates this identity over the product of the rectangle permutation spaces. The result is the determinant for the original graph. This proves [probability_formula](lean/GridCircuit.lean).
 
-Equivalently, one can average the cofactor directly. In a fixed minor expand multilinearly in the rows of one centered random rectangle. Terms using one centered row have zero mean. For terms using at least two, exchanging the two selected centered rows preserves their joint law and negates the determinant. Iteration over the independent rectangles replaces all entries by their original means. Neither argument conditions on a multiplicity cutoff.
+[FreeCircuit](lean/FreeCircuit.lean) checks the degree and balance conditions for the threshold graph. [Partition.independent](lean/PartitionLaw.lean) compares any two partitions, even with different finite label sets. The explicit error bound follows from [AllLayers.relative_error](lean/CircuitEstimate.lean).
 
 ## 2. The unmodified threshold graph
 
@@ -126,6 +124,21 @@ The first identity follows by induction from the middle, since each step contrib
 
 ## 4. Consequence for long distances
 
-Only the maximum multiplicity bound in Part II is needed for the exit-list tail estimate. The probability that some multiplicity exceeds $\lceil\log K\rceil$ is $o(1/m)$ by the factorial moment estimate and a union bound. For each remaining graph the probability, with the distinguished loop first at $K$ but **without conditioning on success**, of an exit-list violation at a long distance is superpolynomially small, uniformly in the pairing. The probability under local routings of both a single circuit and the corresponding violation is the probability of a successful violating exit-list walk divided by $K$, by the exact count in Part II. The distinguished loop here is kept fixed as in that construction. Averaging gives $o(1/m)$ without a lower bound for the success probability on any individual graph. Thus the row support and spectral regularity conditions on random graphs can be dropped from this part of the proof.
+Use the block experiment of Part II, with its distinguished loop. Write $P_D$ for the probability of a single circuit with some distance $d\ge D$ occurring at least $d$ times in the read word. For $D>K+1$, [AveragedLong](lean/AveragedLong.lean) gives
 
-[Exact checks](check_tree.py) compare the formula with principal cofactors for all layers through $K=14$, and with direct enumeration of the successor permutations through $K=4$. The checks include a randomized square and two independently randomized squares sharing rows.
+$$
+P_D\le \frac{|V|^2}{(M+1)!}
++2\exp\bigl(-D+(e-1)2M|V|(1+\log K)\bigr).
+$$
+
+The first term bounds the probability of an arc multiplicity exceeding $M$ by switching and a union bound. On the remaining pairings, [CircuitEvent](lean/CircuitEvent.lean) injects the violating single circuits into violating exit lists. We count all outgoing orders, including lists that stop early. This gives the second term before conditioning, with no per-pairing success assumption.
+
+[ArbitraryTail](lean/ArbitraryTail.lean) takes $M=\lceil\log K\rceil$. Fix any integer $r\ge0$. If $K\ge4$, $\log K\ge\max(30,e^{r+3})$ and $D\ge20K(\log K)^2$, then
+
+$$
+P_D\le 6K^{-r}.
+$$
+
+Indeed, $n=M+1$ satisfies $n!\ge(n/e)^n\ge e^{(r+2)n}\ge K^{r+2}$ by the exponential series. Since $|V|\le K+1$, the first term is at most $4K^{-r}$. For the second, apply the [drift bound](lean/PolynomialLong.lean) with $3M/2$ and $3(D-r\log K)/2$. The substituted parameters obey $3M/2\le2\log K+1$ and $3(D-r\log K)/2\ge20K(\log K)^2$, so the original exponent is at most $-r\log K$. Taking $r=3$ gives $mP_D\le12/K$ since $m\le2K^2$. The theorem `long_negligible` makes this limit uniform in $t$, the block parameters and $D$.
+
+[Exact checks](check_tree.py) compare the formula with principal cofactors for all layers through $K=14$, and with direct enumeration of the successor permutations through $K=4$. The checks also enumerate all 61 balanced simple digraphs with positive degrees on three labelled vertices (loops allowed), including all 45 choices of a randomized two-by-two square across these graphs. The threshold tests include a randomized square and two independently randomized squares sharing rows.

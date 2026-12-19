@@ -4,9 +4,20 @@ import MatrixTrees
 
 noncomputable section
 open Classical AveragedTree LastExit LastExit.BalancedDigraph Finset
-namespace TourFiber.Rectangles
-variable {V C : Type} (G : Rectangles V C)
+namespace TourFiber
 
+/-- No distinguished cell or restriction on the row containing the root. -/
+structure GridPartition (V C : Type) where
+  edge : V → V → Prop
+  key : V → V → C
+  cross : ∀ {i j k l}, edge i j → edge k l → key i j = key k l →
+    edge i l ∧ key i l = key i j
+  root : V
+
+namespace GridPartition
+variable {V C : Type} (G : GridPartition V C)
+abbrev Arc := {e : V × V // G.edge e.1 e.2}
+def color (e : G.Arc) := G.key e.val.1 e.val.2
 def HasRow (c : C) (i : V) := ∃ j, G.edge i j ∧ G.key i j = c
 def HasCol (c : C) (j : V) := ∃ i, G.edge i j ∧ G.key i j = c
 abbrev Row (c : C) := {i // G.HasRow c i}
@@ -110,4 +121,20 @@ theorem determinant_mean :
     G.colVector G.grids G.lap G.lap_eq
 
 #print axioms determinant_mean
-end TourFiber.Rectangles
+end GridPartition
+
+namespace Rectangles
+variable {V C : Type} (G : Rectangles V C)
+
+def partition : GridPartition V C := ⟨G.edge,G.key,@G.cross,G.root⟩
+def baseMap : Maps G.color G.color := G.partition.baseMap
+def lap [DecidableEq V] [Fintype V] (p : Maps G.color G.color) :=
+  G.partition.lap p
+
+theorem determinant_mean [DecidableEq V] [Fintype V] [Fintype C] :
+    (∑ p : Maps G.color G.color, (Matrix.of (G.lap p)).det) =
+      Fintype.card (Maps G.color G.color) * (Matrix.of (G.lap G.baseMap)).det :=
+  G.partition.determinant_mean
+
+end Rectangles
+end TourFiber

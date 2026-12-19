@@ -54,28 +54,27 @@ private lemma neg_two_mul_le_log_one_sub {q : ℝ} (hq : 0 ≤ q) (hq' : q ≤ 1
     nlinarith
   linarith
 
-theorem binomial_lower {N r : ℕ} {q s : ℝ} (hq : 0 ≤ q) (hq' : q ≤ 1 / 2)
-    (hs : 0 < s) (hs' : s ≤ 1) (hr : r ≤ N) (h : s * r ≤ q * N) :
-    Real.exp (r * Real.log s - 2 * q * N) ≤ (N.choose r : ℝ) * q ^ r * (1 - q) ^ (N - r) := by
-  have _ := hs'
-  have hsr_le : s ^ r ≤ (N.choose r : ℝ) * q ^ r := by
+theorem weighted_lower {N r : ℕ} {u q s : ℝ} (hu : 0 ≤ u) (hq : 0 ≤ q) (hq' : q ≤ 1 / 2)
+    (hs : 0 < s) (hr : r ≤ N) (h : s * r ≤ u * N) :
+    Real.exp (r * Real.log s - 2 * q * N) ≤ (N.choose r : ℝ) * u ^ r * (1 - q) ^ N := by
+  have hsr_le : s ^ r ≤ (N.choose r : ℝ) * u ^ r := by
     have hnat : (N : ℝ) ^ r ≤ (N.choose r : ℝ) * (r : ℝ) ^ r := by
       exact_mod_cast pow_le_choose_mul_pow r N hr
-    have hpow : (s * (r : ℝ)) ^ r ≤ (q * (N : ℝ)) ^ r :=
+    have hpow : (s * (r : ℝ)) ^ r ≤ (u * (N : ℝ)) ^ r :=
       pow_le_pow_left₀ (by positivity) h r
     rw [mul_pow, mul_pow] at hpow
     have hrr_pos : (0 : ℝ) < (r : ℝ) ^ r := by
       cases r with
       | zero => simp
       | succ k => positivity
-    have hmul : s ^ r * (r : ℝ) ^ r ≤ ((N.choose r : ℝ) * q ^ r) * (r : ℝ) ^ r := by
+    have hmul : s ^ r * (r : ℝ) ^ r ≤ ((N.choose r : ℝ) * u ^ r) * (r : ℝ) ^ r := by
       calc
-        s ^ r * (r : ℝ) ^ r ≤ q ^ r * (N : ℝ) ^ r := hpow
-        _ ≤ q ^ r * ((N.choose r : ℝ) * (r : ℝ) ^ r) :=
-          mul_le_mul_of_nonneg_left hnat (pow_nonneg hq r)
-        _ = ((N.choose r : ℝ) * q ^ r) * (r : ℝ) ^ r := by ring
+        s ^ r * (r : ℝ) ^ r ≤ u ^ r * (N : ℝ) ^ r := hpow
+        _ ≤ u ^ r * ((N.choose r : ℝ) * (r : ℝ) ^ r) :=
+          mul_le_mul_of_nonneg_left hnat (pow_nonneg hu r)
+        _ = ((N.choose r : ℝ) * u ^ r) * (r : ℝ) ^ r := by ring
     exact le_of_mul_le_mul_right hmul hrr_pos
-  have hexp_le : Real.exp (-(2 * q * (N : ℝ))) ≤ (1 - q) ^ (N - r) := by
+  have hexp_le : Real.exp (-(2 * q * (N : ℝ))) ≤ (1 - q) ^ N := by
     have h1q : 0 < 1 - q := by linarith
     have hexp1 : Real.exp (-2 * q) ≤ 1 - q := by
       calc
@@ -86,7 +85,6 @@ theorem binomial_lower {N r : ℕ} {q s : ℝ} (hq : 0 ≤ q) (hq' : q ≤ 1 / 2
       Real.exp (-(2 * q * (N : ℝ))) = Real.exp ((N : ℝ) * (-2 * q)) := by ring_nf
       _ = (Real.exp (-2 * q)) ^ N := Real.exp_nat_mul (-2 * q) N
       _ ≤ (1 - q) ^ N := pow_le_pow_left₀ (Real.exp_nonneg _) hexp1 N
-      _ ≤ (1 - q) ^ (N - r) := pow_le_pow_of_le_one h1q.le (by linarith) (Nat.sub_le N r)
   have hmain :
       Real.exp ((r : ℝ) * Real.log s - 2 * q * (N : ℝ)) =
         s ^ r * Real.exp (-(2 * q * (N : ℝ))) := by
@@ -94,6 +92,16 @@ theorem binomial_lower {N r : ℕ} {q s : ℝ} (hq : 0 ≤ q) (hq' : q ≤ 1 / 2
   rw [hmain]
   exact mul_le_mul hsr_le hexp_le (Real.exp_nonneg _) (by positivity)
 
+theorem binomial_lower {N r : ℕ} {q s : ℝ} (hq : 0 ≤ q) (hq' : q ≤ 1 / 2)
+    (hs : 0 < s) (hs' : s ≤ 1) (hr : r ≤ N) (h : s * r ≤ q * N) :
+    Real.exp (r * Real.log s - 2 * q * N) ≤ (N.choose r : ℝ) * q ^ r * (1 - q) ^ (N - r) := by
+  have _ := hs'
+  exact (weighted_lower hq hq hq' hs hr h).trans
+    (mul_le_mul_of_nonneg_left
+      (pow_le_pow_of_le_one (by linarith) (by linarith) (Nat.sub_le N r)) (by positivity))
+
 end Sharpness
 
 #print axioms Sharpness.binomial_lower
+
+#print axioms Sharpness.weighted_lower

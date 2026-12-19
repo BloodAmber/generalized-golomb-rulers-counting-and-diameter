@@ -12,32 +12,40 @@ The exponent interval is deliberately conservative. Write $\delta=1-p$, $\lambda
 
 ## 1. Joint density
 
-Work on $0<x,y\le1$, using zero off $x+y>1$. Start with density one on this triangle. For $x\le1/2$ add $g(x)=x^{-\delta}-1$, and make the symmetric addition for $y\le1/2$. Write $g=0$ on the upper half. For $x>1/2$ let
+Work directly on the integer grid $1\le i,j\le K$. Write $D_i=(K/i)^\delta$, $w_i=iD_i=K(i/K)^p$, and $g_i=D_i-1$ for $2i\le K$, zero otherwise. The following estimate will also be used with larger exponents. For $0\le h<1$ and $1\le n\le K$,
 
 $$
- r(x)=x^p-x-\int_{1-x}^{1/2}g(z)\,dz,\qquad R=\int_{1/2}^1 r(x)\,dx.
+ (1-h)\sum_{i=1}^n(K/i)^h\le K^h n^{1-h}.
 $$
 
-On the upper-half square add $2r(x)+2r(y)-4R$. Each row now has integral $x^p$. Since $0\le x^p-x\le\delta/(1-\delta)$ (maximize by differentiation) and $\int_0^1 g\le\delta/(1-\delta)$, this last correction has magnitude at most $12\delta$.
+Indeed, concavity gives $(1-h)i^{-h}\le i^{1-h}-(i-1)^{1-h}$. Sum and multiply by $K^h$. In particular $\sum_i g_i\le 2\delta K$. Also $i\le w_i\le i+\delta(K-i)$ by concavity. See [SublinearPowers](lean/SublinearPowers.lean) and [SublinearKernel](lean/SublinearKernel.lean).
 
-Let $E$ be the strip $0.30<x<0.40$, $1<x+y\le1.04$. Subtract $\lambda$ on $E$ and its translate by $(0.2,0.2)$, add $\lambda$ on its translates by $(0.2,0)$ and $(0,0.2)$, then add the transpose of this entire change. All pieces lie inside the triangle and in the unit square. Both marginal changes vanish by translation. The final symmetric function $J$ is positive on the triangle and satisfies
+Start with $A_{ij}=\mathbf1_{i+j>K}(1+g_i+g_j)$. Every lower-half row already sums to $w_i$. On $S=\{i:2i>K\}$ put $q=|S|$, $r_i=w_i-\sum_j A_{ij}$. Add to $A$ on $S\times S$ the symmetric correction
 
 $$
- 1-\beta\le J(x,y)\le 1+\beta+g(x)+g(y),\qquad
+ (r_i+r_j)/q-\sum_{k\in S} r_k/q^2.
+$$
+
+Its row sums on $S$ are $r_i$. Both $w_i-i$ and $\sum_j A_{ij}-i$ lie in $[0,2\delta K]$, so $|r_i|\le2\delta K\le4\delta q$. The correction is at most $12\delta$ in absolute value.
+
+Let $E$ be the strip $0.30K<i<0.40K$, $K<i+j\le1.04K$. For $a=\lfloor K/5\rfloor$ subtract $\lambda$ on $E$ and its translate by $(a,a)$, add $\lambda$ on its translates by $(a,0)$ and $(0,a)$, then add the transpose of this entire change. All pieces lie inside the triangle and in the grid. Each row and column change sums to zero. [SublinearStrip](lean/SublinearStrip.lean) checks the translations including their integer endpoints. By [SublinearDensity](lean/SublinearDensity.lean) the final symmetric matrix $J$ has exact row sums $w_i$, vanishes for $i+j\le K$ and satisfies on the triangle
+
+$$
+ 1-\beta\le J_{ij}\le 1+\beta+g_i+g_j,\qquad
  \beta=8\lambda+12\delta<0.000081.
 $$
 
-For $1<x+y\le1.04$ there is no positive translated piece, and we may replace $\beta$ in the upper bound by $12\delta-\lambda\mathbf1_{0.30<x<0.40}$.
+For $K<i+j\le1.04K$ no positive translated piece contributes. In the upper bound replace $\beta$ by $12\delta-\lambda\mathbf1_{0.30K<i<0.40K}$.
 
 ## 2. Sampling
 
-Fix $0<\tau<10^{-6}$ and let $K\to\infty$. Use integer gaps $\lceil\tau K\rceil\le i\le K$. Write $J_{ij}=J(i/K,j/K)$, $H_i=\sum_j J_{ij}$, $Z=\sum H_i$, $g_i=g(i/K)$. Uniformly on the retained rows,
+Fix $0<\tau<10^{-6}$ and let $K\to\infty$. Set $L=\lceil\tau K\rceil-1$ and retain $L<i\le K$. Write $H_i=\sum_{j>L}J_{ij}$ and $Z=\sum_{i>L}H_i$. Then
 
 $$
- (1-10^{-5})i\le H_i\le K(i/K)^p+o(K).
+ (1-10^{-5})i\le H_i\le w_i.
 $$
 
-Indeed for fixed $\tau$ there are uniformly finitely many breakpoints and bounded variation on the retained interval. Removing $y<\tau$ matters only for $x>1-\tau$ and costs at most $(1+\beta)\tau+\tau^{1-\delta}/(1-\delta)<3\cdot10^{-6}$ in the row integral. Also $\sum_i g_i\le 2\delta K$ by monotonicity.
+Only rows $i>K-L$ lose any mass. There $g_i=0$, and the loss is at most $2L+\sum_j g_j\le 2L+2\delta K<10^{-5}i$. See [SublinearTruncation](lean/SublinearTruncation.lean).
 
 Use a stationary Markov chain with probabilities $H_i/Z$ and transitions $J_{ij}/H_i$. Take $m=\lfloor(1-\epsilon)cK^{p-1} Z\rfloor$ gaps for fixed small $\epsilon>0$. Two steps minorize a common measure with uniformly positive mass: the first step reaches the upper half with probability bounded below, and from there every letter strictly above half has probability at least a constant times $1/K$. The bounded-window concentration argument of [Part I](README.md) applies. In particular, any bounded fixed-window statistic summed over the sample differs from its expectation by $o(m)$ in probability. For fixed $\tau$ the bound on the statistic may depend on $\tau$.
 
@@ -61,7 +69,7 @@ $$
 
 because $1+g_i\le D_i$. With all $D_i$ replaced by one, the sum of $1/y$ is at most $u-1$: $x,z\le u-1$, and summing first over $y>K-x$ gives $a_x=\sum_{y=K-x+1}^K 1/y$ as an upper bound. These $a_x$ increase, and $\sum_{x=1}^K a_x=K$ by reversing the summation. The first $u-1$ terms therefore sum to at most $u-1$.
 
-The excess from the powers is at most $10\delta K$. Indeed for fixed $y$ the possible $x$ are distinct and number at most $y$, and likewise for $z$. By Cauchy–Schwarz and the integral bound for decreasing powers,
+The excess from the powers is at most $10\delta K$. Indeed for fixed $y$ the possible $x$ are distinct and number at most $y$, and likewise for $z$. By Cauchy–Schwarz and the decreasing-power sum estimate of Section 1,
 
 $$
  \sum_{x,z}(D_xD_y^2D_z-1)
@@ -105,10 +113,10 @@ The predictable totals are consequently below $1.999cK^p$ for $2K<d\le2.1K$ and 
 
 ## 5. Removing the truncation
 
-For fixed $\tau$, let $I_j(\tau)=\int_\tau^1\int_\tau^1 x^j J(x,y)\,dy\,dx$. Then $Z/K^2\to I_0(\tau)$ and $\sum_i iH_i/K^3\to I_1(\tau)$. By the marginal formula, $I_j(\tau)\to1/(p+j+1)$ as $\tau\downarrow0$. The diameter concentrates to within $o(mK)$ of $mK I_1(\tau)/I_0(\tau)$. For any $\rho>0$ take
+On the full grid $\sum_i w_i/K^2\to 1/(p+1)$ and $\sum_i i w_i/K^3\to1/(p+2)$ by Riemann sums. Removing the first $L$ rows and columns costs at most $2LK$ in total mass by symmetry and $w_i\le K$. Thus $Z/K^2\ge B_\tau+o(1)$ with $B_\tau=1/(p+1)-2\tau$. The retained first moment is bounded above by the full first moment. The diameter concentrates to within $o(mK)$ of $m\sum_{i>L} iH_i/Z$, hence is at most $((1-\epsilon)c/(p+2)+o(1))K^{p+2}$. For any $\rho>0$ take
 
 $$
- K=\left\lceil\left(\frac{(1+\rho)n}{(1-\epsilon)c I_0(\tau)}\right)^{1/(p+1)}\right\rceil.
+ K=\left\lceil\left(\frac{(1+\rho)n}{(1-\epsilon)c B_\tau}\right)^{1/(p+1)}\right\rceil.
 $$
 
 Then $m\ge n-1$ eventually, so retain the first $n$ marks. Let $\rho,\epsilon,\tau$ decrease to zero after taking the limsup. This gives the claimed upper bound. The lower bound follows by taking the cheapest $n-1$ single gaps since $\sum_{i\le K} f(i)\sim cK^{p+1}/(p+1)$ and $\sum_{i\le K} i f(i)\sim cK^{p+2}/(p+2)$. $\square$

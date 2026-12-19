@@ -2,7 +2,7 @@
 
 [Research overview](../README.md) · [Module map](#module-map) · [Rebuild instructions](#reproduce-the-checks) · [Part II entry points](#part-ii-entry-points)
 
-[Problem5](Problem5.lean) is the counting entry point. Run `python lean/rebuild.py PATH_TO_MATHLIB Problem5` to compile its local dependencies and inspect 21 theorem statements and axiom lists. In particular, `LMTransfer.exact_minimum` fixes the number of marks, while `RulerInterval.Relative.exact_all_minimum` allows all sizes at the same diameter.
+[Problem5](Problem5.lean) is the counting entry point. Run `python lean/rebuild.py PATH_TO_MATHLIB Problem5` to compile its local dependencies and inspect 24 theorem statements and axiom lists. In particular, `LMTransfer.exact_minimum` fixes the number of marks, while `RulerInterval.Relative.exact_all_minimum` allows all sizes at the same diameter.
 
 [MainResults](MainResults.lean) prints selected theorem types and audits their axiom dependencies. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
 

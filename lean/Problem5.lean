@@ -1,4 +1,5 @@
 import Counting.Relative.FirstSpanOrbits
+import Counting.Relative.WeightedTotal
 import Counting.Relative.MirrorCount
 import Counting.Relative.ShorterOptimal
 import Counting.Interval.IntervalRemainder
@@ -6,6 +7,12 @@ import Counting.Interval.IntervalRemainder
 -- Exact counts and bounded diameter search
 #check LMTransfer.interval_count
 #print axioms LMTransfer.interval_count
+#check RulerInterval.Relative.interval_by_span
+#print axioms RulerInterval.Relative.interval_by_span
+#check RulerInterval.Relative.truncated_by_span
+#print axioms RulerInterval.Relative.truncated_by_span
+#check RulerInterval.Relative.exact_span
+#print axioms RulerInterval.Relative.exact_span
 #check LMTransfer.firstSpan_least
 #print axioms LMTransfer.firstSpan_least
 #check LMTransfer.firstSpan_step

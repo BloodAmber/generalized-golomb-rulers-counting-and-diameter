@@ -51,3 +51,48 @@ For smaller $t$, [AppendLayer](AppendLayer.lean) appends $t$ copies of
 $K+1$ to a full-layer survivor. Each new endpoint contributes at most
 one pair at any fixed distance. This accounts for the reserve and
 avoids the reinsertion argument in Section 5.
+
+## Distance estimates inside the probability argument
+
+[DistanceSlack](DistanceSlack.lean) proves `RulerScaling.distance_slack`.
+Write $W=cn^p$. A single $0<e<1$ works for all sufficiently large $n$
+and all nonnegative thick layers, with $V=(1+e)W$. It gives
+
+$$
+ \operatorname{shortCost}(T,b,u)+eW\le f(T+u),\qquad
+ 2V+eW\le f(d)\quad(d\ge 2T).
+$$
+
+For $0\le u<T$, [ShortWindows](ShortWindows.lean) identifies the exact
+count on a legal word with the sum of overlapping scores in $\{0,1\}$,
+including the truncated final windows. [ShortMean](ShortMean.lean)
+identifies the stationary mean of one full score with
+$\operatorname{shortCost}(T,b,u)/M$.
+
+Set $C=V/A$ and $B=\sum_{x\le u}a_x$ over the alphabet.
+[TailOrder](TailOrder.lean) bounds the mass of this initial interval
+under each transition row by $B/A$. By detailed balance, it also bounds
+the conditional mass of possible first letters given the middle letter.
+[ShortTriple](ShortTriple.lean) uses this bound to limit the triple
+contribution to $BC$. Pairs require $x>u$ and cost at most $(A-B)C$.
+[ShortCancellation](ShortCancellation.lean) retains any pointwise
+saving for the second letter of such a pair.
+
+For $8u\le n$, take $\lfloor n/2\rfloor<x\le n$. Then the required
+second letter $z=T+u-x$ satisfies $1\le z-1\le 3n/4$ for $n\ge8$.
+[UpperHalf](UpperHalf.lean) and [BandGrowth](BandGrowth.lean) give
+mass at least $\kappa A/4$ on this band, with $\kappa=2^{-p}/4$.
+[ShortSaving](ShortSaving.lean) saves the fraction
+$\kappa(1-(3/4)^{(p-1)/4})/4$ of $V$. For $8u>n$ the growth lower
+bound at $9n/8$ suffices.
+
+[TwoEndings](TwoEndings.lean) proves that at most two possible appended
+letters increase the count at a fixed distance. [LongStep](LongStep.lean)
+bounds the conditional mean increment given letter $y$ by $2C/H_y$.
+[LongBudget](LongBudget.lean) sums this allowance over the whole
+prescribed inventory to obtain $2V$. The last letter contributes an
+extra nonnegative allowance even though it has no successor.
+
+These estimates control means. A proof of `rare` still needs concentration
+for the dependent windows and the predictable increments, followed by a
+simultaneous bound over distances.

@@ -49,10 +49,9 @@ lemma target_support {C : ℝ} (hc : 0 ≤ C) (S : Finset (Fin 3 → ℕ))
   rw [show 36/((K:ℝ)+1) = 2*(18/((K:ℝ)+1)) by ring]
   linarith
 
-theorem triple_separation {c ε : ℝ} {f : ℕ → ℕ}
+theorem triple_target {c ε : ℝ} {f : ℕ → ℕ}
     (hc : 0 < c) (hu : LinearUpper f c) (he : 0 < ε) :
-    ∀ᶠ n in atTop, ∀ A ∈ sets n f, ∃ S : Finset (Fin 3 → ℕ),
-      windowTest (hitTest S) A = 1 ∧ roundedMean (layer c n) (hitTest S) < ε := by
+    ∀ᶠ n in atTop, ∀ A ∈ sets n f, roundedMean (layer c n) (hitTest (tripleSupport A)) < ε := by
   let C := c/2+3
   have htop : Tendsto (fun n => (layer c n:ℝ)+1) atTop atTop :=
     tendsto_atTop_mono (fun n => le_add_of_nonneg_right zero_le_one)
@@ -63,8 +62,8 @@ theorem triple_separation {c ε : ℝ} {f : ℕ → ℕ}
   rw [sqrt_zero,zero_add] at hl
   filter_upwards [gap_upper hc hu zero_lt_one,hl.eventually (gt_mem_nhds he)]
     with n hgap hsmall A ha
-  refine ⟨tripleSupport A,sees_support A,lt_of_le_of_lt
-    (target_support (C:=C) (by unfold C; positivity) _ ?_) hsmall⟩
+  refine lt_of_le_of_lt
+    (target_support (C:=C) (by unfold C; positivity) _ ?_) hsmall
   have hh : (tripleSupport A).card ≤ gaps A + 2 := by
     unfold tripleSupport
     refine (card_insert_le _ _).trans (Nat.succ_le_succ (card_image_le.trans ?_))
@@ -75,6 +74,13 @@ theorem triple_separation {c ε : ℝ} {f : ℕ → ℕ}
   unfold C
   nlinarith [hgap A ha,Nat.cast_nonneg (α:=ℝ) (layer c n),
     mul_nonneg hc.le (Nat.cast_nonneg (α:=ℝ) (layer c n))]
+
+theorem triple_separation {c ε : ℝ} {f : ℕ → ℕ}
+    (hc : 0 < c) (hu : LinearUpper f c) (he : 0 < ε) :
+    ∀ᶠ n in atTop, ∀ A ∈ sets n f, ∃ S : Finset (Fin 3 → ℕ),
+      windowTest (hitTest S) A = 1 ∧ roundedMean (layer c n) (hitTest S) < ε := by
+  filter_upwards [triple_target hc hu he] with n h A ha
+  exact ⟨tripleSupport A,sees_support A,h A ha⟩
 
 end RulerInterval
 #print axioms RulerInterval.triple_separation

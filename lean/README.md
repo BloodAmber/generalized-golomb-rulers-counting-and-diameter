@@ -6,6 +6,8 @@
 
 [Exponential](Exponential.lean) proves [concentration of empirical averages](../empirical.md) at any fixed tolerance. [Typical](Typical.lean) gives an explicit tolerance tending to zero. Both compare to the exact rounded path law. [ChainSeed](ChainSeed.lean) constructs the continuous comparison law. [SeedStep](SeedStep.lean) verifies its cell probabilities at every resolution and proves exponential concentration for fixed bounded continuous tests via [ChainForecast](ChainForecast.lean).
 
+The [empirical TV transition](../window-transition.md) combines [FullEvent](FullEvent.lean), [PairProbability](PairProbability.lean) and [LongSupport](LongSupport.lean). The pair distance includes one extra state for all windows outside the rounded grid. The longer-window statement uses a separating event with empirical probability one, uniformly in the length.
+
 [PairPoisson](PairPoisson.lean), theorem **RulerInterval.Pairs.poisson_tv**, proves the [Poisson law for counts of adjacent gap pairs](../pair-occupancy.md). [PairIndex](PairIndex.lean) checks the order of the two gaps and both endpoints. Rebuild the entire dependency chain with `python lean/rebuild.py PATH_TO_MATHLIB PairIndex`.
 
 ## Main statements and limits of verification

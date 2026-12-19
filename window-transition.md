@@ -20,6 +20,19 @@ At each fixed positive tolerance the exceptional fraction in the first two rows 
 
 Here the distance is computed **before** averaging over rulers. For the law obtained by first averaging over rulers, [IntervalMarginal](lean/IntervalMarginal.lean) proves TV convergence to the rounded law throughout $1\le r=o(\sqrt{\log K})$.
 
+## One exceptional set for all lengths
+
+Use the same ruler $A$ at every length. Let $\ell_c(r)$ be the corresponding entry in the limit column. For any fixed $\varepsilon>0$ there are $a>0$ and $C\ge0$ such that, eventually,
+
+$$
+ \Pr\!\left(\exists r\ge1:\left|d_{\rm TV}(P_{A,r},Q_{K,r})-\ell_c(r)\right|
+       \ge\varepsilon\right)\le C e^{-aK^2}.
+$$
+
+[WindowSup](lean/WindowSup.lean) defines TV as the supremum over **all** events in the space of length-$r$ words with nonnegative integer entries. It proves the complement identity and the range $[0,1]$ for every positive length. At length two, write $E$ for the grid of positive pairs with both coordinates at most $K+1$. For any event $S$, intersecting it with $E$ preserves its reference probability and can only decrease its empirical probability. Thus the signed difference $Q(S)-P(S)$ is bounded by the sum of the positive deficits on $E$. The same bound for $S^c$ controls its absolute value. The set of grid points where the deficit is nonnegative attains the bound. [PairInside](lean/PairInside.lean) proves the exact empirical mass of $S\cap E$ by summing the indicators of complete windows in their original order. When no pair fits, this intersection has zero empirical mass, since the fallback pair is outside $E$. [PairSup](lean/PairSup.lean) then proves that the supremum equals the deficit sum.
+
+For one gap, failure at tolerance $\varepsilon$ implies an exception in the event bound at tolerance $\varepsilon/2$. At length two use the exact identity above. For every length at least three, the common support estimate below rules out failure for every ruler once $n$ is large enough. Adding just the first two exceptional fractions and taking the smaller decay rate proves the simultaneous statement. See [the Lean theorem](lean/WindowTransition.lean), `RulerInterval.all_lengths_tv`. Rebuild with `python lean/rebuild.py PATH_TO_MATHLIB WindowTransition`.
+
 ## One gap
 
 The target has only $K+1$ possible gap values. Reserve a separate label for gaps above $K+1$ and apply the simultaneous estimate to all subsets of labels. The [one-gap proof](lean/windows.md#full-empirical-tv-at-length-one) sandwiches an arbitrary event between two unions of label classes of equal target mass.

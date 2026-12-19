@@ -11,14 +11,17 @@ and the effect of replacing $d-1$ by a general capacity $f(d)$.
 
 ## Two counting questions
 
-We interpret the second question with the number of marks fixed at $n$. Counting all sizes at the same diameter would give a different sequence. Problem 7 asks about attainment of the diameter bound.
+We treat both readings of the second question. At diameter $L(4)=8$, for example, two reflection classes have four marks and six classes occur across all sizes.
 
 | Question | What is counted | Exact formula | Asymptotic result |
 | --- | --- | --- | --- |
 | Interval | All subsets of $[0,n)$, including the empty set and singletons ([A400045](https://oeis.org/A400045)) | [Finite sum](paper/counting/exact-transfer.md#all-interval-rulers) | [Theorem 1](paper/counting/interval-rulers.md#statement) |
 | Minimum diameter | Exactly $n$ marks, up to translation and reflection | [Recurrence and symmetry correction](paper/counting/exact-transfer.md#minimum-diameter-with-a-fixed-number-of-marks) | [Theorem 3](paper/counting/optimal.md) |
+| Diameter $L(n)$ | Any number of marks, up to translation and reflection | [Sum over sizes](paper/counting/relative-transfer.md#fixed-diameter-with-any-number-of-marks) | [Relative error at most $\exp(-K^2/8)$ eventually](lean/Counting/Relative/SpanOrbits.lean) |
 
-The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances. Its worst-case speedup over enumeration is unknown. Theorems 1 and 3 give two terms in the **logarithm** of each count. A [truncated recurrence](paper/counting/relative-transfer.md) approximates both counts with relative error at most $\exp(-K^2/4)$ for sufficiently large layer parameter $K$. It keeps distances through $\lceil 2K^2/\log K\rceil$ and uses $\exp(O(K^2))$ states. A simple closed asymptotic formula remains open here. [Lean equivalents](lean/Counting/Relative/Transfer.lean) · [State bound](lean/Counting/Relative/StateBudget.lean)
+The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances. Its worst-case speedup over enumeration is unknown. Theorems 1 and 3 give two terms in the **logarithm** of each count. A [truncated recurrence](paper/counting/relative-transfer.md) approximates the interval and fixed-size counts with relative error at most $\exp(-K^2/4)$ for sufficiently large layer parameter $K$. It keeps distances through $\lceil 2K^2/\log K\rceil$ and uses $\exp(O(K^2))$ states. A simple closed asymptotic formula remains open here. [Lean equivalents](lean/Counting/Relative/Transfer.lean) · [State bound](lean/Counting/Relative/StateBudget.lean)
+
+**Prior work on diameter.** [Williams](https://doi.org/10.5281/zenodo.24362078) gives the exact LM diameter for every size (Problem 7). [Ivers](https://doi.org/10.5281/zenodo.25140821) also reports a Lean formalization for every size. [Van Doorn and Gupta, Theorem 1](https://arxiv.org/abs/2612.08564) give the leading diameter asymptotic for $p\ge1$. We use our own large-size attainment argument in the enumeration proofs. Part III studies eventual exact equality and enumeration for $p>1$.
 
 ## Main theorems
 

@@ -78,6 +78,42 @@ $$
 
 eventually, using $2m\ge K^2$ and $120m^{37/40}\le m/2$. These bounds hold uniformly across the layer. Every excess set is counted by the violation bound. Dividing by the corresponding true count proves both claims. See the [interval rate](../../lean/Counting/Relative/IntervalRelative.lean) and [uniform optimal rate](../../lean/Counting/Relative/OptimalRelative.lean).
 
+## Fixed diameter with any number of marks
+
+Problem 5 asks how many rulers have diameter exactly $L(n)$ up to translation and reflection. One can also read this as allowing **any** number of marks. For instance $L(4)=8$. At that span there are two classes of four-mark rulers and six classes in total.
+
+Let $U(S)$ count all nonempty LM rulers of diameter $S$ modulo translation and reflection. Keep $m,K,t,S$ as in the minimum-diameter formula. The following identity holds at the specified greedy span even without an attainment assumption. Write $N(r,S)$ for the exact oriented count and $P(r,S)$ for the number of its palindromic gap words. Then
+
+$$
+ 2U(S)=\sum_{r=0}^m \big(N(r,S)+P(r,S)\big).
+$$
+
+Indeed, $r>m$ gaps would cost at least $S+(r-m)(K+2)$ by the greedy lower bound. Each reflection class of size two contributes two words. Each singleton contributes one word and one palindrome. Distinct gap counts give disjoint classes. The same recurrence can be evaluated at the true minimum span for any finite $n$, since deleting a mark from a larger ruler and then translating can only preserve or reduce its diameter, and deleting an endpoint reduces it strictly.
+
+For all sufficiently large $K$, uniformly for $0\le t\le K$, we have $S=L(m+1)$ and
+
+$$
+ \left|\frac{\sum_{r=0}^m T_H(r,S)}{2U(S)}-1\right|
+ \le \exp(-K^2/8).
+$$
+
+**Proof.** The truncation can overcount and omission of the palindrome correction can undercount. For each $r\le m$, the earlier violation bound gives
+
+$$
+ 0\le T_H(r,S)-N(r,S)\le \exp(L-K^2/4).
+$$
+
+Here $L=(K^2/2)(\log K-1)$ denotes the logarithmic lower bound used above. To bound $P(r,S)$, retain the first $\lceil r/2\rceil$ gaps. For fixed $r$ they determine a palindrome uniquely. The points formed by those gaps starting at zero lie in $[0,S]$ and number at most $B=m/2+2$. For $d=1$ each such point set has weight at least $\exp(-B(1+\log K))$. The weight sum thus gives
+
+$$
+ P(r,S)\le\exp\big((S+1)/K+B(1+\log K)\big)
+ \le\exp(L-K^2/4).
+$$
+
+The last step uses $B\le K^2/3$, $S+1\le K^3/2$ and $\log K\ge20$ eventually. Both nonnegative corrections are bounded separately by $(m+1)\exp(L-K^2/4)$. The absolute value of their difference satisfies the same bound. Now $2U(S)\ge N(m,S)\ge\exp L$ and $m+1\le\exp(K^2/8)$ eventually. This proves the claim.
+
+Lean verifies the [palindrome bound](../../lean/Counting/Relative/MirrorHalf.lean), the [finite identity and size restriction](../../lean/Counting/Relative/AllSizes.lean), the [error comparison](../../lean/Counting/Relative/AllRate.lean) and the [point-set statement](../../lean/Counting/Relative/SpanOrbits.lean) at the greedy span. The identification with the minimum span for large sizes uses the same attainment result as above.
+
 ## Size of the computation
 
 Cache only states passing the capacity test. The frontier is a subset of $[0,H]$, and each of the $H+1$ counters including the dummy zero coordinate takes values in $[0,H]$. The [formal bound](../../lean/Counting/Relative/StateBudget.lean) on these states is

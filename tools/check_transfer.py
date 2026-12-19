@@ -54,6 +54,13 @@ def minimum(n):
     return D, numerator//2
 
 
+def any_size(m, D):
+    # Up to m gaps, including the singleton when D = 0.
+    twice = sum(N(r, D)+palindrome(r, D) for r in range(m+1))
+    assert twice % 2 == 0
+    return twice//2
+
+
 def check_cutoffs(n):
     # A subset survives exactly until its first overfull distance.
     subsets = []
@@ -86,4 +93,10 @@ if __name__ == "__main__":
             if reps:
                 break
         assert minimum(n) == (d, len(reps))
-        print("minimum", n, d, len(reps))
+        span_reps = set()
+        for k in range(1, d+2):
+            for a in combinations(range(d+1), k):
+                if a[0] == 0 and a[-1] == d and valid(a):
+                    span_reps.add(min(a, tuple(d-x for x in reversed(a))))
+        assert any_size(n-1, d) == len(span_reps)
+        print("minimum", n, d, len(reps), "any size", len(span_reps))

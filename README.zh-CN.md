@@ -40,7 +40,7 @@ $$
 \log C(n)=\frac{(3n)^{2/3}}{2}\left(\frac{\log(3n)}{3}-\frac12\right)+o(n^{2/3}).
 $$
 
-原文第二小问写的是直径恰为 $L(n)$。这里采用固定 $n$ 个刻度的解释。若允许更少刻度，计数会改变。第 7 问单独讨论能否达到直径下界。[Williams](https://doi.org/10.5281/zenodo.24362078) 给出了最小直径。这里统计达到该直径的标尺，平移或镜像视为同一种。设其数目为 $E(n)$，令 $m=n-1$。定理 3 证明
+原文第二小问写的是直径恰为 $L(n)$。这里先固定 $n$ 个刻度，下文也处理允许任意刻度数的解释。第 7 问单独讨论能否达到直径下界。[Williams](https://doi.org/10.5281/zenodo.24362078) 给出了所有规模的最小直径。[Ivers](https://doi.org/10.5281/zenodo.25140821) 也报告了第 7 问的全规模 Lean 证明。这里统计达到该直径的标尺，平移或镜像视为同一种。设其数目为 $E(n)$，令 $m=n-1$。定理 3 证明
 
 $$
 \log E(n)=\frac m2(\log(2m)-1)+O(m^{37/40}).
@@ -68,6 +68,18 @@ $$
 为什么能忽略远距离？固定一个距离 $d>H$，从左到右决定每个位置是否放刻度。若左边距离 $d$ 的位置已经放了刻度，选中当前位置就会新增一对。证明给两种选择分别赋权，控制它们的权重总和。这样即使许多距离对共用刻度，也能直接控制漏检总数。[权重证明](lean/Counting/Relative/DistanceWeight.lean) · [区间误差](lean/Counting/Relative/IntervalRelative.lean) · [最短标尺误差](lean/Counting/Relative/OptimalRelative.lean)
 
 递推需要记录附近刻度和各距离已使用的次数。这部分合法状态至多有 $\exp(9K^2)$ 种，逐个列出真实标尺的数量则达到 $\exp(\Theta(K^2\log K))$。这是渐近意义上的节省。现有证明需要的规模很大，公式仍需计算递推，尚未得到简洁闭式。
+
+### 固定直径时允许任意刻度数
+
+例如 $L(4)=8$。只看四个刻度时有两种标尺，允许任意刻度数时共有六种，均已按平移和反射去重。记直径恰为 $S$ 的全部非空标尺类数为 $U(S)$。在上面的贪心跨度处，超过 $m$ 个间隙的标尺一定放不下。将各个刻度数的有向计数和回文修正项分别相加，再除以二，就得到精确计数。
+
+渐近时还可以省掉回文修正项。左右对称的标尺只需给出间隙总数和前一半间隙就能唯一恢复。利用这一点，可以控制少算的对称标尺，也可以独立控制截断多算的标尺。对充分大的 $K$ 和全部 $0\le t\le K$，有
+
+$$
+\left|\frac{\sum_{r=0}^m T_H(r,S)}{2U(S)}-1\right|\le \exp(-K^2/8).
+$$
+
+[英文证明](paper/counting/relative-transfer.md#fixed-diameter-with-any-number-of-marks) · [点集和反射的 Lean 证明](lean/Counting/Relative/SpanOrbits.lean) · [回文计数上界](lean/Counting/Relative/MirrorHalf.lean)
 
 ### 区间计数的定量误差
 
@@ -169,7 +181,7 @@ $$
 
 Lean 源码按主题分为[基础定义](lean/Foundations)、[计数](lean/Counting)、[概率](lean/Probability)和[直径](lean/Diameter)。[证明导读](lean/Guides)集中解释各部分的证明思路。以区间精确计数为例，文件 [ShortTotal.lean](lean/Counting/Exact/ShortTotal.lean) 的导入路径是 `Counting.Exact.ShortTotal`，定理名仍为 `LMTransfer.interval_count`。
 
-复编[总入口](lean/MainResults.lean)可查看关键定理的类型和 40 个主要声明的公理依赖。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
+复编[总入口](lean/MainResults.lean)可查看关键定理的类型和 42 个主要声明的公理依赖。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
 
 运行 [`python tools/check_tours.py`](tools/check_tours.py) 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
 

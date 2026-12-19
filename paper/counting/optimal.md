@@ -8,7 +8,7 @@ Companion to [Counting linear-multiplicity rulers](interval-rulers.md). Research
 
 The [truncation theorem](relative-transfer.md) uses the count below to give an asymptotic equivalent by a shorter recurrence.
 
-An LM ruler is a finite set of integers in which each positive difference $d$ has at most $d-1$ representations. Write $L(n)$ for the minimum diameter of an $n$-mark LM ruler and $E(n)$ for the number attaining that diameter up to translation and reflection. This is the second counting question in [Gupta and O'Bryant, Section 7, Problem 5](https://arxiv.org/abs/2605.14229v2).
+An LM ruler is a finite set of integers in which each positive difference $d$ has at most $d-1$ representations. Write $L(n)$ for the minimum diameter of an $n$-mark LM ruler and $E(n)$ for the number attaining that diameter up to translation and reflection. This is the fixed-size interpretation of the second counting question in [Gupta and O'Bryant, Section 7, Problem 5](https://arxiv.org/abs/2605.14229v2).
 
 **Theorem 3.** With $m=n-1\to\infty$,
 
@@ -18,7 +18,7 @@ $$
 
 Moreover the local gap law of Theorem 2 of the companion holds for uniform diameter minimizers, with normalization $\sqrt{2m}$, even if one chooses a representative orientation arbitrarily for each reflection class.
 
-The error bound concerns the logarithm of $E(n)$. The proof constructs exponentially many rulers attaining the greedy diameter for every sufficiently large $n$. The [exact diameter result of Williams](https://doi.org/10.5281/zenodo.24362078) treats every size. We do not need its proof or computational certificates.
+The error bound concerns the logarithm of $E(n)$. The proof constructs exponentially many rulers attaining the greedy diameter for every sufficiently large $n$. The [exact diameter result of Williams](https://doi.org/10.5281/zenodo.24362078) treats every size. See also the [Lean archive by Ivers](https://doi.org/10.5281/zenodo.25140821) for Problem 7. We have not independently rebuilt that archive. Our large-size counting argument does not use either external proof.
 
 Write $m=K(K+1)/2+t$, $0\le t\le K$. The cheapest possible gap inventory consists of $i$ copies of $i+1$ for $1\le i\le K$, then $t$ copies of $K+2$. Indeed each single gap uses one representation of its own length. Its cost is
 

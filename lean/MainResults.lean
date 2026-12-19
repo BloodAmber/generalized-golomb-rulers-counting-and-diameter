@@ -1,4 +1,4 @@
-import Counting.Relative.Transfer
+import Counting.Relative.SpanOrbits
 import Counting.Relative.StateBudget
 import Counting.Exact.ShortWitness
 import Diameter.SmallExponent.ShiftSecond
@@ -94,3 +94,7 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms RulerInterval.Relative.optimal_rate
 #check RulerInterval.Relative.budget_rate
 #print axioms RulerInterval.Relative.budget_rate
+#check RulerInterval.Relative.all_sizes_eq
+#print axioms RulerInterval.Relative.all_sizes_eq
+#check RulerInterval.Relative.any_size_rate
+#print axioms RulerInterval.Relative.any_size_rate

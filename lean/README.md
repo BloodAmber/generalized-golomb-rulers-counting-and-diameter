@@ -2,13 +2,15 @@
 
 [Research overview](../README.md) · [Module map](#module-map) · [Rebuild instructions](#reproduce-the-checks) · [Part II entry points](#part-ii-entry-points)
 
-[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 40 main declarations. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
+[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 42 main declarations. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
 
 The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion with a variable distance horizon. See [interval](Counting/Relative/IntervalRelative.lean) and [optimal](Counting/Relative/OptimalRelative.lean) for error bounds, and [StateBudget](Counting/Relative/StateBudget.lean) for the finite encoding of legal states.
 
+[SpanOrbits](Counting/Relative/SpanOrbits.lean) counts reflection classes at a fixed greedy span without prescribing the number of marks.
+
 ## Module map
 
-[MainResults.lean](MainResults.lean) reaches all 461 local modules. Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.
+[MainResults.lean](MainResults.lean) reaches all 465 local modules. Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.
 
 | Topic | Modules and reading order |
 | --- | --- |

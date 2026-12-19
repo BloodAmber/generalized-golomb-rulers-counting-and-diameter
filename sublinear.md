@@ -47,7 +47,7 @@ $$
 
 Only rows $i>K-L$ lose any mass. There $g_i=0$, and the loss is at most $2L+\sum_j g_j\le 2L+2\delta K<10^{-5}i$. See [SublinearTruncation](lean/SublinearTruncation.lean).
 
-Use the stationary Markov chain with probabilities $\pi_i=H_i/Z$ and transitions $P_{ij}=J_{ij}/H_i$. Take $m=\lfloor(1-\epsilon)cK^{p-1} Z\rfloor$ gaps with $0<\epsilon<1$, and put $\eta=\epsilon/4$. [SublinearChain](lean/SublinearChain.lean) proves $\pi_i P_{ij}=J_{ij}/Z=\pi_j P_{ji}$ and verifies the transition support.
+Use the stationary Markov chain with probabilities $\pi_i=H_i/Z$ and transitions $P_{ij}=J_{ij}/H_i$. Take any $3\le m\le(1-\epsilon)cK^{p-1} Z$ gaps with $0<\epsilon<1$, and put $\eta=\epsilon/4$. [SublinearChain](lean/SublinearChain.lean) proves $\pi_i P_{ij}=J_{ij}/Z=\pi_j P_{ji}$ and verifies the transition support.
 
 Write $S=\{i:2i>K\}$ and let $\nu$ be uniform on $S$. Each allowed transition has probability at least $4/(5K)$ by the bounds on $J$ and $H_i\le i+2\delta K$. A lower-half letter must move to $S$, and an upper-half letter moves there with probability at least $2/5$. Since all transitions within $S$ are allowed and $|S|\ge K/2$, [SublinearMix](lean/SublinearMix.lean) gives $P^2(i,\cdot)\ge(4/25)\nu$. From any start, after skipping $g$ steps the total variation distance of the next $r$ letters from the stationary window law is at most $(21/25)^{\lfloor(g+1)/2\rfloor}$. This is at most $K^{-3}$ for $g=\lceil40\log K\rceil$.
 
@@ -178,10 +178,32 @@ Each summand inside the parentheses is eventually at most $K^{-8}$. For the firs
 
 ## 5. Removing the truncation
 
-On the full grid $\sum_i w_i/K^2\to 1/(p+1)$ and $\sum_i i w_i/K^3\to1/(p+2)$ by Riemann sums. Removing the first $L$ rows and columns costs at most $2LK$ in total mass by symmetry and $w_i\le K$. Thus $Z/K^2\ge B_\tau+o(1)$ with $B_\tau=1/(p+1)-2\tau$. The retained first moment is bounded above by the full first moment. The diameter concentrates to within $o(mK)$ of $m\sum_{i>L} iH_i/Z$, hence is at most $((1-\epsilon)c/(p+2)+o(1))K^{p+2}$. For any $\rho>0$ take
+For $q>0$ the tangent inequalities for $x^{q+1}$ at $i-1$ and $i$ bound its increment between $(q+1)(i-1)^q$ and $(q+1)i^q$. Summing gives [SublinearPowerSum](lean/SublinearPowerSum.lean)
 
 $$
- K=\left\lceil\left(\frac{(1+\rho)n}{(1-\epsilon)c B_\tau}\right)^{1/(p+1)}\right\rceil.
+ \frac{K^{q+1}}{q+1}\le\sum_{i=1}^K i^q\le\frac{K^{q+1}}{q+1}+K^q.
 $$
 
-Then $m\ge n-1$ eventually, so retain the first $n$ marks. Let $\rho,\epsilon,\tau$ decrease to zero after taking the limsup. This gives the claimed upper bound. The lower bound follows by taking the cheapest $n-1$ single gaps since $\sum_{i\le K} f(i)\sim cK^{p+1}/(p+1)$ and $\sum_{i\le K} i f(i)\sim cK^{p+2}/(p+2)$. $\square$
+Write $M=\sum_{i>L}iH_i$ and $B_\tau=1/(p+1)-2\tau$. On $L<i\le K-L$ the row is intact and $K^{-\delta}H_i=i^p$. Dropping the other $2L$ terms from the full power sum costs at most $2LK^p$. Also $K^{-\delta}H_i\le i^p$ for all retained rows. Applying the power sum bounds at $p$ and $p+1$ gives
+
+$$
+ K^{-\delta} Z\ge B_\tau K^{p+1},\qquad
+ K^{-\delta} M\le \frac{K^{p+2}}{p+2}+K^{p+1}.
+$$
+
+See [SublinearMoments](lean/SublinearMoments.lean). For all sufficiently large $K$ take any $3\le m\le(1-\epsilon)cB_\tau K^{p+1}$. Apply the bounded-window estimate to $X_i/K$ with $N=K$, $r=1$ and $t=C=cK^p$. The mean is $M/(ZK)$. Except with probability at most $K^{-4}$ the diameter is below
+
+$$
+ K\left[g+1+m(1+\eta)\left(\frac{M}{ZK}+2K^{-3}\right)+C+m/K\right]
+ \le c\left(\frac{K^{p+2}}{p+2}+5K^{p+1}\right).
+$$
+
+Indeed $m(1+\eta)\le cK^{-\delta}Z$, $g+1+8c\le C$ eventually, the mixing term inside the brackets is at most $8c$, and $m/K\le2C$. The probability of either a capacity failure or a diameter failure is at most $5K^{-4}<1$. Hence a valid ruler satisfying this diameter bound exists. [SublinearSpan](lean/SublinearSpan.lean) and [SublinearWitness](lean/SublinearWitness.lean) prove the probabilistic step, [SublinearDiameterCut](lean/SublinearDiameterCut.lean) bounds the threshold, and [SublinearConstruction](lean/SublinearConstruction.lean) combines them with $L=\lfloor\tau K\rfloor$.
+
+For $n$ marks take $m=n-1$ and
+
+$$
+ K=\left\lceil\left(\frac{n}{(1-\epsilon)c B_\tau}\right)^{1/(p+1)}\right\rceil.
+$$
+
+The sample size inequality then holds directly. Let $\epsilon,\tau$ decrease to zero after taking the limsup. This gives the claimed upper bound. The lower bound follows by taking the cheapest $n-1$ single gaps since $\sum_{i\le K} f(i)\sim cK^{p+1}/(p+1)$ and $\sum_{i\le K} i f(i)\sim cK^{p+2}/(p+2)$. $\square$

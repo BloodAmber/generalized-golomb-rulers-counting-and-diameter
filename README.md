@@ -31,6 +31,8 @@ For uniform interval rulers, the [short-distance saturation bound](paper/countin
 
 The [gap histogram theorem](paper/counting/interval-rulers.md#6-a-quantitative-law-for-the-entire-gap-histogram) gives a total variation bound of $159/\log K$ against the discrete law proportional to $i-1$ on $1\le i\le K$. The same exceptional probability bound $e^{-5B}$ covers deviations of the gap count from $K^2/2$ larger than $513K^2/\log^2 K$.
 
+The [generating polynomial by number of marks](paper/counting/relative-transfer.md#the-generating-polynomial-by-number-of-marks) has a zero-free sector around the positive axis for radii at least $K^{-1/32}$. In this sector up to radius $K^{1/32}$, a single truncated recurrence has relative error at most $e^{-80B}$ for sufficiently large $n$. The angular half-width is $\pi/(3\lceil2400B/\log K\rceil)$.
+
 ### Smaller tables for relative enumeration
 
 Put $B=K^2/\log K$ and $R=K^{37/20}$. In the interval problem $K=\lfloor(3n)^{1/3}\rfloor$. At diameter $L(n)$ we take $K$ with $n-1=K(K+1)/2+t$ and $0\le t\le K$. The bounds hold for sufficiently large $K$.

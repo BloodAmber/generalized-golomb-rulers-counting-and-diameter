@@ -22,6 +22,8 @@ The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion 
 
 [GapLaw](Counting/Relative/GapLaw.lean) gives simultaneous concentration for the length and the empirical distribution of individual gaps. [LengthTail](Counting/Relative/LengthTail.lean) proves a lower-tail inequality for every threshold. [GapEvents](Counting/Relative/GapEvents.lean) handles all finite events, including events chosen after observing the ruler.
 
+[ActivityLaw](Counting/Relative/ActivityLaw.lean) proves a uniform relative bound for the mark-count generating polynomial using [ActivityTransfer](Counting/Relative/ActivityTransfer.lean). [ActivityExterior](Counting/Relative/ActivityExterior.lean) extends nonvanishing to arbitrarily large radii in the same angular range. Run the rebuild script with module ActivityExterior to check both results.
+
 ## Module map
 
 Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.

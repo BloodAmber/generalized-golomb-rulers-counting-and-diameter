@@ -254,6 +254,56 @@ For intervals there are at most $n^3$ choices of start, number of gaps and span.
 
 For fixed span $S$, the [oriented minimum count](../../lean/Counting/Relative/SpanLower.lean) gives $2U(S)\ge N(m,S)\ge\exp(A-70B)$. Indeed the log reference denominator differs from the leading term by at most $10K(\log K+1)$, and the entropy loss is at most $40K^{37/20}\le40B$ eventually. Summing the per-span excess over $m+1$ possible gap counts now gives the required upper bound. For the opposite inequality, the palindrome estimate above bounds the entire correction by $\exp(A-K^2/4-K^2/8)$ eventually. This is at most $2U(S)e^{-B}$ for large $K$.
 
+## The generating polynomial by number of marks
+
+Let $\mathcal A_n$ be the LM rulers in $[0,n)$, including the empty set. Write
+
+$$
+ Z_n(z)=\sum_{A\in\mathcal A_n} z^{|A|},\quad
+ K=\lfloor(3n)^{1/3}\rfloor,\quad q=K^2/2,\quad
+ B=K^2/\log K,\quad D=\lceil2400B/\log K\rceil.
+$$
+
+In particular $Z_n(1)=C(n)$. Keep only the degrees $j$ with $|j-q|\le D$, using the shorter distance test through $D$ for their coefficients. The resulting polynomial is
+
+$$
+ P_n(z)=\mathbf1_{q\le D}+
+ \sum_{a=0}^{n-1}\ \sum_{\substack{0\le m<n\\|m+1-q|\le D}}
+ \ \sum_{0\le S<n-a}T_D(m,S)z^{m+1}.
+$$
+
+The [transfer identity](../../lean/Counting/Relative/ActivityTransfer.lean) groups nonempty sets by start, gap count and span. The exponent is one greater than the gap count. The constant term accounts for the empty set when retained. There are at most $2D+1$ candidate degrees, with the same frontier and counter state bound as above.
+
+**Theorem.** For all sufficiently large $n$, write $z=e^{t+i\theta}$ with $t,\theta$ real and $D|\theta|\le\pi/3$.
+
+* [Zero-free sector](../../lean/Counting/Relative/ActivityExterior.lean). If $t\ge-(\log K)/32$, then $Z_n(z)\ne0$.
+* [Uniform relative enumeration](../../lean/Counting/Relative/ActivityLaw.lean). If $|t|\le(\log K)/32$, then
+  $|P_n(z)/Z_n(z)-1|\le e^{-80B}$.
+
+Thus the radial interval for approximation runs from $K^{-1/32}$ to $K^{1/32}$, while the angle shrinks with $n$. These are bounds on polynomial values. They give no relative error guarantee for individual coefficients.
+
+### Proof
+
+Put $C=|\mathcal A_n|$ and $L=\log K$. We use three [counting bounds](../../lean/Counting/Relative/ActivityScale.lean). First, $j=|A|\le q+4K\le q+D$ for every true ruler. Second, relaxing the test through $D$ adds at most $Ce^{-240B}$ sets before restricting the degrees. Indeed the bound on the unweighted excess is $\exp(F-250B)$ and $C\ge\exp(F-B)$, where $F=q(\log K-1/2)$. Third, the number of true rulers of size $j$ is at most
+
+$$
+ C\exp\big(124B-L(q-j)/4\big).
+$$
+
+To see this, the gap count is at most $j$ even for the empty set. Use the [length estimate](interval-rulers.md#6-a-quantitative-law-for-the-entire-gap-histogram) at threshold $j$, with $T/K\ge q-K$ and $KL\le B$.
+
+Multiply both polynomials by $e^{-(t+i\theta)q}$. For $|t|\le L/32$ and a discarded true degree $j$, we have $q-j>D$. Its [total absolute contribution](../../lean/Counting/Relative/ActivityTail.lean) after centering is at most
+
+$$
+ C\exp\big(124B-7L(q-j)/32\big)\le Ce^{-396B}.
+$$
+
+Here $DL\ge2400B$. Summing over at most $n+1\le e^{4B}$ degrees gives $Ce^{-392B}$. Taking $t=0$ shows that at least half the true rulers are retained.
+
+For retained degrees the centered weight has modulus between $e^{-76B}$ and $e^{76B}$ since $(D+1)L\le2402B$. Its [real part](../../lean/Counting/Relative/ActivityPhase.lean) is at least half its modulus since $|\theta(j-q)|\le\pi/3$. The retained true sum has modulus at least $Ce^{-76B}/4$. Subtracting the bound on the discarded mass leaves at least $Ce^{-76B}/8$ for the full centered polynomial. The additional retained sets from the relaxed test contribute at most $Ce^{-164B}$ in absolute sum. Hence the [relative error](../../lean/Counting/Relative/ActivityError.lean) is bounded by $8e^{76B}(e^{-164B}+e^{-392B})\le e^{-80B}$ for large $n$.
+
+Finally let $t\ge0$ with no upper bound. Each retained centered weight has modulus at least $e^{-tD}$, whereas every discarded true weight has modulus at most $e^{-tD}$. The retained real part is at least $Ce^{-tD}/4$ and fewer than $C/4$ rulers are discarded. The centered sum cannot vanish. Removing the nonzero centering factor proves the claim.
+
 ## Arbitrary integer spans
 
 Write $V(S)=\sum_{r=0}^S N(r,S)$ and $P(S)=\sum_{r=0}^S P(r,S)$. The former counts oriented rulers up to translation and the latter counts those fixed by reflection. For every $S\ge1$,
@@ -264,7 +314,7 @@ $$
 
 Indeed $C(n)=1+\sum_{s<n}(n-s)V(s)$. Taking two differences isolates span $S$, and the reflection orbits have size two except at the fixed points. See [the exact identities](../../lean/Counting/Relative/SpanDifference.lean). An estimate of $C(n)$ with small relative error can lose precision upon subtraction. We estimate the span count directly.
 
-For this section choose $K=\lfloor(3S)^{1/3}\rfloor-2$. Use $A,B,D$ from the preceding section with this $K$. Put $q=K(K+1)/2$ and $M=q+3K$. For **every sufficiently large integer** $S$ the [uniform span theorem](../../lean/Counting/Relative/SpanUniform.lean) gives
+For this section choose $K=\lfloor(3S)^{1/3}\rfloor-2$. Use $B,D$ from the preceding section with this $K$ and set $A=(K^2/2)(\log K-1/2)$. Put $q=K(K+1)/2$ and $M=q+3K$. For **every sufficiently large integer** $S$ the [uniform span theorem](../../lean/Counting/Relative/SpanUniform.lean) gives
 
 $$
  \left|\frac{\sum_{r=0}^{M}T_D(r,S)}{2U(S)}-1\right|\le e^{-B}.

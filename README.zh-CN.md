@@ -158,6 +158,19 @@ $$
 
 证明的关键是给每个间隙单独计价，从而控制间隙数偏少的概率。再用跨度限制把间隙数的偏差转成整张频数表的误差。这里没有假定各个间隙独立。[英文证明](paper/counting/interval-rulers.md#6-a-quantitative-law-for-the-entire-gap-histogram) · [Lean 定理](lean/Counting/Relative/GapLaw.lean)
 
+### 按刻度数加权的生成多项式
+
+把区间内每把合法标尺 $A$ 的贡献记为 $z^{|A|}$，相加得到 $Z_n(z)$。取 $z=1$ 就是区间总数。取 $z=2$ 时，每多一个刻度，权重就翻倍。空集贡献为 $1$。
+
+令 $K=\lfloor(3n)^{1/3}\rfloor$，$B=K^2/\log K$，$D=\lceil2400B/\log K\rceil$。只保留刻度数与 $K^2/2$ 相差至多 $D$ 的项，同时只检查不超过 $D$ 的距离，得到递推多项式 $P_n$。对充分大的 $n$，写 $z=re^{i\theta}$，限定 $|\theta|\le\pi/(3D)$。
+
+* 当 $r\ge K^{-1/32}$ 时，$Z_n(z)$ 没有零点。这里半径没有上限。
+* 当 $K^{-1/32}\le r\le K^{1/32}$ 时，$|P_n(z)/Z_n(z)-1|\le e^{-80B}$。
+
+半径范围随规模扩大，允许的角度则逐渐缩小。复数求和可能发生抵消。证明中将保留项旋转同一个角度，使每一项在实轴上的投影至少为自身模长的一半，再估计删去项和误收项的总量。这给出了多项式取值的相对误差界，不能直接推断每个系数也有相同精度。
+
+[正文与公式](paper/counting/relative-transfer.md#the-generating-polynomial-by-number-of-marks) · [Lean 相对误差](lean/Counting/Relative/ActivityLaw.lean) · [Lean 无零点区域](lean/Counting/Relative/ActivityExterior.lean)
+
 ## 为什么第二问更难
 
 一旦要求直径最短，相邻刻度的间距就必须尽可能小。对充分大的 $n$，间距 2 要用一次，3 要用两次，4 要用三次，依此类推，最后一种可能用不满。难点在于排列这些间距。连续几段的和同样是两个刻度之间的距离，也会消耗该距离的次数限额。

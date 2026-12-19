@@ -84,3 +84,5 @@ $$
 $$
 
 The other side follows from $1-C\le pL+p$. Rebuild with `python lean/rebuild.py PATH_TO_MATHLIB CellLinearError`.
+
+[Versioned source tree](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/85a5ffbd5688dda8d286bea232ac9191db74c63f) · [BibTeX](CITATION.bib)

@@ -22,7 +22,7 @@ lemma volume_limit (hp : 0 < p) (hc : 0 < c) (ha : 0 < a) (b : ℝ) :
   unfold volume side
   rw [radius_pow hq hqc,rpow_add_one (by positivity)]
   field_simp
-  <;> ring
+  ring
 
 lemma size_limit (hp : 0 < p) (hc : 0 < c) (ha : 0 < a) (b M E : ℝ) :
     Tendsto (fun n : ℕ => (volume p b (side p c a n)*M-E)/n) atTop

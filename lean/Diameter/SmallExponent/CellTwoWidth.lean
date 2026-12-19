@@ -37,7 +37,7 @@ lemma blend_width (hp : 0 < p) (hp' : p ≤ 1) (hr : 1 ≤ r) (hr' : r ≤ 2)
   simp only [Function.comp_apply]
   rw [← hcost]
   field_simp
-  <;> ring
+  ring
 
 end RulerGrid
 #print axioms RulerGrid.blend_width

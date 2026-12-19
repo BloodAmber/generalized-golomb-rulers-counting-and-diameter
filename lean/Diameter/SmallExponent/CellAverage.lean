@@ -25,7 +25,7 @@ lemma average_menu (hk : 0 < K) (f : ℕ → Finset ℕ → ℝ)
     change cost W (f 0)/2+(∑ i ∈ range K, cost W (f i))/(2*K:ℝ) = 1
     rw [h0.2.1,sum_congr rfl (fun i hi => (hf i hi).2.1),sum_const,card_range,nsmul_eq_mul]
     field_simp
-    <;> ring
+    ring
   · rw [mass,ht]
     apply le_trans _ (add_le_add (div_le_div_of_nonneg_right h0.2.2.1 (by norm_num : (0:ℝ) ≤ 2))
       (div_le_div_of_nonneg_right (sum_le_sum (s:=range K) fun i hi => (hf i hi).2.2.1)
@@ -33,7 +33,7 @@ lemma average_menu (hk : 0 < K) (f : ℕ → Finset ℕ → ℝ)
     rw [sum_const,card_range,nsmul_eq_mul]
     apply le_of_eq
     field_simp
-    <;> ring
+    ring
   intro d hd
   rw [row,ht]
   apply (add_le_add (div_le_div_of_nonneg_right (h0.2.2.2 d hd) (by norm_num : (0:ℝ) ≤ 2))
@@ -42,7 +42,7 @@ lemma average_menu (hk : 0 < K) (f : ℕ → Finset ℕ → ℝ)
   rw [← mul_sum,sum_sub_distrib,sum_const,nsmul_eq_mul,card_range,meanDeficit]
   simp only [zero_add]
   field_simp
-  <;> ring
+  ring
 
 end RulerGrid
 #print axioms RulerGrid.average_menu

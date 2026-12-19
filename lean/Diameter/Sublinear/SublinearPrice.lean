@@ -14,7 +14,8 @@ lemma gap_price (K : ℕ) (g : List ℕ) (hg : ∀ i ∈ g, 0 < i) :
     have h := ih (fun i hi => hg i (by simp [hi]))
     have he (i : ℕ) : ((K:ℝ)-i)*(List.count i (a::g):ℝ) =
         ((K:ℝ)-i)*g.count i + (if a = i then (K:ℝ)-i else 0) := by
-      by_cases hi : a = i <;> simp [List.count_cons,hi] <;> ring
+      by_cases hi : a = i <;> simp [List.count_cons,hi]
+      ring
     simp only [List.length_cons,List.sum_cons,Nat.cast_add,Nat.cast_one,he,sum_add_distrib,
       sum_ite_eq,mem_Icc]
     split <;> rename_i hx

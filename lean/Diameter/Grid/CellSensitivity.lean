@@ -36,7 +36,7 @@ lemma scaled_coeff (hp : 0 < p) (hm : 0 < M) (hr : 1 ≤ R) :
   apply (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right h (by positivity))
     (by positivity : 0 ≤ M/R)).trans_eq
   field_simp
-  <;> ring
+  ring
 
 lemma hi_compare (hp : 0 < p) (hpq : p ≤ q) (hm : 1 ≤ M) (hw : 0 < W) (G : ℕ) :
     hi q M W G ≤ M^(q-p)*hi p M W G ∧

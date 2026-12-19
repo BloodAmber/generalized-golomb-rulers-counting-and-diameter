@@ -53,7 +53,7 @@ lemma grid_width (hh : 0 < h) (hp : 0 < p) (hp' : p ≤ 1)
     (grid_cost hh hn hp hp' hm he) hc.le) (show 0 ≤ (↑(N*h:ℕ)+G:ℝ) by positivity)).trans_eq
   rw [Nat.cast_mul]
   field_simp
-  <;> ring
+  ring
 
 end RulerGrid
 #print axioms RulerGrid.grid_width

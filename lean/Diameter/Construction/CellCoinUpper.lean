@@ -33,7 +33,7 @@ theorem coin_cost (hp : 0 < p) (hw : 0 < W) : optimum W p 4 ≤ 16/W := by
     exact one_le_rpow (by exact_mod_cast hd) hp.le
   · rw [mass,coin_total,starts_mass]
     field_simp
-    <;> ring
+    ring
   · rw [cost,coin_total,avg_const,mul_one]
 
 end RulerGrid

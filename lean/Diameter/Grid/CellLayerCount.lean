@@ -46,7 +46,7 @@ theorem union_pairs (hh : 0 < h) (hn : 0 < N) (m : ℕ) (hd : 0 < d) :
   rw [rpow_one] at hlin
   apply hlin.trans_eq
   field_simp
-  <;> ring
+  ring
 
 end RulerGrid
 #print axioms RulerGrid.union_mass

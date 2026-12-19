@@ -20,7 +20,8 @@ lemma cross_bound {A B : Finset ℕ} (d : ℕ) :
     apply sum_le_sum
     intro x _
     simp only [mem_union]
-    split_ifs <;> norm_num <;> tauto
+    split_ifs <;> norm_num
+    tauto
   apply le_trans _ (add_le_add (h A) (h B))
   rw [← sum_union_inter]
   apply le_add_of_nonneg_right

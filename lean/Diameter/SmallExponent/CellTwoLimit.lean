@@ -25,7 +25,7 @@ lemma blend_error (hp : 0 < p) (hp' : p ≤ 1) (hr : 1 ≤ r) (hr' : r ≤ 2)
   have hM' : M+1 = (h:ℝ)^(p+1)*moment p r 2 := by linarith
   rw [coeff,hf,hM',coeff]
   field_simp
-  <;> ring
+  ring
 
 theorem mixture (hp : 0 < p) (hp' : p ≤ 1) (hr : 1 ≤ r) (hr' : r ≤ 2)
     (hk : 0 < k) (hl : 0 < l) (he : (l:ℝ) = r*k) :

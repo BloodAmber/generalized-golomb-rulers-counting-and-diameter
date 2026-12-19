@@ -28,7 +28,7 @@ theorem menu_entry (hm : 0 < m) (hk : 0 < K) (hn : 0 < N) (he : W=N*(m*K)) :
     apply le_of_eq
     push_cast
     field_simp
-    <;> ring
+    ring
   intro d hd
   rw [row,many_total N (m*K) m ht]
   apply (avg_le _ _ (fun σ : Layers N (m*K) m =>
@@ -38,7 +38,7 @@ theorem menu_entry (hm : 0 < m) (hk : 0 < K) (hn : 0 < N) (he : W=N*(m*K)) :
   push_cast
   rw [div_div,mul_comm (K:ℝ) (m:ℝ)]
   field_simp
-  <;> ring
+  ring
 
 theorem menu_all (hk : 0 < K) (hn : 0 < N) {m : ℕ} (hm : 0 < m) (hmk : m ≤ K) :
     ∃ w, Menu K (N*K.factorial*K) m w := by

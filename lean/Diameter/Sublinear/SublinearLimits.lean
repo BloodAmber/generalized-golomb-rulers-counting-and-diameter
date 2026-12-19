@@ -47,7 +47,7 @@ lemma lower_limit (hq : 0 < q) (hc : 0 < c) (b E : ℝ) :
   dsimp only [Function.comp_apply]
   rw [rpow_add_one hr.ne',hn']
   field_simp
-  <;> ring
+  ring
 
 end Sublinear
 #print axioms Sublinear.lower_limit

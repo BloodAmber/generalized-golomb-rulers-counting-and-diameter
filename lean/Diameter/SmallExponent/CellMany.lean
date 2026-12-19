@@ -22,7 +22,7 @@ theorem many_cost (hp : 0 < p) (ha : 0 < a) (hm : 0 < m)
   apply hl.trans_eq
   rw [rpow_add_one (by positivity)]
   field_simp
-  <;> ring
+  ring
 
 theorem many_width (hp : 0 < p) (hp' : p ≤ 1) (ha : 0 < a) (hm : 0 < m)
     (h1 : 2*p*m ≤ 1) (h2 : -p*log a*m ≤ 1/2)
@@ -47,7 +47,7 @@ theorem many_width (hp : 0 < p) (hp' : p ≤ 1) (ha : 0 < a) (hm : 0 < m)
     (show 0 ≤ (↑(N*h:ℕ)+G:ℝ) by positivity)).trans_eq
   rw [Nat.cast_mul]
   field_simp
-  <;> ring
+  ring
 
 end RulerGrid
 #print axioms RulerGrid.many_width

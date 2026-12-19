@@ -36,7 +36,7 @@ lemma averaged_program (hp : 0 < p) (hk : 3 < K) (hk' : 8*p*K ≤ 1)
     apply le_of_eq
     unfold price loadMass
     field_simp
-    <;> ring
+    ring
   have hl := scaled_bound hf (by positivity) (load_pos p hk) hs
   rw [ht.2.1,mul_comm,← le_div_iff₀ (by positivity)] at hl
   simpa [div_div_eq_mul_div] using hl

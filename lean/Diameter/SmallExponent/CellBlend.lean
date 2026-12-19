@@ -48,7 +48,7 @@ theorem blend (hp : 0 < p) (hp' : p ≤ 1) (hr : 1 ≤ r) (hr' : r ≤ 2)
       show total W v (fun _ => 1)*W = (H:ℝ)^3 from hv.2.2.1,he,rpow_add_one (by positivity)]
     unfold b moment
     field_simp
-    <;> ring
+    ring
 
 end RulerGrid
 #print axioms RulerGrid.blend

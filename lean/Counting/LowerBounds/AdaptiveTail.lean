@@ -20,7 +20,8 @@ lemma empiricalRaw_neg (u : (Fin r → ℕ) → ℝ) (g : List ℕ) :
     | cons x l ih =>
       rw [cumulative,cumulative,ih]
       unfold block
-      split <;> simp <;> ring
+      split <;> simp
+      ring
   rw [empiricalRaw,empiricalRaw,h,neg_div]
 
 theorem adaptive_tail (hc : 0 < c) (hl : LinearLower f c) (hu : LinearUpper f c) :

@@ -374,6 +374,115 @@ $$
 
 This bounds the upper limit of the normalized remainder. Existence of a limit and a matching lower bound remain unresolved.
 
+## 9. A finite counting bound for mixtures of thresholds
+
+Section 7 removed all gaps below three times the separation of the two thresholds. Here the lower cutoff can be much smaller than the width of the threshold interval. We also allow an arbitrary finite probability distribution of thresholds. We give a finite inequality with all losses displayed. Optimizing it to match Section 8 remains open.
+
+### Statement
+
+Take integers $k>0$, $s\ge0$, $1000s\le k$, $1\le L\le s+1$. Let $w_b$ be probability weights on a finite subset of $[k,k+s]$ containing $k+s$, with $p=w_{k+s}>0$. On $I=[L,k+s]\cap\mathbb N$ use the threshold matrices of Section 7. Put
+
+$$
+ e_{ij}=\sum_b w_b G_b(i,j),\quad d_i=\sum_j e_{ij},\quad
+ P_{ij}=e_{ij}/d_i,\quad Z=\sum_i d_i,\quad A=(k+s)^2/p^2.
+$$
+
+Let $Q=\sum_i(d_i\log d_i-\sum_j e_{ij}\log e_{ij})$ with zero terms interpreted by continuity. Choose $\eta>0$, $1/2\le c<1$ and nonnegative integers $m,n$ subject to
+
+$$
+ \eta pL\ge1,\quad 2\eta A<Z,\quad m+(2c+4)\eta A\le cZ,\quad c\sum_i i d_i<n,
+$$
+
+and $(1+\eta)ca+1<a$ for each integer $k<a\le n$. Define
+
+$$
+ \varepsilon=|I|\exp(-\eta pL\log(1+\eta))
+ +n\exp\left(-\frac{ck}{2}((1+\eta)\log(1+\eta)-\eta)\right).
+$$
+
+Then [Profile.finite](../../lean/Counting/LowerBounds/LayerFinite.lean) gives
+
+$$
+ \log C(n)\ge mQ/Z-1-\varepsilon m\log(k+s).
+$$
+
+The distance estimates below permit $L=1$. For the counting bound the additional condition $\eta pL\ge1$ must also hold.
+
+### Visits and short distances
+
+Use the walk of Section 7 with transition matrix $P$. In the top layer every row has at least $L$ neighbours, since $k+s+1-L\ge L$. Thus $pL\le d_i\le\min(i,|I|)$. Rows $i,j$ have $\min(i,j,|I|)$ common neighbours in that layer. Each contributes at least $p^2/(d_i(k+s))$ to $(P^2)_{ij}$, so $(P^2)_{ij}\ge d_j/A$. See [the mixing estimate](../../lean/Counting/LowerBounds/LayerMixing.lean).
+
+The [visit argument](../../lean/Counting/LowerBounds/LayerVisitTail.lean) in Section 7 now gives $N_i\le cd_i$ simultaneously except on mass at most the first term in $\varepsilon$. Indeed, writing $V=\max_i N_i/d_i$, the two-step estimate gives $ZV-m\le2A\eta(V+2)$ outside the exceptional set. The hypotheses imply $V\le c$. This controls the span and all distances at most $k$, since adjacent gaps sum to at least $k+1$.
+
+For an integer $a$ let $S_a,U_a,W_a$ denote the single, pair and triple weights of Section 7 for these new edges. The inequality
+
+$$
+ S_a+U_a+W_a\le a
+$$
+
+holds for every $a$. In fact [normalized_capacity](../../lean/Counting/LowerBounds/LayerCapacity.lean) only requires a finite alphabet of positive integers and probability weights on nonnegative integer thresholds, with zero rows normalized to zero.
+
+To prove it, fix the middle gap $j$ in a triple $i+j+l=a$. If $i\le l$, every layer $b$ contributing to $e_{ji}$ satisfies $j\le b$ and $2b+2\le a+j$, because $b+1\le i+j\le l+j$. For each such layer, summing the factor $P_{jl}$ over $l$ costs at most one since $i$ is determined by $l$. When $l<i$ use $e_{ji}P_{jl}=e_{jl}P_{ji}$ and interchange the endpoints. This gives the [middle-gap bound](../../lean/Counting/LowerBounds/LayerEnds.lean)
+
+$$
+ W_a\le 2\sum_b w_b\#\{j\in I: j\le b,\ 2b+2\le a+j\}.
+$$
+
+In layer $b$, if $a\le b$ only the single term remains and costs at most $a$. Otherwise the pair term costs at most $\max(0,2b+1-a)$, and the displayed count is at most $\min(b,a-b-1)$. Their combined cost with the factor two is at most $a$. Averaging proves the claim.
+
+For $k<a<2k+2$ there are no longer segments to count. The [two-transition potential](../../lean/Counting/LowerBounds/LayerWindows.lean) from Section 7 applies unchanged with the new kernel. On the visit event, the sum of the starting means of completed windows is bounded by $c(a-S_a)$ by [Profile.short_budget](../../lean/Counting/LowerBounds/LayerMean.lean). At most one terminal pair lies outside the windows. Thus the mass of paths satisfying the visit constraints and violating the bound at $a$ is at most $\exp(-ck((1+\eta)\log(1+\eta)-\eta)/2)$.
+
+### Longer segments and the first failed distance
+
+Fix $a\ge2k+2$. Consider appending a letter $x$ after a nonempty prefix ending in $y$. Write the prefix as $g$ followed by $y$. A possible hit requires $x+y>k$ and a suffix of the prefix with sum $a-x$. In any interval of candidate letters of width at most $k$ there are at most two candidates, since two consecutive gaps already sum to at least $k+1$. Thus there are at most four candidates in $I$, and at most two if $y+s\le k$, since then $x>s$. Each costs at most $1/d_y$ in conditional probability.
+
+Summing over prefixes on the visit event gives at most $c(2(k+s)+4s)$, as at most $2s$ letters have $y+s>k$. This suffices for $a>2k+6s$. For $2k+2\le a\le2k+6s$ we use a saving. When $y+s\le k$, the required suffix of $g$ has sum $a-x-y$ strictly positive and at most $k+6s$. Unless $g$ has a suffix with sum in $(k,k+6s]$, that suffix must be a single gap. Hence there is [at most one candidate](../../lean/Counting/LowerBounds/LayerSuffix.lean).
+
+For these low rows subtract $1/(k+s)$ from the charge $2/d_y$ and restore it whenever $g$ has such an exceptional suffix. The reduced charge is nonnegative. Also $d_y\ge y$ for $y+s\le k$ in the alphabet, by counting the last $y$ neighbours in each layer. Summing over $s+1\le y\le k-s$ gives [low-row mass](../../lean/Counting/LowerBounds/LayerProfile.lean) at least $k^2/4$. The [number of exceptions](../../lean/Counting/LowerBounds/LayerExceptions.lean) is bounded by the total number of segments with sum in $(k,k+6s]$, by their distinct ending positions. If all smaller distances satisfy their constraints this is at most $6s(k+6s)$. Consequently the total conditional hit probability summed along the path is at most
+
+$$
+ c\left(2k+6s-\frac{k^2}{4(k+s)}\right)+\frac{6s(k+6s)}{k+s}
+ \le 2ck\le ca.
+$$
+
+Here $c\ge1/2$ and $1000s\le k$. The [formal bound](../../lean/Counting/LowerBounds/LayerDistances.lean) even allows the forecast after the final letter and counts all exceptional prefixes.
+
+For each step the hit indicator $X$ with conditional mean $q$ satisfies $\mathbb E[\exp(tX-(e^t-1)q)\mid\text{prefix}]\le1$. The first letter cannot hit. Iterating on the original probability tree gives the [long-distance estimate](../../lean/Counting/LowerBounds/LayerLongTail.lean) $\exp(-tu+(e^t-1)ca)$ for paths meeting the stated constraints with at least $u$ hits. Use $t=\log(1+\eta)$ and $u=(1+\eta)ca$. Group bad paths by the [least failed distance](../../lean/Counting/LowerBounds/LayerFirstFailure.lean). Smaller distances then obey the required bounds on those paths. The exponential argument uses the original transitions throughout, without conditioning the walk on earlier successes. Summing over at most $n$ distances gives the second term in $\varepsilon$. Finally apply the [stationary entropy count](../../lean/Counting/LowerBounds/LayerCount.lean) as in Section 7.
+
+### A bound using only the threshold distribution
+
+The following form avoids computing the transition matrix. For $k<x\le k+s$ put $q_x=\sum_{b\ge x}w_b$, and set
+
+$$
+ G=\sum_{x=k+1}^{k+s}\bigl(J(q_x)+J(1-q_x)\bigr),\qquad J(u)=-u\log u,\quad J(0)=0.
+$$
+
+For each integer $K\in[k,k+s]$ the following [one-dimensional bound](../../lean/Counting/LowerBounds/LayerVariational.lean) holds. Use the conditions at the start of Section 9 with
+
+$$
+ Z=\sum_b w_b\frac{b(b+1)}2-L(L-1),\qquad
+ c\sum_b w_b\frac{b(b+1)(2b+1)}6<n
+$$
+
+in place of the row-sum formula and the original span test. Then
+
+$$
+ \log C(n)\ge\frac mZ\left(Z\log K-\frac{K(K+1)}4-8s^2+(k-2s)G\right)
+ -1-\varepsilon m\log(k+s).
+$$
+
+For the [mass and span calculation](../../lean/Counting/LowerBounds/LayerTotals.lean), in a full layer $b$ each row $i\in[1,b]$ has $i$ neighbours. Deleting rows and columns below $L$ removes exactly twice the sum of $1,\ldots,L-1$, because two deleted letters sum to at most $2s\le b$. Multiplying each surviving row sum by its index gives at most the full square sum. Average these two estimates over $b$.
+
+For the entropy calculation put $u_i=\min(i,k-s)$. We have $u_i e_{ij}\le d_i$, since each layer containing edge $(i,j)$ has at least $u_i$ neighbours in row $i$. Each positive transition therefore costs at least $\log u_i$ in negative log probability. The row contributes at least $d_i\log u_i$ to $Q$.
+
+For $s+1\le i\le k-s$, every layer has exactly $i$ neighbours, so $d_i=u_i=i$. For each $x\in(k,k+s]$ the two columns $x$ and $x-i$ have weights $q_x$ and $1-q_x$ respectively. Both belong to $I$ and the two column ranges are disjoint. The [additional entropy](../../lean/Counting/LowerBounds/LayerBinary.lean) in this row is therefore at least $G$. Summing over the $k-2s$ interior rows gives
+
+$$
+ Q\ge\sum_i d_i\log u_i+(k-2s)G.
+$$
+
+Finally $\sum_i d_i\log(K/u_i)\le K(K+1)/4+8s^2$. Indeed $d_i\le i$, and up to $k-s$ we can use the logarithmic loss bound from Section 7. For the remaining $2s$ letters, $i\le2(k-s)$ and $K-(k-s)\le2s$, so $i\log(K/(k-s))\le4s$. Combining this [estimate](../../lean/Counting/LowerBounds/LayerGain.lean) with the counting bound proves the formula.
+
 ## Related notes
 
 The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof](../../lean/Probability/Circuits/PartitionLaw.lean) gives the same probability and error bound for every partition of the arcs into directed rectangles. See the [exact checks](../../tools/check_tree.py).

@@ -149,6 +149,18 @@ $$
 
 [平滑权重证明](paper/counting/interval-rulers.md#8-a-smooth-price-for-all-distances) · [改进后的双边界](lean/Counting/Interval/SoftRemainder.lean) · [正文第 7 节](paper/counting/interval-rulers.md#7-a-positive-third-term-for-interval-counts) · [有限参数证明](lean/Counting/LowerBounds/BlendParameters.lean) · [渐近双边界](lean/Counting/LowerBounds/BlendScale.lean)
 
+### 用多个阈值改进下界的方法
+
+[正文第 9 节](paper/counting/interval-rulers.md#9-a-finite-counting-bound-for-mixtures-of-thresholds)允许把任意有限个阈值按不同权重混合。取正整数 $k$，阈值在 $[k,k+s]$ 内，$1000s\le k$，最高阈值的权重为 $p>0$。间隙取自 $[L,k+s]$，其中 $1\le L\le s+1$。这让我们可以保留双阈值构造中舍去的一部分短间隙。
+
+证明需要处理两个新问题。三个连续间隙的总和可能落在阈值区间内。此时固定中间间隙，按两端较短的那一段分配贡献，就能限制单段、双段和三段的合计。长距离上，下一步的候选间隙可能多达四个。我们按首次超限的距离给坏路径分组，利用更短距离已有的容量限制，控制候选值偏多的次数。整个计算始终使用原来的转移概率。
+
+[有限计数定理](lean/Counting/LowerBounds/LayerFinite.lean)给出了跨度、路径长度和误差的显式条件。例如访问次数估计要求 $\eta pL\ge1$，其中 $\eta$ 是相对偏差参数。因此最高阈值的权重越小，允许的最短间隙也受到更强限制。如何优化这些参数以得到匹配上界的渐近常数仍未解决。
+
+[只用阈值权重的下界](lean/Counting/LowerBounds/LayerVariational.lean)进一步免去了计算整个转移矩阵的步骤。设 $q_x$ 为随机阈值至少为 $x$ 的概率，令 $H(q)=-q\log q-(1-q)\log(1-q)$，零项按连续延拓处理。每个内部间隙都能贡献至少 $\sum_{x=k+1}^{k+s}H(q_x)$ 的额外行熵。另一方面，删去小于 $L$ 的间隙会使边权总和恰好减少 $L(L-1)$。这两项可以直接用来比较不同阈值方案。
+
+[三段容量界](lean/Counting/LowerBounds/LayerCapacity.lean) · [长距离尾界](lean/Counting/LowerBounds/LayerLongTail.lean) · [首次超限分组](lean/Counting/LowerBounds/LayerFirstFailure.lean)
+
 ### 短距离的容量用了多少
 
 从区间内所有合法标尺中等概率抽一把。距离 $d$ 最多允许出现 $d-1$ 次，实际出现次数 $R_A(d)$ 包括中间隔着其他刻度的点对。令 $K=\lfloor(3n)^{1/3}\rfloor$，$B=K^2/\log K$。前 $K$ 个距离总共有 $K(K-1)/2$ 个可用名额。对充分大的 $n$ 和任意 $u\ge0$，有

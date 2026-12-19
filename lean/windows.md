@@ -68,3 +68,13 @@ $$
 If $A-b>2e+32tp+24p/(cK^2)$, then $2eQ\ge me$, $32tpQ\ge16tpm$ and $24pQ/(cK^2)\ge3p$. As $|b|\le1$, these inequalities imply $\sum D\ge16tm$. This earns at least $5c\delta K^2$. [AdaptiveGain](AdaptiveGain.lean) and [AdaptiveTail](AdaptiveTail.lean) apply the argument to both signs. The event $m<cK^2/4$ has probability at most $\exp(-cK^2\log K/8)$ by the gap-count estimate.
 
 Finally take $t=3/z$, so $\delta^3\log K=729/64$. Choose $s$ fixed with $4(3/4)^{\lfloor(s+1)/2\rfloor}\le\varepsilon/4$. Eventually $s+r\le\varepsilon z/200$, $z\ge12$, $z^2\le K$ and $cK\ge8$. [AdaptiveScale](AdaptiveScale.lean) bounds the deviation threshold by $\varepsilon$. Summing the three exceptional fractions gives the claimed estimate. $\square$
+
+## Two sampling results
+
+Choose a ruler uniformly, then choose a starting position uniformly among complete windows on that ruler. If no window fits, return the zero vector. This gives every ruler equal weight regardless of its number of starts. Let $P_n$ be the resulting law on integer windows and $Q_n$ the rounded law above.
+
+**Marginal law.** For $1\le r=o(z)$ we have $d_{\rm TV}(P_n,Q_n)\to0$. In [IntervalMarginal](IntervalMarginal.lean), windowTest takes the inner average and sampleMean takes the outer average. For any test bounded in absolute value by one, the absolute difference of expectations is at most $\varepsilon/2$ plus twice the exceptional fraction at tolerance $\varepsilon/2$. Indeed both the inner average and the target expectation have absolute value at most one. At each size where a test has error at least $\varepsilon$, choose such a test, and choose zero elsewhere. The exceptional fraction for this sequence tends to zero by the preceding theorem. Eventually the error is strictly below $\varepsilon$, ruling out any such test. Applying this to indicators gives marginal_tv, with the size threshold uniform over all events.
+
+**Empirical law after classification.** Fix $\varepsilon>0$ and use the quantitative range for $r$ above. Set $B=cK^2/z^2$. Before drawing the ruler, fix any map from windows to a finite set of $M\le B$ labels. Outside a fraction at most $3e^{-B}$, the ruler has a complete window and the empirical distribution of labels is within TV distance $\varepsilon$ of the image of $Q_n$. The map may depend on $n$. The exceptional set may depend on the map.
+
+For each subset of labels, apply the quantitative estimate to the indicator of its inverse image. A short ruler is counted even for the empty subset. The union bound over the $2^M$ subsets gives at most $3\cdot 2^M e^{-9B/4}\le 3e^{-B}$. On the complement every subset satisfies the required bound, even if chosen after observing the ruler. See [IntervalCoarse](IntervalCoarse.lean), theorem simultaneous_tv.

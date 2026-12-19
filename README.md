@@ -58,7 +58,7 @@ $$
 
 In particular two successive normalized gaps are asymptotically uniform on the upper triangle of the unit square. For each fixed [bounded continuous test function on the nonnegative orthant](lean/NonnegativeTest.lean) $[0,\infty)^r$ and fixed positive tolerance the exceptional probability is at most $3\exp(-aK^2)$ for some $a>0$ and all sufficiently large $n$. Too few gaps to form a window counts as exceptional.
 
-A [growing-window extension](lean/windows.md#growing-windows-of-integer-gaps) allows $r=o((\log K)^{1/6})$ and arbitrary tests of the integer gaps bounded by one. Each test may vary with $n$ and must be fixed before sampling the set. The empirical average concentrates about its expectation under the rounded continuous chain. [Lean proof](lean/GrowingInterval.lean).
+A [growing-window extension](lean/windows.md#growing-windows-of-integer-gaps) allows $r=o((\log K)^{1/6})$ and arbitrary tests of the integer gaps bounded by one. Each test may vary with $n$ and must be fixed before sampling the set. The empirical average concentrates about its expectation under the rounded continuous chain. [Lean proof](lean/GrowingInterval.lean). The [two sampling results](lean/windows.md#two-sampling-results) distinguish the law of one randomly located window from the empirical frequencies on one ruler. The former converges in total variation. For the latter we prove simultaneous event bounds after grouping windows into at most $cK^2/(\log K)^{1/3}$ classes chosen before sampling.
 
 ## 1. Upper bound for Theorem 1
 

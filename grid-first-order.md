@@ -93,3 +93,5 @@ Then $2pm\le1/(2L)$, $-pm\log a=2pmL\le1/2$ and $8am\le2p/L\le2p$. The hypothese
 Finally $L\to\infty$ and $pL\to0$, so the parameter restrictions hold eventually. Dividing the logarithmic inequalities by $pL$ gives limit one. The inequalities $-C(p)\log C(p)\le1-C(p)\le-\log C(p)$ and $C(p)\to1$ finish the proof.
 
 Rebuild the Lean dependency chain with `python lean/rebuild.py PATH_TO_MATHLIB CellFirstOrder`.
+
+[Fixed version and Lean sources](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/79780814040f2791625c1598d502faa466c26a8f) · [BibTeX](CITATION.bib)

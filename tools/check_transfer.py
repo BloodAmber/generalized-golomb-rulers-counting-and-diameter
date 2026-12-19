@@ -61,6 +61,31 @@ def any_size(m, D):
     return twice//2
 
 
+def check_span(s, counts):
+    """Enumerate endpoint-containing sets independently of the gap recurrence."""
+    reps = set()
+    oriented = fixed = 0
+    for k in range(s):
+        for inner in combinations(range(1, s), k):
+            a = (0,) + inner + (s,)
+            if not valid(a):
+                continue
+            oriented += 1
+            reflected = tuple(s-x for x in reversed(a))
+            reps.add(min(a, reflected))
+            if a == reflected:
+                fixed += 1
+                left = a[:(len(a)+1)//2]
+                pairs = Counter(y-x for x, y in combinations(left, 2))
+                assert all(2*v < d for d, v in pairs.items())
+    assert counts[s+1] - 2*counts[s] + counts[s-1] == oriented
+    assert sum(N(r, s) for r in range(s+1)) == oriented
+    assert sum(palindrome(r, s) for r in range(s+1)) == fixed
+    assert oriented + fixed == 2*len(reps)
+    assert any_size(s, s) == len(reps)
+    print("span", s, "oriented", oriented, "fixed", fixed, "classes", len(reps))
+
+
 def check_choices(K, depth, offsets=(0,)):
     # Store all marks, including offsets beyond the transfer horizon.
     hits = Counter()
@@ -103,11 +128,15 @@ def check_cutoffs(n):
 if __name__ == "__main__":
     for K in range(1, 7):
         check_choices(K, 5)
+    counts = []
     for n in range(15):
         check_cutoffs(n)
         brute = sum(valid(a) for k in range(n+1) for a in combinations(range(n), k))
         assert interval(n) == brute
+        counts.append(brute)
         print("interval", n, brute)
+    for s in range(1, len(counts)-1):
+        check_span(s, counts)
     for n in range(1, 8):
         for d in range(n*(n-1)+1):
             reps = set()

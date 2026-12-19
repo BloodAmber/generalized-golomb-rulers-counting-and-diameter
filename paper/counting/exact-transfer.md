@@ -82,6 +82,11 @@ $$
  E(n)=\frac{N(m,D_*)+P(m,D_*)}{2}.
 $$
 
+The [bounded search proof](../../lean/Counting/Exact/FirstSpan.lean) identifies
+$D_*$ with the least diameter of an admissible point set with $m+1$ marks.
+The theorem `LMTransfer.exact_minimum` takes only $m$ as input.
+The case $m=0$ gives the singleton class at diameter zero.
+
 Each reversal orbit contributes two to the numerator, including a singleton
 orbit whose only word is fixed. The [orbit proof](../../lean/Counting/Exact/ShortOrbit.lean)
 also identifies the resulting classes with the point-set definition.

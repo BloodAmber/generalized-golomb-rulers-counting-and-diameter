@@ -17,11 +17,9 @@ lemma orbit_injective {g h : List ℕ} (hg : ∀ d ∈ g, 0 < d) (hh : ∀ d ∈
   · exact Or.inl (marks_injective hg hh he')
   · exact Or.inr (marks_injective hg (fun d hd => hh d (List.mem_reverse.mp hd)) he')
 
-theorem all_sizes_eq (K t : ℕ) :
-    let m := K*(K+1)/2+t
-    let S := greedySum lmCap (K+1) t
+theorem orbits_bounded {m S : ℕ}
+    (bound : ∀ {r : ℕ} {g : List ℕ}, g ∈ LMTransfer.layer r S → r ≤ m) :
     (atSpan S).Finite ∧ (atSpan S).ncard = allSizes m S := by
-  intro m S
   let B := (range (m+1)).biUnion fun r => classesAt r S
   have he : atSpan S = toSets '' (↑B : Set (Finset (List ℕ))) := by
     ext C
@@ -31,7 +29,7 @@ theorem all_sizes_eq (K t : ℕ) :
       rw [diam hg.1] at ha
       have hw := mem_layer.mpr ⟨hg,ha⟩
       exact ⟨unoriented g,mem_biUnion.mpr ⟨r,mem_range.mpr
-        (Nat.lt_succ_of_le (covers hw)),mem_image_of_mem _ hw⟩,toSets_eq hg.1⟩
+        (Nat.lt_succ_of_le (bound hw)),mem_image_of_mem _ hw⟩,toSets_eq hg.1⟩
     · rintro ⟨b,hb,rfl⟩
       obtain ⟨r,_,hr⟩ := mem_biUnion.mp hb
       obtain ⟨g,hg,rfl⟩ := mem_image.mp hr
@@ -56,6 +54,13 @@ theorem all_sizes_eq (K t : ℕ) :
   apply hrs
   rw [← (mem_layer.mp hg).1.2.1,← (mem_layer.mp hl).1.2.1]
   rcases (orientation_iff l g).mp he with rfl|rfl <;> simp
+
+theorem all_sizes_eq (K t : ℕ) :
+    let m := K*(K+1)/2+t
+    let S := greedySum lmCap (K+1) t
+    (atSpan S).Finite ∧ (atSpan S).ncard = allSizes m S := by
+  intro m S
+  exact orbits_bounded fun hg => covers hg
 
 theorem any_size_rate : ∀ᶠ K : ℕ in atTop, ∀ t ≤ K,
     let m := K*(K+1)/2+t

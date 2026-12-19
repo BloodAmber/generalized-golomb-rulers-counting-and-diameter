@@ -84,12 +84,14 @@ python -B tools/check_transfer.py
 | 各分支互不重复，叶子恰为合法序列 | [ShortTree](../../lean/Counting/Exact/ShortTree.lean) · [ShortWords](../../lean/Counting/Exact/ShortWords.lean) |
 | 区间集合按起点、间距数和直径分组 | [ShortInterval](../../lean/Counting/Exact/ShortInterval.lean) · [ShortTotal](../../lean/Counting/Exact/ShortTotal.lean) |
 | 反射去重与最小直径搜索上界 | [ShortOrbit](../../lean/Counting/Exact/ShortOrbit.lean) · [ShortWitness](../../lean/Counting/Exact/ShortWitness.lean) |
+| 通过有限搜索求出最小直径并计算恰有 $n$ 个刻度的等价类数 | [FirstSpan](../../lean/Counting/Exact/FirstSpan.lean) |
+| 计算同一直径上允许任意刻度数的等价类总数 | [FirstSpanOrbits](../../lean/Counting/Relative/FirstSpanOrbits.lean) |
 | 在指定条件下可直接除以二 | [FreeReflection](../../lean/Counting/Exact/FreeReflection.lean) · [ShortSpan](../../lean/Counting/Exact/ShortSpan.lean) |
 
 按 [Lean 环境说明](../../lean/README.md#reproduce-the-checks)准备 Lean 4.19.0 和指定提交的 Mathlib。只复编本页两条证明链时，在仓库根目录运行以下命令，将路径替换为本机的 Mathlib 目录。
 
 ```sh
-python lean/rebuild.py /path/to/mathlib4 ShortTotal ShortWitness
+python lean/rebuild.py /path/to/mathlib4 ShortTotal FirstSpanOrbits
 ```
 
 复编[总入口](../../lean/MainResults.lean)可查看主要定理的假设与公理依赖。Lean 核验的是形式化陈述，Python 脚本用于独立核对小例子。

@@ -2,7 +2,7 @@
 
 [Exact recurrence](exact-transfer.md) · [Lean formulas](../../lean/Counting/Relative/Transfer.lean) · [State bound](../../lean/Counting/Relative/StateBudget.lean)
 
-A linear-multiplicity ruler has fewer than $d$ pairs at each positive integer distance $d$. How far must a counting algorithm look to recover almost all of the constraints' effect? For both counts (fixing the number of marks in the second) in [Problem 5](https://arxiv.org/abs/2605.14229v2), a distance horizon of order $K^2/\log K$ suffices. Here $K$ is of the order of the square root of the typical number of marks. The approximants below are finite recurrences. The final section gives a smaller state bound of $\exp(O(K^2/\log K))$ for interval and unrestricted-size counts. For minimizers of a prescribed size $n$, the fixed-size argument reduces the state bound to $\exp(O(n^{37/40}))$.
+A linear-multiplicity ruler has fewer than $d$ pairs at each positive integer distance $d$. How far must a counting algorithm look to recover almost all of the constraints' effect? For both counts (fixing the number of marks in the second) in [Problem 5](https://arxiv.org/abs/2605.14229v2), a distance horizon of order $K^2/\log K$ suffices. Here $K$ is of the order of the square root of the typical number of marks. The approximants below are finite recurrences. The shorter recurrence gives a smaller state bound of $\exp(O(K^2/\log K))$ for interval and unrestricted-size counts. For minimizers of a prescribed size $n$, the fixed-size argument reduces the state bound to $\exp(O(n^{37/40}))$.
 
 ## Two asymptotic equivalents
 
@@ -88,7 +88,9 @@ $$
  2U(S)=\sum_{r=0}^m \big(N(r,S)+P(r,S)\big).
 $$
 
-Indeed, $r>m$ gaps would cost at least $S+(r-m)(K+2)$ by the greedy lower bound. Each reflection class of size two contributes two words. Each singleton contributes one word and one palindrome. Distinct gap counts give disjoint classes. The same recurrence can be evaluated at the true minimum span for any finite $n$, since deleting a mark from a larger ruler and then translating can only preserve or reduce its diameter, and deleting an endpoint reduces it strictly.
+Indeed, $r>m$ gaps would cost at least $S+(r-m)(K+2)$ by the greedy lower bound. Each reflection class of size two contributes two words. Each singleton contributes one word and one palindrome. Distinct gap counts give disjoint classes.
+
+The same identity holds with $S=L(n)$ and $m=n-1$ for **every** $n\ge1$, including when the greedy bound is strict. Compute $L(n)$ by the [bounded search](../../lean/Counting/Exact/FirstSpan.lean). Removing the leftmost mark of a minimizer with $n+1$ marks preserves every multiplicity bound and decreases its span by at least two, since distance one is forbidden. Translate the remaining marks to start at zero. Thus $L(n+1)\ge L(n)+2$, and no larger size occurs at span $L(n)$. The [all-size formula](../../lean/Counting/Relative/FirstSpanOrbits.lean) follows by summing the orbit counts through $m$.
 
 For all sufficiently large $K$, uniformly for $0\le t\le K$, we have $S=L(m+1)$ and
 
@@ -251,3 +253,53 @@ Here $N(r,S')$ denotes the exact oriented count. At length $\lfloor K^3/3\rfloor
 For intervals there are at most $n^3$ choices of start, number of gaps and span. This gives excess at most $\exp(A-250B)$. The [lower precision bound](../../lean/Counting/LowerBounds/Precision.lean) with parameter $1/\log K$ gives $\log C(n)\ge A-B$ eventually.
 
 For fixed span $S$, the [oriented minimum count](../../lean/Counting/Relative/SpanLower.lean) gives $2U(S)\ge N(m,S)\ge\exp(A-70B)$. Indeed the log reference denominator differs from the leading term by at most $10K(\log K+1)$, and the entropy loss is at most $40K^{37/20}\le40B$ eventually. Summing the per-span excess over $m+1$ possible gap counts now gives the required upper bound. For the opposite inequality, the palindrome estimate above bounds the entire correction by $\exp(A-K^2/4-K^2/8)$ eventually. This is at most $2U(S)e^{-B}$ for large $K$.
+
+## Arbitrary integer spans
+
+Write $V(S)=\sum_{r=0}^S N(r,S)$ and $P(S)=\sum_{r=0}^S P(r,S)$. The former counts oriented rulers up to translation and the latter counts those fixed by reflection. For every $S\ge1$,
+
+$$
+ C(S+1)-2C(S)+C(S-1)=V(S)=2U(S)-P(S).
+$$
+
+Indeed $C(n)=1+\sum_{s<n}(n-s)V(s)$. Taking two differences isolates span $S$, and the reflection orbits have size two except at the fixed points. See [the exact identities](../../lean/Counting/Relative/SpanDifference.lean). An estimate of $C(n)$ with small relative error can lose precision upon subtraction. We estimate the span count directly.
+
+For this section choose $K=\lfloor(3S)^{1/3}\rfloor-2$. Use $A,B,D$ from the preceding section with this $K$. Put $q=K(K+1)/2$ and $M=q+3K$. For **every sufficiently large integer** $S$ the [uniform span theorem](../../lean/Counting/Relative/SpanUniform.lean) gives
+
+$$
+ \left|\frac{\sum_{r=0}^{M}T_D(r,S)}{2U(S)}-1\right|\le e^{-B}.
+$$
+
+To see why no spans are missed, let $G=K(K+1)(K+2)/3$ be the cost of the first $q$ greedy gaps. Expanding $(K+2)^3\le3S<(K+3)^3$ gives, for large $K$,
+
+$$
+ G+q+2\le S\le G+3K(K+2),\qquad S\le K^3/3+4K^2.
+$$
+
+Every gap after the cheapest $q$ costs at least $K+2$ in the sorted greedy list. Thus no exact word has more than $M$ gaps. Conversely prepend a gap $S-G$ to any exact word with $q$ gaps and span $G$. At distances below this gap there are no new pairs. At or above it there are at most $q+1$ pairs at each distance, strictly fewer than the distance. Deleting the first gap recovers the word. This [injection](../../lean/Counting/Relative/AnyPadding.lean) gives $V(S)\ge N(q,G)\ge\exp(A-70B)$. Since $M+1\le K^2/2+4K$, the [same excess and palindrome bounds](../../lean/Counting/Relative/SpanTotal.lean) apply with $M$ in place of $m$.
+
+## The size of the reflection correction
+
+With the same $K$, the [two-term logarithmic estimate](../../lean/Counting/Relative/MirrorCount.lean) is
+
+$$
+ \log P(S)=\frac{K^2}{4}(\log K-1/2)+o(K^2).
+$$
+
+In particular for every $\varepsilon>0$ and all sufficiently large $S$,
+
+$$
+ P(S)\le V(S)\exp(-A/2+\varepsilon K^2).
+$$
+
+Let $F(n)$ count subsets of $[0,n)$ with at most $\lfloor(d-1)/2\rfloor$ pairs at every positive distance $d$. Set $a=\lfloor K^3/6\rfloor+1$ and $b=\lfloor S/2\rfloor+1$. We prove
+
+$$
+ F(a)\le 1+aP(S),\qquad P(S)\le(S+1)F(b).
+$$
+
+For the [upper bound](../../lean/Counting/Relative/MirrorUpper.lean), fix the gap count $r$. A palindrome has a [decomposition](../../lean/Counting/Relative/MirrorSplit.lean) into a left word of $\lfloor r/2\rfloor$ gaps, at most one central gap, and the reversed left word. Each pair on the left has a distinct reflected pair on the right, even if the halves share the central mark. Hence the left word starting at zero gives a set counted by $F(b)$. Its gaps and $S,r$ determine the entire palindrome. Sum over $0\le r\le S$.
+
+For the [lower bound](../../lean/Counting/Relative/MirrorLower.lean), take a nonempty set counted by $F(a)$, with gap word $g$ of length $r$ and span $s$. The gap ceiling for capacity $d/2$ gives $2s+2r+2\le S$ for large $K$. Indeed $s\le K^3/6$ and the ceiling gives $r\le K^2/4+O(K)$, whereas $S\ge (K+2)^3/3$. Insert a central gap $x=S-2s$ between $g$ and its reverse. Below $x$ the pair count is exactly twice the left count. For $d\ge x$ it is at most $2r+1<x$. Recover $g$ from the first half of the gaps. There are at most $a$ translations and one empty set.
+
+Finally apply the [linear capacity estimates](../../lean/Counting/Interval/LinearCount.lean) with slope $1/2$ and bounded error. For the lower estimate $K^3/6\le a\le(K+1)^3/6$, and for the upper estimate $b\le(K+4)^3/6$. Replacing $K$ by $K+3$ in $A/2$ costs $O(K\log K)$. Since $P(S)\ge1$ by the two-mark construction and both prefactors are polynomial, the two bounds give the stated logarithmic estimate. Combining it with the lower bound for $V(S)$ proves the fraction bound.

@@ -1,4 +1,4 @@
-import Counting.Relative.SpanTotal
+import Counting.Relative.MirrorCount
 import Counting.Relative.ShorterOptimal
 import Counting.Exact.ShortWitness
 import Diameter.SmallExponent.ShiftSecond
@@ -114,6 +114,14 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms RulerInterval.Relative.shorter_span
 #check RulerInterval.Relative.span_limit
 #print axioms RulerInterval.Relative.span_limit
+#check RulerInterval.Relative.reflection_difference
+#print axioms RulerInterval.Relative.reflection_difference
+#check RulerInterval.Relative.uniform_span
+#print axioms RulerInterval.Relative.uniform_span
+#check RulerInterval.Relative.mirror_count
+#print axioms RulerInterval.Relative.mirror_count
+#check RulerInterval.Relative.mirror_fraction
+#print axioms RulerInterval.Relative.mirror_fraction
 #check RulerInterval.Relative.horizon_budget
 #print axioms RulerInterval.Relative.horizon_budget
 #check RulerInterval.Relative.horizon_subexponential

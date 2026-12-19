@@ -2,11 +2,16 @@
 
 [Research overview](../README.md) · [Module map](#module-map) · [Rebuild instructions](#reproduce-the-checks) · [Part II entry points](#part-ii-entry-points)
 
-[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 52 main declarations. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
+[Problem5](Problem5.lean) is the counting entry point. Run `python lean/rebuild.py PATH_TO_MATHLIB Problem5` to compile its local dependencies and inspect 21 theorem statements and axiom lists. In particular, `LMTransfer.exact_minimum` fixes the number of marks, while `RulerInterval.Relative.exact_all_minimum` allows all sizes at the same diameter.
+
+[MainResults](MainResults.lean) prints selected theorem types and audits their axiom dependencies. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
 
 The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion with a variable distance horizon. See [interval](Counting/Relative/IntervalRelative.lean) and [optimal](Counting/Relative/OptimalRelative.lean) for error bounds, and [StateBudget](Counting/Relative/StateBudget.lean) for the finite encoding of legal states.
 
 [SpanOrbits](Counting/Relative/SpanOrbits.lean) counts reflection classes at a fixed greedy span without prescribing the number of marks.
+[SpanUniform](Counting/Relative/SpanUniform.lean) extends the relative estimate to every sufficiently large integer span.
+[SpanDifference](Counting/Relative/SpanDifference.lean) relates exact span counts to second differences of interval counts.
+[MirrorCount](Counting/Relative/MirrorCount.lean) proves the two-term logarithmic estimate for reflection-fixed rulers and bounds their fraction among oriented rulers.
 
 [ShorterOptimal](Counting/Relative/ShorterOptimal.lean) gives the smaller horizon for fixed-size minimizers, including the subexponential state bound. The proof combines [two choices](Counting/Relative/TwoChoices.lean), [the tilted counting tree](Counting/Relative/TiltTree.lean) and [the finite error estimate](Counting/Relative/TiltTail.lean).
 
@@ -14,7 +19,7 @@ The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion 
 
 ## Module map
 
-[MainResults.lean](MainResults.lean) reaches all 484 local modules. Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.
+Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.
 
 | Topic | Modules and reading order |
 | --- | --- |
@@ -61,6 +66,8 @@ The script checks the pinned Git revisions and tracked edits, compiles the proje
 ## Proof guides by topic
 
 ### Finite counting
+
+[FirstSpan](Counting/Exact/FirstSpan.lean) proves that the finite search finds the true minimum and returns the fixed-size count. [FirstSpanOrbits](Counting/Relative/FirstSpanOrbits.lean) evaluates the count over all sizes at that same diameter. Both formulas take the gap count alone as input.
 
 [ShortTotal](Counting/Exact/ShortTotal.lean) and [ShortOrbit](Counting/Exact/ShortOrbit.lean) give the [exact finite sums](../paper/counting/exact-transfer.md). [ShortWitness](Counting/Exact/ShortWitness.lean) bounds the minimum search. [ShortSpan](Counting/Exact/ShortSpan.lean) proves the simplified formula conditional on the greedy layer being nonempty and $K\ge3$.
 

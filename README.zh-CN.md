@@ -107,6 +107,26 @@ $$
 
 放宽刻度数后，前面的“两种选择”不再有保证。替代办法是在一段长度为 $6K$ 的区间里数候选配对点。间隙很小时，每种间隙的使用次数受到限制。间隙大时，它们要占据更多长度。两项合起来，候选点不超过 $16K^{2/3}$ 个。再对更远的配对点使用指数衰减的权重，就能控制整个递推中多算的数量。[完整证明](paper/counting/relative-transfer.md#a-shorter-recurrence-without-a-prescribed-inventory) · [局部计数](lean/Counting/Relative/TargetBound.lean) · [状态数上界](lean/Counting/Relative/IntervalDepth.lean)
 
+### 任意整数跨度与镜像对称
+
+现在可以直接指定跨度 $S$，无需先找到一个最小直径恰好等于 $S$ 的刻度数。令 $K=\lfloor(3S)^{1/3}\rfloor-2$，$M=K(K+1)/2+3K$，按这个 $K$ 计算上文的 $B,D$。将间隙数从零到 $M$ 的截断计数相加再除以二，就得到平移和反射视为等价时的计数近似。对每个充分大的整数 $S$，[相对误差至多为 $e^{-B}$](lean/Counting/Relative/SpanUniform.lean)。
+
+为什么可以除以二？记区间计数为 $C(n)$，跨度为 $S$ 的等价类数为 $U(S)$，其中镜像对称的类数为 $P(S)$。对每个正整数 $S$，[精确恒等式](lean/Counting/Relative/SpanDifference.lean)为
+
+$$
+2U(S)=C(S+1)-2C(S)+C(S-1)+P(S).
+$$
+
+以跨度 $S=12$ 为例，区间计数的二阶差分为 $384-2\times252+167=47$。其中有 5 个标尺镜像对称，其余 42 个两两配对，所以共有 $5+42/2=26$ 个等价类。[直接枚举脚本](tools/check_transfer.py)可复核跨度 1 到 13 的全部结果。
+
+把对称标尺沿中心拆开，左半边每个距离 $d$ 最多出现 $\lfloor(d-1)/2\rfloor$ 次。反过来，给满足这个上限且跨度足够小的左半边留出中心间隔，就能拼出合法的对称标尺。由此得到[镜像计数的对数渐近式](lean/Counting/Relative/MirrorCount.lean)
+
+$$
+\log P(S)=\frac{K^2}{4}(\log K-1/2)+o(K^2).
+$$
+
+这说明对称标尺在总数中所占比例极小。上面的相对误差保证适用于 $U(S)$，对 $P(S)$ 本身只给出了对数精度。[英文推导](paper/counting/relative-transfer.md#arbitrary-integer-spans)
+
 ### 区间计数的定量误差
 
 更一般地，定理 1 允许距离 $d$ 出现至多 $f(d)=cd+O(d^{1-\alpha})$ 次，其中 $c,\alpha>0$。[第一部分正文](paper/counting/interval-rulers.md)给出完整假设和证明。
@@ -207,7 +227,7 @@ $$
 
 Lean 源码按主题分为[基础定义](lean/Foundations)、[计数](lean/Counting)、[概率](lean/Probability)和[直径](lean/Diameter)。[证明导读](lean/Guides)集中解释各部分的证明思路。以区间精确计数为例，文件 [ShortTotal.lean](lean/Counting/Exact/ShortTotal.lean) 的导入路径是 `Counting.Exact.ShortTotal`，定理名仍为 `LMTransfer.interval_count`。
 
-复编[总入口](lean/MainResults.lean)可查看关键定理的类型和 52 个主要声明的公理依赖。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
+只核查第 5 问时，运行 `python lean/rebuild.py PATH_TO_MATHLIB Problem5`，将路径换成本机的 Mathlib 目录。[计数入口](lean/Problem5.lean)列出 21 条定理的陈述和公理依赖。其他研究主题见[总入口](lean/MainResults.lean)。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
 
 运行 [`python tools/check_tours.py`](tools/check_tours.py) 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
 

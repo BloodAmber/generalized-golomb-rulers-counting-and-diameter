@@ -11,6 +11,8 @@ and the effect of replacing $d-1$ by a general capacity $f(d)$.
 
 ## Two counting questions
 
+The [Problem 5 Lean entry point](lean/Problem5.lean) displays the exact formulas, asymptotic estimates and bounds on the number of recurrence states.
+
 We treat both readings of the second question. At diameter $L(4)=8$, for example, two reflection classes have four marks and six classes occur across all sizes.
 
 | Question | What is counted | Exact formula | Asymptotic result |
@@ -20,6 +22,10 @@ We treat both readings of the second question. At diameter $L(4)=8$, for example
 | Diameter $L(n)$ | Any number of marks, up to translation and reflection | [Sum over sizes](paper/counting/relative-transfer.md#fixed-diameter-with-any-number-of-marks) | [Relative error at most $\exp(-K^2/8)$ eventually](lean/Counting/Relative/SpanOrbits.lean) |
 
 The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances. Its worst-case speedup over enumeration is unknown. Theorems 1 and 3 give two terms in the **logarithm** of each count. The [truncated recurrences](paper/counting/relative-transfer.md) give relative errors tending to zero. A simple closed asymptotic formula remains open here.
+
+For every positive size, the [bounded search](lean/Counting/Exact/FirstSpan.lean) finds the actual minimum diameter and the [all-size formula](lean/Counting/Relative/FirstSpanOrbits.lean) counts all reflection classes there. Neither requires greedy attainment.
+
+The [arbitrary-span estimate](paper/counting/relative-transfer.md#arbitrary-integer-spans) also applies when the prescribed integer span $S$ is outside the sequence of minimum diameters. With $K=\lfloor(3S)^{1/3}\rfloor-2$ and $B=K^2/\log K$, the relative error is at most $e^{-B}$ for sufficiently large $S$. The [mirror correction](lean/Counting/Relative/MirrorCount.lean) has logarithm $\frac{K^2}{4}(\log K-1/2)+o(K^2)$.
 
 ### Smaller tables for relative enumeration
 

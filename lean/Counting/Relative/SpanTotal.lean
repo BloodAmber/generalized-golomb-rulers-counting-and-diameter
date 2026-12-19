@@ -5,20 +5,18 @@ noncomputable section
 namespace RulerInterval.Relative
 open Greedy Finset Real LMTransfer Filter Topology
 
-theorem shorter_span {K t : ℕ} (hk : 100000 ≤ K) (hl : 12000000 ≤ log K) (ht : t ≤ K) :
-    let m := K*(K+1)/2+t
-    let S := greedySum lmCap (K+1) t
-    |(sumShort (horizon K) m S:ℝ)/(2*(atSpan S).ncard)-1| ≤ exp (-loss K) := by
-  intro m S
-  rw [(all_sizes_eq K t).2]
+theorem bounded_span {K m S : ℕ} (hk : 100000 ≤ K) (hl : 12000000 ≤ log K)
+    (hw : (S:ℝ) ≤ width K) (hcap : (m:ℝ)+1 ≤ (K:ℝ)^2/2+4*K)
+    (hlow : exp (mainTerm 1 K-70*loss K) ≤ 2*(allSizes m S:ℝ)) :
+    |(sumShort (horizon K) m S:ℝ)/(2*allSizes m S)-1| ≤ exp (-loss K) := by
   have hk' : (100000:ℝ) ≤ K := by exact_mod_cast hk
   have h30 : 30 ≤ K := by omega
-  have hm : m = K*(K+1)/2+t := rfl
-  have hcap := (inventory_size (by omega) ht hm).2.2
-  have hs := span_size hk ht
+  have hs : ((S+1:ℕ):ℝ) ≤ (K:ℝ)^3/2 := by
+    unfold width at hw
+    push_cast
+    nlinarith [mul_le_mul_of_nonneg_right hk' (sq_nonneg (K:ℝ))]
   obtain ⟨hf,he⟩ := absorb hk' (by linarith) hcap hs
-  obtain ⟨hn,_,h2⟩ := sandwich_all (H:=horizon K) (S:=S) (by linarith : (1:ℝ) ≤ K) hcap
-  have hlow := (span_lower h30 hl ht hm).trans hn
+  obtain ⟨_,_,h2⟩ := sandwich_all (H:=horizon K) (S:=S) (by linarith : (1:ℝ) ≤ K) hcap
   have hpos := lt_of_lt_of_le (exp_pos _) hlow
   have hb : (m:ℝ)+1 ≤ (K:ℝ)^4 := by
     have h3 := pow_le_pow_right₀ (show 1 ≤ (K:ℝ) by linarith) (by decide : 2 ≤ 4)
@@ -35,7 +33,7 @@ theorem shorter_span {K t : ℕ} (hk : 100000 ≤ K) (hl : 12000000 ≤ log K) (
     apply sum_le_sum
     intro r hr
     have hr' : (r:ℝ) ≤ m := Nat.cast_le.mpr (Nat.le_of_lt_succ (mem_range.mp hr))
-    apply le_trans _ (per_span (m:=r) h30 hl (span_width h30 ht) (le_refl S) (by linarith))
+    apply le_trans _ (per_span (m:=r) h30 hl hw (le_refl S) (by linarith))
     linarith [Nat.cast_nonneg (α:=ℝ) (fixed r S)]
   have hu : (sumShort (horizon K) m S:ℝ)-2*allSizes m S ≤
       2*allSizes m S*exp (-loss K) := by
@@ -55,10 +53,22 @@ theorem shorter_span {K t : ℕ} (hk : 100000 ≤ K) (hl : 12000000 ≤ log K) (
   apply abs_le.mpr
   constructor
   · rw [le_sub_iff_add_le,le_div_iff₀ hpos]
-    unfold S at *
     linarith [he'.trans hw]
   · rw [sub_le_iff_le_add,div_le_iff₀ hpos]
     linarith
+
+theorem shorter_span {K t : ℕ} (hk : 100000 ≤ K) (hl : 12000000 ≤ log K) (ht : t ≤ K) :
+    let m := K*(K+1)/2+t
+    let S := greedySum lmCap (K+1) t
+    |(sumShort (horizon K) m S:ℝ)/(2*(atSpan S).ncard)-1| ≤ exp (-loss K) := by
+  intro m S
+  rw [(all_sizes_eq K t).2]
+  have hm : m = K*(K+1)/2+t := rfl
+  have hcap := (inventory_size (by omega) ht hm).2.2
+  have hn := (sandwich_all (H:=horizon K) (S:=S)
+    (by exact_mod_cast (show 1 ≤ K by omega) : (1:ℝ) ≤ K) hcap).1
+  exact bounded_span hk hl (span_width (by omega) ht) hcap
+    ((span_lower (by omega) hl ht hm).trans hn)
 
 theorem span_limit (t : ℕ → ℕ) (ht : ∀ᶠ K in atTop, t K ≤ K) :
     Tendsto (fun K : ℕ =>

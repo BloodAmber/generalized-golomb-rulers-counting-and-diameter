@@ -4,7 +4,7 @@ Run commands from the repository root. The five numerical checks use only the Py
 
 | Command | Scope |
 | --- | --- |
-| `python -B tools/check_transfer.py` | Interval and optimal ruler counts |
+| `python -B tools/check_transfer.py` | Interval and optimal ruler counts, second differences, reflection classes and fixed points at spans 1 through 13 |
 | `python -B tools/check_tours.py` | Euler tours and square pairings |
 | `python -B tools/check_tree.py` | Averaged tree formula |
 | `python -B tools/check_complements.py` | Joint complement counts |

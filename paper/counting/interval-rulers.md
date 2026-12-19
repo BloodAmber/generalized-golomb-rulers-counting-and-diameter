@@ -483,6 +483,27 @@ $$
 
 Finally $\sum_i d_i\log(K/u_i)\le K(K+1)/4+8s^2$. Indeed $d_i\le i$, and up to $k-s$ we can use the logarithmic loss bound from Section 7. For the remaining $2s$ letters, $i\le2(k-s)$ and $K-(k-s)\le2s$, so $i\log(K/(k-s))\le4s$. Combining this [estimate](../../lean/Counting/LowerBounds/LayerGain.lean) with the counting bound proves the formula.
 
+### Symmetric thresholds and the midpoint rule
+
+Take positive integers $N,R,T$ with $2001NR\le T$, put $k=T-NR$, $s=2NR$ and take $1\le L\le s+1$. Choose $1/2\ge u_0\ge\cdots\ge u_{N-1}>u_N=0$. Put mass $1-2u_0$ at $T$ and mass $u_i-u_{i+1}$ at each of $T\pm(i+1)R$ for $0\le i<N$. The masses telescope to one and the [top mass](../../lean/Counting/LowerBounds/LayerSymmetric.lean) is $u_{N-1}$. Write $H(v)=J(v)+J(1-v)$ and $D=\sum_{i=0}^{N-1}(2i+1)u_i$.
+
+On $(T+iR,T+(i+1)R]$ the survival probability is $u_i$. On $(T-(i+1)R,T-iR]$ it is $1-u_i$. Thus [summing over both sides](../../lean/Counting/LowerBounds/LayerShellGain.lean) gives $G=2R\sum_{i=0}^{N-1}H(u_i)$. The centered second moment is $2R^2D$ by summation by parts, and the first and third centered moments vanish by symmetry. Expanding the two polynomials gives the [exact costs](../../lean/Counting/LowerBounds/LayerMoments.lean), with $M(b)=b(b+1)(2b+1)/6$,
+
+$$
+ Z=T(T+1)/2+R^2D-L(L-1),\qquad
+ \sum_b w_b M(b)=M(T)+(2T+1)R^2D.
+$$
+
+For a fixed real step $a>0$ consider the auxiliary objective
+
+$$
+ S=2a\sum_{i=0}^{N-1}H(u_i)-a^2D.
+$$
+
+Its [maximum](../../lean/Counting/LowerBounds/LayerOptimal.lean) is $2a\sum_{i=0}^{N-1}\log(1+e^{-x_i})$ where $x_i=a(i+1/2)$. Indeed, for $0\le v\le1$, apply $J(v)\le v\log A+1/A-v$ with $A=1+e^x$ and the analogous inequality for $1-v$ with $A=1+e^{-x}$. Adding yields $H(v)-xv\le\log(1+e^{-x})$. Equality holds at $v=1/(1+e^x)$. The [midpoint values](../../lean/Counting/LowerBounds/LayerMidpoint.lean) $u_i=1/(1+e^{x_i})$ for $i<N$ satisfy the ordering and attain all these equalities simultaneously.
+
+This optimization concerns $S$ alone. Applying it to the third term of $\log C(n)$ still requires a choice of scales satisfying the span and probability constraints with sufficiently small errors.
+
 ## Related notes
 
 The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof](../../lean/Probability/Circuits/PartitionLaw.lean) gives the same probability and error bound for every partition of the arcs into directed rectangles. See the [exact checks](../../tools/check_tree.py).

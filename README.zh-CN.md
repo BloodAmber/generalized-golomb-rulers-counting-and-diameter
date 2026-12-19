@@ -159,6 +159,10 @@ $$
 
 [只用阈值权重的下界](lean/Counting/LowerBounds/LayerVariational.lean)进一步免去了计算整个转移矩阵的步骤。设 $q_x$ 为随机阈值至少为 $x$ 的概率，令 $H(q)=-q\log q-(1-q)\log(1-q)$，零项按连续延拓处理。每个内部间隙都能贡献至少 $\sum_{x=k+1}^{k+s}H(q_x)$ 的额外行熵。另一方面，删去小于 $L$ 的间隙会使边权总和恰好减少 $L(L-1)$。这两项可以直接用来比较不同阈值方案。
 
+在[对称等距阈值](paper/counting/interval-rulers.md#symmetric-thresholds-and-the-midpoint-rule)下，可以精确算出每一层的收益和代价。设中心为 $T$，相邻阈值相距 $R$，右侧第 $i+1$ 层及更远处的总概率为 $u_i$。两侧合计的额外行熵为 $2R\sum_i H(u_i)$，跨度检验中的加权矩比单个中心阈值多出 $(2T+1)R^2\sum_i(2i+1)u_i$。
+
+固定层数和实数步长 $a>0$ 后，令 $u_i=1/(1+e^{a(i+1/2)})$，就能使 $2a\sum_i H(u_i)-a^2\sum_i(2i+1)u_i$ [达到最大值](lean/Counting/LowerBounds/LayerOptimal.lean)。这个有限优化问题已由 Lean 验证。要确定计数第三项的常数，还需把这些权重代入下界，控制跨度、取整和概率误差。
+
 [三段容量界](lean/Counting/LowerBounds/LayerCapacity.lean) · [长距离尾界](lean/Counting/LowerBounds/LayerLongTail.lean) · [首次超限分组](lean/Counting/LowerBounds/LayerFirstFailure.lean)
 
 ### 短距离的容量用了多少

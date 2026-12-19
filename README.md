@@ -2,6 +2,8 @@
 
 Research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed.
 
+**Exact finite counting.** A [finite recurrence](exact-transfer.md) gives both the interval count and the number of minimum-diameter LM rulers with a fixed number of marks, up to translation and reflection. The latter includes a fixed-word correction that vanishes under a checkable inventory condition. No worst-case speedup is claimed. [Interval theorem](lean/ShortTotal.lean) · [Orbit theorem](lean/ShortOrbit.lean) · [Small checks](check_transfer.py)
+
 **Power-law diameter constant.** For every $0<p\le1$ and $f(d)\sim cd^p$, a [finite linear programming formula](grid-constant.md) brackets the limit of $D_f(n)/(n(n/c)^{1/(p+1)})$ to arbitrary relative precision. The size of the program may be very large. [Lean limit](lean/CellConstant.lean) · [Relative error](lean/CellPrecision.lean)
 
 **Linear remainder.** The [weighted shift bound](grid-second-order.md) gives $\liminf_{p\downarrow0}(C(p)-1-p\log p)/p\ge 1/2$. [Lean proof](lean/ShiftSecond.lean)

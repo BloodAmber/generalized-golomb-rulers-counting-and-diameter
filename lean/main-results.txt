@@ -103,3 +103,17 @@ RulerGrid.remainder_lower {p : ℝ} (hp : 0 < p) (hp' : p ≤ 1) :
 'RulerGrid.remainder_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 RulerGrid.half_lower {y : ℝ} (hy : y < 1 / 2) : ∀ᶠ (p : ℝ) in nhdsWithin 0 (Set.Ioi 0), y < RulerGrid.remainderRatio p
 'RulerGrid.half_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+LMTransfer.interval_count (n : ℕ) :
+  (RulerInterval.sets n Greedy.lmCap).card =
+    1 + ∑ a ∈ Finset.range n, ∑ m ∈ Finset.range n, ∑ D ∈ Finset.range n, if a + D < n then LMTransfer.N m D else 0
+'LMTransfer.interval_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+LMTransfer.optimal_count {m D : ℕ} (h : 0 < LMTransfer.N m D) (hl : ∀ d < D, LMTransfer.N m d = 0) :
+  LMTransfer.N m D + LMTransfer.fixed m D = 2 * (Marks.rulers m).ncard
+'LMTransfer.optimal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+LMTransfer.witness (m : ℕ) : 0 < LMTransfer.N m (m * (m + 1))
+'LMTransfer.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+LMTransfer.greedy_count {K t : ℕ} (hk : 3 ≤ K)
+  (h : 0 < LMTransfer.N (K * (K + 1) / 2 + t) (Greedy.greedySum Greedy.lmCap (K + 1) t)) :
+  LMTransfer.N (K * (K + 1) / 2 + t) (Greedy.greedySum Greedy.lmCap (K + 1) t) =
+    2 * (Marks.rulers (K * (K + 1) / 2 + t)).ncard
+'LMTransfer.greedy_count' depends on axioms: [propext, Classical.choice, Quot.sound]

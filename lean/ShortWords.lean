@@ -1,0 +1,58 @@
+import ShortTree
+namespace LMTransfer
+open Greedy ExactRuler Finset
+
+def legal (g : List ℕ) := ∀ d, (segSums g).count d ≤ lmCap d
+
+lemma suffix {l g : List ℕ} (h : legal (l ++ g)) : legal g := by
+  induction l with
+  | nil => exact h
+  | cons x l ih =>
+    apply ih
+    intro d
+    specialize h d
+    rw [List.cons_append,segSums,List.count_append] at h
+    omega
+
+theorem mem_words {m r D : ℕ} {g : List ℕ}
+    (hp : ∀ x ∈ g, 0 < x) (hl : g.length + r = m) (l : List ℕ) :
+    l ∈ words m r D (state m g) ↔
+    l.length = r ∧ l.sum = D ∧ (∀ x ∈ l, 0 < x) ∧ legal (l.reverse ++ g) := by
+  have hf := fits_iff hp (show g.length ≤ m by omega)
+  change fits m (state m g) ↔ legal g at hf
+  induction r generalizing D g l with
+  | zero =>
+    rw [words]
+    cases l with
+    | nil => split <;> simp_all [eq_comm]
+    | cons x l => split <;> simp
+  | succ r ih =>
+    rw [words]
+    split
+    next h =>
+      cases l with
+      | nil => simp
+      | cons x l =>
+        rw [mem_biUnion]
+        simp only [mem_image,List.cons.injEq,exists_eq_right_right,
+          List.length_cons,Nat.succ.injEq,List.sum_cons,List.reverse_cons,
+          List.append_assoc,List.singleton_append,List.forall_mem_cons]
+        constructor
+        · rintro ⟨hy,hl'⟩
+          obtain ⟨hy1,hy2⟩ := mem_Icc.mp hy
+          have hp' : ∀ z ∈ x::g, 0 < z := List.forall_mem_cons.mpr ⟨hy1,hp⟩
+          rw [transition m hp'] at hl'
+          obtain ⟨ha,hb,hc,hd⟩ := (ih hp' (by simp; omega) _ (fits_iff hp' (by simp; omega))).mp hl'
+          exact ⟨ha,by omega,⟨hy1,hc⟩,hd⟩
+        · rintro ⟨ha,hb,⟨hx,hc⟩,hd⟩
+          refine ⟨mem_Icc.mpr ⟨hx,by omega⟩,?_⟩
+          have hp' : ∀ z ∈ x::g, 0 < z := List.forall_mem_cons.mpr ⟨hx,hp⟩
+          rw [transition m hp']
+          exact (ih hp' (by simp; omega) _ (fits_iff hp' (by simp; omega))).mpr
+            ⟨ha,by omega,hc,hd⟩
+    next h =>
+      rw [iff_false_intro (show l ∉ (∅ : Finset (List ℕ)) by simp),false_iff]
+      exact fun ha => h (hf.mpr (suffix ha.2.2.2))
+
+end LMTransfer
+#print axioms LMTransfer.mem_words

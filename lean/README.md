@@ -1,8 +1,10 @@
 # Lean 4 verification scope
 
-[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 31 main declarations. [Compiler output](main-results.txt) records the types and axiom lists for this entry point. To reproduce it from the sources, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
+[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 35 main declarations. [Compiler output](main-results.txt) records the types and axiom lists for this entry point. To reproduce it from the sources, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
 
-The current verification combined an isolated source rebuild and subsequent checks using those freshly built dependencies. Each additional batch checked the source hashes of its reused modules. All 440 local sources are reachable from MainResults. The audit accepts only `propext`, `Classical.choice` and `Quot.sound` in the printed axiom lists. Axiom checks concern the formal statements. They cannot establish priority or guarantee that informal formulations match every definition.
+The current verification combined an isolated source rebuild and subsequent checks using those freshly built dependencies. Each additional batch checked the source hashes of its reused modules. All 450 local sources are reachable from MainResults. The audit accepts only `propext`, `Classical.choice` and `Quot.sound` in the printed axiom lists. Axiom checks concern the formal statements. They cannot establish priority or guarantee that informal formulations match every definition.
+
+[ShortTotal](ShortTotal.lean) and [ShortOrbit](ShortOrbit.lean) give the [exact finite sums](../exact-transfer.md). [ShortWitness](ShortWitness.lean) bounds the minimum search. [ShortSpan](ShortSpan.lean) proves the simplified formula conditional on the greedy layer being nonempty and $K\ge3$.
 
 [ShiftLower](ShiftLower.lean) retains the distance dependence in the second moment. [ShiftSecond](ShiftSecond.lean) proves the explicit [remainder bound](../grid-second-order.md) and its eventual form for every threshold below one half.
 

@@ -1,8 +1,10 @@
 # 线性重数标尺的计数与局部分布
 
-[Lean 总入口](lean/MainResults.lean)汇集全部本地证明模块。[编译器输出](lean/main-results.txt)列出关键定理的类型和 31 个主要声明的公理依赖。
+[Lean 总入口](lean/MainResults.lean)汇集全部本地证明模块。[编译器输出](lean/main-results.txt)列出关键定理的类型和 35 个主要声明的公理依赖。
 
 [窗口总变差定理](lean/WindowTransition.lean)对同一把标尺同时控制所有正整数长度。长度二时已[证明](lean/PairSup.lean)网格正亏损之和等于对所有事件取上确界的总变差距离。
+
+[精确有限求和](exact-transfer.md)覆盖区间内全部标尺和固定点数的最小直径标尺（按平移和反射去重）。回文修正项在满足文中条件时为零。尚未证明最坏情况下的复杂度改进。[区间计数](lean/ShortTotal.lean) · [反射计数](lean/ShortOrbit.lean)
 
 [加权平移下界](grid-second-order.md)证明 $\liminf_{p\downarrow0}(C(p)-1-p\log p)/p\ge 1/2$。尚未确定该比值的极限。[Lean 证明](lean/ShiftSecond.lean)
 

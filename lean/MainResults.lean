@@ -1,3 +1,5 @@
+import ShortTotal
+import ShortWitness
 import ShiftSecond
 import ArbitraryTail
 import CellLinearError
@@ -70,3 +72,13 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms RulerGrid.remainder_lower
 #check RulerGrid.half_lower
 #print axioms RulerGrid.half_lower
+
+-- Exact finite counting
+#check LMTransfer.interval_count
+#print axioms LMTransfer.interval_count
+#check LMTransfer.optimal_count
+#print axioms LMTransfer.optimal_count
+#check LMTransfer.witness
+#print axioms LMTransfer.witness
+#check LMTransfer.greedy_count
+#print axioms LMTransfer.greedy_count

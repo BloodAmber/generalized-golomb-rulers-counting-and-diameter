@@ -52,6 +52,12 @@ $$
 
 [Lean 证明](lean/SublinearAsymptotic.lean)也包含端点 $p=1$。这里仅处理 1 左侧的一个很小区间，更小的正指数不在本定理范围内。
 
+## 相邻间距对的泊松分布
+
+[补充定理](pair-occupancy.md)考虑 $f(d)=cd+O(d^{1-\alpha})$，$c,\alpha>0$，$K=\lfloor(3n/c)^{1/3}\rfloor$。均匀抽取一把区间标尺。对每个满足 $1\le i,j\le K+1$ 和 $i+j\ge K$ 的有序对，记录间距 $i$ 后面紧跟间距 $j$ 的次数，包括零次。给每种有序对相同的权重，得到一张出现次数的分布表。
+
+[Lean 主定理](lean/PairPoisson.lean)证明这张表与参数为 $c$ 的泊松分布的总变差距离趋于零。任给固定容差 $\varepsilon>0$，距离至少为该容差的标尺比例至多为 $C e^{-aK^2}$，其中 $a>0$。例如当 $c=1$ 时，未出现的有序对所占比例趋于 $1/e$。这里按有序对类型等权统计，[下标证明](lean/PairIndex.lean)核对了实际标尺上的先后顺序与重叠窗口。
+
 ## 定量误差
 
 在定理 1 的双侧容量假设下，令 $K=\lfloor(3n/c)^{1/3}\rfloor$。对充分大的 $n$，[区间计数误差定理](lean/IntervalRemainder.lean)把对数计数与 $\frac{cK^2}{2}(\log K-\frac12)$ 的绝对误差控制在 $81cK^2/\log K$ 以内。

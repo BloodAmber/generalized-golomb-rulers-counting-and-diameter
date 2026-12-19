@@ -63,4 +63,4 @@ $$
 
 For $N=cK^2/2$, [GapLimit](GapLimit.lean) proves that the uniform fraction with $|\#\mathrm{gaps}-N|>\varepsilon N$ is eventually at most $\exp(-\varepsilon cK^2\log K/4)$ for each $\varepsilon>0$. The empty set has zero gaps. [GapCeiling](GapCeiling.lean) uses the deterministic inequality $K\#\mathrm{gaps}\le n+\sum_{i\le K}(K-i)f(i)$. For the lower tail, [IntervalShort](IntervalShort.lean) bounds all subsets with at most $m$ gaps by $K^{m+1}(1+1/K)^n$ and compares with Theorem 1.
 
-Run `python lean/rebuild.py PATH_TO_MATHLIB GapLimit` to check both proofs. This file covers the number of gaps in Theorem 2. Its continuous window assertion requires additional work.
+Run `python lean/rebuild.py PATH_TO_MATHLIB GapLimit` to check both proofs. This file covers the number of gaps in Theorem 2. See the [empirical window proof](windows.md) for the continuous test assertion.

@@ -48,7 +48,7 @@ In particular for $f(d)=d-1$ this gives
 $\log C_f(n)=\tfrac12(3n)^{2/3}(\tfrac13\log(3n)-\tfrac12)+o(n^{2/3})$.
 This answers the interval-counting part of [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2) to two orders in the logarithm. Theorem 3 addresses the second part separately. Neither estimate gives relative error $o(1)$ in the count. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
 
-**Theorem 2.** The [Lean gap-count estimate](lean/GapLimit.lean) proves the first assertion with an explicit tail bound. The window assertion below remains outside that proof.
+**Theorem 2.** [Lean probability limits](lean/IntervalProbability.lean) · [Window proof](lean/windows.md) · [Gap count](lean/GapLimit.lean)
 
 Choose a set uniformly from those counted. With probability tending to one the number of gaps between successive marks is $(1+o(1))N$. For each fixed $r$, the empirical distribution of consecutive $r$-tuples of gaps divided by $K$ converges weakly in probability to the stationary Markov law
 

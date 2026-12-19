@@ -30,11 +30,11 @@ lemma Ready.charge_sum (h : Ready K δ) (hc : 0 ≤ c) (he : 0 ≤ E)
 
 def mainTerm (c : ℝ) (K : ℕ) := c*(K:ℝ)^2/2*(log K-1/2)
 
-theorem Ready.estimate (h : Ready K δ) (hc : 0 ≤ c) (he : 0 ≤ E)
+theorem Ready.cost_bound (h : Ready K δ) (hc : 0 ≤ c) (he : 0 ≤ E)
     (hf : ∀ i ∈ Icc 1 K, (f i:ℝ) ≤ c*i+E)
-    (hk : 3 ≤ (K:ℝ)) (hn : (n:ℝ) ≤ (K:ℝ)^4)
+    (hk : 3 ≤ (K:ℝ))
     (hsize : (n:ℝ) ≤ c*((K:ℝ)+1)^3/3) :
-    log (sets n f).card ≤ mainTerm c K + 2*c*δ*(K:ℝ)^2 +
+    cost β W K n f + 10*log K ≤ mainTerm c K + 2*c*δ*(K:ℝ)^2 +
       (4*c+10+E)*K*(log K+1) := by
   have hd := h.pos
   have hb := h.bp
@@ -48,12 +48,20 @@ theorem Ready.estimate (h : Ready K δ) (hc : 0 ≤ c) (he : 0 ≤ E)
       mul_le_mul_of_nonneg_left h.beta_log (show 0 ≤ 2*c*K by positivity)]
   have h3 := mul_le_mul_of_nonneg_left hk1 (show 0 ≤ c*δ by positivity)
   have h4 := mul_le_mul_of_nonneg_right (show 1 ≤ (K:ℝ) by linarith) hl
-  apply (h.log_card f n hk hn).trans
   unfold cost mainTerm
   linarith only [h.charge_sum hc he hf,h2,h3,h4,
     show 0 ≤ c*K*log K by positivity,show 0 ≤ c*K by positivity,
     show 0 ≤ (K:ℝ) by positivity]
 
+theorem Ready.estimate (h : Ready K δ) (hc : 0 ≤ c) (he : 0 ≤ E)
+    (hf : ∀ i ∈ Icc 1 K, (f i:ℝ) ≤ c*i+E)
+    (hk : 3 ≤ (K:ℝ)) (hn : (n:ℝ) ≤ (K:ℝ)^4)
+    (hsize : (n:ℝ) ≤ c*((K:ℝ)+1)^3/3) :
+    log (sets n f).card ≤ mainTerm c K + 2*c*δ*(K:ℝ)^2 +
+      (4*c+10+E)*K*(log K+1) := by
+  exact (h.log_card f n hk hn).trans (h.cost_bound hc he hf hk hsize)
+
 end
 end RulerInterval
 #print axioms RulerInterval.Ready.estimate
+#print axioms RulerInterval.Ready.cost_bound

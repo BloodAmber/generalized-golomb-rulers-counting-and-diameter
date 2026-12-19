@@ -50,6 +50,6 @@ $$
 
 [新增的经验平均集中定理](empirical.md)研究随机抽到一把最优标尺后，在这把标尺上依次移动窗口所得的平均值。给定 $\varepsilon>0$，对 $1\le r=o(m^{3/40})$ 和任一预先确定、绝对值至多为 1 的检验函数，平均值偏离舍入链预测超过 $\varepsilon$ 的标尺比例至多为 $2\exp(-c_\varepsilon m/r)$。检验函数可依赖起点和窗口内容。这个结论已由 [Lean](lean/Exponential.lean) 验证。
 
-[连续链构造](lean/ChainSeed.lean)从初始密度 $2x$ 和独立均匀随机变量出发。[连续检验定理](lean/SeedStep.lean)证明每个固定正窗口长度对应的同一个概率测度满足所有网格概率公式。对固定有界连续检验和固定正容差，例外比例至多为 $2e^{-cm}$。第一部分的 [Lean 证明](lean/LinearCount.lean) 已覆盖定理 1 的全部容量假设。证明分为[区间计数上界](lean/interval.md)和[截断链下界](lean/linear-lower.md)。[定理 2 的间距个数估计](lean/GapLimit.lean) 也已形式化，连续窗口分布仍待完成。
+[连续链构造](lean/ChainSeed.lean)从初始密度 $2x$ 和独立均匀随机变量出发。[连续检验定理](lean/SeedStep.lean)证明每个固定正窗口长度对应的同一个概率测度满足所有网格概率公式。对固定有界连续检验和固定正容差，例外比例至多为 $2e^{-cm}$。第一部分的 [Lean 证明](lean/LinearCount.lean) 已覆盖定理 1 的全部容量假设。证明分为[区间计数上界](lean/interval.md)和[截断链下界](lean/linear-lower.md)。[定理 2 的概率极限](lean/IntervalProbability.lean) 涵盖间距个数和每个固定有界连续窗口检验。[窗口公式](lean/WindowIdentity.lean) 核对了顺序和分母。六项主结论的 [Lean 入口与覆盖范围](lean/README.md) 单独列出。次线性补充论文、一般分区的单回路推广和补充的联合分布恒等式仍无完整形式化。
 
 本稿使用 AI 推导和检查，尚未经过正式同行评审。Williams 的工作已给出最短直径，本稿研究达到该直径的标尺有多少，以及它们通常具有怎样的局部结构。

@@ -2,9 +2,22 @@
 
 [Part III](superlinear.md) is proved in [PowerMarks](PowerMarks.lean). It covers eventual exact diameter and full-layer enumeration for normalized point sets, with relative error at most $\exp(-a K^p)$ for some $a>0$. [SharpRejection](SharpRejection.lean) gives the matching lower bound, proving that the logarithm of the rejected fraction has magnitude $\Theta(K^p)$.
 
-[PointCount](PointCount.lean) proves the asymptotic count in Theorem 3 for normalized point sets modulo reflection, with explicit error at most $120m^{37/40}$. See the [proof guide](attainment.md) for definitions and intermediate estimates. [OrientationRule](OrientationRule.lean) proves both TV limits in Theorem 4 for an arbitrary representative from each optimal point-set reflection class. The [rounded-chain proof](rounding.md) gives a direct integral comparison. [IntervalCount](IntervalCount.lean) proves Theorem 1 for linear-multiplicity rulers, including all translates in the interval. [LinearCount](LinearCount.lean) proves Theorem 1 for all power-saving errors around a linear capacity. See the [upper bound](interval.md) and the [truncated-chain proof](linear-lower.md). [GapLimit](GapLimit.lean) proves the gap-count assertion of Theorem 2. Its continuous window assertion is still open in Lean.
+[PointCount](PointCount.lean) proves the asymptotic count in Theorem 3 for normalized point sets modulo reflection, with explicit error at most $120m^{37/40}$. See the [proof guide](attainment.md) for definitions and intermediate estimates. [OrientationRule](OrientationRule.lean) proves both TV limits in Theorem 4 for an arbitrary representative from each optimal point-set reflection class. The [rounded-chain proof](rounding.md) gives a direct integral comparison. [IntervalCount](IntervalCount.lean) proves Theorem 1 for linear-multiplicity rulers, including all translates in the interval. [LinearCount](LinearCount.lean) proves Theorem 1 for all power-saving errors around a linear capacity. See the [upper bound](interval.md) and the [truncated-chain proof](linear-lower.md). [GapLimit](GapLimit.lean) proves the gap-count assertion of Theorem 2. [IntervalProbability](IntervalProbability.lean) proves convergence and exponential concentration for each fixed bounded continuous window test. See the [proof guide](windows.md).
 
 [Exponential](Exponential.lean) proves [concentration of empirical averages](../empirical.md) at any fixed tolerance. [Typical](Typical.lean) gives an explicit tolerance tending to zero. Both compare to the exact rounded path law. [ChainSeed](ChainSeed.lean) constructs the continuous comparison law. [SeedStep](SeedStep.lean) verifies its cell probabilities at every resolution and proves exponential concentration for fixed bounded continuous tests via [ChainForecast](ChainForecast.lean).
+
+## Main statements and limits of verification
+
+| Statement | Lean entry point |
+| --- | --- |
+| 1. Logarithmic enumeration in a fixed interval | [RulerInterval.linear_count](LinearCount.lean) |
+| 2. Number of gaps and empirical windows | [RulerInterval.gap_probability and window_probability](IntervalProbability.lean), [window_identity](WindowIdentity.lean) |
+| 3. Counting optimal LM rulers modulo translation and reflection | [Marks.optimal_ruler_count](PointCount.lean) |
+| 4. Total variation for growing windows of optimal LM rulers | [Marks.uniform_ruler_windows](OrientationRule.lean) |
+| 5. Eventual exact diameter for superlinear capacities | [Superlinear.diameter_formula](PowerMarks.lean) |
+| 6. Enumeration at full superlinear layers | [Superlinear.full_layer_count](PowerMarks.lean), [Sharpness.sharp_rejection](SharpRejection.lean) |
+
+The table tracks conclusions. Some formal proofs use different arguments from the earlier PDF. The window statements use explicit test inequalities or total variation as indicated. The formalization does not check every intermediate assertion in the manuscripts. In particular, the [sublinear note](../sublinear.md), the general partition extension and Section 4 in the [circuit note](../single-circuit.md), and the separate joint distribution identity in the [sharpness note](../sharpness.md) have no complete Lean derivation here. None of those extensions is required by the six entries above.
 
 ## Part II entry points
 

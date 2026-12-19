@@ -23,10 +23,10 @@ private lemma exists_start_gap {A : Finset ℕ} (hA : A.Nonempty) :
     obtain ⟨g, hg, hpt⟩ := recover a l hs
     exact ⟨(a, g), fun x hx => hg x hx, hpt⟩
 
-private def code (A : Finset ℕ) : ℕ × List ℕ :=
+def code (A : Finset ℕ) : ℕ × List ℕ :=
   if h : A.Nonempty then Classical.choose (exists_start_gap h) else (0, [])
 
-private lemma code_spec {A : Finset ℕ} (hA : A.Nonempty) :
+lemma code_spec {A : Finset ℕ} (hA : A.Nonempty) :
     (∀ x ∈ (code A).2, 1 ≤ x) ∧ points (code A).1 (code A).2 = sorted A := by
   simpa [code, hA] using Classical.choose_spec (exists_start_gap hA)
 

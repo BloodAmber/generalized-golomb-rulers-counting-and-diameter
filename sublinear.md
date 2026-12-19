@@ -116,13 +116,7 @@ $$
  F_t=\sum_{k\text{ candidate}} g_k/H_i .
 $$
 
-Earlier steps cannot hit. Write $S=[0.8K,0.96K]$ on the integer grid. If $2K<d\le2.1K$ and the last three gaps all lie in $S$, there is at most one candidate. A suffix of length one is too short, and three or more terms are too long. Thus replace $N_t$ in $B_t$ by two minus the indicator of this triple in that distance range for $t\ge4$, and by two otherwise. This upper bound is local. After multiplication by $Z$ its stationary expectation is at most
-
-$$
- 2K(1+\beta+2\delta)-\mathbf1_{d\le2.1K}\,0.15K(0.14)^2
-$$
-
-for $t\ge4$. Indeed, given $i\in S$, the preceding two letters are in $S$ with probability at least $0.14^2$ by reversibility and the row bounds. The sum of these upper bounds along the chain concentrates to within $o(m/K)$ by applying bounded-window concentration after multiplication by $K$.
+Earlier steps cannot hit. Write $S=[0.8K,0.96K]$ on the integer grid. If $2K<d\le2.1K$ and the last three gaps all lie in $S$, there is at most one candidate. A suffix of length one is too short, and three or more terms are too long. Thus replace $N_t$ in $B_t$ by two minus the indicator of this triple in that distance range for $t\ge4$, and by two otherwise.
 
 We cannot bound $g_k$ uniformly as $\tau\downarrow0$. Instead condition on the history through $t-2$, ending with letter $z$. A contribution to $F_t$ needs $k\le K/2$ and hence $i>K/2$. Fix $k$ first. Since $d>2K$, deleting $k$ from a hit leaves a nonempty segment of sum $d-k$ ending at $i$. The two-candidate argument applied to the fixed history through $t-2$ and the target $d-k$ allows at most two distinct $i$. Summing first over these letters and then over $k$ uses only the transition probabilities given that history. Therefore
 
@@ -132,9 +126,36 @@ $$
  \le 9\delta\frac{1+\beta+g_z}{H_z}.
 $$
 
-Here $g_i=0$ and $H_i\ge0.49K$. The right-hand side summed along the chain is at most $10\delta mK/Z+o(m/K)$ with high probability by the same local concentration. For fixed $\tau$, $K F_t$ is bounded by a constant independent of $K,d$. The differences from these conditional expectations are martingale differences in the filtration through $t-1$. Azuma's inequality therefore gives errors at most $o(m/K)$ for the sums of $F_t$ simultaneously for $d\le mK$ (for example take error $m^{2/3}/K$).
+Here $g_i=0$ and $H_i\ge0.49K$ on the contributing terms. Write $r_i=(1+\beta+g_i)/H_i$, and let $Y_t$ indicate a hit ending at $t$. For $t\ge4$ put $a=X_{t-3}$, $z=X_{t-2}$. Combining the preceding bounds gives
 
-The predictable totals are consequently below $1.999cK^p$ for $2K<d\le2.1K$ and below $2.001cK^p$ above that, with probability tending to one. Both allow fixed positive slack against $f(d)$ since $2^p>1.999$ and $2.1^p>2.001$. Use the joint exponential bound of Part I on the event of these predictable bounds, with a union bound over $d\le mK$. This proves simultaneous admissibility without conditioning future transitions on an event of high probability.
+$$
+ \mathbb E[Y_t\mid X_1,\ldots,X_{t-2}]\le R_d(a,z)
+ =9\delta r_z+2\sum_i P_{zi}r_i
+ -\mathbf1_{\{10d\le21K,\ a,z\in S\}}\sum_{i\in S}P_{zi}r_i .
+$$
+
+This is the two-step bound in [SublinearMean](lean/SublinearMean.lean). For a stationary pair $(A,Z')$, stationarity and $Z\pi_i r_i=1+\beta+g_i$ bound the expectation of the first two terms, multiplied by $Z$, by
+$(2+9\delta)(1+\beta+2\delta)K\le 2.00017K$.
+For $K\ge100$ the strip contains at least $0.15K$ letters. From each such letter the probability of another strip letter is at least $0.15\cdot0.8=0.12$ by the active transition bound. When $10d\le21K$, reversing the two transitions by detailed balance gives the following lower bound on the subtracted expectation times $Z$.
+
+$$
+ \sum_{i\in S} Z\pi_i r_i\sum_{z\in S}P_{iz}\sum_{a\in S}P_{za}
+ \ge 0.15K(0.12)^2=0.00216K .
+$$
+
+Thus $Z\mathbb E R_d(A,Z')$ is at most $1.9981K$ in the first range and $2.00017K$ in the second. See [SublinearBand](lean/SublinearBand.lean) and `local_mean` in [SublinearMean](lean/SublinearMean.lean).
+
+For fixed $\tau$, $K R_d$ is nonnegative and bounded uniformly in $K,d$ by the retained row bounds and $i>L$. There are only two functions to consider. Bounded-window concentration on consecutive pairs therefore bounds $Q=\sum_{t=4}^m R_d(X_{t-3},X_{t-2})$ above by $m\mathbb E R_d+o(m/K)$ with probability tending to one, simultaneously for all $d$. In particular $Q\le b c K^p$ with $b=1.999$ or $2.001$ respectively.
+
+To handle dependence, split $t\ge4$ by parity. For either parity $j$, write $Y^{(j)},Q^{(j)}$ for the corresponding sums. For any $u>0$, successive conditioning through $t-2$ gives
+$\mathbb E\exp(uY^{(j)}-(e^u-1)Q^{(j)})\le1$
+since $1+x\le e^x$. [SublinearCompensated](lean/SublinearCompensated.lean) proves the conditional inequality for one pair of transitions using the actual suffix hit event. By convexity, the exponential of the average of the two exponents is at most the average of their exponentials. Its expectation is at most one, with no independence requirement. See [SublinearParity](lean/SublinearParity.lean) for this last implication and the tail estimate. Thus the probability of excess at $d$ together with $Q\le bcK^p$ is at most
+
+$$
+ \exp\left(\tfrac12((e^u-1)bcK^p-u(f(d)-1))\right).
+$$
+
+Only step three can contribute an omitted hit. Since $2^p>1.999$ and $2.1^p>2.001$, the asymptotic for $f$ gives uniform positive slack in both ranges. A sufficiently small fixed $u>0$ gives exponential decay in $K^p$, enough to sum over $d\le mK$. Larger distances cannot occur.
 
 ## 5. Removing the truncation
 

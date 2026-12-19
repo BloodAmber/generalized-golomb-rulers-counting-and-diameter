@@ -1,6 +1,6 @@
 # Finite bounds on ruler diameter from one linear program
 
-Write $r_A(d)$ for the number of pairs $x<y$ in a finite set of nonnegative integers with $y-x=d$. A ruler obeys $r_A(d)\le f(d)$ for all distances. Let $D_f(n)$ denote the least diameter of an admissible $n$-point ruler when one exists. These bounds use only finite hypotheses. In particular they do not identify the limiting constant for general sublinear powers.
+Write $r_A(d)$ for the number of pairs $x<y$ in a finite set of nonnegative integers with $y-x=d$. A ruler obeys $r_A(d)\le f(d)$ for all distances. Let $D_f(n)$ denote the least diameter of an admissible $n$-point ruler when one exists. These bounds use only finite hypotheses. The [asymptotic formula](grid-constant.md) uses both bounds.
 
 ## Program
 

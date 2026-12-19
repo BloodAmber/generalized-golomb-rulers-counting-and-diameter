@@ -1,5 +1,7 @@
 # Lean 4 verification scope
 
+The [power-law diameter formula](../grid-constant.md) uses [CellConstant](CellConstant.lean) for the normalized limit and [CellPrecision](CellPrecision.lean) for the two-sided relative approximation. [CellFinite](CellFinite.lean) removes the redundant distance constraints.
+
 The [finite grid bounds](../grid-program.md) use [CellSandwich](CellSandwich.lean) for compression and expansion and [CellSpan](CellSpan.lean) for minimum diameter.
 
 [Part III](superlinear.md) is proved in [PowerMarks](PowerMarks.lean). It covers eventual exact diameter and full-layer enumeration for normalized point sets, with relative error at most $\exp(-a K^p)$ for some $a>0$. [SharpRejection](SharpRejection.lean) gives the matching lower bound, proving that the logarithm of the rejected fraction has magnitude $\Theta(K^p)$.

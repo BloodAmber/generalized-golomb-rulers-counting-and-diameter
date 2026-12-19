@@ -1,5 +1,7 @@
 # 线性重数标尺的计数与局部分布
 
+对全部 $0<p\le1$ 和 $f(d)\sim cd^p$，[有限线性规划公式](grid-constant.md)给出 $D_f(n)/(n(n/c)^{1/(p+1)})$ 的极限，并能把理论相对误差压到任意小。规划规模可能很大。van Doorn 与 Gupta 已陈述极限存在且连续，这里的贡献是给出常数的双侧逼近。[Lean 极限](lean/CellConstant.lean) · [精度定理](lean/CellPrecision.lean)
+
 [有限线性规划与直径上下界](grid-program.md)适用于 $0<p\le1$ 的幂函数包络。下界用共同随机偏移压缩点集，上界将每个距离的候选点对分成四个匹配，避免假设共享端点的事件独立。[Lean 证明](lean/CellSpan.lean)
 
 [问题出处](https://arxiv.org/abs/2605.14229v2) · [区间计数](README.md) · [最短标尺](optimal.md) · [早期合并版 PDF](rulers.pdf)

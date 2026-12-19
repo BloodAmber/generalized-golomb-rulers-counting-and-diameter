@@ -44,4 +44,4 @@ $$
 
 Each minimum-diameter reflection class at the full layer of $m=K(K-1)/2$ gaps contributes a distinct normalized subset. Its diameter $(K^3-K)/3$ is strictly below $n$ for positive $K$. [IntervalEmbed](IntervalEmbed.lean) proves the comparison. The [Part II count](attainment.md) has error at most $120m^{37/40}$, and the scale conversion costs at most another $(K/2)\log K$ in the lower estimate. Both are $o(K^2)$.
 
-Run `python lean/rebuild.py PATH_TO_MATHLIB IntervalCount` with the [pinned environment](README.md). This proof does not establish the general lower bound or Theorem 2.
+Run `python lean/rebuild.py PATH_TO_MATHLIB IntervalCount` with the [pinned environment](README.md). The separate [truncated-chain proof](linear-lower.md) gives the general lower bound and the gap count in Theorem 2.

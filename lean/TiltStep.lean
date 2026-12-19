@@ -38,17 +38,18 @@ lemma adj_prefix {T : ℕ} {p g : List ℕ} (h : p <+: g) (hg : AdjOk T g) :
     | nil => trivial
     | cons b bs => exact ⟨hg.1,ih hg.2⟩
 
-theorem tilt_bound (r : Regular (k+1) B)
+theorem tilt_bound_depth (r : Regular (k+1) B)
     {C : ℝ} (hc : 0 ≤ C) (peak : ∀ z ∈ I, letterMass (k+1) B z ≤ C)
     {d : ℕ} (hd : k < d) {t : ℝ} (ht : 0 ≤ t) (L : List (List ℕ))
-    (nd : L.Nodup) (legal : ∀ g ∈ L, g.Perm (inventoryList m k) ∧ AdjOk (k+1) g) :
+    (nd : L.Nodup)
+    (letters : ∀ g ∈ L, ∀ i ∈ g, i ∈ I)
+    (n : ℕ) (depth : ∀ g ∈ L, g.length = n)
+    (adj : ∀ g ∈ L, AdjOk (k+1) g) :
     (L.map (tilt k m d t (fun y => 2*C/H y))).sum ≤ 1 := by
   let cost := fun y => 2*C/H y
-  have letters (g) (hg : g ∈ L) (i) (hi : i ∈ g) : i ∈ I :=
-    mem_Icc.mpr (mem_inventoryList_le _ ((legal _ hg).1.mem_iff.mp hi))
   change _ ≤ tilt k m d t cost []
   refine PrefixTree.tree_bound I _ L nd letters (tilt_nn _ _ _ _ _) ?_
-    (inventoryList m k).length (fun g hg => (legal g hg).1.length_eq)
+    n depth
   intro p h
   obtain ⟨g,hg,hp⟩ := h
   induction p using List.reverseRecOn with
@@ -56,10 +57,21 @@ theorem tilt_bound (r : Regular (k+1) B)
   | append_singleton p y _ =>
     have hy := letters g hg y (hp.subset (by simp))
     have hpos (i : ℕ) (hi : i ∈ p++[y]) := (mem_Icc.mp (letters g hg i (hp.subset hi))).1
-    have hle := r.long_exponential hy hc peak (adj_prefix hp (legal g hg).2) hpos d ht
+    have hle := r.long_exponential hy hc peak (adj_prefix hp (adj g hg)) hpos d ht
     simp only [tilt_snoc r d t (fun y => 2*C/H y) p hy hpos,← mul_sum]
     exact mul_le_of_le_one_right (tilt_nn _ _ _ _ _ _) hle
+
+theorem tilt_bound (r : Regular (k+1) B)
+    {C : ℝ} (hc : 0 ≤ C) (peak : ∀ z ∈ I, letterMass (k+1) B z ≤ C)
+    {d : ℕ} (hd : k < d) {t : ℝ} (ht : 0 ≤ t) (L : List (List ℕ))
+    (nd : L.Nodup) (legal : ∀ g ∈ L, g.Perm (inventoryList m k) ∧ AdjOk (k+1) g) :
+    (L.map (tilt k m d t (fun y => 2*C/H y))).sum ≤ 1 := by
+  have letters (g) (hg : g ∈ L) (i) (hi : i ∈ g) : i ∈ I :=
+    mem_Icc.mpr (mem_inventoryList_le _ ((legal _ hg).1.mem_iff.mp hi))
+  exact tilt_bound_depth r hc peak hd ht L nd letters (inventoryList m k).length
+    (fun g hg => (legal g hg).1.length_eq) (fun g hg => (legal g hg).2)
 
 end
 end WordMass
 #print axioms WordMass.tilt_bound
+#print axioms WordMass.tilt_bound_depth

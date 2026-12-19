@@ -2,7 +2,7 @@
 
 [Research overview](../README.md) · [Rebuild instructions](#reproduce-the-checks) · [Part II entry points](#part-ii-entry-points)
 
-[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 35 main declarations. [Compiler output](main-results.txt) records the types and axiom lists for this entry point. To reproduce it from the sources, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
+[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 35 main declarations. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
 
 The current verification combined an isolated source rebuild and subsequent checks using those freshly built dependencies. Each additional batch checked the source hashes of its reused modules. All 450 local sources are reachable from MainResults. The audit accepts only `propext`, `Classical.choice` and `Quot.sound` in the printed axiom lists. Axiom checks concern the formal statements. They cannot establish priority or guarantee that informal formulations match every definition.
 

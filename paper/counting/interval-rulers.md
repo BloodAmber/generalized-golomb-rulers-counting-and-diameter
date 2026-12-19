@@ -94,7 +94,7 @@ The [earlier argument with resets](https://github.com/BloodAmber/generalized-gol
 
 ## Related notes
 
-The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof](../../lean/PartitionLaw.lean) gives the same probability and error bound for every partition of the arcs into directed rectangles. See the [exact checks](../../checks/check_tree.py).
+The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof](../../lean/PartitionLaw.lean) gives the same probability and error bound for every partition of the arcs into directed rectangles. See the [exact checks](../../tools/check_tree.py).
 
 The [Lean proof for large minimum-diameter LM rulers](../../lean/attainment.md) covers every distance range and gives a finite lower bound on the number of distinct oriented minimizers. Its explicit size threshold is very conservative. [Williams](https://doi.org/10.5281/zenodo.24362078) treats the diameter question for all sizes.
 

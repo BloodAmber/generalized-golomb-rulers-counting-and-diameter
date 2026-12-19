@@ -1,6 +1,6 @@
 # 广义 Golomb 标尺的计数、局部分布与直径
 
-[English](README.md) · [中文导读 PDF](pdf/guide-zh.pdf) · [英文论文集 PDF](pdf/rulers.pdf) · [递推算例](docs/zh/counting.md) · [复现与引用](docs/zh/counting.md#复现与引用) · [英文原题](https://arxiv.org/abs/2605.14229v2)
+[English](README.md) · [中文导读 PDF](pdf/guide-zh.pdf) · [英文论文集 PDF](pdf/rulers.pdf) · [递推算例](paper/counting/exact-transfer.zh-CN.md) · [复现与引用](paper/counting/exact-transfer.zh-CN.md#复现与引用) · [英文原题](https://arxiv.org/abs/2605.14229v2)
 
 本仓库收录 AI 生成的研究草稿，尚未经同行评审。中文导读包含研究概览和递推算例。完整英文论文集收录计数、局部分布和直径三个主题的现行文稿。
 
@@ -8,13 +8,15 @@ Gupta 和 O’Bryant 在第 7 节问题 5 中问了两个计数问题。所谓�
 
 | 想了解的问题 | 建议从这里开始 |
 | --- | --- |
-| 如何算出一个具体整数？ | [四点标尺算例与递推](docs/zh/counting.md) |
+| 如何算出一个具体整数？ | [四点标尺算例与递推](paper/counting/exact-transfer.zh-CN.md) |
 | 规模增大时，数量如何增长？ | [两种计数](#两种计数) · [为什么第二问更难](#为什么第二问更难) |
 | 随机标尺上相邻间距有什么规律？ | [最短标尺的间距](#随机选出的最短标尺是什么样) · [窗口频率](#单把标尺上窗口频率的三个极限) |
 | 改变每种距离允许出现的次数会怎样？ | [幂律容量和直径常数](#幂律容量和直径常数) |
 | 如何核对形式化的结论？ | [核验和范围](#核验和范围) |
 
 ## 论文与证明索引
+
+[论文原文](paper) · [Lean 证明](lean) · [PDF 文稿](pdf) · [构建与核对脚本](tools)
 
 | 研究主题 | 英文正文 | 形式化证明 |
 | --- | --- | --- |
@@ -145,11 +147,11 @@ $$
 
 ## 核验和范围
 
-[Lean 总入口](lean/MainResults.lean)汇集全部本地证明模块。[编译器输出](lean/main-results.txt)列出关键定理的类型和 35 个主要声明的公理依赖。
+[Lean 总入口](lean/MainResults.lean)汇集全部本地证明模块。按[复编说明](lean/README.md#reproduce-the-checks)运行后，可查看关键定理的类型和 35 个主要声明的公理依赖。
 
-[复现指南](docs/zh/counting.md#复现与引用)说明如何运行有限算例、复编证明并引用固定版本。下面列出其他证明的入口。
+[复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)说明如何运行有限算例、复编证明并引用固定版本。下面列出其他证明的入口。
 
-运行 [`python checks/verify.py`](checks/verify.py) 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
+运行 [`python tools/check_tours.py`](tools/check_tours.py) 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
 
 [Lean 4 形式化说明](lean/README.md)列出了已验证的定理和复现方法。[点集计数定理](lean/PointCount.lean)把最小坐标固定为零，再按反射取等价类，证明充分大时定理 3 的对数计数误差至多为 $120m^{37/40}$。[窗口定理](lean/OrientationRule.lean)证明了选向与抽样的双射，以及定理 4 的两个总变差极限。它允许每个等价类任选一个方向。
 

@@ -28,18 +28,22 @@ The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances
 
 ### Further results
 
-- **Exact counts.** [State and recurrence](paper/counting/exact-transfer.md) · [Interval proof](lean/ShortTotal.lean) · [Reflection classes](lean/ShortOrbit.lean) · [Small checks](checks/check_transfer.py)
+- **Exact counts.** [State and recurrence](paper/counting/exact-transfer.md) · [Interval proof](lean/ShortTotal.lean) · [Reflection classes](lean/ShortOrbit.lean) · [Small checks](tools/check_transfer.py)
 - **Local statistics.** [Empirical total variation](paper/statistics/window-transition.md) has limits $0,1/e,1$ for one, two and at least three gaps in the LM interval model. See [Poisson pair counts](paper/statistics/pair-occupancy.md) and [concentration on an optimal ruler](paper/statistics/empirical.md).
 - **Diameter for power laws.** For $f(d)\sim cd^p$, $0<p\le1$, a [finite linear program](paper/diameter/grid-program.md) approximates the [normalized diameter constant](paper/diameter/grid-constant.md) to arbitrary relative precision. See [stability](paper/diameter/grid-stability.md) and [the explicit formula near one](paper/diameter/sublinear.md).
 - **Small exponents.** Follow the [limit at zero](paper/diameter/grid-zero.md), [strict upper bound](paper/diameter/grid-mixture.md), [first correction](paper/diameter/grid-first-order.md), [linear error](paper/diameter/grid-linear-error.md) and [lower bound for the remainder](paper/diameter/grid-second-order.md). The linear coefficient is still undetermined.
 - **Counting methods.** [Single-circuit probability](paper/counting/single-circuit.md) · [Joint path counts](lean/tour-hits.md) · [Inventory transfer](lean/transfer.md) · [Sharp superlinear rejection rate](paper/diameter/sharpness.md)
 
+## Repository guide
+
+[Paper sources](paper) · [Lean proofs](lean) · [PDF editions](pdf) · [Build and check scripts](tools)
+
 ## Verification and citation
 
-[Lean guide](lean/README.md#reproduce-the-checks) · [Main declarations](lean/MainResults.lean) · [Compiler output](lean/main-results.txt)
+[Lean guide](lean/README.md#reproduce-the-checks) · [Main declarations](lean/MainResults.lean)
 
-Run `python -B checks/check_transfer.py` with Python 3.10+ for small exhaustive comparisons.
-Other checks cover [Euler tours](checks/verify.py), [tree counts](checks/check_tree.py), [complement counts](checks/check_complements.py) and [scaled weights](checks/check_scaling.py).
+Run `python -B tools/check_transfer.py` with Python 3.10+ for small exhaustive comparisons.
+Other checks cover [Euler tours](tools/check_tours.py), [tree counts](tools/check_tree.py), [complement counts](tools/check_complements.py) and [scaled weights](tools/check_scaling.py).
 
 The [formal verification guide](lean/README.md) distinguishes individual Lean statements from the surrounding mathematical exposition.
 

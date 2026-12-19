@@ -19,7 +19,7 @@ PARTS = {
 }
 EN = [ROOT / "paper" / folder / (name + ".md")
       for folder, names in PARTS.items() for name in names.split()]
-ZH = [ROOT / "README.zh-CN.md", ROOT / "docs/zh/counting.md"]
+ZH = [ROOT / "README.zh-CN.md", ROOT / "paper/counting/exact-transfer.zh-CN.md"]
 
 
 def chapter(path):
@@ -31,10 +31,11 @@ def chapter(path):
             return match[0]
         name, sep, anchor = url.partition("#")
         target = (path.parent / name).resolve() if name else path
-        if not target.is_file() and target.suffix != ".pdf":
+        if not target.exists() and target not in (ROOT / "pdf/rulers.pdf", ROOT / "pdf/guide-zh.pdf"):
             raise ValueError(f"Broken target in {path}: {url}")
         dest = target.relative_to(ROOT).as_posix()
-        return f"]({REPO}/blob/main/{dest}{sep}{quote(anchor)})"
+        kind = "tree" if target.is_dir() else "blob"
+        return f"]({REPO}/{kind}/main/{dest}{sep}{quote(anchor)})"
 
     src = re.sub(r"\]\(([^ )]+)\)", link, src)
     proc = subprocess.run(["pandoc", "-f", "markdown-raw_tex-auto_identifiers-smart",
@@ -78,7 +79,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare both PDFs without writing")
     args = parser.parse_args()
-    if len(EN) != len(set(EN)) or set(EN) != set((ROOT / "paper").rglob("*.md")):
-        raise ValueError("Update PARTS to include exactly the current papers")
+    if len(EN) != len(set(EN)) or set(EN + ZH[1:]) != set((ROOT / "paper").rglob("*.md")):
+        raise ValueError("Update PARTS and ZH to match the current papers")
     build(EN, False, args.check)
     build(ZH, True, args.check)

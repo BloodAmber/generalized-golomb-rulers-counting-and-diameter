@@ -164,7 +164,7 @@ $e^{-C_1K^p}$. [JointExcess](../../lean/JointExcess.lean) counts each adjacent
 position at most once by its first letter. The number of contiguous
 segments of sum $T$ is therefore at least $r|J|>f(T)$, so the word fails.
 
-[The exact check](../../checks/check_complements.py) enumerates all feasible nonempty
+[The exact check](../../tools/check_complements.py) enumerates all feasible nonempty
 inventories with $2\le K\le7$, multiplicities in $\{0,1,2\}$ and at most
 nine gaps. It compares every joint outcome, including zero-frequency
 outcomes, using rational arithmetic.

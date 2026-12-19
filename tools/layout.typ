@@ -17,7 +17,7 @@
     #if zh [文稿校验码] else [Source digest] #revision #h(1fr) #counter(page).display("1 / 1", both: true)
   ])
 #set text(font: ("Libertinus Serif", "Microsoft YaHei", "Noto Serif SC"), size: if zh {10.4pt} else {11pt}, fill: ink, lang: if zh {"zh"} else {"en"})
-#set par(leading: if zh {0.83em} else {0.64em}, justify: not zh)
+#set par(leading: if zh {0.75em} else {0.64em}, justify: not zh)
 #show link: set text(fill: accent)
 #show heading: set text(font: sans, fill: ink)
 #show heading.where(level: 1): set text(size: 20pt)

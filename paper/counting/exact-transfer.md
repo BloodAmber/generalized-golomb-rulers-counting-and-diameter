@@ -106,6 +106,6 @@ theorem is assumed. See [free reversal](../../lean/FreeReflection.lean),
 [the transfer identity](../../lean/ShortSpan.lean) and [the equivalent
 adjacency product with a rejection term](../../lean/FreeProduct.lean).
 
-Run `python -B checks/check_transfer.py` for small comparisons with exhaustive
+Run `python -B tools/check_transfer.py` for small comparisons with exhaustive
 point-set counts. The Python implementation is a separate check. The
 formal proofs concern the Lean definitions.

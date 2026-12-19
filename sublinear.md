@@ -145,17 +145,36 @@ $$
 
 Thus $Z\mathbb E R_d(A,Z')$ is at most $1.9981K$ in the first range and $2.00017K$ in the second. See [SublinearBand](lean/SublinearBand.lean) and `local_mean` in [SublinearMean](lean/SublinearMean.lean).
 
-For fixed $\tau$, $K R_d$ is nonnegative and bounded uniformly in $K,d$ by the retained row bounds and $i>L$. There are only two functions to consider. Bounded-window concentration on consecutive pairs therefore bounds $Q=\sum_{t=4}^m R_d(X_{t-3},X_{t-2})$ above by $m\mathbb E R_d+o(m/K)$ with probability tending to one, simultaneously for all $d$. In particular $Q\le b c K^p$ with $b=1.999$ or $2.001$ respectively.
+Put $A=(L+1)/6$. Then $0\le A R_d\le1$. Indeed $r_i\le2/(L+1)$ since for $i\le K/2$ no mass is removed from the row and $H_i=i(1+g_i)$, while for larger $i$ we have $g_i=0$ and $H_i\ge0.99999i$. Use the two nonnegative slot counts (one or two) and $9\delta\le1$. [SublinearRateScale](lean/SublinearRateScale.lean) verifies the range and the stationary mean of the scaled statistic.
+
+For the $n=m-3$ consecutive windows in $Q=\sum_{t=4}^m R_d(X_{t-3},X_{t-2})$, use Section 2 with $N=K$, $g=\lceil40\log K\rceil$, $C=cK^p$, $t=2C$. Let $b_0$ be $1.9981$ or $2.00017$ and $b$ be $1.999$ or $2.001$, respectively. The threshold for $A Q$ is at most
+
+$$
+ g+1+n(1+\eta)(A b_0 K/Z+2K^{-3})+2C+n/K
+ \le A b_0 C+5C\le A b C .
+$$
+
+Indeed $n(1+\eta)\le cK^{-\delta}Z$, $Z\le2K^2$, $n/K\le2C$ and the mixing correction is at most $8c$. Eventually $g+1+8c\le C$ and $A\ge10000$ for fixed $\tau>0$. See [SublinearLongCut](lean/SublinearLongCut.lean).
 
 To handle dependence, split $t\ge4$ by parity. For either parity $j$, write $Y^{(j)},Q^{(j)}$ for the corresponding sums. For any $u>0$, successive conditioning through $t-2$ gives
 $\mathbb E\exp(uY^{(j)}-(e^u-1)Q^{(j)})\le1$
 since $1+x\le e^x$. [SublinearCompensated](lean/SublinearCompensated.lean) proves the conditional inequality for one pair of transitions using the actual suffix hit event. By convexity, the exponential of the average of the two exponents is at most the average of their exponentials. Its expectation is at most one, with no independence requirement. See [SublinearParity](lean/SublinearParity.lean) for this last implication and the tail estimate. Thus the probability of excess at $d$ together with $Q\le bcK^p$ is at most
 
 $$
- \exp\left(\tfrac12((e^u-1)bcK^p-u(f(d)-1))\right).
+ \exp\left(\tfrac12((e^u-1)bcK^p-u f(d))\right).
 $$
 
-Only step three can contribute an omitted hit. Since $2^p>1.999$ and $2.1^p>2.001$, the asymptotic for $f$ gives uniform positive slack in both ranges. A sufficiently small fixed $u>0$ gives exponential decay in $K^p$, enough to sum over $d\le mK$. Larger distances cannot occur.
+Only step three can contribute an omitted hit. Excess requires at least $f(d)+1$ hits, leaving at least $f(d)$ in the two parity sums. [SublinearSnoc](lean/SublinearSnoc.lean) factors the path weights and [SublinearPhase](lean/SublinearPhase.lean) iterates the bound for both parities. [SublinearLink](lean/SublinearLink.lean) identifies the window sum and bounds the actual segment count. [SublinearLongTail](lean/SublinearLongTail.lean) proves the joint tail above for arbitrary nonnegative $u$ and real threshold $B$ in place of $bcK^p$.
+
+For the numerical slack, take $x=2$ or $2.1$ respectively. We have $x^\delta\le 1+\delta(x-1)\le1.00001$ and $d\ge xK$, so $0.9999d^p\ge(b+0.0005)K^p$. Eventually $f(d)\ge0.9999cd^p$ simultaneously for $d>2K$. Taking $u=\log(10001/10000)\ge1/10001$, the exponent is at most $-C/10^8$ in both ranges by [SublinearLongSlack](lean/SublinearLongSlack.lean).
+
+[SublinearLongFinite](lean/SublinearLongFinite.lean) adds the window tail to the joint bound. [SublinearLongUnion](lean/SublinearLongUnion.lean) sums over distances through $mK$ and rules out all larger distances. Writing $h=2+g$, [SublinearLongSample](lean/SublinearLongSample.lean) therefore bounds the probability of any excess above $2K$ by
+
+$$
+ mK\left(e^{-C/10^8}+Kh\exp(-2\log(1+\eta)C/h)\right).
+$$
+
+Each summand inside the parentheses is eventually at most $K^{-8}$. For the first, $8\log K\le C/10^8$ eventually. For the second, square the bound $Kh\exp(-\log(1+\eta)C/h)\le K^{-4}$ from [SublinearRate](lean/SublinearRate.lean) and use $Kh\ge1$. As $m\le2cK^2$ and eventually $4c\le K$, the long-distance failure probability is at most $K^{-4}$. Together with the estimates through $2K$, [SublinearAllDistances](lean/SublinearAllDistances.lean) gives probability at most $4K^{-4}$ that any positive distance exceeds its capacity.
 
 ## 5. Removing the truncation
 

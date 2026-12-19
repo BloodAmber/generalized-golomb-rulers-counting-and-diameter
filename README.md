@@ -4,6 +4,8 @@ Research draft, 19 December 2026. AI-generated mathematical work, not peer revie
 
 **Power-law diameter constant.** For every $0<p\le1$ and $f(d)\sim cd^p$, a [finite linear programming formula](grid-constant.md) brackets the limit of $D_f(n)/(n(n/c)^{1/(p+1)})$ to arbitrary relative precision. The size of the program may be very large. [Lean limit](lean/CellConstant.lean) · [Relative error](lean/CellPrecision.lean)
 
+The same constant satisfies $C(p)<1$ for $0<p<1$ and tends to one as $p$ decreases to zero. [Two-grid construction](grid-mixture.md) · [Endpoint proof](grid-zero.md) · [Quantitative stability](grid-stability.md)
+
 [Finite diameter bounds from a linear program](grid-program.md) apply to power envelopes with $0<p\le1$. A common random grid shift yields the lower bound. Four matchings per distance suffice for the reverse construction. [Lean proofs](lean/CellSandwich.lean)
 
 We study **linear-multiplicity rulers** and both counting questions in Gupta and O'Bryant, [arXiv:2605.14229, Section 7, Problem 5](https://arxiv.org/abs/2605.14229v2). [OEIS A400045](https://oeis.org/A400045) counts the rulers in a fixed interval, including the empty set and singletons. [Theorem 1 in Lean](lean/interval.md) gives a two-term asymptotic for the logarithm of this sequence. [Theorem 3](optimal.md) treats the second question, counting minimum-diameter rulers up to translation and reflection.

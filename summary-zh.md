@@ -1,5 +1,7 @@
 # 线性重数标尺的计数与局部分布
 
+[双网格构造](grid-mixture.md)证明 $0<p<1$ 时 $C(p)<1$。[Lean 证明](lean/CellStrict.lean)
+
 [小指数极限](grid-zero.md)为 $\lim_{p\downarrow0}C(p)=1$。先固定正指数取标尺规模极限，再令指数趋近零。[Lean 证明](lean/CellZero.lean)
 
 [指数稳定性](grid-stability.md)给出 $0<p<q\le1$ 时 $|\log C(q)-\log C(p)|$ 的显式上界。[Lean 证明](lean/CellStability.lean)

@@ -1,5 +1,7 @@
 # A finite linear programming formula for the power-law ruler constant
 
+[Two-grid upper bound](grid-mixture.md)
+
 [Small-exponent limit and global bounds](grid-zero.md)
 
 [Quantitative stability under changes of exponent](grid-stability.md)

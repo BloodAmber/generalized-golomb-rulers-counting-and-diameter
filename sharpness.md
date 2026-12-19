@@ -1,8 +1,10 @@
 # A matching lower bound for the rejected fraction
 
-Supplement to [Theorem 6](superlinear.md), 19 December 2026. This argument
-has a finite enumeration check. Its lower bound is outside the current
-Lean proof.
+Supplement to [Theorem 6](superlinear.md), 19 December 2026.
+[Sharpness.sharp_rejection](lean/SharpRejection.lean) proves both bounds
+for the same fraction, using the count of minimizing point sets with
+minimum zero. Distinct reflections count separately. This is an
+AI-generated research draft awaiting peer review.
 
 Fix the full inventory $b_i=f(i)$ for $1\le i\le K$, where
 $f(i)\sim ci^p$, $c>0$, $p>1$. Write $T=K+1$. Choose a word uniformly
@@ -14,10 +16,67 @@ $$
  e^{-CK^p}\le\varepsilon_K\le e^{-c_0K^p}.
 $$
 
-The upper bound is [verified in Lean](lean/PowerMarks.lean). We prove the
-lower bound by forcing a violation at the single distance $T$.
+The upper bound is [proved in Part III](lean/PowerMarks.lean). We give the
+insertion proof of the lower bound used by Lean, followed by a separate
+probabilistic derivation.
 
-## The joint law of directed complementary pairs
+## Lower bound by insertion
+
+Label copies distinctly. In the [insertion order](lean/Adjacency.lean)
+a letter is added to the word already built from the tail of the order.
+Call letters with $2i<T$ low and all others high. Low letters enter in
+increasing order of weight. A new letter is compatible with every high
+letter already present and with no low letter already present. For each
+remaining inventory the number of positions for the next insertion is
+constant across legal words. Indeed, if the current length is $m$ and
+there are $l$ low letters, exactly $m+1-2l$ slots are available. Each low
+letter blocks both adjacent positions and no two low letters touch.
+Deleting the latest letter recovers the predecessor, so the uniform
+choices produce a uniform labelled word. Each unlabelled word has the
+same number of labellings.
+
+Count the directed pairs $(i,T-i)$ starting at low letters. No subsequent
+insertion can split an existing pair of this form since it would have to
+touch the low letter. When a low letter $i$ enters, every copy of $T-i$
+is already present. Otherwise that high letter would be inserted later,
+when it would have to be incompatible with $i$. Insertion immediately
+before a copy of $T-i$ creates a hit unless its left neighbour is low.
+Such a neighbour must be at least $i$ by adjacency and at most $i$ by
+insertion order. Thus at least $b_{T-i}-b_i$ choices give a new hit
+regardless of the preceding history.
+
+Put $J=\{i:K/4\le i\le K/3\}$, $M=\sum_i b_i$ and $N=\sum_{i\in J} b_i$.
+Uniformly on $J$ we have $b_i\gg K^p$ and $b_{T-i}-b_i\gg K^p$ since
+$T-i\ge 2i$ and $p>1$. Hence $N\asymp M\asymp K^{p+1}$. Choose $b>0$
+small enough that $q=b/K$ satisfies $qM\le b_{T-i}-b_i$ throughout
+$J$. Each of the $N$ insertions then has conditional probability at
+least $q$ of increasing the hit count.
+
+More explicitly, for a nondecreasing function $F$ of the number of hits,
+averaging the next insertion starting from $h$ hits gives at least
+$(1-q)F(h)+qF(h+1)$ on these steps, and at least $F(h)$ on every other
+step. Both operators preserve monotonicity. Iterating with the indicator
+of reaching $r=f(T)+1$ bounds the rejected fraction below by
+
+$$
+ \Pr\{\mathrm{Bin}(N,q)\ge r\}
+ \ge \binom Nr q^r(1-q)^{N-r}.
+$$
+
+The comparison uses only the conditional lower bound. The actual
+insertions may be dependent. Since $qN\asymp r\asymp K^p$, choose a
+constant $0<s\le1$ with $sr\le qN$. Eventually $r\le N$ and $q\le1/2$.
+The inequalities $\binom Nr\ge (N/r)^r$ and
+$\log(1-q)\ge-2q$ give the lower bound
+$\exp(r\log s-2qN)\ge\exp(-CK^p)$. Each counted adjacent pair contributes
+a distinct occurrence of distance $T$, so reaching $r$ forces rejection.
+
+## Alternative argument using successors
+
+The remaining distributional identity has a finite check. The Lean proof
+above bypasses this identity.
+
+### The joint law of directed complementary pairs
 
 For each $2i<T$ let $X_i$ count adjacent occurrences of the ordered pair
 $(i,T-i)$. For any inventory with at least one allowed word, define
@@ -48,7 +107,7 @@ without replacement from $D_i$, of which exactly $B_i$ are successes.
 This conditional law is constant over every preceding history, proving
 the joint assertion. Cutting at the dummy preserves all counted edges.
 
-## Forcing excess at distance T
+### Forcing excess at distance T
 
 Take $J=\{i:K/4\le i\le K/3\}$, of size at least $K/13$ eventually.
 Uniformly there,

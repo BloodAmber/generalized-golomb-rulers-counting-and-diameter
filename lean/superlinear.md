@@ -126,6 +126,25 @@ and [SingleDistance](SingleDistance.lean) sum the bounds over this
 finite range. [ShortReduction](ShortReduction.lean) combines the two
 distance regimes.
 
-Run `python lean/rebuild.py /path/to/mathlib PowerMarks` from the
+## Matching lower bound
+
+[SharpRejection](SharpRejection.lean) proves `Sharpness.sharp_rejection`.
+For constants $0<a<D$, on all sufficiently large full layers,
+
+$$
+ e^{-DK^p}\le1-\frac{\#\text{minimizing point sets}}{\#\text{adjacency words}}\le e^{-aK^p}.
+$$
+
+[LowHits](LowHits.lean) proves persistence of directed complementary
+pairs. [LowOrder](LowOrder.lean) and [SlotCount](SlotCount.lean) bound
+the number of insertions creating such a pair. [SlotBound](SlotBound.lean)
+and [InsertionWalk](InsertionWalk.lean) compare the insertion process
+with a Bernoulli walk on monotone functions. [FilterLabels](FilterLabels.lean)
+removes labels, and [ComplementTail](ComplementTail.lean) gives the finite
+probability bound. [LowerRate](LowerRate.lean) applies the growth
+estimates to the middle band. The [supplement](../sharpness.md) explains
+this proof and an alternative distributional identity.
+
+Run `python lean/rebuild.py /path/to/mathlib SharpRejection` from the
 repository root with the [pinned dependencies](README.md). The audit
 includes all transitive local imports and checks the reported axioms.

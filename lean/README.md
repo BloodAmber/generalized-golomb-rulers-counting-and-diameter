@@ -1,6 +1,6 @@
 # Lean 4 verification scope
 
-[Part III](superlinear.md) is proved in [PowerMarks](PowerMarks.lean). It covers eventual exact diameter and full-layer enumeration for normalized point sets, with relative error at most $\exp(-a K^p)$ for some $a>0$.
+[Part III](superlinear.md) is proved in [PowerMarks](PowerMarks.lean). It covers eventual exact diameter and full-layer enumeration for normalized point sets, with relative error at most $\exp(-a K^p)$ for some $a>0$. [SharpRejection](SharpRejection.lean) gives the matching lower bound, proving that the logarithm of the rejected fraction has magnitude $\Theta(K^p)$.
 
 [PointCount](PointCount.lean) proves the asymptotic count in Theorem 3 for normalized point sets modulo reflection, with explicit error at most $120m^{37/40}$. See the [proof guide](attainment.md) for definitions and intermediate estimates. [OrientationRule](OrientationRule.lean) proves both TV limits in Theorem 4 for an arbitrary representative from each optimal point-set reflection class. The [rounded-chain proof](rounding.md) gives a direct integral comparison. Part I still has open formalization steps.
 

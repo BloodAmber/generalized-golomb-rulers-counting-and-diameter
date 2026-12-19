@@ -1,6 +1,6 @@
 # The greedy asymptotic persists below linear growth
 
-Separate research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed. This note addresses a narrow interval in the sublinear regime raised in [van Doorn and Gupta, Section 8](https://arxiv.org/abs/2612.08564). It is outside the six-theorem PDF and has no end-to-end Lean proof.
+Separate research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed. This note addresses a narrow interval in the sublinear regime raised in [van Doorn and Gupta, Section 8](https://arxiv.org/abs/2612.08564). The note is separate from the six-theorem PDF. The Lean proof ends with [Sublinear.diameter_asymptotic](lean/SublinearAsymptotic.lean).
 
 **Theorem.** Let $f(d)\sim c d^p$, where $c>0$, $1-10^{-9}\le p<1$, and the capacities are nonnegative integers. The minimum diameter $D_f(n)$ of an $n$-mark integer ruler with every positive difference $d$ represented at most $f(d)$ times satisfies
 
@@ -39,7 +39,7 @@ For $K<i+j\le1.04K$ no positive translated piece contributes. In the upper bound
 
 ## 2. Sampling
 
-Fix $0<\tau<10^{-6}$ and let $K\to\infty$. Set $L=\lceil\tau K\rceil-1$ and retain $L<i\le K$. Write $H_i=\sum_{j>L}J_{ij}$ and $Z=\sum_{i>L}H_i$. Then
+Fix $0<\tau\le10^{-6}$ and let $K\to\infty$. Set $L=\lfloor\tau K\rfloor$ and retain $L<i\le K$. Write $H_i=\sum_{j>L}J_{ij}$ and $Z=\sum_{i>L}H_i$. Then
 
 $$
  (1-10^{-5})i\le H_i\le w_i.
@@ -200,10 +200,40 @@ $$
 
 Indeed $m(1+\eta)\le cK^{-\delta}Z$, $g+1+8c\le C$ eventually, the mixing term inside the brackets is at most $8c$, and $m/K\le2C$. The probability of either a capacity failure or a diameter failure is at most $5K^{-4}<1$. Hence a valid ruler satisfying this diameter bound exists. [SublinearSpan](lean/SublinearSpan.lean) and [SublinearWitness](lean/SublinearWitness.lean) prove the probabilistic step, [SublinearDiameterCut](lean/SublinearDiameterCut.lean) bounds the threshold, and [SublinearConstruction](lean/SublinearConstruction.lean) combines them with $L=\lfloor\tau K\rfloor$.
 
-For $n$ marks take $m=n-1$ and
+### Passing to the minimum over point sets
+
+Translate the least mark to zero. The sorted marks form a strictly increasing list, and the consecutive gaps are positive integers. The list of all pairwise positive differences equals the list of all contiguous gap sums, including multiplicities. Conversely, prefix sums reconstruct the normalized marks and the sum of gaps is the diameter. [PointLists](lean/PointLists.lean) and [PowerMarks](lean/PowerMarks.lean) supply these identities for arbitrary capacities. In [SublinearMinimum](lean/SublinearMinimum.lean), `minimumSpan f n` takes the infimum in the natural numbers over diameters of normalized sets with $n-1$ gaps. The theorem `attained` proves existence of a minimizing set with exactly $n$ marks for all sufficiently large $n$.
+
+Put $q=p+1$ and $R=(qn/c)^{1/q}$. Fix $a>1$. By continuity choose $0<e\le10^{-6}$ so small that
 
 $$
- K=\left\lceil\left(\frac{n}{(1-\epsilon)c B_\tau}\right)^{1/(p+1)}\right\rceil.
+ (1-4e)(1/q-2e)a^q>1/q .
 $$
 
-The sample size inequality then holds directly. Let $\epsilon,\tau$ decrease to zero after taking the limsup. This gives the claimed upper bound. The lower bound follows by taking the cheapest $n-1$ single gaps since $\sum_{i\le K} f(i)\sim cK^{p+1}/(p+1)$ and $\sum_{i\le K} i f(i)\sim cK^{p+2}/(p+2)$. $\square$
+Set $\eta=\tau=e$, $\epsilon=4e$, and $K=\lceil aR\rceil$. Then $m=n-1$ satisfies the sample size inequality. Since $K/R\to a$ and $K^q/R^{q+1}\to0$, the construction gives
+
+$$
+ \limsup_{n\to\infty}\frac{D_f(n)}{R^{q+1}}\le\frac{ca^{q+1}}{q+1}.
+$$
+
+Let $a$ decrease to one. See [SublinearGrid](lean/SublinearGrid.lean), [SublinearLimits](lean/SublinearLimits.lean) and [SublinearUpper](lean/SublinearUpper.lean).
+
+For the reverse inequality fix $b>c$ and choose $N$ so that $f(i)\le b i^p$ for $i>N$. Put $E=\sum_{i=1}^N f(i)$. For any ruler with $m=n-1$ gaps, start by charging $K$ per gap. Each gap of size $i\le K$ reduces this charge by $K-i$, and there are at most $f(i)$ such gaps. Thus for every integer $K\ge1$,
+
+$$
+\begin{aligned}
+ D_f(n)&\ge K(n-1)-KE-b\sum_{i=1}^K(K-i)i^p\\
+ &\ge K(n-1)-KE-b\left[K^{q+1}\left(\frac1q-\frac1{q+1}\right)+K^q\right].
+\end{aligned}
+$$
+
+The second inequality uses the upper power sum bound for $p$ and the lower one for $p+1$. This is [SublinearPrice](lean/SublinearPrice.lean). Taking $K=\lceil R\rceil$ and using $n=cR^q/q$ yields
+
+$$
+ \liminf_{n\to\infty}\frac{D_f(n)}{R^{q+1}}
+ \ge \frac cq-b\left(\frac1q-\frac1{q+1}\right).
+$$
+
+Let $b$ decrease to $c$. Both bounds converge to $c/(q+1)$, proving the stated asymptotic. $\square$
+
+[SublinearAsymptotic](lean/SublinearAsymptotic.lean) proves convergence of the ratio to one. The Lean statement also includes $p=1$.

@@ -108,7 +108,7 @@ For each count use the window bound with $t=\eta cK^p/2$. The two main terms tog
 
 ## 4. Long distances
 
-Fix $d>2K$. When the next gap at step $t$ is exposed, each earlier partial sum compatible with a hit specifies one candidate gap $k$. Let $N_t$ count candidates allowed by the current letter $i=X_{t-1}$. At most two are possible as in Part I. For $t\ge3$ the conditional hit probability is bounded by
+In this section enlarge $\beta$ to $81/10^6$, as in the Lean estimates. Fix $d>2K$. When the next gap at step $t$ is exposed, each earlier partial sum compatible with a hit specifies one candidate gap $k$. Let $N_t$ count candidates allowed by the current letter $i=X_{t-1}$. At most two are possible as in Part I. For $t\ge3$ the conditional hit probability is bounded by
 
 $$
  B_t+F_t,\qquad
@@ -116,23 +116,23 @@ $$
  F_t=\sum_{k\text{ candidate}} g_k/H_i .
 $$
 
-Earlier steps cannot hit. Write $L=[0.8K,0.96K]$ on the integer grid. If $2K<d\le2.1K$ and the last three gaps all lie in $L$, there is at most one candidate. A suffix of length one is too short, and three or more terms are too long. Thus replace $N_t$ in $B_t$ by two minus the indicator of this triple in that distance range for $t\ge4$, and by two otherwise. This upper bound is local. After multiplication by $Z$ its stationary expectation is at most
+Earlier steps cannot hit. Write $S=[0.8K,0.96K]$ on the integer grid. If $2K<d\le2.1K$ and the last three gaps all lie in $S$, there is at most one candidate. A suffix of length one is too short, and three or more terms are too long. Thus replace $N_t$ in $B_t$ by two minus the indicator of this triple in that distance range for $t\ge4$, and by two otherwise. This upper bound is local. After multiplication by $Z$ its stationary expectation is at most
 
 $$
  2K(1+\beta+2\delta)-\mathbf1_{d\le2.1K}\,0.15K(0.14)^2
 $$
 
-for $t\ge4$. Indeed, given $i\in L$, the preceding two letters are in $L$ with probability at least $0.14^2$ by reversibility and the row bounds. The sum of these upper bounds along the chain concentrates to within $o(m/K)$ by applying bounded-window concentration after multiplication by $K$.
+for $t\ge4$. Indeed, given $i\in S$, the preceding two letters are in $S$ with probability at least $0.14^2$ by reversibility and the row bounds. The sum of these upper bounds along the chain concentrates to within $o(m/K)$ by applying bounded-window concentration after multiplication by $K$.
 
-We cannot bound $g_k$ uniformly as $\tau\downarrow0$. Instead condition on the history through $t-2$, ending with letter $z$. A contribution to $F_t$ needs $k\le K/2$ and hence $i>K/2$. Each candidate uses a suffix sum through $t-2$ followed by $i,k$. That suffix sum lies in an interval of width at most $2K$; there are at most four such suffixes since each two gaps sum to more than $K$. For each fixed suffix, different $i$ give distinct $k$. Therefore
+We cannot bound $g_k$ uniformly as $\tau\downarrow0$. Instead condition on the history through $t-2$, ending with letter $z$. A contribution to $F_t$ needs $k\le K/2$ and hence $i>K/2$. Fix $k$ first. Since $d>2K$, deleting $k$ from a hit leaves a nonempty segment of sum $d-k$ ending at $i$. The two-candidate argument applied to the fixed history through $t-2$ and the target $d-k$ allows at most two distinct $i$. Summing first over these letters and then over $k$ uses only the transition probabilities given that history. Therefore
 
 $$
  \mathbb E(F_t\mid X_1,\ldots,X_{t-2})
- \le 4\frac{1+\beta+g_z}{H_z}\frac{2\delta K}{0.49K}
- \le 17\delta\frac{1+\beta+g_z}{H_z}.
+ \le 2\frac{1+\beta+g_z}{H_z}\frac{2\delta K}{0.49K}
+ \le 9\delta\frac{1+\beta+g_z}{H_z}.
 $$
 
-Here $g_i=0$ and $H_i\ge0.49K$. The right-hand side summed along the chain is at most $18\delta mK/Z+o(m/K)$ with high probability by the same local concentration. For fixed $\tau$, $K F_t$ is bounded by a constant independent of $K,d$. The differences from these conditional expectations are martingale differences in the filtration through $t-1$. Azuma's inequality therefore gives errors at most $o(m/K)$ for the sums of $F_t$ simultaneously for $d\le mK$ (for example take error $m^{2/3}/K$).
+Here $g_i=0$ and $H_i\ge0.49K$. The right-hand side summed along the chain is at most $10\delta mK/Z+o(m/K)$ with high probability by the same local concentration. For fixed $\tau$, $K F_t$ is bounded by a constant independent of $K,d$. The differences from these conditional expectations are martingale differences in the filtration through $t-1$. Azuma's inequality therefore gives errors at most $o(m/K)$ for the sums of $F_t$ simultaneously for $d\le mK$ (for example take error $m^{2/3}/K$).
 
 The predictable totals are consequently below $1.999cK^p$ for $2K<d\le2.1K$ and below $2.001cK^p$ above that, with probability tending to one. Both allow fixed positive slack against $f(d)$ since $2^p>1.999$ and $2.1^p>2.001$. Use the joint exponential bound of Part I on the event of these predictable bounds, with a union bound over $d\le mK$. This proves simultaneous admissibility without conditioning future transitions on an event of high probability.
 

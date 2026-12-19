@@ -58,6 +58,8 @@ $$
 
 In particular two successive normalized gaps are asymptotically uniform on the upper triangle of the unit square. For each fixed [bounded continuous test function on the nonnegative orthant](lean/NonnegativeTest.lean) $[0,\infty)^r$ and fixed positive tolerance the exceptional probability is at most $3\exp(-aK^2)$ for some $a>0$ and all sufficiently large $n$. Too few gaps to form a window counts as exceptional.
 
+A [growing-window extension](lean/windows.md#growing-windows-of-integer-gaps) allows $r=o((\log K)^{1/6})$ and arbitrary tests of the integer gaps bounded by one. Each test may vary with $n$ and must be fixed before sampling the set. The empirical average concentrates about its expectation under the rounded continuous chain. [Lean proof](lean/GrowingInterval.lean).
+
 ## 1. Upper bound for Theorem 1
 
 We use a weight for every contiguous gap sum. For fixed $0<\delta\le1$ and $K$ large enough that $\delta^3\log(\delta K)\ge6$, put

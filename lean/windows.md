@@ -43,3 +43,28 @@ Choose $s$ first and then $K$ sufficiently large. An upper deviation forces $\su
 [NonnegativeTest](NonnegativeTest.lean) extends a test by clipping each coordinate below at zero. The extension agrees with the original on all observed gaps and almost surely under the comparison law. Thus the probability limit and tail estimate only require boundedness and continuity on the nonnegative orthant.
 
 Run `python lean/rebuild.py PATH_TO_MATHLIB NonnegativeTest` with the [pinned toolchain](README.md).
+
+## Growing windows of integer gaps
+
+Use the same interval ensemble and hypotheses as in Theorem 2. Let $Y$ have law $\mu_r$ and write $V_j=\lceil(K+1)Y_j\rceil$. For $u:\mathbb N^r\to[-1,1]$, let $b=\mathbb E u(V)$ and let $A$ average $u$ over the $m-r+1$ windows of the **unscaled** gaps. A set with fewer than $r$ gaps is always exceptional. The test can depend on $n$ and $r$ and is chosen before drawing the set. In particular, it can be the indicator of a set of integer words. The bound applies to each test separately.
+
+**Quantitative estimate.** Put $z=(\log K)^{1/6}$. For each $\varepsilon>0$, for all sufficiently large $n$, all $1\le r\le\min(\varepsilon,1)z/400$ and every such test, [GrowingInterval](GrowingInterval.lean) proves
+
+$$
+ \Pr\{m<r\ \text{or}\ |A-b|>\varepsilon\}
+ \le 3\exp\left(-\frac{9cK^2}{4z^2}\right).
+$$
+
+Consequently for any sequence $1\le r=o(z)$ the exceptional fraction tends to zero, including for a varying sequence of tests. The theorem `growing_probability` quantifies over both sequences. The identity `empiricalRaw_eq` spells out the sliding sum.
+
+**Proof.** The comparison with the total count must be uniform as the price parameter decreases. For $0<\delta\le1$ and $\delta^3\log K\ge7$, we have $\delta^3\log(\delta K)\ge6$ by $\log(1/\delta)\le1/\delta-1$. We also have $\delta^2K\ge3$ and $\delta(\log K+1)\ge1$. [Precision](Precision.lean) absorbs the lower counting error and the upper envelope remainder into $c\delta K^2$ each, since the power savings dominate two logarithms. Together with the main upper error $2c\delta K^2$, the loss is at most $4c\delta K^2$. Thus [ReadyRate](ReadyRate.lean) bounds the relative size of any family earning $t\sum D-m(8t^2+2\delta)\ge5c\delta K^2$ by $\exp(-c\delta K^2)$, uniformly for the bounded strategies above.
+
+Let $p=s+r$, $e=2((3/4)^{\lfloor(s+1)/2\rfloor}+6r/(K+1))$, $0<t\le1/4$ and $\delta=t^2/4$. Suppose $m\ge cK^2/4$ and $r\le cK^2/8$. Write $Q=m-r+1$, so $Q\ge m/2$ and $m-Q\le p$. The telescoping bound gives
+
+$$
+ p\sum D\ge QA-m(b+e)-2p.
+$$
+
+If $A-b>2e+32tp+24p/(cK^2)$, then $2eQ\ge me$, $32tpQ\ge16tpm$ and $24pQ/(cK^2)\ge3p$. As $|b|\le1$, these inequalities imply $\sum D\ge16tm$. This earns at least $5c\delta K^2$. [AdaptiveGain](AdaptiveGain.lean) and [AdaptiveTail](AdaptiveTail.lean) apply the argument to both signs. The event $m<cK^2/4$ has probability at most $\exp(-cK^2\log K/8)$ by the gap-count estimate.
+
+Finally take $t=3/z$, so $\delta^3\log K=729/64$. Choose $s$ fixed with $4(3/4)^{\lfloor(s+1)/2\rfloor}\le\varepsilon/4$. Eventually $s+r\le\varepsilon z/200$, $z\ge12$, $z^2\le K$ and $cK\ge8$. [AdaptiveScale](AdaptiveScale.lean) bounds the deviation threshold by $\varepsilon$. Summing the three exceptional fractions gives the claimed estimate. $\square$

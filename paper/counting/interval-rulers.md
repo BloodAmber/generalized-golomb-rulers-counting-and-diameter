@@ -32,7 +32,7 @@ $$
 
 In particular for $f(d)=d-1$ this gives
 $\log C_f(n)=\tfrac12(3n)^{2/3}(\tfrac13\log(3n)-\tfrac12)+o(n^{2/3})$.
-For [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2), Theorem 1 gives two terms for the logarithm of the interval count. Theorem 3 gives two terms for the logarithm of the count at minimum diameter with the number of marks fixed. Both estimates have Lean proofs. The separate [truncation theorem](relative-transfer.md) uses these lower bounds to obtain relative error $o(1)$ for both counts. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
+For [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2), Theorem 1 gives two terms for the logarithm of the interval count. [Theorem 1a](#10-the-exact-third-coefficient) adds the term $\pi^2 K^2/(6\log K)$ with error $o(K^2/\log K)$. Theorem 3 gives two terms for the logarithm of the count at minimum diameter with the number of marks fixed. Both estimates have Lean proofs. The separate [truncation theorem](relative-transfer.md) uses these lower bounds to obtain relative error $o(1)$ for both counts. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
 
 **Theorem 2.** [Lean probability limits](../../lean/Probability/Windows/IntervalProbability.lean) · [Window proof](../../lean/Guides/windows.md) · [Gap count](../../lean/Counting/Interval/GapLimit.lean)
 
@@ -182,7 +182,7 @@ $$
  B/250\le \log C(n)-F\le 81B.
 $$
 
-The upper bound follows from Section 1. We prove the lower bound by averaging two threshold graphs. This spreads the transition probability across more edges at a cost quadratic in the separation of the thresholds. The constants do not identify a limiting coefficient. See [third_order](../../lean/Counting/LowerBounds/BlendScale.lean).
+The upper bound follows from Section 1. We prove the lower bound by averaging two threshold graphs. This spreads the transition probability across more edges at a cost quadratic in the separation of the thresholds. Section 10 determines the limiting coefficient using a family of mixtures. See [third_order](../../lean/Counting/LowerBounds/BlendScale.lean).
 
 ### A walk with a span budget
 
@@ -372,11 +372,11 @@ $$
  \left(\frac{\pi^2}{6}+\frac{36+\pi^2/2}{L}\right)B.
 $$
 
-This bounds the upper limit of the normalized remainder. Existence of a limit and a matching lower bound remain unresolved.
+This bounds the upper limit of the normalized remainder. Section 10 supplies a matching lower bound.
 
 ## 9. A finite counting bound for mixtures of thresholds
 
-Section 7 removed all gaps below three times the separation of the two thresholds. Here the lower cutoff can be much smaller than the width of the threshold interval. We also allow an arbitrary finite probability distribution of thresholds. We give a finite inequality with all losses displayed. Optimizing it to match Section 8 remains open.
+Section 7 removed all gaps below three times the separation of the two thresholds. Here the lower cutoff can be much smaller than the width of the threshold interval. We also allow an arbitrary finite probability distribution of thresholds. We give a finite inequality with all losses displayed. Section 10 uses this inequality to match Section 8.
 
 ### Statement
 
@@ -502,7 +502,78 @@ $$
 
 Its [maximum](../../lean/Counting/LowerBounds/LayerOptimal.lean) is $2a\sum_{i=0}^{N-1}\log(1+e^{-x_i})$ where $x_i=a(i+1/2)$. Indeed, for $0\le v\le1$, apply $J(v)\le v\log A+1/A-v$ with $A=1+e^x$ and the analogous inequality for $1-v$ with $A=1+e^{-x}$. Adding yields $H(v)-xv\le\log(1+e^{-x})$. Equality holds at $v=1/(1+e^x)$. The [midpoint values](../../lean/Counting/LowerBounds/LayerMidpoint.lean) $u_i=1/(1+e^{x_i})$ for $i<N$ satisfy the ordering and attain all these equalities simultaneously.
 
-This optimization concerns $S$ alone. Applying it to the third term of $\log C(n)$ still requires a choice of scales satisfying the span and probability constraints with sufficiently small errors.
+## 10. The exact third coefficient
+
+**Theorem 1a.** For the interval count $C(n)$ with capacity $f(d)=d-1$, let $K=\lfloor(3n)^{1/3}\rfloor$ and $\ell=\log K$. Then
+
+$$
+ \log C(n)=\frac{K^2}{2}(\ell-1/2)+
+ \left(\frac{\pi^2}{6}+o(1)\right)\frac{K^2}{\ell}.
+$$
+
+The [Lean statement](../../lean/Counting/LowerBounds/LayerThird.lean) uses the cardinality of the filtered powerset of $\{0,\ldots,n-1\}$. The error is additive on the logarithmic scale. For a relative approximation to $C(n)$ itself see the [truncated recurrence](relative-transfer.md).
+
+Section 8 proves the upper bound. We prove the matching lower bound in two steps. First fix a finite grid and let $n$ tend to infinity. This order allows constants in the probability estimates to depend on every grid weight. Then compare the resulting family of lower bounds with the Basel sum.
+
+### Realizing a fixed grid
+
+Use the symmetric distribution from Section 9. Fix $a>0$, $N\ge1$ and the tails $u_i$. Write $p=u_{N-1}>0$, $H_*=\sum_{i=0}^{N-1}H(u_i)$ and $D=\sum_{i=0}^{N-1}(2i+1)u_i$. Choose $b>2a^2D$. Put $X=K/\ell^2$, $Y=K/\ell$, and set
+
+$$
+ R=\lfloor aY\rfloor,\quad d=\lfloor bX\rfloor,\quad T=K-d,\quad
+ L=\lfloor X\rfloor,\quad k=T-NR,\quad s=2NR.
+$$
+
+Since $X\to\infty$, $X/Y\to0$ and $Y/K\to0$, eventually $R,L\ge1$, $2001NR\le T$, $L\le s+1$, and $k\le K\le k+s\le2K$. Write $U=k+s$. The [span test](../../lean/Counting/LowerBounds/LayerSpanScale.lean) holds even before multiplying by $c$. Indeed
+
+$$
+ M(T)+dT^2\le K^3/3+K^2,\qquad
+ \frac{K^2+(2T+1)R^2D}{K^2X}\to 2a^2D,\qquad
+ \frac{dT^2}{K^2X}\to b.
+$$
+
+The first inequality follows from $K^3-T^3\ge3dT^2$ and $T^2/2+T/6\le K^2$. Thus $M(T)+(2T+1)R^2D<K^3/3\le n$ eventually.
+
+Take $\eta=\ell^{-3}$ and $c=1-3\eta$. Eventually $0<\eta\le1/6$. Since $L\ge X/2$ and $K/\ell^9\ge768/p$ eventually, we obtain
+
+$$
+ \eta^2 p L\ge384\ell\ge192\log U,\qquad \eta pL\ge1.
+$$
+
+For any integer $i>k$ we have $i\ge L\ge pL$, hence $(1+\eta)ci+1<i$. Also $n\le(K+1)^3/3\le U^4$. The [probability bound](../../lean/Counting/LowerBounds/LayerSlack.lean) gives $\varepsilon\le2/U^2$ by applying the scaled tail estimate with size $U$, lower mass $pL$ and rate $ck/U\ge1/4$.
+
+Write $A=U^2/p^2$ and put
+
+$$
+ V=R^2D-Kd-L^2-36\eta K^2/p^2-1.
+$$
+
+The inventory formula in Section 9 and $U\le2K$ give $Z-9\eta A-1\ge K^2/2+V$. We have $V/(KX)\to a^2D-b$ since $R^2/(KX)\to a^2$, $L^2/(KX)\to0$ and $\eta K/X\to0$. Thus $V=o(K^2)$ and $\eta A=o(K^2)$, so $10\eta A<Z$ eventually. These [budget estimates](../../lean/Counting/LowerBounds/LayerBudgetScale.lean) permit the choice $m=\lfloor Z-9\eta A\rfloor$. Indeed $Z\le U^2\le A$, so $m+(2c+4)\eta A\le cZ$.
+
+Set $P=K(K+1)/4+8s^2-(k-2s)2RH_*$. Since $P/K^2\to1/4$, the term $-mP/Z$ is at least $-P$ eventually. Moreover $\varepsilon m\log U\le2U$. Applying the [rounded form of Section 9](../../lean/Counting/LowerBounds/LayerFloor.lean), using $m\ge K^2/2+V$ and $K/4+1+2U\le6K$, gives
+
+$$
+ \log C(n)-\frac{K^2}{2}(\ell-1/2)
+ \ge V\ell+(k-2s)2RH_*-8s^2-6K.
+$$
+
+Divide by $KY$. The first term tends to $a^2D-b$ and the remaining terms together tend to $2aH_*$. Taking $b$ arbitrarily close to $2a^2D$ from above proves that the [lower limit](../../lean/Counting/LowerBounds/LayerLiminf.lean) is at least $S=2aH_*-a^2D$.
+
+### Approaching the Basel sum
+
+Take the midpoint weights in Section 9. For each $i$ use the smaller value $\log(1+e^{-a(i+1)})$ in the sum for $S$. The [positive expansion](../../lean/Counting/Interval/SoftSeries.lean) of $\log(1+z)$ has terms $(z^j-z^{2j})/j$ for $j\ge1$ and $0<z<1$. Retain only $1\le j\le m$, where $m$ now denotes a fixed series cutoff. With $z_j=e^{-aj}$, the geometric identity
+
+$$
+ (1-z^2)\sum_{i=1}^N(z^i-z^{2i})=z-z^{N+1}(1+z-z^{N+1})
+$$
+
+and $1-z_j^2\le2aj$ yield the [finite lower bound](../../lean/Counting/LowerBounds/LayerGeometric.lean)
+
+$$
+ S\ge\sum_{j=1}^m\frac{z_j-2z_j^{N+1}}{j^2}.
+$$
+
+Given $t<\pi^2/6$, first choose $m$ with $\sum_{j=1}^m j^{-2}>t$. Next choose $a>0$ sufficiently small that $\sum_{j=1}^m z_j/j^2>t$. Finally choose $N$ large enough that the displayed lower bound exceeds $t$. Each limit here involves only a [finite sum](../../lean/Counting/LowerBounds/LayerBasel.lean). Fix this grid before taking $n$ large. The lower limit is at least every such $t$, which completes the proof.
 
 ## Related notes
 

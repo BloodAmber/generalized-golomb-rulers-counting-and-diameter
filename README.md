@@ -11,7 +11,7 @@ and the effect of replacing $d-1$ by a general capacity $f(d)$.
 
 ## Two counting questions
 
-The [Problem 5 Lean entry point](lean/Problem5.lean) displays the exact formulas, asymptotic estimates and bounds on the number of recurrence states.
+The [Problem 5 Lean entry point](lean/Problem5.lean) displays the exact formulas, asymptotic estimates and bounds on the number of recurrence states. The [third coefficient](lean/Counting/LowerBounds/LayerThird.lean) has a separate Lean entry point.
 
 We treat both readings of the second question. At diameter $L(4)=8$, for example, two reflection classes have four marks and six classes occur across all sizes.
 
@@ -57,7 +57,7 @@ These estimates use the [two-choice bound](paper/counting/relative-transfer.md#a
 
 ### Further results
 
-- **Sharp order of the logarithmic remainder.** For LM interval counts with $K=\lfloor(3n)^{1/3}\rfloor$, the excess over $K^2(\log K-1/2)/2$ in $\log C(n)$ is positive and of order $K^2/\log K$. After division by this scale its lower limit is at least $1/250$ and its upper limit is at most $\pi^2/6$. [Proof](paper/counting/interval-rulers.md#7-a-positive-third-term-for-interval-counts) · [Lower bound](lean/Counting/LowerBounds/BlendScale.lean) · [Sharper upper bound](paper/counting/interval-rulers.md#8-a-smooth-price-for-all-distances) · [Combined Lean theorem](lean/Counting/Interval/SoftRemainder.lean)
+- **Third term of the LM interval count.** For $K=\lfloor(3n)^{1/3}\rfloor$, the difference $\log C(n)-K^2(\log K-1/2)/2$ divided by $K^2/\log K$ tends to $\pi^2/6$. [Proof](paper/counting/interval-rulers.md#10-the-exact-third-coefficient) · [Lean theorem](lean/Counting/LowerBounds/LayerThird.lean)
 - **Symmetric thresholds.** The [midpoint rule](paper/counting/interval-rulers.md#symmetric-thresholds-and-the-midpoint-rule) maximizes a finite auxiliary entropy objective. [Lean theorem](lean/Counting/LowerBounds/LayerOptimal.lean)
 - **Mixtures of thresholds.** A [finite entropy lower bound](paper/counting/interval-rulers.md#9-a-finite-counting-bound-for-mixtures-of-thresholds) allows a distribution of thresholds and a smaller gap cutoff. [Lean theorem](lean/Counting/LowerBounds/LayerFinite.lean)
 - **Exact counts.** [State and recurrence](paper/counting/exact-transfer.md) · [Interval proof](lean/Counting/Exact/ShortTotal.lean) · [Reflection classes](lean/Counting/Exact/ShortOrbit.lean) · [Small checks](tools/check_transfer.py)

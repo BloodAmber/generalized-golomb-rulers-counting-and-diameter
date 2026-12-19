@@ -135,13 +135,21 @@ $$
 
 ### 区间计数的第三项有多大
 
-对于距离 $a$ 至多出现 $a-1$ 次的标尺，令 $K=\lfloor(3n)^{1/3}\rfloor$，$B=K^2/\log K$。对所有充分大的 $n$，我们证明了
+对于距离 $a$ 至多出现 $a-1$ 次的标尺，令 $K=\lfloor(3n)^{1/3}\rfloor$，$B=K^2/\log K$。[正文第 10 节](paper/counting/interval-rulers.md#10-the-exact-third-coefficient)和 [Lean 极限定理](lean/Counting/LowerBounds/LayerThird.lean)给出
+
+$$
+\log C(n)=\frac{K^2}{2}(\log K-1/2)+\left(\frac{\pi^2}{6}+o(1)\right)B.
+$$
+
+也就是说，把前两项从对数计数中扣除，再除以 $B$，结果趋于 $\pi^2/6\approx1.644934$。这里统计区间内的所有合法子集。最小直径下固定刻度数的计数需要另外分析。由于 $o(B)$ 仍可能趋于无穷，直接对这个展开式取指数，不能保证相对误差趋零。
+
+证明分两步。首先，双阈值下界和平滑权重上界给出
 
 $$
 \frac{B}{250}\le\log C(n)-\frac{K^2}{2}(\log K-1/2)\le\left(\frac{\pi^2}{6}+\frac{36+\pi^2/2}{\log K}\right)B.
 $$
 
-这说明前两项会低估对数计数，而且原来误差上界的数量级已经最优。即使只想把计数估准到常数倍，直接把前两项取指数也远远不够。余项除以 $B$ 是否收敛、收敛到多少，仍是开放的研究方向。
+第二步用多阈值构造提高下界，使其与上界的极限常数相同。
 
 下界来自把两个阈值分别设在 $K-r$ 和 $K+r$，其中 $r=\lfloor K/(160\log K)\rfloor$。对两个图的边权取平均，能增加下一步间隙的选择，同时抵消跨度代价里关于 $r$ 的一次项。证明先控制每种间隙的访问次数，再处理共享刻度的距离事件。最后按平稳分布对每个起点的路径熵取平均。剔除不合格路径时，若其总概率至多为 $\varepsilon$，对数计数的损失至多为 $1+\varepsilon m\log k$，其中 $m$ 为间隙数，$k=K-r$。这个估计允许不同路径具有不同概率，也避免了重复计算起点不同但刻度集合相同的标尺。[熵计数定理](lean/Counting/LowerBounds/ShannonCount.lean)
 
@@ -155,13 +163,17 @@ $$
 
 证明需要处理两个新问题。三个连续间隙的总和可能落在阈值区间内。此时固定中间间隙，按两端较短的那一段分配贡献，就能限制单段、双段和三段的合计。长距离上，下一步的候选间隙可能多达四个。我们按首次超限的距离给坏路径分组，利用更短距离已有的容量限制，控制候选值偏多的次数。整个计算始终使用原来的转移概率。
 
-[有限计数定理](lean/Counting/LowerBounds/LayerFinite.lean)给出了跨度、路径长度和误差的显式条件。例如访问次数估计要求 $\eta pL\ge1$，其中 $\eta$ 是相对偏差参数。因此最高阈值的权重越小，允许的最短间隙也受到更强限制。如何优化这些参数以得到匹配上界的渐近常数仍未解决。
+[有限计数定理](lean/Counting/LowerBounds/LayerFinite.lean)给出了跨度、路径长度和误差的显式条件。例如访问次数估计要求 $\eta pL\ge1$，其中 $\eta$ 是相对偏差参数。因此最高阈值的权重越小，允许的最短间隙也受到更强限制。因此我们先固定阈值层数和各层权重，再令区间长度趋于无穷。
 
 [只用阈值权重的下界](lean/Counting/LowerBounds/LayerVariational.lean)进一步免去了计算整个转移矩阵的步骤。设 $q_x$ 为随机阈值至少为 $x$ 的概率，令 $H(q)=-q\log q-(1-q)\log(1-q)$，零项按连续延拓处理。每个内部间隙都能贡献至少 $\sum_{x=k+1}^{k+s}H(q_x)$ 的额外行熵。另一方面，删去小于 $L$ 的间隙会使边权总和恰好减少 $L(L-1)$。这两项可以直接用来比较不同阈值方案。
 
 在[对称等距阈值](paper/counting/interval-rulers.md#symmetric-thresholds-and-the-midpoint-rule)下，可以精确算出每一层的收益和代价。设中心为 $T$，相邻阈值相距 $R$，右侧第 $i+1$ 层及更远处的总概率为 $u_i$。两侧合计的额外行熵为 $2R\sum_i H(u_i)$，跨度检验中的加权矩比单个中心阈值多出 $(2T+1)R^2\sum_i(2i+1)u_i$。
 
-固定层数和实数步长 $a>0$ 后，令 $u_i=1/(1+e^{a(i+1/2)})$，就能使 $2a\sum_i H(u_i)-a^2\sum_i(2i+1)u_i$ [达到最大值](lean/Counting/LowerBounds/LayerOptimal.lean)。这个有限优化问题已由 Lean 验证。要确定计数第三项的常数，还需把这些权重代入下界，控制跨度、取整和概率误差。
+固定层数和实数步长 $a>0$ 后，令 $u_i=1/(1+e^{a(i+1/2)})$，就能使 $2a\sum_i H(u_i)-a^2\sum_i(2i+1)u_i$ [达到最大值](lean/Counting/LowerBounds/LayerOptimal.lean)。这个最大值为 $2a\sum_{i=0}^{N-1}\log(1+e^{-a(i+1/2)})$，其中 $N$ 是中心每一侧的层数。
+
+如何把它变成标尺计数的下界？令 $\ell=\log K$，$D=\sum_i(2i+1)u_i$。取 $R=\lfloor aK/\ell\rfloor$，再把中心从 $K$ 下移 $\lfloor bK/\ell^2\rfloor$，其中 $b>2a^2D$。这个严格不等式为跨度留出余量。取最短间隙 $L=\lfloor K/\ell^2\rfloor$ 和偏差参数 $\eta=\ell^{-3}$ 后，固定网格的取整和概率损失在除以 $B$ 后都趋于零。让 $b$ 从上方逼近 $2a^2D$，就得到上述最大值作为归一化余项的下极限的一个下界。[整数构造](lean/Counting/LowerBounds/LayerApply.lean) · [固定网格下界](lean/Counting/LowerBounds/LayerLiminf.lean)
+
+最后，给定任意 $t<\pi^2/6$，先选有限个平方倒数，使其和超过 $t$。再选足够小的步长 $a$ 和足够大的有限层数 $N$，使上面的最大值也超过 $t$。此后保持网格不变，才让 $n$ 增大。这个顺序允许所需的区间长度依赖最外层的权重。[有限和逼近证明](lean/Counting/LowerBounds/LayerBasel.lean)
 
 [三段容量界](lean/Counting/LowerBounds/LayerCapacity.lean) · [长距离尾界](lean/Counting/LowerBounds/LayerLongTail.lean) · [首次超限分组](lean/Counting/LowerBounds/LayerFirstFailure.lean)
 

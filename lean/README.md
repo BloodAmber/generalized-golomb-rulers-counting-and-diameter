@@ -42,7 +42,8 @@ For example, `import Counting.Exact.ShortTotal` exposes the theorem `LMTransfer.
 
 | Statement | Lean entry point |
 | --- | --- |
-| LM interval counts, positive third term | [Soft.third_bounds](Counting/Interval/SoftRemainder.lean), [Soft.curve_sum](Counting/Interval/SoftBasel.lean), [Soft.upper](Counting/Interval/SoftUpper.lean), [RulerInterval.Blend.third_order](Counting/LowerBounds/BlendScale.lean), [finite parameters](Counting/LowerBounds/BlendParameters.lean), [stationary entropy](Counting/LowerBounds/ShannonCount.lean) |
+| LM interval counts, third coefficient | [Scale.count_third_term](Counting/LowerBounds/LayerThird.lean), [fixed grid](Counting/LowerBounds/LayerLiminf.lean), [integer construction](Counting/LowerBounds/LayerApply.lean), [Basel approximation](Counting/LowerBounds/LayerBasel.lean) |
+| Preliminary third-term bounds | [Soft.third_bounds](Counting/Interval/SoftRemainder.lean), [Soft.curve_sum](Counting/Interval/SoftBasel.lean), [Soft.upper](Counting/Interval/SoftUpper.lean), [RulerInterval.Blend.third_order](Counting/LowerBounds/BlendScale.lean), [finite parameters](Counting/LowerBounds/BlendParameters.lean), [stationary entropy](Counting/LowerBounds/ShannonCount.lean) |
 | Symmetric thresholds, Section 9 | [Moments](Counting/LowerBounds/LayerMoments.lean), [entropy](Counting/LowerBounds/LayerShellGain.lean), [Tail.optimal](Counting/LowerBounds/LayerOptimal.lean) |
 | Finite threshold mixtures, Section 9 | [Profile.variational](Counting/LowerBounds/LayerVariational.lean), [Layers.Profile.finite](Counting/LowerBounds/LayerFinite.lean), [short capacity](Counting/LowerBounds/LayerCapacity.lean), [long tails](Counting/LowerBounds/LayerLongTail.lean), [first failure](Counting/LowerBounds/LayerFirstFailure.lean) |
 | 1. Logarithmic enumeration in a fixed interval | [RulerInterval.linear_count](Counting/Interval/LinearCount.lean), [log_remainder](Counting/Interval/IntervalRemainder.lean) |

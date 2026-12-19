@@ -8,11 +8,11 @@ import re
 import subprocess
 import typst
 
-EDITION = datetime(2026, 12, 19, tzinfo=timezone.utc)
+EDITION = datetime(2026, 12, 20, tzinfo=timezone.utc)
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter"
 PARTS = {
-    "counting": "interval-rulers optimal exact-transfer single-circuit",
+    "counting": "interval-rulers optimal exact-transfer relative-transfer single-circuit",
     "statistics": "empirical pair-occupancy window-transition",
     "diameter": ("superlinear sharpness sublinear grid-program grid-constant grid-stability "
                  "grid-zero grid-mixture grid-first-order grid-linear-error grid-second-order"),

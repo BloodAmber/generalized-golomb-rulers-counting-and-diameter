@@ -5,15 +5,17 @@ from itertools import combinations
 
 
 @cache
-def N(m, D):
+def N(m, D, horizon=None):
     """Oriented m-gap words of span D, without translates."""
+    H = m if horizon is None else horizon
+
     @cache
     def visit(r, d, front, used):
         if r == 0:
             return int(d == 0)
         total = 0
         for x in range(1, d+1):
-            shifted = tuple(y+x for y in front if y+x <= m)
+            shifted = tuple(y+x for y in front if y+x <= H)
             if any(used[y] >= y-1 for y in shifted):
                 continue
             updated = list(used)
@@ -21,13 +23,13 @@ def N(m, D):
                 updated[y] += 1
             total += visit(r-1, d-x, (0,)+shifted, tuple(updated))
         return total
-    result = visit(m, D, (0,), (0,)*(m+1))
+    result = visit(m, D, (0,), (0,)*(H+1))
     visit.cache_clear()
     return result
 
 
-def interval(n):
-    return 1 + sum((n-D)*N(m, D) for m in range(n) for D in range(n))
+def interval(n, horizon=None):
+    return 1 + sum((n-D)*N(m, D, horizon) for m in range(n) for D in range(n))
 
 
 def valid(A):
@@ -52,8 +54,26 @@ def minimum(n):
     return D, numerator//2
 
 
+def check_cutoffs(n):
+    # A subset survives exactly until its first overfull distance.
+    subsets = []
+    for k in range(n+1):
+        for a in combinations(range(n), k):
+            counts = Counter(y-x for x, y in combinations(a, 2))
+            first = min((d for d, v in counts.items() if v >= d), default=n+1)
+            subsets.append((a, first))
+    for H in range(n+1):
+        accepted = [a for a, first in subsets if H < first]
+        assert interval(n, H) == len(accepted)
+        spans = Counter((len(a)-1, a[-1]) for a in accepted if a and a[0] == 0)
+        for m in range(n):
+            for D in range(n):
+                assert N(m, D, H) == spans[m, D]
+
+
 if __name__ == "__main__":
     for n in range(15):
+        check_cutoffs(n)
         brute = sum(valid(a) for k in range(n+1) for a in combinations(range(n), k))
         assert interval(n) == brute
         print("interval", n, brute)

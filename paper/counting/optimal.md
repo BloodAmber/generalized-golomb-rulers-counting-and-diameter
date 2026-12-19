@@ -1,10 +1,12 @@
 # Entropy at the exact minimum diameter
 
-Companion to [Counting linear-multiplicity rulers](interval-rulers.md). Research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed.
+Companion to [Counting linear-multiplicity rulers](interval-rulers.md). Research draft, 20 December 2026. AI-generated mathematical work, not peer reviewed.
 
 [Lean proof of the count](../../lean/Counting/Optimal/PointCount.lean) · [Random-start TV limit](../../lean/Probability/Windows/OrientationRule.lean) · [Joint TV with a distant prefix](../../lean/Probability/Windows/PastLimit.lean) · [Counting proof guide](../../lean/Guides/attainment.md) · [Integral comparison](../../lean/Guides/rounding.md)
 
 ## Result and scope
+
+The [truncation theorem](relative-transfer.md) uses the count below to give an asymptotic equivalent by a shorter recurrence.
 
 An LM ruler is a finite set of integers in which each positive difference $d$ has at most $d-1$ representations. Write $L(n)$ for the minimum diameter of an $n$-mark LM ruler and $E(n)$ for the number attaining that diameter up to translation and reflection. This is the second counting question in [Gupta and O'Bryant, Section 7, Problem 5](https://arxiv.org/abs/2605.14229v2).
 

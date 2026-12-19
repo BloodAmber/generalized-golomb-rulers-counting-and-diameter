@@ -2,16 +2,18 @@
 
 [Research overview](../README.md) · [Module map](#module-map) · [Rebuild instructions](#reproduce-the-checks) · [Part II entry points](#part-ii-entry-points)
 
-[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 35 main declarations. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
+[MainResults](MainResults.lean) imports the entire local proof graph. It prints selected theorem types and audits the axioms of 40 main declarations. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
+
+The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion with a variable distance horizon. See [interval](Counting/Relative/IntervalRelative.lean) and [optimal](Counting/Relative/OptimalRelative.lean) for error bounds, and [StateBudget](Counting/Relative/StateBudget.lean) for the finite encoding of legal states.
 
 ## Module map
 
-[MainResults.lean](MainResults.lean) reaches all 450 local modules. Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.
+[MainResults.lean](MainResults.lean) reaches all 461 local modules. Begin with the theorem table below or choose a topic. The directory names give import paths. The mathematical namespaces and theorem names are unchanged.
 
 | Topic | Modules and reading order |
 | --- | --- |
 | [Foundations](Foundations) | [Gap sequences](Foundations/Greedy.lean), [segment sums](Foundations/Saturation.lean), [point sets](Foundations/PointSets.lean) and shared finite bounds |
-| [Counting](Counting) | [Exact recurrences](Counting/Exact), [interval estimates](Counting/Interval), [lower bounds](Counting/LowerBounds), [optimal rulers](Counting/Optimal), [inventories](Counting/Inventory) and [complement pairs](Counting/Complements) |
+| [Counting](Counting) | [Exact recurrences](Counting/Exact), [relative enumeration](Counting/Relative), [interval estimates](Counting/Interval), [lower bounds](Counting/LowerBounds), [optimal rulers](Counting/Optimal), [inventories](Counting/Inventory) and [complement pairs](Counting/Complements) |
 | [Probability](Probability) | [Euler tours](Probability/Euler), [circuit probabilities](Probability/Circuits), [paths](Probability/Paths), [concentration](Probability/Concentration), [Markov chains](Probability/Markov), [windows](Probability/Windows) and [pair statistics](Probability/Pairs) |
 | [Diameter](Diameter) | [Linear](Diameter/Linear), [sublinear](Diameter/Sublinear) and [sublinear bounds](Diameter/SublinearBounds), [superlinear](Diameter/Superlinear), [scaling](Diameter/Scaling), [rejection](Diameter/Rejection), [grid programs](Diameter/Grid), [constructions](Diameter/Construction) and [small exponents](Diameter/SmallExponent) |
 | [Reading guides](Guides) | [Interval bounds](Guides/interval.md), [lower bounds](Guides/linear-lower.md), [windows](Guides/windows.md), [rounding](Guides/rounding.md), [attainment](Guides/attainment.md), [joint hits](Guides/tour-hits.md), [inventory transfer](Guides/transfer.md) and [Part III](Guides/superlinear.md) |

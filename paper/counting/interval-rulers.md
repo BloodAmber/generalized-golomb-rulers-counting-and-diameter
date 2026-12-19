@@ -2,7 +2,7 @@
 
 [Research overview](../../README.md) · [Part II](optimal.md) · [Part III](../diameter/superlinear.md)
 
-AI-generated research draft, 19 December 2026. Not peer reviewed.
+AI-generated research draft, 20 December 2026. Not peer reviewed.
 
 ## Overview
 
@@ -32,7 +32,7 @@ $$
 
 In particular for $f(d)=d-1$ this gives
 $\log C_f(n)=\tfrac12(3n)^{2/3}(\tfrac13\log(3n)-\tfrac12)+o(n^{2/3})$.
-For [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2), Theorem 1 gives two terms for the logarithm of the interval count. Theorem 3 gives two terms for the logarithm of the count at minimum diameter with the number of marks fixed. Both estimates have Lean proofs. Neither estimate gives relative error $o(1)$ in the count. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
+For [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2), Theorem 1 gives two terms for the logarithm of the interval count. Theorem 3 gives two terms for the logarithm of the count at minimum diameter with the number of marks fixed. Both estimates have Lean proofs. The separate [truncation theorem](relative-transfer.md) uses these lower bounds to obtain relative error $o(1)$ for both counts. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
 
 **Theorem 2.** [Lean probability limits](../../lean/Probability/Windows/IntervalProbability.lean) · [Window proof](../../lean/Guides/windows.md) · [Gap count](../../lean/Counting/Interval/GapLimit.lean)
 

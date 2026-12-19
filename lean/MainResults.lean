@@ -1,4 +1,5 @@
-import Counting.Exact.ShortTotal
+import Counting.Relative.Transfer
+import Counting.Relative.StateBudget
 import Counting.Exact.ShortWitness
 import Diameter.SmallExponent.ShiftSecond
 import Diameter.Linear.ArbitraryTail
@@ -7,7 +8,6 @@ import Diameter.SmallExponent.CellRulers
 import Diameter.Grid.CellStability
 import Diameter.SmallExponent.CellStrict
 import Diameter.Linear.ConditionalLong
-import Counting.Interval.IntervalCount
 import Counting.Interval.IntervalRemainder
 import Probability.Windows.NonnegativeTest
 import Probability.Circuits.PartitionLaw
@@ -82,3 +82,15 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms LMTransfer.witness
 #check LMTransfer.greedy_count
 #print axioms LMTransfer.greedy_count
+
+-- Relative enumeration with a truncated recurrence
+#check RulerInterval.Relative.interval_equivalent
+#print axioms RulerInterval.Relative.interval_equivalent
+#check RulerInterval.Relative.optimal_equivalent
+#print axioms RulerInterval.Relative.optimal_equivalent
+#check RulerInterval.Relative.interval_rate
+#print axioms RulerInterval.Relative.interval_rate
+#check RulerInterval.Relative.optimal_rate
+#print axioms RulerInterval.Relative.optimal_rate
+#check RulerInterval.Relative.budget_rate
+#print axioms RulerInterval.Relative.budget_rate

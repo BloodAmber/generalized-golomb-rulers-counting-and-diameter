@@ -51,7 +51,7 @@
 #v(10mm)
 #line(length: 100%, stroke: 0.6pt + muted)
 #text(font: sans, size: 10pt, fill: muted)[
-  #if zh [2026 年 12 月 19 日 · AI 生成的研究草稿，未经同行评审] else [19 December 2026 · AI-generated research draft · Not peer reviewed]
+  #if zh [2026 年 12 月 20 日 · AI 生成的研究草稿，未经同行评审] else [20 December 2026 · AI-generated research draft · Not peer reviewed]
   #linebreak()
   #link("https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter")[GitHub / BloodAmber] #h(1fr) #revision
 ]

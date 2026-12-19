@@ -24,6 +24,7 @@ Gupta 和 O’Bryant 在第 7 节问题 5 中问了两个计数问题。所谓�
 | 最短标尺计数与随机间距 | [定理 3、4](paper/counting/optimal.md) | [计数](lean/Counting/Optimal/PointCount.lean) · [窗口](lean/Probability/Windows/OrientationRule.lean) |
 | 超线性容量下的最小直径与计数 | [定理 5、6](paper/diameter/superlinear.md) | [点集定理](lean/Diameter/Superlinear/PowerMarks.lean) |
 | 精确有限递推 | [有限求和](paper/counting/exact-transfer.md) | [区间](lean/Counting/Exact/ShortTotal.lean) · [最短标尺](lean/Counting/Exact/ShortOrbit.lean) |
+| 相对误差趋零的枚举 | [截断递推](paper/counting/relative-transfer.md) | [两种计数](lean/Counting/Relative/Transfer.lean) · [状态数](lean/Counting/Relative/StateBudget.lean) |
 
 ## 两种计数
 
@@ -39,15 +40,34 @@ $$
 \log C(n)=\frac{(3n)^{2/3}}{2}\left(\frac{\log(3n)}{3}-\frac12\right)+o(n^{2/3}).
 $$
 
-第二问固定刻度数 $n$。[Williams](https://doi.org/10.5281/zenodo.24362078) 给出了最小直径。这里统计达到该直径的标尺，平移或镜像视为同一种。设其数目为 $E(n)$，令 $m=n-1$。定理 3 证明
+原文第二小问写的是直径恰为 $L(n)$。这里采用固定 $n$ 个刻度的解释。若允许更少刻度，计数会改变。第 7 问单独讨论能否达到直径下界。[Williams](https://doi.org/10.5281/zenodo.24362078) 给出了最小直径。这里统计达到该直径的标尺，平移或镜像视为同一种。设其数目为 $E(n)$，令 $m=n-1$。定理 3 证明
 
 $$
 \log E(n)=\frac m2(\log(2m)-1)+O(m^{37/40}).
 $$
 
-这两个结果给出了对数的前两项。它们没有给出每个有限 $n$ 的闭式，也没有把原计数的相对误差压到趋于零。
+对数的前两项能说明增长速度。若对数误差为 $R(n)$，换回计数时就会多出因子 $\exp(R(n))$。上面的误差估计还不足以推出这个因子趋于 1。
 
-例如，若对数误差记作 $R(n)$，换回计数后会多出乘数 $\exp(R(n))$。只有证明 $R(n)\to0$，才可由此推出相对误差趋于零。精确递推解决的是给定规模下怎样求值。
+### 用更短的递推把相对误差压到零
+
+[截断递推](paper/counting/relative-transfer.md)只检查距离 $1$ 到 $H$。记 $T_H(m,S)$ 为这样数到的标尺数，要求起点为零、跨度为 $S$、恰有 $m$ 个间隙，镜像分别计数。对充分大的 $K$，取
+
+$$
+H=\left\lceil\frac{2K^2}{\log K}\right\rceil.
+$$
+
+- 区间问题取 $K=\lfloor(3n)^{1/3}\rfloor$。用 $1+\sum_{m,S=0}^{n-1}(n-S)T_H(m,S)$ 估计 $C(n)$。加一计入空集，$n-S$ 是起点的选择数。
+- 最短标尺问题将 $m=n-1$ 写成 $K(K+1)/2+t$，其中 $0\le t\le K$。取 $S=K(K+1)(K+2)/3+t(K+2)$，用 $T_H(m,S)/2$ 估计 $E(n)$。充分大时，真实最短标尺的每个反射等价类有两个方向。截断后多出来的标尺即使对称，也已计入误差。
+
+两项估计都满足
+
+$$
+1\le\frac{\text{估计值}}{\text{真实计数}}\le 1+\exp(-K^2/4).
+$$
+
+为什么能忽略远距离？固定一个距离 $d>H$，从左到右决定每个位置是否放刻度。若左边距离 $d$ 的位置已经放了刻度，选中当前位置就会新增一对。证明给两种选择分别赋权，控制它们的权重总和。这样即使许多距离对共用刻度，也能直接控制漏检总数。[权重证明](lean/Counting/Relative/DistanceWeight.lean) · [区间误差](lean/Counting/Relative/IntervalRelative.lean) · [最短标尺误差](lean/Counting/Relative/OptimalRelative.lean)
+
+递推需要记录附近刻度和各距离已使用的次数。这部分合法状态至多有 $\exp(9K^2)$ 种，逐个列出真实标尺的数量则达到 $\exp(\Theta(K^2\log K))$。这是渐近意义上的节省。现有证明需要的规模很大，公式仍需计算递推，尚未得到简洁闭式。
 
 ### 区间计数的定量误差
 
@@ -149,7 +169,7 @@ $$
 
 Lean 源码按主题分为[基础定义](lean/Foundations)、[计数](lean/Counting)、[概率](lean/Probability)和[直径](lean/Diameter)。[证明导读](lean/Guides)集中解释各部分的证明思路。以区间精确计数为例，文件 [ShortTotal.lean](lean/Counting/Exact/ShortTotal.lean) 的导入路径是 `Counting.Exact.ShortTotal`，定理名仍为 `LMTransfer.interval_count`。
 
-复编[总入口](lean/MainResults.lean)可查看关键定理的类型和 35 个主要声明的公理依赖。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
+复编[总入口](lean/MainResults.lean)可查看关键定理的类型和 40 个主要声明的公理依赖。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
 
 运行 [`python tools/check_tours.py`](tools/check_tours.py) 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
 

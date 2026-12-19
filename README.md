@@ -2,7 +2,7 @@
 
 [中文版](README.zh-CN.md) · [Research PDF](pdf/rulers.pdf) · [Main theorems](#main-theorems) · [Lean verification](lean/README.md) · [BibTeX](CITATION.bib)
 
-AI-generated research draft, 19 December 2026. Not peer reviewed.
+AI-generated research draft, 20 December 2026. Not peer reviewed.
 
 For a finite set of integer marks, let $R_A(d)$ count pairs at distance $d>0$.
 A linear-multiplicity (LM) ruler satisfies $R_A(d)\le d-1$. We study the two
@@ -11,12 +11,14 @@ and the effect of replacing $d-1$ by a general capacity $f(d)$.
 
 ## Two counting questions
 
+We interpret the second question with the number of marks fixed at $n$. Counting all sizes at the same diameter would give a different sequence. Problem 7 asks about attainment of the diameter bound.
+
 | Question | What is counted | Exact formula | Asymptotic result |
 | --- | --- | --- | --- |
 | Interval | All subsets of $[0,n)$, including the empty set and singletons ([A400045](https://oeis.org/A400045)) | [Finite sum](paper/counting/exact-transfer.md#all-interval-rulers) | [Theorem 1](paper/counting/interval-rulers.md#statement) |
 | Minimum diameter | Exactly $n$ marks, up to translation and reflection | [Recurrence and symmetry correction](paper/counting/exact-transfer.md#minimum-diameter-with-a-fixed-number-of-marks) | [Theorem 3](paper/counting/optimal.md) |
 
-The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances. Its worst-case speedup over enumeration is unknown. Theorems 1 and 3 give two terms in the **logarithm** of each count. Relative error tending to zero for these LM counts remains open in this draft.
+The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances. Its worst-case speedup over enumeration is unknown. Theorems 1 and 3 give two terms in the **logarithm** of each count. A [truncated recurrence](paper/counting/relative-transfer.md) approximates both counts with relative error at most $\exp(-K^2/4)$ for sufficiently large layer parameter $K$. It keeps distances through $\lceil 2K^2/\log K\rceil$ and uses $\exp(O(K^2))$ states. A simple closed asymptotic formula remains open here. [Lean equivalents](lean/Counting/Relative/Transfer.lean) · [State bound](lean/Counting/Relative/StateBudget.lean)
 
 ## Main theorems
 
@@ -49,4 +51,4 @@ The [formal verification guide](lean/README.md) distinguishes individual Lean st
 
 Use the [versioned BibTeX entries](CITATION.bib) for the result you cite.
 
-The [English collection](pdf/rulers.pdf) includes all 18 papers and notes. The [Chinese guide](pdf/guide-zh.pdf) covers the main results and worked examples. See [build instructions](tools/README.md) for both editions.
+The [English collection](pdf/rulers.pdf) includes all 19 papers and notes. The [Chinese guide](pdf/guide-zh.pdf) covers the main results and worked examples. See [build instructions](tools/README.md) for both editions.

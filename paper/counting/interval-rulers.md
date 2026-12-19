@@ -174,6 +174,112 @@ Indeed each gap $x$ contributes at least $K$ to $x+\max(K-x,0)$ and their sum of
 
 For [any event](../../lean/Counting/Relative/GapEvents.lean) $D$, we have $Q\nu_K(D)\le m\mu_A(D)+49B$. Since $m\le Q+4B$, this implies $m(\nu_K(D)-\mu_A(D))\le53B$. Apply the same bound to $[1,K]\setminus D$ for the reverse inequality, using that the two empirical masses sum to at most one. Divide by $m\ge K^2/3$.
 
+## 7. A positive third term for interval counts
+
+For the LM capacity $f(a)=a-1$ at positive distances, put $K=\lfloor(3n)^{1/3}\rfloor$, $F=K^2(\log K-1/2)/2$ and $B=K^2/\log K$. For all sufficiently large $n$,
+
+$$
+ B/800000\le \log C(n)-F\le 81B.
+$$
+
+The upper bound follows from Section 1. We prove the lower bound by averaging two threshold graphs. This spreads the transition probability across more edges at a cost quadratic in the separation of the thresholds. The constants do not identify a limiting coefficient. See [third_order](../../lean/Counting/LowerBounds/BlendScale.lean).
+
+### A walk with a span budget
+
+Take integers $r\ge100$, $k=K-r\ge10000r$ and $I=[6r,k+2r]\cap\mathbb N$. For $i,j\in I$, let $G_b(i,j)$ indicate that both letters are at most $b$ and $i+j>b$. Set
+
+$$
+ e=(G_k+G_{k+2r})/2,\quad d_i=\sum_j e_{ij},\quad P_{ij}=e_{ij}/d_i,\quad Z=\sum_i d_i.
+$$
+
+Start at the virtual letter $k$ and use the next $m$ letters as the gaps. Write $N_i$ for their multiplicities. Set
+
+$$
+ \eta=r^2/(4K^2),\quad c=1-40\eta,\quad m=\lfloor K^2/2-95r^2\rfloor.
+$$
+
+Assume $K\le r^2$, $r\log K\le k/10000$, $K^3/3\le n\le k^4$ and $1536K^4\log k\le r^5$.
+
+The degree in layer $b$ is zero above $b$ and otherwise $\min(i,b+1-6r)$. Thus $r\le d_i\le\min(i,k)$. Removing letters below $6r$ from a full layer loses at most twice the sum of their degrees. Averaging gives $Z\ge K^2/2-72r^2$. With $M(b)=b(b+1)(2b+1)/6$, the event $N_i\le cd_i$ for every $i$ implies
+
+$$
+ \sum_i iN_i\le c(M(k)+M(k+2r))/2<K^3/3.
+$$
+
+Indeed the average is $K^3/3+Kr^2+K^2/2+r^2/2+K/6\le K^3/3+3Kr^2$, and the discount on the cubic term alone is $10Kr^2/3$. See [the sums](../../lean/Counting/LowerBounds/BlendTotals.lean) and [finite parameters](../../lean/Counting/LowerBounds/BlendParameters.lean).
+
+### Visits and distance counts
+
+The [two-step bound](../../lean/Counting/LowerBounds/BlendMixing.lean) is $(P^2)_{ij}\ge d_j/(4k^2)$. Indeed the upper layer gives at least $\min(i,j)$ common neighbours if neither row is truncated at the bottom, and in general at least $\min(i,j,k+2r+1-6r)$. Each contributes at least $1/(4d_i k)$. The common-neighbour count dominates $\min(d_i,d_j)$.
+
+Put $t=\log(1+\eta)$. For each $j$ the exponential of
+
+$$
+ t(N_j-1)-\eta\sum_{s=1}^{m-1}P_{X_s j}
+$$
+
+has expectation at most one by conditioning on successive letters $X_s$ and using $1+u\le e^u$. Since $\eta r\ge1$ and $t(1+\eta)\ge\eta$, except on mass at most $k\exp(-t\eta r)$ we have simultaneously
+
+$$
+ N_j\le(1+\eta)\sum_i N_iP_{ij}+2\eta d_j.
+$$
+
+By reversibility $v_j=N_j/d_j$ satisfies $v\le Pv+\eta(V+2)$ where $V=\max_j v_j$. Iterate twice at a maximizer and apply the two-step bound to $V-v$. This gives $ZV-m\le 8k^2\eta(V+2)$. Now $Z>8k^2\eta$ and $m+(2c+4)4k^2\eta\le cZ$ by the mass bound. Hence $V\le c$. See [visit control](../../lean/Counting/LowerBounds/BlendVisitTail.lean).
+
+For $a\le k$ only single gaps can contribute. For $k<a<2(k+1)$ every occurrence uses at most three gaps, since consecutive gaps sum to at least $k+1$. Write $S_a=d_a$ on $I$ and zero elsewhere. The weighted contributions of pairs and triples are
+
+$$
+ U_a=\sum_{i+j=a}e_{ij},\qquad W_a=\sum_{i+j+l=a}e_{ij}P_{jl}.
+$$
+
+We have $S_a+U_a+W_a\le a$. Up to $k+2r$, each of the first two terms is at most $a/2$ and triples vanish. Above $k+2r$ the single term vanishes and the two diagonals give $U_a\le 2k+2r+1-a$. Triples vanish through $k+6r$. Beyond that point their middle letter must satisfy $j\ge2k+2-a$. For fixed $j$ the contribution is at most one by summing $P_{jl}$ over $l$, so $W_a\le k+2r+1-(2k+2-a)$. These bounds give the claim. See [short capacity](../../lean/Counting/LowerBounds/BlendTriples.lean).
+
+Let $Y(x,y,z)$ indicate $x+y=a$ or $x+y+z=a$, let $L(x,y)$ be its mean over the next letter from $y$, and $A(x)$ its mean over two transitions from $x$. Thus $\sum_x d_x A(x)=U_a+W_a$. For a prefix of length $s$ let $H$ count hits in complete three-letter windows. The exponential of
+
+$$
+ \frac12\left(tH+\log(1+\eta L(X_{s-1},X_s))-\eta\sum_{j=1}^{s-1}A(X_j)\right)
+$$
+
+has expectation at most one, omitting the logarithm for $s<2$. On appending a letter, Cauchy–Schwarz separates the completed hit from the new pending factor. Their conditional exponential moments before taking square roots are respectively the old pending factor and $1+\eta A(X_s)\le\exp(\eta A(X_s))$. This handles overlap. On the visit event the sum of means is at most $c(a-S_a)$, and the actual count is at most $cS_a+H+1$ including the last pair. Thus the mass satisfying the visit bounds but exceeding $(1+\eta)ca+1$ is at most
+
+$$
+ \exp(-((1+\eta)t-\eta)ck/2).
+$$
+
+See [the window potential](../../lean/Counting/LowerBounds/BlendWindows.lean) and [short tails](../../lean/Counting/LowerBounds/BlendShort.lean).
+
+For $a\ge2(k+1)$ the possible suffix sums before appending a gap lie in an interval of width $k-4r$. Three such sums would span at least $k+1$. Thus at most two letters complete a hit and the conditional probability is at most $2/d_i$ after letter $i$. The first letter cannot hit. On the visit event the accumulated bounds are at most $2ck$, giving the same tail estimate by the one-step exponential argument. See [long distances](../../lean/Counting/LowerBounds/BlendLong.lean).
+
+Since $48\log k\le\eta^2 r/2$, the visit error plus $n$ distance errors is at most $1/2$ by [the probability bound](../../lean/Counting/LowerBounds/LowerProbability.lean). For $a\ge6r$ we have $(1+\eta)ca+1\le a-1$, and smaller distances never occur. Hence good words have mass at least $1/2$. Their partial sums starting at zero give distinct admissible sets in the interval after translating the origin to its first site.
+
+### Counting by squared probabilities
+
+Put $b_i=\min(i,k-6r)$ and $g=r/(2k)$. The key [collision inequality](../../lean/Counting/LowerBounds/BlendCollision.lean) is
+
+$$
+ b_i\sum_j P_{ij}^2\le1-g.
+$$
+
+For $i\le k$, $b_i\le d_i$ and the top $2r$ edges of weight $1/2$ save $r/2$ in passing from the row sum to the sum of squares. For $i>k$ every nonzero edge has weight $1/2$ and $b_i+r\le2d_i$.
+
+For a word of probability $p$ ending at $i$, assign weight $p^2 e^{mg}\prod_{s=1}^m b_{X_s}/b_i$ at depth $m$. Summing over children multiplies this by at most $e^g(1-g)\le1$, and the root has weight $1/b_k\le1$. On good words,
+
+$$
+ \sum_i N_i\log(K/b_i)\le K(K+1)/4+114r^2.
+$$
+
+Indeed $N_i\le i$, the sum of $i\log(K/i)$ through $K$ is at most $K(K+1)/4$ by the logarithmic loss bound, and the last $8r$ letters each cost at most $14r$ using $\log u\le u-1$. See [penalty](../../lean/Counting/LowerBounds/BlendPenalty.lean) and [tree sum](../../lean/Counting/LowerBounds/BlendTree.lean).
+
+Cauchy–Schwarz applied to the good mass gives
+
+$$
+ \log C(n)\ge m(\log K+g)-K(K+1)/4-114r^2-\log(4k)\ge F+rk/10.
+$$
+
+The last step uses $m\ge K^2/2-100r^2$ and $r\log K\le k/10000$ as in [the entropy estimate](../../lean/Counting/LowerBounds/BlendEntropy.lean).
+
+Finally take $r=\lfloor K/(20000\log K)\rfloor$. Eventually $1536\cdot40000^5(\log K)^6\le K$, so $r\ge K/(40000\log K)$ and $r^5\ge1536K^4\log K$. This also implies $r^2\ge K$ since $r\le K$. The remaining size conditions follow from $k\ge K/2$ and $K^3/3\le n\le(K+1)^3/3$. Thus $rk/10\ge B/800000$, as claimed.
+
 ## Related notes
 
 The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof](../../lean/Probability/Circuits/PartitionLaw.lean) gives the same probability and error bound for every partition of the arcs into directed rectangles. See the [exact checks](../../tools/check_tree.py).

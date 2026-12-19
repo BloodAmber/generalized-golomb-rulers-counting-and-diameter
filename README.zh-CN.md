@@ -133,6 +133,20 @@ $$
 
 在定理 1 的双侧容量假设下，令 $K=\lfloor(3n/c)^{1/3}\rfloor$。对充分大的 $n$，[区间计数误差定理](lean/Counting/Interval/IntervalRemainder.lean)把对数计数与 $\frac{cK^2}{2}(\log K-\frac12)$ 的绝对误差控制在 $81cK^2/\log K$ 以内。
 
+### 区间计数的第三项有多大
+
+对于距离 $a$ 至多出现 $a-1$ 次的标尺，令 $K=\lfloor(3n)^{1/3}\rfloor$，$B=K^2/\log K$。对所有充分大的 $n$，我们证明了
+
+$$
+\frac{B}{800000}\le\log C(n)-\frac{K^2}{2}(\log K-1/2)\le81B.
+$$
+
+这说明前两项会低估对数计数，而且原来误差上界的数量级已经最优。即使只想把计数估准到常数倍，直接把前两项取指数也远远不够。余项除以 $B$ 是否收敛、收敛到多少，仍是开放的研究方向。
+
+下界来自把两个阈值分别设在 $K-r$ 和 $K+r$，其中 $r=\lfloor K/(20000\log K)\rfloor$。对两个图的边权取平均，能增加下一步间隙的选择，同时抵消跨度代价里关于 $r$ 的一次项。证明先控制每种间隙的访问次数，再处理共享刻度的距离事件。最后把所有合格路径的概率平方求和，用柯西不等式给出不同标尺的数量下界。
+
+[正文第 7 节](paper/counting/interval-rulers.md#7-a-positive-third-term-for-interval-counts) · [有限参数证明](lean/Counting/LowerBounds/BlendParameters.lean) · [渐近双边界](lean/Counting/LowerBounds/BlendScale.lean)
+
 ### 短距离的容量用了多少
 
 从区间内所有合法标尺中等概率抽一把。距离 $d$ 最多允许出现 $d-1$ 次，实际出现次数 $R_A(d)$ 包括中间隔着其他刻度的点对。令 $K=\lfloor(3n)^{1/3}\rfloor$，$B=K^2/\log K$。前 $K$ 个距离总共有 $K(K-1)/2$ 个可用名额。对充分大的 $n$ 和任意 $u\ge0$，有

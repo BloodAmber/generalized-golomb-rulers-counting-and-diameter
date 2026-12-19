@@ -78,3 +78,18 @@ Choose a ruler uniformly, then choose a starting position uniformly among comple
 **Empirical law after classification.** Fix $\varepsilon>0$ and use the quantitative range for $r$ above. Set $B=cK^2/z^2$. Before drawing the ruler, fix any map from windows to a finite set of $M\le B$ labels. Outside a fraction at most $3e^{-B}$, the ruler has a complete window and the empirical distribution of labels is within TV distance $\varepsilon$ of the image of $Q_n$. The map may depend on $n$. The exceptional set may depend on the map.
 
 For each subset of labels, apply the quantitative estimate to the indicator of its inverse image. A short ruler is counted even for the empty subset. The union bound over the $2^M$ subsets gives at most $3\cdot 2^M e^{-9B/4}\le 3e^{-B}$. On the complement every subset satisfies the required bound, even if chosen after observing the ruler. See [IntervalCoarse](IntervalCoarse.lean), theorem simultaneous_tv.
+
+## Separation at length three
+
+**Theorem.** Suppose only that $c>0$ and the upper capacity bound of Theorem 1 holds. For every $\varepsilon>0$, for all sufficiently large $n$, **every** admissible ruler $A$ has a finite set $S_A$ of triples with empirical probability one and rounded probability below $\varepsilon$. Thus the TV distance between the empirical triple law and the rounded triple law tends uniformly to one. The zero-vector convention still applies. The event depends on the ruler. The marginal result above takes the average over rulers before maximizing over events.
+
+**Proof.** Write $N=K+1$ and let $Z$ be the sum of degrees in the discrete reference graph. Write $d_y$ for the degree of $y$, $P$ for the transition matrix, and $D$ for the stationary discrete triple law. Reversibility gives $D(x,y,z)=(d_y/Z)P(y,x)P(y,z)$. Each row is uniform on its neighbors, so its squared entries sum to $1/d_y$. Consequently [TripleCollision](TripleCollision.lean) gives the exact identity
+
+$$
+\sum_{x,y,z} D(x,y,z)^2
+=\sum_y (d_y/Z)^2 (1/d_y)^2 = N/Z^2.
+$$
+
+By Cauchy–Schwarz and $N^2\le 2Z$, any set of at most $CN^2$ triples has discrete mass at most $\sqrt{4C/N}$. Passing from zero-based bins to positive integer gaps is injective. The [rounded comparison](RoundedTV.lean) costs at most $36/N$ in the bounded-test inequality at length three.
+
+Take $S_A$ to contain zero and the triples indexed by the sliding sum. For fewer than three gaps we allow one padded triple in addition to zero. Its cardinality is at most the gap count plus two. By [the deterministic gap bound](GapCeiling.lean) this is at most $(c/2+3)N^2$ eventually, uniformly in $A$. The empirical probability is exactly one. The target mass is at most $\sqrt{4(c/2+3)/N}+36/N$, which tends to zero. See [TripleSupport](TripleSupport.lean), theorem triple_separation. $\square$

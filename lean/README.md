@@ -11,7 +11,7 @@
 | Statement | Lean entry point |
 | --- | --- |
 | 1. Logarithmic enumeration in a fixed interval | [RulerInterval.linear_count](LinearCount.lean) |
-| 2. Number of gaps and empirical windows | [RulerInterval.gap_probability and window_probability](IntervalProbability.lean), [window_identity](WindowIdentity.lean), [orthant_probability](NonnegativeTest.lean). The [growing-window extension](GrowingInterval.lean) allows varying discrete tests. [IntervalMarginal](IntervalMarginal.lean) proves marginal TV convergence. [IntervalCoarse](IntervalCoarse.lean) controls empirical TV after a fixed finite classification. |
+| 2. Number of gaps and empirical windows | [RulerInterval.gap_probability and window_probability](IntervalProbability.lean), [window_identity](WindowIdentity.lean), [orthant_probability](NonnegativeTest.lean). The [growing-window extension](GrowingInterval.lean) allows varying discrete tests. [IntervalMarginal](IntervalMarginal.lean) proves marginal TV convergence. [IntervalCoarse](IntervalCoarse.lean) controls empirical TV after a fixed finite classification. [TripleSupport](TripleSupport.lean) proves uniform separation of the full empirical triple law. |
 | 3. Counting optimal LM rulers modulo translation and reflection | [Marks.optimal_ruler_count](PointCount.lean) |
 | 4. Total variation for growing windows of optimal LM rulers | [Marks.uniform_ruler_windows](OrientationRule.lean), [Marks.distant_past_windows](PastLimit.lean) |
 | 5. Eventual exact diameter for superlinear capacities | [Superlinear.diameter_formula](PowerMarks.lean) |

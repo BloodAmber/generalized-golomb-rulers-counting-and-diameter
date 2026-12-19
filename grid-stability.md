@@ -1,5 +1,7 @@
 # Sensitivity of the diameter constant to the exponent
 
+[Small-exponent limit and global bounds](grid-zero.md)
+
 Let $C(p)$ be the normalized [diameter constant](grid-constant.md). For $0<p<q\le1$ we obtain
 
 $$

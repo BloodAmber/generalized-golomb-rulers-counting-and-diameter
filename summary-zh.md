@@ -1,5 +1,7 @@
 # 线性重数标尺的计数与局部分布
 
+[小指数极限](grid-zero.md)为 $\lim_{p\downarrow0}C(p)=1$。先固定正指数取标尺规模极限，再令指数趋近零。[Lean 证明](lean/CellZero.lean)
+
 [指数稳定性](grid-stability.md)给出 $0<p<q\le1$ 时 $|\log C(q)-\log C(p)|$ 的显式上界。[Lean 证明](lean/CellStability.lean)
 
 对全部 $0<p\le1$ 和 $f(d)\sim cd^p$，[有限线性规划公式](grid-constant.md)给出 $D_f(n)/(n(n/c)^{1/(p+1)})$ 的极限，并能把理论相对误差压到任意小。规划规模可能很大。van Doorn 与 Gupta 已陈述极限存在且连续，这里的贡献是给出常数的双侧逼近。[Lean 极限](lean/CellConstant.lean) · [精度定理](lean/CellPrecision.lean)

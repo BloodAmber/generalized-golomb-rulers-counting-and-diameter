@@ -58,7 +58,7 @@ with positive $t\ge(K+1)f(1)$ take $n=K$ and $v=t$.
 For smaller $t$, [AppendLayer](AppendLayer.lean) appends $t$ copies of
 $K+1$ to a full-layer survivor. Each new endpoint contributes at most
 one pair at any fixed distance. This accounts for the reserve and
-avoids the reinsertion argument in Section 5.
+gives the direct append construction in Section 5.
 
 ## Distance estimates inside the probability argument
 

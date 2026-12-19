@@ -11,9 +11,9 @@
 | Statement | Lean entry point |
 | --- | --- |
 | 1. Logarithmic enumeration in a fixed interval | [RulerInterval.linear_count](LinearCount.lean) |
-| 2. Number of gaps and empirical windows | [RulerInterval.gap_probability and window_probability](IntervalProbability.lean), [window_identity](WindowIdentity.lean) |
+| 2. Number of gaps and empirical windows | [RulerInterval.gap_probability and window_probability](IntervalProbability.lean), [window_identity](WindowIdentity.lean), [orthant_probability](NonnegativeTest.lean) |
 | 3. Counting optimal LM rulers modulo translation and reflection | [Marks.optimal_ruler_count](PointCount.lean) |
-| 4. Total variation for growing windows of optimal LM rulers | [Marks.uniform_ruler_windows](OrientationRule.lean) |
+| 4. Total variation for growing windows of optimal LM rulers | [Marks.uniform_ruler_windows](OrientationRule.lean), [Marks.distant_past_windows](PastLimit.lean) |
 | 5. Eventual exact diameter for superlinear capacities | [Superlinear.diameter_formula](PowerMarks.lean) |
 | 6. Enumeration at full superlinear layers | [Superlinear.full_layer_count](PowerMarks.lean), [Sharpness.sharp_rejection](SharpRejection.lean) |
 
@@ -26,14 +26,14 @@ The table tracks conclusions. Some formal proofs use different arguments from th
 | Claim | Declaration |
 | --- | --- |
 | Number of normalized optimal point sets modulo reflection | [Marks.optimal_ruler_count](PointCount.lean) |
-| Both moving-window limits with any choice of orientations | [Marks.uniform_ruler_windows](OrientationRule.lean) |
+| Both moving-window limits with any choice of orientations | [Marks.uniform_ruler_windows](OrientationRule.lean), [Marks.distant_past_windows](PastLimit.lean) |
 | Growing-window empirical test, fixed tolerance | [Marks.exponential_windows](Exponential.lean) |
 | Continuous law of any fixed positive length, all grid sizes | [Marks.chain_law](SeedStep.lean) |
-| Exponential concentration around the continuous forecast | [Marks.continuous_test](SeedStep.lean) |
+| Exponential concentration around the continuous forecast | [Marks.continuous_test](SeedStep.lean), [RulerInterval.optimal_orthant](NonnegativeTest.lean) |
 | Invariance under a single continuous transition | [Marks.stationary](StationaryChain.lean) |
 | Nonempty sample, bijection and exceptional fractions | [Marks.window_probability and Marks.continuous_probability](RulerProbability.lean) |
 
-For the complete dependency chain of these declarations, run `python lean/rebuild.py /path/to/mathlib4 RulerProbability StationaryChain`. [Revision 1d78d15](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/1d78d1545db8e28836f47140d60cad06ec764fc1/lean) pins the proof sources.
+For the complete dependency chain of these declarations, run `python lean/rebuild.py /path/to/mathlib4 RulerProbability StationaryChain PastLimit NonnegativeTest`. [Revision 1d78d15](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/tree/1d78d1545db8e28836f47140d60cad06ec764fc1/lean) pins an earlier version of the proof sources.
 
 ## Reproduce the checks
 

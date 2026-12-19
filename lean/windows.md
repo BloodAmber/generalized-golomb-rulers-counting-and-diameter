@@ -2,7 +2,7 @@
 
 [IntervalProbability](IntervalProbability.lean) gives the two probability limits in Theorem 2. [IntervalWindows](IntervalWindows.lean) gives the exponential bound in cardinality form. The proof works with the same assumptions as [Theorem 1](LinearCount.lean). The interval ensemble includes all distinct translates, both orientations when distinct, singletons and the empty set.
 
-Let $K=\lfloor(3n/c)^{1/3}\rfloor$. For $m$ consecutive gaps $g_0,\ldots,g_{m-1}$, a fixed positive length $r$ and a bounded continuous function $u$ on $\mathbb R^r$, use the statistic
+Let $K=\lfloor(3n/c)^{1/3}\rfloor$. For $m$ consecutive gaps $g_0,\ldots,g_{m-1}$, a fixed positive length $r$ and a bounded continuous function $u$ on $[0,\infty)^r$, use the statistic
 
 $$
 A_u(g)=\frac1{m-r+1}\sum_{i=0}^{m-r}u(g_i/K,\ldots,g_{i+r-1}/K).
@@ -40,4 +40,6 @@ Normalize $|u|\le1$. Let $B$ evaluate the most recent complete window, returning
 
 Choose $s$ first and then $K$ sufficiently large. An upper deviation forces $\sum D\ge m\varepsilon/(2p)$ once $m$ is large. [WindowUpper](WindowUpper.lean) takes $t=\min(1/4,\varepsilon/(32p))$ and $\delta=t^2/4$. [WindowDeviation](WindowDeviation.lean) applies the same estimate to the negative test and uses [GapLimit](GapLimit.lean) for $m<cK^2/4$. The three exceptional fractions give the displayed bound. The normalization by a general positive bound on $|u|$ is handled in [IntervalWindows](IntervalWindows.lean).
 
-Run `python lean/rebuild.py PATH_TO_MATHLIB IntervalProbability` with the [pinned toolchain](README.md).
+[NonnegativeTest](NonnegativeTest.lean) extends a test by clipping each coordinate below at zero. The extension agrees with the original on all observed gaps and almost surely under the comparison law. Thus the probability limit and tail estimate only require boundedness and continuity on the nonnegative orthant.
+
+Run `python lean/rebuild.py PATH_TO_MATHLIB NonnegativeTest` with the [pinned toolchain](README.md).

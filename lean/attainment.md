@@ -19,7 +19,7 @@ Here col specifies the block of an incoming slot, src the source of an outgoing 
 
 ## Short-distance proof
 
-The Lean proof uses a switching argument for the tails in place of the generating function in the manuscript.
+Both the current manuscript and Lean use switching bounds for the short tails.
 
 1. [TinyCount](TinyCount.lean) handles $1\le d\le K+2$ using the exact vertex degrees. For $d=K+3+u$ with $0\le u\le U$, [Frozen](Frozen.lean) proves that each affected edge has a singleton block. Four letters already weigh too much. At most $K+2-u$ pairs can contribute. A violation therefore requires at least $2u+1$ triple hits.
 2. [TripleSlots](TripleSlots.lean) considers incoming arcs with first label less than $u$. Each has at most one target outgoing arc for the prescribed triple sum. The sum of reciprocal middle degrees over eligible inputs is at most $u$ for $1\le u\le K$.
@@ -55,4 +55,4 @@ $$
 \frac{s}{m-r+1}+\sqrt{80(r+s)/K^{3/20}}+(3/4)^{\lfloor s/2\rfloor}.
 $$
 
-[WindowLimit](WindowLimit.lean), theorem `LMScale.growing_window`, proves convergence to zero along sequences with $K\to\infty$, $s\to\infty$ and $r,s=o(K^{3/20})$. The average assigns error one to starts earlier than $s$ and conditions on the prefix through position $i-s$ at later starts (zero-based indexing). The [integral comparison](rounding.md) transfers this result to the rounded continuous chain.
+[WindowLimit](WindowLimit.lean), theorem `LMScale.growing_window`, proves convergence to zero along sequences with $K\to\infty$, $s\to\infty$ and $r,s=o(K^{3/20})$. The average assigns error one to starts earlier than $s$ and conditions on the prefix through position $i-s$ at later starts (zero-based indexing). The [integral comparison](rounding.md) transfers this result to the rounded continuous chain. [PastWindow](PastWindow.lean) bounds the actual joint TV with the prefix by this average. [PastLimit](PastLimit.lean) takes the limit for arbitrary choices of representatives.

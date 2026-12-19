@@ -50,118 +50,50 @@ This answers the interval-counting part of [Gupta and O'Bryant, Problem 5](https
 
 **Theorem 2.** [Lean probability limits](lean/IntervalProbability.lean) · [Window proof](lean/windows.md) · [Gap count](lean/GapLimit.lean)
 
-Choose a set uniformly from those counted. With probability tending to one the number of gaps between successive marks is $(1+o(1))N$. For each fixed $r$, the empirical distribution of consecutive $r$-tuples of gaps divided by $K$ converges weakly in probability to the stationary Markov law
+Choose a set uniformly from those counted. With probability tending to one the number of gaps between successive marks is $(1+o(1))N$. For each fixed positive $r$, the empirical distribution of consecutive $r$-tuples of gaps divided by $K$ converges weakly in probability to the stationary Markov law. We state this in terms of convergence in probability against each fixed bounded continuous test. The initial distribution and transition law are
 
 $$
  \pi(dx)=2x\,dx,\qquad P(x,dy)=\mathbf1_{1-x<y<1}\,dy/x,\quad 0<x\le1.
 $$
 
-In particular two successive normalized gaps are asymptotically uniform on the upper triangle of the unit square. For each fixed bounded continuous test function on $[0,\infty)^r$ and fixed positive tolerance the exceptional probability is exponentially small in $N$. Too few gaps to form a window counts as exceptional.
+In particular two successive normalized gaps are asymptotically uniform on the upper triangle of the unit square. For each fixed [bounded continuous test function on the nonnegative orthant](lean/NonnegativeTest.lean) $[0,\infty)^r$ and fixed positive tolerance the exceptional probability is at most $3\exp(-aK^2)$ for some $a>0$ and all sufficiently large $n$. Too few gaps to form a window counts as exceptional.
 
-## 1. Near saturation and the upper bound
+## 1. Upper bound for Theorem 1
 
-The empty set contributes one and can be discarded. Suppose there are $m$ gaps, and $a_i$ of them have length $i$. Each $a_i\le f(i)$. The diameter $D=\sum i a_i$ is at most $n-1$. Subtracting the unused short-gap capacity gives
-
-$$
- B=\sum_{i\le K}(K-i)(f(i)-a_i)+\sum_{i>K}(i-K)a_i
- =D-Km+\sum_{i\le K}(K-i)f(i)
- \le K(N-m)+O(K^{3-\alpha}).
-$$
-
-Here $n=cK^3/3+O(K^2)$. Thus $m\le N+O(K^{2-\alpha})$. Words with $m<(1-1/\sqrt{\log K})N$ contribute negligibly even counting all $\binom n{m+1}$ sets, by $\binom ns\le(en/s)^s$ and monotonicity up to $n/2$.
-
-For all other words $B=o(K^3)$ uniformly. Hence
+We use a weight for every contiguous gap sum. For fixed $0<\delta\le1$ and $K$ large enough that $\delta^3\log(\delta K)\ge6$, put
 
 $$
- \sum_{i\le K}(f(i)-a_i)+\sum_{i>K}a_i=o(N).
+H(x)=\max(\delta K,\min(x,K)),\qquad \beta=K^{-1}\log(\delta K).
 $$
 
-Indeed for fixed $0<\epsilon<1/2$, outside $|i-K|\le\epsilon K$ use $B/(\epsilon K)$ and inside use $O(\epsilon K^2+K)$ by capacity, then send $\epsilon$ to zero. Also $\sum_{i>K} i a_i=o(K^3)$. The number of consecutive pairs summing to at most $K$ is at most $\sum_{i\le K}(f(i)-a_i)$, since a two-gap occurrence is a distinct pair of marks from every one-gap occurrence.
-
-Call a transition $i\to j$ good when both lengths are at most $K$ and $i+j>K$. All but $o(N)$ transitions are good. Uniformly for the words under consideration,
+Charge $w(x)=\log H(x)+\delta-\beta x$ for $1\le x\le K$ and zero otherwise. [The row estimate and counting argument](lean/interval.md#upper-bound-by-charging-contiguous-sums) give
 
 $$
- \sum_{\mathrm{good}}\log(i/K)=-N/2+o(N). \tag{1}
+C_f(n)\le1+n(n+1)K\exp\left(\beta n+\sum_{i\le K}f(i)w(i)\right).
 $$
 
-To see this, replace the source counts by $f(i)$ on $[1,K]$. For $i\ge\epsilon K$ the error is $o(N)$ for fixed $\epsilon$, and for smaller $i$ the absolute contribution is $O(K^2\epsilon^2(1+|\log\epsilon|))+o(K^2)$ since $f(i)=O(i)$. The error from replacing $f(i)$ by $ci$ is $O(K^{2-\alpha}\log K)=o(N)$. The full sum follows by $\int_0^1 x\log x\,dx=-1/4$.
+For an envelope $f(i)\le ci+E$ on $[1,K]$, [Ready.cost_bound](lean/IntervalEstimate.lean) bounds the exponent plus $10\log K$ by the desired main term plus $2c\delta K^2+(4c+10+E)K(\log K+1)$. For $K\ge3$ and $n\le K^4$, both eventually automatic for fixed $c$, the polynomial prefactor and empty set fit in that allowance by [Ready.log_card](lean/IntervalCost.lean). [IntervalAsymptotic](lean/IntervalAsymptotic.lean) handles the finitely many exceptions in the envelope and chooses $\delta$ before taking $K$ large.
 
-For fixed $0<\rho<1/2$ define a probability law $Q_\rho$ on words of length $m$. Start from the geometric distribution $q(j)=K^{-1}(1-1/K)^{j-1}$, $j\ge1$. At each step reset to $q$ with probability $\rho$. Otherwise from $i\le K$ choose uniformly among $K+1-i,\ldots,K$, and from $i>K$ choose uniformly on $[1,K]$ (integer intervals throughout). Charge a good transition at most $\log i-\log(1-\rho)$ in negative log probability. For the initial gap and bad transitions the charge is at most $\log K+\log(1/\rho)+2j/K$ for destination $j$. Their total destination length is $o(K^3)$ by the tail bound above. By (1),
+## 2. Lower bound for Theorem 1
 
-$$
- -\log Q_\rho(w)\le N(\log K-1/2)+2\rho N+o(N). \tag{2}
-$$
-
-Here the positive excess of $m$ over $N$ times $\log K$ is $o(N)$. Summing word probabilities gives the desired upper bound after allowing at most $n$ choices each for starting mark and gap count, and sending $\rho$ to zero.
-
-## 2. A chain with slack
-
-Let $L=\lceil K^{2/3}\rceil$, $\delta=K^{-\min(\alpha/4,1/10)}$ and $m=\lfloor(1-\delta)N\rfloor$. On $[L,K]$ take the stationary chain with transitions uniform over $j$ satisfying $i+j>K$. Its degree, stationary mass and normalizer are
+Use $L=\lceil K^{1/2}\rceil$, $\eta=K^{-\min(\alpha/4,1/8)}$, and $q=c-(3c+3)\eta$. Join $i,j\in[L,K]$ when $i+j>K$. The walk starts proportionally to the degrees $d_i=\min(i,K+1-L)$ and chooses a uniform neighbor. We sample
 
 $$
- b_i=\min(i,K-L+1),\qquad \pi_i=b_i/Z,\qquad Z=\sum_{i=L}^K b_i=K^2/2+O(KL).
+m=1+\left\lfloor(c/2-(10c+10)\eta)K^2\right\rfloor
 $$
 
-Symmetry of the allowed pairs proves stationarity. Write the gap word as $X_1,\ldots,X_m$, its partial sums as $S_t$, and $S_0=0$. Every two consecutive gaps have sum greater than $K$.
+letters. [The truncated-chain argument](lean/linear-lower.md) proves simultaneous upper bounds $N_i\le qd_i$ on the visit counts outside a small exceptional family. It uses the two-step minorization and the conditional exponential estimate at each visit. The bounds on $N_i$ enter only at the leaves of the prefix tree. They control the budgets for overlapping two- and three-letter sums and for all longer sums. After allowing for one terminal pair, the total admissible mass is at least $1/2$ for sufficiently large $K$.
 
-We give details of the concentration estimates used below. For either this chain or the same chain on $[1,K]$, from any state the next state is at least $\lceil K/2\rceil$ with probability at least $1/2$. From there every integer strictly above $K/2$ has probability at least $1/K$. Thus the two-step kernel dominates a common probability measure times an absolute constant. The same holds for $Q_\rho$ (two nonreset steps suffice), uniformly in $\rho<1/2$. Coupling every two steps therefore gives total variation mixing $O(e^{-\gamma t})$ with absolute $\gamma>0$.
+[FiniteLower](lean/FiniteLower.lean) turns this mass into a lower bound using the maximum probability of a retained word and the injectivity of the partial-sums map. [LowerScale](lean/LowerScale.lean) checks the ceiling, strict diameter inequality and capacity margins. The resulting loss is at most $(20c+20)\eta K^2(\log K+1)=o(K^2)$. Combining the bounds gives [Theorem 1](lean/LinearCount.lean).
 
-Two consequences will be useful.
+## 3. Number of gaps in Theorem 2
 
-* For any fixed window length $r$, sums of bounded window functions $|F|\le H$ over $m$ steps deviate from their means by $u$ with probability at most $2\exp(-c_r u^2/(mH^2))$. Indeed in the Doob martingale exposing states, changing the exposed state affects at most $r$ overlapping terms directly. Couple the two future chains at two-step boundaries and use identical subsequent draws. The expected number of additional affected windows is bounded by the geometric coupling time plus $r$. Thus each increment is bounded by a constant times $H$ and Azuma's inequality applies.
-* For stationary windows of length at most three with values in $[0,1]$, split starts into $J=\lceil C\log K\rceil$ residue classes. Within each class the joint law differs from independent copies by at most $O(m e^{-\gamma(J-3)})$ in total variation, by successively coupling each next window conditional on the previous ones. Choose $C$ so the total error over all classes and $O(K)$ functions is $o(1)$. If the sum of the means is at most $B_0$, where $B_0\ge L$, the probability of exceeding $(1+\delta/4)B_0$ is, apart from this coupling error, at most $J\exp(-c'\delta^2 B_0/J)$. Indeed each class has mean at most $B_0/J+1$, and Bernstein's inequality with excess $\delta B_0/(4J)$ gives the claim (use the actual class means). The bound is summable over $O(K)$ tests. A fixed positive constant multiple of $L$ in place of $L$ works as well.
+For $m$ gaps the [deterministic estimate](lean/GapCeiling.lean) is $Km\le n+\sum_{i\le K}(K-i)f(i)$. This gives $m\le N+o(K^2)$. The total weight of all subsets under the weight $K^{-|A|}$ is $(1+1/K)^n$. Every set with at most $m$ gaps weighs at least $K^{-(m+1)}$. [IntervalShort](lean/IntervalShort.lean) compares this bound with Theorem 1. For each fixed $\varepsilon>0$, [GapLimit](lean/GapLimit.lean) bounds the fraction with $|m-N|>\varepsilon N$ by $\exp(-\varepsilon cK^2\log K/4)$ eventually.
 
-By direct summation $\mathbb E X_1=2K/3+O(L+1)$, so the first estimate yields $S_m<n$ with probability tending to one. Also $\mathbb E\log(b_{X_1}/K)=-1/2+o(1)$ by the same integral as (1). Applying the first estimate with $H=\log K$ and $u=m/\log K$ shows that with high probability
+## 4. Empirical windows in Theorem 2
 
-$$
- -\log\Pr(X_1,\ldots,X_m)=-\log\pi_{X_1}+\sum_{t<m}\log b_{X_t}
- =N(\log K-1/2)+o(N), \tag{3}
-$$
+The [window proof](lean/windows.md) compares the charged rows from Section 1 with the discrete reference chain and bounds the exponential moment of a test minus its conditional forecast. For a normalized window test $B$ and a fixed prediction horizon $p$, use $V=\sum_{j=0}^{p-1}P^jB$ on histories. The identity $V-PV=B-P^pB$ reduces a deviation of the empirical average to a sum of one-step errors with boundary loss at most $2p$. Mixing and the rounded-chain comparison control $P^pB$ uniformly. Apply the estimate to both signs and discard the small family with $m<cK^2/4$.
 
-where the probability denotes the mass of the realized word and $\delta\log K=o(1)$.
+[WindowIdentity](lean/WindowIdentity.lean) checks the order and normalization of the sliding sum. [IntervalProbability](lean/IntervalProbability.lean) proves the two limits of exceptional fractions. All statements concern the actual uniform law on distinct subsets.
 
-## 3. All distance constraints at once
-
-We show that with probability tending to one the partial sums form an admissible set.
-
-**Up to $K$.** Only individual gaps can contribute. Below $L$ the counts vanish. For $L\le d\le K$ the expected count is $m b_d/Z\le(1-\delta+o(\delta))cd$. Uniformly in this range and above, $f(d)=cd(1+o(\delta))$. The stationary-window estimate with $B_0=(1-\delta/2)cd$ proves the claim here.
-
-**Between $K$ and $2K$.** Only runs of two or three gaps contribute, since four gaps sum to more than $2K$. Put $d=K+u$, $1\le u\le K$. The probability of a particular allowed pair is $1/Z$, and that of an allowed triple $(x,y,z)$ is $1/(Z b_y)$. There are at most $K-u+1$ pairs. For a triple of sum $d$ the restrictions $x+y,y+z>K$ give $x,z<u$. For each fixed $x<u$, dropping all restrictions except $K+1-x\le y\le K$ leaves at most one $z$ per $y$. Since $1/b_y\le (1+O(L/K))/y$ on the state space, the total triple probability is at most
-
-$$
- \frac{1+O(L/K)}{Z}\sum_{x=1}^{u-1} h_x,
- \qquad h_x=\sum_{y=K+1-x}^{K}1/y.
-$$
-
-The $h_x$ increase and their sum over $1\le x\le K$ is $K$ by reversing summation. Thus the partial sum is at most $u-1$. The combined pair and triple probability is at most $(1+O(L/K))K/Z$. At a given start the two events are mutually exclusive. Extend the stationary sequence by two gaps to upper bound the count using $m$ complete windows. Its mean is at most $(1-\delta+o(\delta))cK$. The second concentration estimate with $B_0=(1-\delta/2)cK$ handles all these distances.
-
-**Above $2K$.** Fix $d>2K$. On revealing $X_t$, let $I_t$ indicate that $S_t-S_s=d$ for some $0\le s<t$. Given the past, a candidate $S_s$ must lie in
-
-$$
- [S_{t-1}+L-d,S_{t-1}+K-d].
-$$
-
-Three previous marks cannot fit there, as two successive gaps sum to more than $K$. Each candidate specifies one possible next gap. Thus $I_1=0$ and its predictable probabilities $p_t$ satisfy $p_t\le 2/b_{X_{t-1}}$ for $t\ge2$. This bound is common to every $d$.
-
-Now $\mathbb E\sum_{t<m} 2/b_{X_t}=2(m-1)(K-L+1)/Z\le (1-\delta+o(\delta))2cK$. Apply the first concentration estimate with $H=2/L$ and excess $c\delta K/2$. Its exponent is of order at least $\delta^2 L^2$, so with high probability all predictable totals are at most $v=(1-\delta/2)2cK$. For each fixed $d$,
-
-$$
- \Pr\left(\sum I_t\ge(1+\delta/4)v,\ \sum p_t\le v\right)
- \le \exp(-\Omega(\delta^2 v)).
-$$
-
-Indeed $\exp(\lambda\sum I_t-(e^\lambda-1)\sum p_t)$ has expectation at most one by iterated conditioning, and we take $\lambda=\log(1+\delta/4)$. Union bound over $d<n$ suffices since $S_m<n$ with high probability. The threshold is below $f(d)$ throughout this range.
-
-Combining these estimates with (3), a set of words of probability $1-o(1)$ consists of valid words each of mass at most $\exp(-N(\log K-1/2)+o(N))$, with deterministic uniform error from the indicated concentration thresholds. Distinct words give distinct sets starting at zero. This proves the lower bound and Theorem 1.
-
-## 4. Local law
-
-Fix a bounded continuous function $F$ of $r$ normalized gaps and a positive tolerance $\varepsilon$. For the untruncated chain on $[1,K]$ the stationary probabilities are $2i/(K(K+1))$. Its stationary normalized $r$-windows converge in law to the process in Theorem 2. Indeed the initial distribution converges by Riemann sums, and one can couple by inverse distribution functions, then iterate the update $i\mapsto K-i+\lceil Ui\rceil$ with fresh uniform $U$ in $(0,1)$. The scaled update differs from $x\mapsto 1-x+Ux$ by at most $1/K$. Bounded convergence gives convergence of expectations. This also verifies stationarity of the limit.
-
-Couple $Q_\rho$ with this stationary chain. In a stretch of $s$ steps with no reset, even if the starting value exceeds $K$, one step brings the process into $[1,K]$ and the remaining steps mix exponentially. For windows starting after step $s+1$, their expectations differ from the untruncated stationary expectations by at most
-
-$$
- 2\|F\|_\infty\big((s+r)\rho+O(e^{-\gamma(s-1)})\big).
-$$
-
-Choose $s$ large, then $\rho$ small, so the average expectation is within $\varepsilon/2$ of the limit for large $K$ and all the near-saturated lengths. By the first concentration estimate, the $Q_\rho$ probability of deviation from the limit by at least $\varepsilon$ is at most $\exp(-aN)$ with $a>0$ independent of sufficiently small $\rho$. Taking $2\rho<a/2$ in (2), the number of exceptional words, including possible translations and lengths, is bounded by $\exp(N(\log K-1/2)-aN/2+o(N))$. The short lengths discarded in Section 1 are smaller still. Divide by Theorem 1. This proves the test-function assertion and hence the stated weak convergence in probability (use a countable convergence-determining family). The claim about gap count follows from Section 1. $\square$
+The [earlier argument with resets](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/blob/81ed003df724c1b5004f67525b6bc4318d4ba651/README.md#1-near-saturation-and-the-upper-bound) is preserved for comparison. The proof above and the linked derivations follow the current Lean modules.

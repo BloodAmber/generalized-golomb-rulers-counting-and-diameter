@@ -1,6 +1,6 @@
 # A finite transfer inequality for threshold words
 
-This gives an elementary alternative to the permanent argument in [Part III, Section 3](../superlinear.md). It applies to both inventories, including zero multiplicities. The Lean statement is [InventoryBridge.event_bound](InventoryBridge.lean).
+This proves the transfer inequality used in [Part III, Section 3](../superlinear.md). It applies to both inventories, including zero multiplicities. The Lean statement is [InventoryBridge.event_bound](InventoryBridge.lean).
 
 Let $T=n+1$, let $b_i$ be nonnegative integers for $1\le i\le n$, and write $M=\sum b_i$, $S_j=\sum_{i\le j}b_i$ and $G_i=M-S_{i-1}-S_{n-i}$. Assume $n\ge1$, all $G_i>0$ and $G_i>b_i$ for $i<n$. In particular $b_n=G_n>0$. Let $W$ consist of all words of this inventory with adjacent sums at least $T$. Write $P$ for the chain started with probabilities $b_i/M$ and transitions $\mathbf1_{i+j\ge T}a_j/H_i$, where $a_iH_i=b_i$, $H_i=\sum_{j\ge T-i}a_j$ and $A=H_n$.
 

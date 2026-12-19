@@ -303,3 +303,59 @@ For the [upper bound](../../lean/Counting/Relative/MirrorUpper.lean), fix the ga
 For the [lower bound](../../lean/Counting/Relative/MirrorLower.lean), take a nonempty set counted by $F(a)$, with gap word $g$ of length $r$ and span $s$. The gap ceiling for capacity $d/2$ gives $2s+2r+2\le S$ for large $K$. Indeed $s\le K^3/6$ and the ceiling gives $r\le K^2/4+O(K)$, whereas $S\ge (K+2)^3/3$. Insert a central gap $x=S-2s$ between $g$ and its reverse. Below $x$ the pair count is exactly twice the left count. For $d\ge x$ it is at most $2r+1<x$. Recover $g$ from the first half of the gaps. There are at most $a$ translations and one empty set.
 
 Finally apply the [linear capacity estimates](../../lean/Counting/Interval/LinearCount.lean) with slope $1/2$ and bounded error. For the lower estimate $K^3/6\le a\le(K+1)^3/6$, and for the upper estimate $b\le(K+4)^3/6$. Replacing $K$ by $K+3$ in $A/2$ costs $O(K\log K)$. Since $P(S)\ge1$ by the two-mark construction and both prefactors are polynomial, the two bounds give the stated logarithmic estimate. Combining it with the lower bound for $V(S)$ proves the fraction bound.
+
+## Relative enumeration of the symmetric family
+
+The small size of the reflection correction creates a separate counting problem. An error negligible compared with all rulers can still be much larger than the entire symmetric family. We give a recurrence with relative error measured against $P(S)$ itself.
+
+Retain $K=\lfloor(3S)^{1/3}\rfloor-2$, $A=(K^2/2)(\log K-1/2)$ and $B=K^2/\log K$. Put $H=\lceil2400B/\log K\rceil$. Let $P_h(S)$ count positive palindromic gap words of sum $S$ satisfying the LM constraints only through $h$. The [relative estimate](../../lean/Counting/Relative/MirrorEquivalent.lean) is, for every sufficiently large integer $S$,
+
+$$
+ 1\le \frac{P_{8H}(S)}{P(S)}\le 1+\exp(-292B).
+$$
+
+The recurrence below uses at most $\exp(80000B)$ distinct frontier and counter states before accounting for polynomial factors. In particular its table has $\exp(O(S^{2/3}/\log S))$ entries.
+
+### Why a violation is visible on one side
+
+Fix the number $m$ of gaps. Write a word as $l\,a\,l^{\mathrm{rev}}$ with $a$ empty or a single gap. For given $m,S$, the left half $l$ determines the whole word. Each distance $i\le H$ occurs in $l$ at most $f(i)=\lfloor(i-1)/2\rfloor$ times by reflection.
+
+Suppose the truncated test passes but the full test fails at $d$. Then $8H<d\le m$. Across the cut just after $l$, at most $\lfloor d/2\rfloor$ additional pairs at distance $d$ can arise beyond those internal to the two pieces. Indeed the starting mark of a strictly crossing pair lies strictly to the left of the cut mark, at distance less than $d$ from it. All gaps are at least two, and each start determines at most one end. In the right piece $a\,l^{\mathrm{rev}}$ the central gap, if present, adds at most one pair to the count for $l^{\mathrm{rev}}$. Thus
+
+$$
+ d\le r_d(l\,a\,l^{\mathrm{rev}})\le 2r_d(l)+1+\lfloor d/2\rfloor.
+$$
+
+Consequently $r_d(l)\ge H$ for $H\ge1$. This [crossing bound](../../lean/Counting/Relative/MirrorCross.lean) handles both a central mark and a central gap.
+
+### Counting the excess
+
+Set $n'=\lfloor S/2\rfloor$, $u=(\log K)/6$ and use the weighted row with parameters $\beta,w,Y$ from the unrestricted-size proof. The [left halves of excess words](../../lean/Counting/Relative/MirrorExcess.lean) have length $\lfloor m/2\rfloor$ and sum at most $n'$. They obey the ordinary short-distance constraints through $K$ since $K\le H$ and $f(i)\le i-1$. The same row estimate therefore applies to every suffix. At each leaf we use the stronger half capacities in the cost and the witness $r_d(l)\ge H$ in the exponential reward. The [tree estimate](../../lean/Counting/Relative/MirrorTail.lean) bounds the excess at fixed $m$ by
+
+$$
+ (m+1)K\exp\left(\beta n'+\sum_{i=1}^K f(i)w(i)-uH\right).
+$$
+
+Since $2n'\le S$ and all prices are nonnegative, twice the cost before the reward is at most $\beta S+\sum_{i=1}^K(i-1)w(i)\le A+120B$. Also $uH\ge400B$. For large $K$, both $S+1$ and $K$ are at most $\exp(4B)$. Thus the [fixed-length excess](../../lean/Counting/Relative/MirrorPrice.lean) is at most $\exp(A/2-300B)$. Summing through $m=S$ gives
+
+$$
+ 0\le P_{8H}(S)-P(S)\le\exp(A/2-296B).
+$$
+
+For the denominator, take $a_0=\lfloor K^3/6\rfloor+1$. The interval scale for $f$ at $a_0$ is exactly $K$ for large $K$, since $K^3<6a_0<(K+1)^3$. Applying the lower precision estimate with slope $1/2$ and parameter $1/\log K$ gives $\log F(a_0)\ge A/2-B/2$. The earlier central-gap construction gives $F(a_0)\le 1+a_0P(S)\le K^3P(S)$, using $P(S)\ge1$ for $S\ge2$. As $\log K\le B$, we get the [lower bound](../../lean/Counting/Relative/MirrorDenom.lean) $P(S)\ge\exp(A/2-4B)$. Division proves the [ratio bound and limit](../../lean/Counting/Relative/MirrorRelative.lean).
+
+### A recurrence that preserves reflection
+
+Grow the word from the two outer ends toward the center. At a node let $g$ be the right portion already chosen, in order from the current cut to the right endpoint. The opposite portion is $g^{\mathrm{rev}}$. Write $D$ for the remaining span and $r$ for the number of further pairs of gaps to choose. Use $c(0)$ equal to the empty word and $c(D)=[D]$ for $D>0$. Write $I_h(w)$ for the indicator of passing the constraints through $h$.
+
+$$
+ M_h(0,D,g)=I_h(g^{\mathrm{rev}}\,c(D)\,g),
+$$
+
+$$
+ M_h(r+1,D,g)=I_h(g)\sum_{x=1}^{\lfloor D/2\rfloor} M_h(r,D-2x,xg).
+$$
+
+Sum $M_h(r,S,\varnothing)$ over $0\le r\le S$. Every palindrome chooses $r$ uniquely as half its gap count rounded down. Removing equal outer gaps is reversible, and the remaining central word is unique. An illegal right portion cannot become legal. This proves the [recursion](../../lean/Counting/Relative/MirrorFrame.lean) and its [equality with the truncated count](../../lean/Counting/Relative/MirrorEquivalent.lean).
+
+To cache a value, only $r,D$ and the horizon-$h$ state of $g$ are needed. Indeed, if $g,l$ have equal states then prepending any fixed positive word preserves equality of the two states. For any palindromic completion $p$, replace $g$ by $l$ on the right of $g^{\mathrm{rev}}p g$, reverse the resulting word, and replace $g$ by $l$ on the right again. Each step preserves the test, including all pairs across the axis. The final word is $l^{\mathrm{rev}}p l$. This [state equivalence](../../lean/Counting/Relative/MirrorCache.lean) allows any representative at the first visit to a state. With $h=8H$, we have $h+1\le K^3$ and $(h+1)\log K\le8\cdot2402B$ eventually. The logarithm of the state bound is at most $4(h+1)\log K\le80000B$.

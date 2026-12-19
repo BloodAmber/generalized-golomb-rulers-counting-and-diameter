@@ -125,7 +125,7 @@ $$
 \log P(S)=\frac{K^2}{4}(\log K-1/2)+o(K^2).
 $$
 
-这说明对称标尺在总数中所占比例极小。上面的相对误差保证适用于 $U(S)$，对 $P(S)$ 本身只给出了对数精度。[英文推导](paper/counting/relative-transfer.md#arbitrary-integer-spans)
+这说明对称标尺在总数中所占比例极小。为了单独估计 $P(S)$，可以从两端向中心逐步添加一对相等的间距，把检查距离扩大到 $8D$。对于充分大的整数跨度，这个[镜像递推](lean/Counting/Relative/MirrorEquivalent.lean)的相对误差至多为 $e^{-292B}$，分母是镜像标尺数 $P(S)$ 本身。即使有刻度对跨过对称轴，[相同状态也能共用递推结果](lean/Counting/Relative/MirrorCache.lean)。[英文推导](paper/counting/relative-transfer.md#arbitrary-integer-spans)
 
 ### 区间计数的定量误差
 
@@ -227,7 +227,7 @@ $$
 
 Lean 源码按主题分为[基础定义](lean/Foundations)、[计数](lean/Counting)、[概率](lean/Probability)和[直径](lean/Diameter)。[证明导读](lean/Guides)集中解释各部分的证明思路。以区间精确计数为例，文件 [ShortTotal.lean](lean/Counting/Exact/ShortTotal.lean) 的导入路径是 `Counting.Exact.ShortTotal`，定理名仍为 `LMTransfer.interval_count`。
 
-只核查第 5 问时，运行 `python lean/rebuild.py PATH_TO_MATHLIB Problem5`，将路径换成本机的 Mathlib 目录。[计数入口](lean/Problem5.lean)列出 24 条定理的陈述和公理依赖。其他研究主题见[总入口](lean/MainResults.lean)。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
+只核查第 5 问时，运行 `python lean/rebuild.py PATH_TO_MATHLIB Problem5`，将路径换成本机的 Mathlib 目录。[计数入口](lean/Problem5.lean)列出 31 条定理的陈述和公理依赖。其他研究主题见[总入口](lean/MainResults.lean)。参见[环境要求](lean/README.md#reproduce-the-checks)和[中文复现指南](paper/counting/exact-transfer.zh-CN.md#复现与引用)。
 
 运行 [`python tools/check_tours.py`](tools/check_tours.py) 可穷举小型基础图的入边、出边配对，核对欧拉回路与有向生成树的计数关系，并穷举二阶和三阶方块的配对，核对概率质量与二阶阶乘矩。程序没有穷举所有标尺，渐近结论依赖正文证明。
 

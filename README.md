@@ -25,7 +25,7 @@ The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances
 
 For every positive size, the [bounded search](lean/Counting/Exact/FirstSpan.lean) finds the actual minimum diameter and the [all-size formula](lean/Counting/Relative/FirstSpanOrbits.lean) counts all reflection classes there. Neither requires greedy attainment.
 
-The [arbitrary-span estimate](paper/counting/relative-transfer.md#arbitrary-integer-spans) also applies when the prescribed integer span $S$ is outside the sequence of minimum diameters. With $K=\lfloor(3S)^{1/3}\rfloor-2$ and $B=K^2/\log K$, the relative error is at most $e^{-B}$ for sufficiently large $S$. The [mirror correction](lean/Counting/Relative/MirrorCount.lean) has logarithm $\frac{K^2}{4}(\log K-1/2)+o(K^2)$.
+The [arbitrary-span estimate](paper/counting/relative-transfer.md#arbitrary-integer-spans) also applies when the prescribed integer span $S$ is outside the sequence of minimum diameters. With $K=\lfloor(3S)^{1/3}\rfloor-2$ and $B=K^2/\log K$, the relative error is at most $e^{-B}$ for sufficiently large $S$. The [mirror correction](lean/Counting/Relative/MirrorCount.lean) has logarithm $\frac{K^2}{4}(\log K-1/2)+o(K^2)$. A [two-ended recurrence](lean/Counting/Relative/MirrorEquivalent.lean) approximates the symmetric subfamily itself with relative error tending to zero.
 
 ### Smaller tables for relative enumeration
 

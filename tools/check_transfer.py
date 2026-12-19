@@ -61,6 +61,51 @@ def any_size(m, D):
     return twice//2
 
 
+def mirror_table(s, h):
+    """Truncated palindromes of span s, grown from both ends toward the axis."""
+    @cache
+    def visit(r, remaining, front, used):
+        if r == 0:
+            # At a shared central mark, its incident pairs are already counted.
+            offsets = front if remaining else front[1:]
+            counts = [2*c for c in used]
+            for a in offsets:
+                for b in offsets:
+                    d = a + remaining + b
+                    if d > h:
+                        break
+                    counts[d] += 1
+            return int(all(counts[d] < d for d in range(1, h+1)))
+        total = 0
+        for x in range(1, remaining//2 + 1):
+            shifted = tuple(y+x for y in front if y+x <= h)
+            updated = list(used)
+            for d in shifted:
+                updated[d] += 1
+            if all(updated[d] < d for d in shifted):
+                total += visit(r-1, remaining-2*x, (0,)+shifted, tuple(updated))
+        return total
+    result = sum(visit(r, s, (0,), (0,)*(h+1)) for r in range(s+1))
+    visit.cache_clear()
+    return result
+
+
+def check_mirrors(s):
+    # Enumerate the reflection orbits of individual positions independently.
+    # Every choice of interior orbits determines a symmetric endpoint set.
+    failures = []
+    for mask in range(1 << (s//2)):
+        a = {0, s}
+        for x in range(1, s//2 + 1):
+            if mask & (1 << (x-1)):
+                a.update((x, s-x))
+        counts = Counter(y-x for x, y in combinations(sorted(a), 2))
+        failures.append(min((d for d, c in counts.items() if c >= d), default=s+1))
+    for h in range(s+1):
+        expected = sum(h < first for first in failures)
+        assert mirror_table(s, h) == expected, (s, h, expected)
+
+
 def check_span(s, counts):
     """Enumerate endpoint-containing sets independently of the gap recurrence."""
     reps = set()
@@ -126,6 +171,9 @@ def check_cutoffs(n):
 
 
 if __name__ == "__main__":
+    for s in range(21):
+        check_mirrors(s)
+    print("mirror counts checked for 0 <= horizon <= span <= 20")
     for K in range(1, 7):
         check_choices(K, 5)
     counts = []

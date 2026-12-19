@@ -1,6 +1,6 @@
 import Counting.Relative.FirstSpanOrbits
 import Counting.Relative.WeightedTotal
-import Counting.Relative.MirrorCount
+import Counting.Relative.MirrorEquivalent
 import Counting.Relative.ShorterOptimal
 import Counting.Interval.IntervalRemainder
 
@@ -59,3 +59,19 @@ import Counting.Interval.IntervalRemainder
 #print axioms RulerInterval.Relative.mirror_count
 #check RulerInterval.Relative.mirror_fraction
 #print axioms RulerInterval.Relative.mirror_fraction
+
+-- Relative enumeration of the reflection-fixed family
+#check RulerInterval.Relative.failed_half
+#print axioms RulerInterval.Relative.failed_half
+#check RulerInterval.Relative.mirror_surplus
+#print axioms RulerInterval.Relative.mirror_surplus
+#check RulerInterval.Relative.dp_congr
+#print axioms RulerInterval.Relative.dp_congr
+#check RulerInterval.Relative.table_eq
+#print axioms RulerInterval.Relative.table_eq
+#check RulerInterval.Relative.table_rate
+#print axioms RulerInterval.Relative.table_rate
+#check RulerInterval.Relative.table_limit
+#print axioms RulerInterval.Relative.table_limit
+#check RulerInterval.Relative.mirror_budget
+#print axioms RulerInterval.Relative.mirror_budget

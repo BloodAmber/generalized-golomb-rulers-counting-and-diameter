@@ -2,7 +2,7 @@
 
 [Research overview](../README.md) · [Module map](#module-map) · [Rebuild instructions](#reproduce-the-checks) · [Part II entry points](#part-ii-entry-points)
 
-[Problem5](Problem5.lean) is the counting entry point. Run `python lean/rebuild.py PATH_TO_MATHLIB Problem5` to compile its local dependencies and inspect 24 theorem statements and axiom lists. In particular, `LMTransfer.exact_minimum` fixes the number of marks, while `RulerInterval.Relative.exact_all_minimum` allows all sizes at the same diameter.
+[Problem5](Problem5.lean) is the counting entry point. Run `python lean/rebuild.py PATH_TO_MATHLIB Problem5` to compile its local dependencies and inspect 31 theorem statements and axiom lists. In particular, `LMTransfer.exact_minimum` fixes the number of marks, while `RulerInterval.Relative.exact_all_minimum` allows all sizes at the same diameter.
 
 [MainResults](MainResults.lean) prints selected theorem types and audits their axiom dependencies. To display the types and axiom lists, use the pinned toolchain described below and run `python lean/rebuild.py PATH_TO_MATHLIB MainResults` from the repository root. The full command without a module argument also discovers any new modules that have yet to be imported.
 
@@ -12,6 +12,7 @@ The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion 
 [SpanUniform](Counting/Relative/SpanUniform.lean) extends the relative estimate to every sufficiently large integer span.
 [SpanDifference](Counting/Relative/SpanDifference.lean) relates exact span counts to second differences of interval counts.
 [MirrorCount](Counting/Relative/MirrorCount.lean) proves the two-term logarithmic estimate for reflection-fixed rulers and bounds their fraction among oriented rulers.
+[MirrorEquivalent](Counting/Relative/MirrorEquivalent.lean) proves the relative estimate for a two-ended recurrence on this subfamily. [MirrorCross](Counting/Relative/MirrorCross.lean) controls pairs crossing the axis and [MirrorCache](Counting/Relative/MirrorCache.lean) proves that equal half-word states admit identical completions.
 
 [ShorterOptimal](Counting/Relative/ShorterOptimal.lean) gives the smaller horizon for fixed-size minimizers, including the subexponential state bound. The proof combines [two choices](Counting/Relative/TwoChoices.lean), [the tilted counting tree](Counting/Relative/TiltTree.lean) and [the finite error estimate](Counting/Relative/TiltTail.lean).
 

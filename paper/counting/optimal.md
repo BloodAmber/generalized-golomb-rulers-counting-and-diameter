@@ -55,23 +55,38 @@ Take $K\ge30$ and $\log K\ge12\,000\,000$. The [short-distance proof](../../lean
 
 ## 3. Intermediate sums via disjoint paths
 
-Use $q$ for the maximum path length, $r$ for the number of selected paths, $B$ for the degree cutoff and $z$ for the number of outgoing slots at vertices below the cutoff. Let $W$ be the sum of base path weights for distance $d$, as defined in the [joint counting argument](../../lean/Guides/tour-hits.md). A circuit with $d$ hits has at least $\max(0,d-qz-2qr)$ eligible starts at each selection. Exposing disjoint paths costs falling factorials for the pairings and the routings. If $(rq)^2<\min(b^2,B)$ the joint probability is bounded by
+Let $1\le q\le m$ be the maximum path length, $r\ge1$ the number of selected paths, $B>0$ the degree cutoff and $z$ the number of outgoing slots at vertices of degree below $B$. For $d>0$, sum over [base paths](../../lean/Probability/Paths/TourHits.lean) with $1\le\ell\le q$ arcs whose $\ell$ tails have total weight $d$. Include the final destination. Every internal vertex must have degree at least $B$. Write $W$ for the sum of the products of reciprocal degrees over the $\ell-1$ internal steps, with repetitions counted.
+
+Consider the joint event that a single circuit is read and at least $d$ cyclic starts reach weight $d$ within $q$ letters. Selecting paths in order leaves at least $\max(0,d-qz-2qr)$ eligible starts per selection. The term $qz$ excludes paths meeting a low-degree internal vertex. Each previous path excludes at most $2q$ starts by overlap. Exposing the disjoint paths costs falling factorials across the entire tuple for both pairings and routings. If $(rq)^2<\min(b^2,B)$ and $d>qz+2qr$, the [joint probability](../../lean/Probability/Euler/LMGraph.lean) is at most
 
 $$
-\frac{W^r}{\max(0,d-qz-2qr)^r(1-(rq)^2/b^2)(1-(rq)^2/B)}
+\frac{W^r}{(d-qz-2qr)^r(1-(rq)^2/b^2)(1-(rq)^2/B)}.
 $$
 
-whenever the denominator is positive. [The strict mass estimate](../../lean/Guides/tour-hits.md#a-strict-bound-on-the-base-path-mass) bounds $W$ by averaging the reversed base walk, retaining a strict saving after the loss of low-degree starts. The proof never multiplies probabilities for overlapping paths.
+For $K+4+U\le d\le20K(\log K)^2$ take $x=K^{1/120}$ and
+
+$$
+ q=\lceil50(\log K)^2\rceil,\quad r=\lceil x^{20}\rceil,\quad
+ B=\lfloor x^{45}\rfloor,\quad \xi=1/(10x^{18}).
+$$
+
+The [mass estimate](../../lean/Diameter/Linear/Intermediate.lean) gives $W\le(1-\xi)(d-1)$ by reversing the base walk. The [scale bounds](../../lean/Counting/Optimal/ScaledIntermediate.lean) give $q\le m$, $d<\lfloor(q+1)/2\rfloor(K+3)$ and $2(q(B^2+B)+2qr)\le\xi(d-1)$. Thus longer paths cannot hit $d$, and $z\le B^2+B$ leaves at least half the relative saving. Both loss fractions $(rq)^2/b^2$ and $(rq)^2/B$ are at most $1/2$. Since every linear hit also counts cyclically, the joint probability of a readable circuit and a linear violation at $d$ is at most $4\exp(-r\xi/2)\le4/K^{10}$.
 
 ## 4. Long sums via random exit lists
 
-[The long-distance proof](../../lean/README.md#long-distances-in-part-ii) injects violating single circuits into violating exit lists. Given a pairing with arc multiplicities at most $M$, the joint probability for any $d\ge D>K+1$ is bounded by
+Let $V$ be the vertex set. Fix a pairing with all arc multiplicities at most $M$. For $d>K+1$, the [exit-list injection](../../lean/Diameter/Linear/LMLong.lean) bounds the probability over routings of both reading a single circuit and violating the constraint at $d$ by
 
 $$
-2\exp(-D+(e-1)2M|V|(1+\log K)).
+\exp(-d+(e-1)2M|V|(1+\log K)).
 $$
 
-A switching estimate removes the multiplicity restriction at cost $|V|^2/(M+1)!$. The proof uses $M=\lceil2\log K\rceil$ and $D\ge20K(\log K)^2$. [AboveShort](../../lean/Counting/Optimal/AboveShort.lean) combines both ranges above $K+3+U$ at cost at most $7/K^4$. Summing all violations costs at most $2/K^3$. Subtraction from the circuit bound gives [success probability at least $1/(4K^2)$](../../lean/Counting/Optimal/AllDistances.lean).
+Summing the geometric tail from $D>K+1$ costs a factor $1/(1-e^{-1})<2$. Averaging over pairings and bounding the exceptional multiplicities gives the [joint tail bound](../../lean/Diameter/Linear/AveragedLong.lean)
+
+$$
+ |V|^2/(M+1)!+2\exp(-D+(e-1)2M|V|(1+\log K)).
+$$
+
+With $M=\lceil2\log K\rceil$ and $D=\lfloor20K(\log K)^2\rfloor+1$ this is [at most $6/K^4$](../../lean/Diameter/Linear/PolynomialLong.lean). [AboveShort](../../lean/Counting/Optimal/AboveShort.lean) combines both ranges above $K+3+U$ at cost at most $7/K^4$. Summing all violations costs at most $2/K^3$. Subtraction from the circuit bound gives [success probability at least $1/(4K^2)$](../../lean/Counting/Optimal/AllDistances.lean).
 
 ## 5. Count
 

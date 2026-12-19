@@ -2,6 +2,8 @@
 
 Part III. Research draft, 19 December 2026. AI-generated mathematical work, not peer reviewed.
 
+The [Lean proof guide](lean/superlinear.md) describes an alternative discrete scaling argument and the remaining probability estimate for Theorems 5 and 6.
+
 For $f:\mathbb N_{>0}\to\mathbb Z_{\ge0}$ write $D_f(n)$ for the minimum diameter of an $n$-element set of integers having at most $f(d)$ pairs at each distance $d>0$. Assume only
 
 $$

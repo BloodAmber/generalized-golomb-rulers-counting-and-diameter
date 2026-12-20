@@ -10,6 +10,7 @@ The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion 
 
 [SpanOrbits](Counting/Relative/SpanOrbits.lean) counts reflection classes at a fixed greedy span without prescribing the number of marks.
 [SpanUniform](Counting/Relative/SpanUniform.lean) extends the relative estimate to every sufficiently large integer span.
+[FineCompare](Counting/Relative/FineCompare.lean) compares each span near the interval end with the total count. [FineDirected](Counting/Relative/FineDirected.lean) and [FineOrbits](Counting/Relative/FineOrbits.lean) transfer the adaptive estimate to all these spans simultaneously. [FineSpanThird](Counting/Relative/FineSpanThird.lean) proves the uniform third term and its specialization to every sufficiently large integer span.
 [SpanDifference](Counting/Relative/SpanDifference.lean) relates exact span counts to second differences of interval counts.
 [MirrorCount](Counting/Relative/MirrorCount.lean) proves the two-term logarithmic estimate for reflection-fixed rulers and bounds their fraction among oriented rulers.
 [MirrorEquivalent](Counting/Relative/MirrorEquivalent.lean) proves the relative estimate for a two-ended recurrence on this subfamily. [MirrorCross](Counting/Relative/MirrorCross.lean) controls pairs crossing the axis and [MirrorCache](Counting/Relative/MirrorCache.lean) proves that equal half-word states admit identical completions.

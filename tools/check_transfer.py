@@ -158,9 +158,16 @@ def check_cutoffs(n):
             counts = Counter(y-x for x, y in combinations(a, 2))
             first = min((d for d, v in counts.items() if v >= d), default=n+1)
             subsets.append((a, first))
+    exact = [a for a, first in subsets if n < first]
+    exact_spans = Counter(a[-1] for a in exact if a and a[0] == 0)
     for H in range(n+1):
         accepted = [a for a, first in subsets if H < first]
         assert interval(n, H) == len(accepted)
+        # Every extra oriented word contributes at all its possible starts.
+        truncated = Counter(a[-1] for a in accepted if a and a[0] == 0)
+        excess = [truncated[s] - exact_spans[s] for s in range(n)]
+        assert all(0 <= v <= len(accepted) - len(exact) for v in excess)
+        assert sum((n-s)*v for s, v in enumerate(excess)) == len(accepted) - len(exact)
         if 1 <= H <= 4:
             for a in accepted:
                 check_local_choices(a, H)

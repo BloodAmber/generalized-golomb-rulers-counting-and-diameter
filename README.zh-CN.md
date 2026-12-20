@@ -154,6 +154,33 @@ $$
 
 这说明对称标尺在总数中所占比例极小。为了单独估计 $P(S)$，可以从两端向中心逐步添加一对相等的间距，把检查距离扩大到 $8D$。对于充分大的整数跨度，这个[镜像递推](lean/Counting/Relative/MirrorEquivalent.lean)的相对误差至多为 $e^{-292B}$，分母是镜像标尺数 $P(S)$ 本身。即使有刻度对跨过对称轴，[相同状态也能共用递推结果](lean/Counting/Relative/MirrorCache.lean)。[英文推导](paper/counting/relative-transfer.md#arbitrary-integer-spans)
 
+### 一张递推表同时处理多个跨度
+
+现在把区间长度固定为 $n$，用区间参数 $K=\lfloor(3n)^{1/3}\rfloor$、$\ell=\log K$、$B=K^2/\ell$、$W=B/\ell$。向下取整得到 $L=\lfloor K^3/(3\ell^6)\rfloor$。只需对区间总数运行一次自适应递推，在停止距离 $J$ 对应的表中，就能同时读出以下范围内每个整数跨度的近似计数，
+
+$$
+ n-\lfloor L/2\rfloor\le S<n.
+$$
+
+记 $V(S)$ 为只消除平移的计数，$U(S)$ 为同时消除平移和反射的计数。把最后一张表中跨度为 $S$ 的各个间隙数对应的值相加，得到 $V_J(S)$。对充分大的 $n$，整个范围内都有
+
+$$
+ 1\le\frac{V_J(S)}{V(S)}\le1+e^{-W/2},\qquad
+ \left|\frac{V_J(S)}{2U(S)}-1\right|\le e^{-W/2}.
+$$
+
+关键是证明 $V(S)\le C(n)\le e^{W/2}V(S)$。把区间末尾的 $L$ 个位置切下来，这一小段的合法集合数至多为 $e^{W/4}$。剩余部分的每把非空标尺都能在前面补一个足够长的间隙，恰好达到指定跨度。给定原来的起点、间隙数和跨度，就能还原原标尺。这些参数的组合数至多为 $e^{W/4}$。另一方面，跨度为 $S$ 时多算的每把标尺都在起点为零时计入区间总误差，因而可以直接使用总误差上界。
+
+这个比较还给出一个不含递推表的结论。取 $n=S+1$，按上面的区间参数计算 $K$ 和 $B$，则 $X(S)$ 无论取 $V(S)$ 还是 $U(S)$ 都有
+
+$$
+ \log X(S)=\frac{K^2}{2}(\log K-1/2)+\left(\frac{\pi^2}{6}+o(1)\right)B.
+$$
+
+这是对每个充分大的整数跨度的对数展开。要达到上面的相对精度，仍要使用递推表。
+
+[英文证明](paper/counting/relative-transfer.md#one-adaptive-horizon-for-many-spans) · [区间与跨度的比较](lean/Counting/Relative/FineCompare.lean) · [反射等价类](lean/Counting/Relative/FineOrbits.lean) · [第三项系数](lean/Counting/Relative/FineSpanThird.lean)
+
 ### 区间计数的定量误差
 
 更一般地，定理 1 允许距离 $d$ 出现至多 $f(d)=cd+O(d^{1-\alpha})$ 次，其中 $c,\alpha>0$。[第一部分正文](paper/counting/interval-rulers.md)给出完整假设和证明。

@@ -411,9 +411,79 @@ $$
 
 Every gap after the cheapest $q$ costs at least $K+2$ in the sorted greedy list. Thus no exact word has more than $M$ gaps. Conversely prepend a gap $S-G$ to any exact word with $q$ gaps and span $G$. At distances below this gap there are no new pairs. At or above it there are at most $q+1$ pairs at each distance, strictly fewer than the distance. Deleting the first gap recovers the word. This [injection](../../lean/Counting/Relative/AnyPadding.lean) gives $V(S)\ge N(q,G)\ge\exp(A-70B)$. Since $M+1\le K^2/2+4K$, the [same excess and palindrome bounds](../../lean/Counting/Relative/SpanTotal.lean) apply with $M$ in place of $m$.
 
+## One adaptive horizon for many spans
+
+Use the interval parameters $K=\lfloor(3n)^{1/3}\rfloor$, $\ell=\log K$, $B=K^2/\ell$, $W=B/\ell$ and $A=(K^2/2)(\ell-1/2)$ in this section. Write
+
+$$
+ L=\left\lfloor\frac{K^3}{3\ell^6}\right\rfloor,\qquad
+ n-\lfloor L/2\rfloor\le S<n.
+$$
+
+**Simultaneous span theorem.** Run the [adaptive interval rule](#adaptive-truncation-for-the-interval-count) once at length $n$, obtaining $J$. Read the entries with span $S$ from its last table and form
+
+$$
+ V_J(S)=\sum_{m=0}^S T_J(m,S).
+$$
+
+For all sufficiently large $n$, simultaneously for every integer $S$ in the displayed range,
+
+$$
+ 1\le\frac{V_J(S)}{V(S)}\le1+e^{-W/2},\qquad
+ \left|\frac{V_J(S)}{2U(S)}-1\right|\le e^{-W/2}.
+$$
+
+Moreover for either $X(S)=V(S)$ or $X(S)=U(S)$,
+
+$$
+ \log X(S)=A+\left(\frac{\pi^2}{6}+o(1)\right)B
+$$
+
+uniformly over the same range. In particular, taking $n=S+1$ gives the [third term for every integer span](../../lean/Counting/Relative/FineSpanThird.lean) as $S\to\infty$. The relative approximations use the interval table budget $\exp(o(B))$ with no new horizons. The expansion for the logarithm alone does not give these relative errors.
+
+### Comparing span and interval counts
+
+We prove the [uniform comparison](../../lean/Counting/Relative/FineCompare.lean)
+
+$$
+ V(S)\le C(n)\le V(S)e^{W/2}.
+$$
+
+The left inequality uses the translate starting at zero. On the right, put $p=n-L$. Cutting a set at position $p$ gives an admissible set in each piece after translation. The two pieces determine the original set, so [restriction gives](../../lean/Counting/Relative/FineSplit.lean) $C(n)\le C(p)C(L)$. This uses no independence across the cut.
+
+For a nonempty set in the first piece, fix its start, gap count $m$ and span $D<p$. The gap deficit bound gives $Km\le D+K^3$, hence $m\le2K^2$ since $n\le K^3$ eventually. We have $8K^2\le L\le n$ eventually, so $D+m+2\le S$. Prepend a gap $S-D$ as in the preceding padding argument. The map is injective within each triple. Counting the empty set separately and using $V(S)\ge1$ gives [the bound](../../lean/Counting/Relative/FinePad.lean) $C(p)\le(p+1)^3 V(S)$.
+
+For $j=\lfloor(3L)^{1/3}\rfloor\le K/\ell^2$, the two-term interval estimate gives
+
+$$
+ \log C(L)\le j^2\ell\le W/\ell\le W/4
+$$
+
+eventually. See the [window estimates](../../lean/Counting/Relative/FineWindow.lean). Also $(p+1)^3\le K^{12}\le e^{W/4}$. Multiplying proves the comparison.
+
+### Keeping the relative error after selecting a span
+
+Each truncated word counted in excess at span $S$ contributes to the interval excess at starting point zero. Every other summand of the interval excess is nonnegative. Hence the [slice inequality](../../lean/Counting/Relative/FineSlice.lean) and the interval stopping guarantee give
+
+$$
+ 0\le V_J(S)-V(S)\le C_J(n)-C(n)\le e^{-W}C(n)\le e^{-W/2}V(S).
+$$
+
+This proves the [oriented estimate](../../lean/Counting/Relative/FineDirected.lean) without subtracting three approximations to interval counts.
+
+For reflection, let $k=\lfloor(3S)^{1/3}\rfloor-2$. Since $n\le2S$, eventually $K\le3k$. The mirror fraction bound below gives
+
+$$
+ P(S)\le V(S)\exp\left(-\frac{k^2}{4}(\log k-1/2)+k^2\right)\le V(S)e^{-W/2}.
+$$
+
+The [last step](../../lean/Counting/Relative/FineSymmetry.lean) uses $W\le K^2$ and $\log k\ge40$ eventually. Both $V_J(S)-V(S)$ and $P(S)$ lie in the same interval from zero to $V(S)e^{-W/2}$. Their difference is $V_J(S)-2U(S)$, and $2U(S)\ge V(S)$. This proves the [orbit estimate](../../lean/Counting/Relative/FineOrbits.lean).
+
+Finally $V(S)/2\le U(S)\le V(S)$, so [the two log counts](../../lean/Counting/Relative/FineSpanLog.lean) differ from $\log C(n)$ by at most $W/2+\log 2\le W$ eventually. Divide by $B$ and use $W/B=1/\ell\to0$ together with the interval third term.
+
 ## The size of the reflection correction
 
-With the same $K$, the [two-term logarithmic estimate](../../lean/Counting/Relative/MirrorCount.lean) is
+Return to $K=\lfloor(3S)^{1/3}\rfloor-2$ and $A=(K^2/2)(\log K-1/2)$. The [two-term logarithmic estimate](../../lean/Counting/Relative/MirrorCount.lean) is
 
 $$
  \log P(S)=\frac{K^2}{4}(\log K-1/2)+o(K^2).

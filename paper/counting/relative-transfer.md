@@ -498,10 +498,10 @@ $$
  \frac{1}{B}\log\frac{X_k(S)}{X(S)}=-I(d_k)+o(1).
 $$
 
-There is also a [relative estimate](../../lean/Counting/Relative/FineSizeRatio.lean). Fix $v,\varepsilon>0$. For every integer horizon
+There is also a [relative estimate](../../lean/Counting/Relative/FineTiltRatio.lean). Fix $v,\varepsilon>0$. For every integer horizon
 
 $$
- H\ge 6\big(I(d_k)+v+\varepsilon\big)W
+ H\ge 6\big(v+\varepsilon\big)W
 $$
 
 one has, uniformly for all the above pairs once $n$ is large enough,
@@ -511,7 +511,7 @@ $$
  \left|\frac{T_H(m,S)}{2U_k(S)}-1\right|\le e^{-vB}.
 $$
 
-One may replace $I(d_k)$ by an upper bound on $I$ over $E$ to use a common table. This gives a sufficient horizon. No optimality is asserted. The stopping test for the interval total alone need not certify the same relative accuracy for a rare size.
+The horizon is common to all sizes in the stated range. The threshold for $n$ may depend on $E,v,\varepsilon$. This gives a sufficient horizon. No optimality is asserted. The stopping test for the interval total alone need not certify the same relative accuracy for a rare size.
 
 **Conditional large deviations.** Choose uniformly among the $V(S)$ oriented words or among the $U(S)$ classes. Let $D$ be $d_k$ for the sampled size. The laws of $D$ satisfy a large deviation principle at speed $B$ with good rate $I$, uniformly in $S$ and in the choice of law. More explicitly,
 
@@ -544,13 +544,37 @@ For uniformity, any failure on $E$ yields a subsequence of bad sizes whose defic
 
 ### The cost of selecting one size
 
-Each extra word at the specified size contributes to the interval excess. For $H\ge(\varepsilon/2)W$ the [single-size excess](../../lean/Counting/Relative/FineSingleExcess.lean) is eventually at most
+Using the [total excess](../../lean/Counting/Relative/FineSingleExcess.lean) to bound the error at size $k$ would require an extra $6I(d_k)W$ in our sufficient horizon. We instead weight each gap and keep the size fixed throughout the estimate.
+
+Fix $c>0$ and choose an integer $R\ge1$ with $cR\ge c+6$. Put $a=c\ell/(4K)$ and $t=(c-1)\ell$. In the soft row above use cutoff $RK$ for $Y$ and $2RK$ for $w$. Thus $Y$ uses the new $a$ and equals $RK+1$ past its cutoff. Through its cutoff take $w(x)=\log(1+Y_0(x)e^{t-4ax})$, with $Y_0(x)=x+e^{-ax}/a$ as before. The new row entries are
 
 $$
- \exp\big(A+(z+\varepsilon/2)B-H\ell/6\big).
+ p_y(x)=Y(x)\exp(t-4ax-w(x)-w(x+y)).
 $$
 
-The oriented count is at least $\exp(A+(z-I(d_k)-\varepsilon/2)B)$ eventually. The stated horizon then bounds the [relative excess](../../lean/Counting/Relative/FineSizeExcess.lean) by $e^{-vB}$. The number of symmetric words of this size is at most $P(S)$. Choose $u_0\ge0$ bounding $I$ on $E$. The mirror bound at speed $B$ with exponent $u_0+v+1$ and the point probability with error one imply that the [symmetric fraction within the size](../../lean/Counting/Relative/FineSizeMirror.lean) is at most $e^{-vB}$. Subtract the two nonnegative errors as in the simultaneous span proof.
+For fixed $c,R$ we eventually have $c,R\le K^{1/120}$ and $R<K$. The sum through $RK$ is at most $Y(y)$ by the soft row inequality. Each [remote entry](../../lean/Counting/Relative/FineTiltKernel.lean) is at most $(K^2+1)e^{-7\ell}$, so the remote sum through $n\le K^4$ is at most one. For a given distance, the number of [hits through the cutoff](../../lean/Counting/Relative/FineTiltTargets.lean) is at most $11K^{81/120}$. Indeed with $b=\lceil K^{1/3}\rceil$ the number times $b$ is at most $RK+b+b^3$ by the suffix deficit bound. Since $Y(y)\ge K/(K^{1/120}\ell)$, the extra mass $1+(11K^{81/120}+1)e^{\ell/6}$ is at most $Y(y)/\ell^2$ eventually. This proves the [weighted row bound](../../lean/Counting/Relative/FineTiltRow.lean) with the same factor $e^{1/\ell^2}$ for each legal suffix.
+
+Write $P=4an+\sum_{i=1}^{2RK}(i-1)w(i)$. The [prefix tree](../../lean/Counting/Relative/FineTiltCapital.lean) now includes a factor $e^{tj}$ at depth $j$. Hence for $S<n$ and $H\ge 2RK$ the [excess at depth $m$](../../lean/Counting/Relative/FineTiltTail.lean) is at most
+
+$$
+ (m+1)(RK+1)\exp(P-tm+m/\ell^2-H\ell/6).
+$$
+
+For $m\le S$ the prefactor is at most $K^6$. The [critical cost estimate](../../lean/Counting/Relative/FineTiltCost.lean) gives
+
+$$
+ P-tm+18\ell\le A+\big(R_K(c)+(c-1)d_k\big)B,\qquad R_K(c)\to z/c.
+$$
+
+Here $R_K(c)$ is the [critical rate](../../lean/Counting/Interval/CriticalRate.lean) at zero capacity perturbation. The bulk term contributes $tK(K+1)/2$. Subtracting $tm$ leaves $(c-1)d_kB+t(K/2+1)$, with the last term covered by the finite rate allowance. As before $m\le 2K^2$ when the truncated count is positive, so [the depth cost](../../lean/Counting/Relative/FineTiltDepth.lean) adds at most $2B/\ell$.
+
+Along any sequence $d_k\to d>0$ choose $c=\sqrt{z/d}$. Then $z/c+(c-1)d=z-I(d)$, and [the cutoff condition](../../lean/Counting/Relative/FineTiltRange.lean) $2RK\le H$ holds eventually for $H\ge(\varepsilon/2)W$. Continuity and the same compact subsequence argument as for the joint count give [uniformly](../../lean/Counting/Relative/FineTiltUniform.lean)
+
+$$
+ T_H(m,S)-V_k(S)\le\exp\big(A+(z-I(d_k)+\varepsilon/2)B-H\ell/6\big).
+$$
+
+The oriented count is at least $\exp(A+(z-I(d_k)-\varepsilon/2)B)$ eventually. The stated horizon then bounds the [relative excess](../../lean/Counting/Relative/FineTiltRatio.lean) by $e^{-vB}$. The number of symmetric words of this size is at most $P(S)$. Choose $u_0\ge0$ bounding $I$ on $E$. The mirror bound at speed $B$ with exponent $u_0+v+1$ and the point probability with error one imply that the [symmetric fraction within the size](../../lean/Counting/Relative/FineSizeMirror.lean) is at most $e^{-vB}$. Subtract the two nonnegative errors as in the simultaneous span proof.
 
 ### Conditional laws
 

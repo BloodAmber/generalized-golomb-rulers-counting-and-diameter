@@ -9,6 +9,8 @@ up to translation and reflection. The formulas below use a finite recursion.
 Their running time can be large. We make no claim of a simple closed form,
 a complexity improvement over enumeration in the worst case, or priority.
 
+For the first question, John Akwei's [OEIS A400045](https://oeis.org/A400045) entry gives a recursive enumeration that stores all selected marks and updates their difference counts. The interval values below agree with the published sequence for $0\le n\le14$. The transfer here fixes the number of gaps and uses that number to bound the distances retained in the state.
+
 ## One transfer for both counts
 
 Let $m$ be the eventual number of gaps. Generate the ruler from right to

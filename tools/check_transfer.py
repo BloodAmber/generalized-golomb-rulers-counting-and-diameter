@@ -184,6 +184,8 @@ def check_cutoffs(n):
         for m in range(n):
             for D in range(n):
                 assert N(m, D, H) == spans[m, D]
+                if H:
+                    assert N(m, D, H) <= N(m, D, H-1), (n, H, m, D)
                 extra = spans[m, D] - exact_cells[m, D]
                 assert 0 <= (n-D)*extra <= len(accepted)-len(exact), (n, H, m, D)
 

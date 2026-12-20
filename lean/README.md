@@ -15,6 +15,8 @@ The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion 
 
 [FineTiltTail](Counting/Relative/FineTiltTail.lean) bounds the absolute excess for a prescribed gap count $m$ and span $S$. For parameters in [TiltRange](Counting/Relative/FineTiltTargets.lean), $S\le n\le K^4$ and $H\ge 2RK$, put $t=(c-1)\log K$ and let $P$ denote `tiltBill K R c n`. Then
 
+For adaptive joint enumeration, [FineGrid](Counting/Relative/FineGrid.lean) uses a finite rational grid. [FineGridFormula](Counting/Relative/FineGridFormula.lean) proves the finite search equivalence, bounds the number of weights and verifies the expanded rate formula. [FineCellTest](Counting/Relative/FineCellTest.lean) and [FineCellPass](Counting/Relative/FineCellPass.lean) prove safety and eventual acceptance. [FineCellStop](Counting/Relative/FineCellStop.lean), [FineCellRatio](Counting/Relative/FineCellRatio.lean) and [FineCellTables](Counting/Relative/FineCellTables.lean) give the individual bounds. [FineSharedStop](Counting/Relative/FineSharedStop.lean) takes the maximum and proves monotonicity of truncated counts. [FineSharedRatio](Counting/Relative/FineSharedRatio.lean) combines the cumulative table bound with both relative errors at every horizon from that maximum onward. Use the proof of `exact_reading` for exact margins. The theorem also accepts uniformly accurate estimates. In these files the index $r$ means $k-2$ for $k$ marks.
+
 $$
 T_H(m,S)-N(m,S)\le (m+1)(RK+1)\exp\left(P-tm+\frac{m}{(\log K)^2}-\frac{H\log K}{6}\right).
 $$

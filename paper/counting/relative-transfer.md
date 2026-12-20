@@ -576,6 +576,56 @@ $$
 
 The oriented count is at least $\exp(A+(z-I(d_k)-\varepsilon/2)B)$ eventually. The stated horizon then bounds the [relative excess](../../lean/Counting/Relative/FineTiltRatio.lean) by $e^{-vB}$. The number of symmetric words of this size is at most $P(S)$. Choose $u_0\ge0$ bounding $I$ on $E$. The mirror bound at speed $B$ with exponent $u_0+v+1$ and the point probability with error one imply that the [symmetric fraction within the size](../../lean/Counting/Relative/FineSizeMirror.lean) is at most $e^{-vB}$. Subtract the two nonnegative errors as in the simultaneous span proof.
 
+### A common adaptive horizon for prescribed sizes
+
+Fix a compact $E\subset(0,\infty)$ as in the joint enumeration theorem. The following choice trades some accuracy for a smaller table. It uses only truncated counts, even when the requested size has exponentially small probability.
+
+**Theorem.** The search below gives a common integer $J$ such that, uniformly over all requested $(S,k)$ and every $H\ge J$,
+
+$$
+ J=o(W),\qquad
+ 1\le\frac{T_H(k-1,S)}{V_k(S)}\le 1+e^{-W},\qquad
+ \left|\frac{T_H(k-1,S)}{2U_k(S)}-1\right|\le e^{-W}.
+$$
+
+All tables through $J$ together have at most $\exp(o(B))$ entries. For a single pair the same bounds hold with its own first accepted horizon. Taking $n=S+1$ again allows every sufficiently large integer span.
+
+**Search.** At integer horizon $H=0,\ldots,n$ consider positive rationals $q$ with reduced numerator and denominator at most $K$. Retain $q$ only if $K\ge30$, $\ell\ge12000000$, $q\ell\ge4$ and some integer $1\le R<K$ satisfies
+
+$$
+ q,R\le K^{1/120},\qquad qR\ge q+6,\qquad 2RK\le H.
+$$
+
+The [finite grid](../../lean/Counting/Relative/FineGridFormula.lean) contains at most $(2K+1)K$ weights. For $b=\pi^2/12$ the rate in the weighted proof is explicitly
+
+$$
+ R_K(q)=(24+4q)\frac{\ell^2}{K}+\frac{3}{\ell^2}\left(q+\frac2\ell\right)
+ +\frac{\ell}{K}+\frac bq+\frac b{q-3/\ell}+\frac{32}{q^2\ell}.
+$$
+
+If $T=T_H(k-1,S)>0$, evaluate the following margin to absolute error at most one for each retained $q$, stopping for this pair as soon as any estimate reaches one.
+
+$$
+ M=\log T-A-\left(R_K(q)+(q-1)d_k+\frac2\ell\right)B
+     +H\ell/6-2W.
+$$
+
+Use $n$ if no test passes. For a shared table take the maximum of the individual stopping distances over $S$ in the given span range and $2\le k\le n+1$ with $d_k\in E$, using zero for an empty family. All requested sizes eventually lie in this finite search by positivity and $k-1\le S<n$. The rational weights enter only the test. Each horizon needs just one integer recurrence, regardless of how many weights are tested.
+
+**Proof of accuracy.** An accepted estimate implies $M\ge0$. Thus the [weighted excess bound](../../lean/Counting/Relative/FineTiltDepth.lean) yields $T-V_k(S)\le T e^{-2W}$. Since $x=e^{-W}\le1/2$ eventually, $1/(1-x^2)\le1+x$. This gives the [oriented estimate](../../lean/Counting/Relative/FineCellTest.lean). The symmetric fraction is at most $e^{-B}\le e^{-W}$ eventually by the size mirror bound. The difference of the two nonnegative errors gives the [orbit estimate](../../lean/Counting/Relative/FineCellRatio.lean). Increasing $H$ can only remove extra words. The lower bound for the orbit ratio still follows from the exact oriented count and the mirror bound, even if the approximate margin is not monotone.
+
+**Proof of early acceptance.** Fix $\eta>0$. For $H\ge\eta W$ the [finite rational grid](../../lean/Counting/Relative/FineGrid.lean) eventually contains a $q$ for each requested size satisfying
+
+$$
+ R_K(q)+(q-1)d_k+2/\ell+I(d_k)<z+\eta/24.
+$$
+
+Indeed, along a sequence with $d_k\to d\in E$ choose a fixed positive rational near $\sqrt{z/d}$ so that $z/q+(q-1)d+I(d)<z+\eta/24$. Choose a fixed integer $R$ with $qR\ge q+6$. Both parameters eventually meet the grid conditions, since $W/K\to\infty$. The strict inequality survives by continuity and $R_K(q)\to z/q$. The compact subsequence argument then gives uniformity.
+
+The joint lower bound gives $\log T\ge A+(z-I(d_k)-\eta/24)B$. Hence $M\ge\eta B/12-2W\ge2$ eventually, forcing [acceptance](../../lean/Counting/Relative/FineCellPass.lean) even with the allowed numerical error. In particular $H=\lceil\min(\eta/2,1)W\rceil\le n$ eventually, and applying the argument with $\min(\eta/2,1)$ gives [first acceptance](../../lean/Counting/Relative/FineCellStop.lean) by that horizon. Thus $J+1\le\eta W$ eventually for every $\eta>0$.
+
+For each $H\le J$ the state budget obeys $\log Q(H)\le 3(J+1)\ell=o(B)$. Summing $(n+1)^3Q(H)$ through $J$ adds only $O(\log n)$ to the logarithm. The [individual](../../lean/Counting/Relative/FineCellTables.lean) and [shared](../../lean/Counting/Relative/FineSharedRatio.lean) theorems cover the exact margins. The shared result also permits any estimates satisfying the stated tolerance. These are asymptotic bounds on recurrence entries. They do not bound bit complexity or verify an implementation of real arithmetic or of membership in $E$.
+
 ### Conditional laws
 
 For either sampling convention, the [event count](../../lean/Counting/Relative/FineSpanLaw.lean) for a set of deficits is bounded by the interval event count. Indeed each size contributes at most its oriented count, which injects into the corresponding interval size by starting at zero. The size families are disjoint. The denominator differs from $C(n)$ by at most a factor $e^W$. For a closed set, apply the interval upper bound with exponent strictly between $v$ and $w$, absorbing $W=o(B)$ to get the [closed-set estimate](../../lean/Counting/Relative/FineSpanClosed.lean).

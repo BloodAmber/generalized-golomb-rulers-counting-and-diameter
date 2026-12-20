@@ -27,6 +27,14 @@ lemma Profile.invariant (h : Profile k s L B w) (y : ℕ) (_hy : y ∈ J) :
   refine sum_congr rfl fun b _ => ?_
   simp only [block,Nat.add_comm x y,and_left_comm]
 
+def slice (n m : ℕ) := (sets n lmCap).filter fun A => A.card = m+1
+
+def countAt (n m : ℕ) := max 1 (slice n m).card
+
+lemma countAt_le (n m : ℕ) : countAt n m ≤ (sets n lmCap).card := by
+  apply max_le _ (card_le_card (filter_subset _ _))
+  exact card_pos.mpr ⟨∅,by simp [sets,Marks.sorted,Marks.differences]⟩
+
 theorem Profile.count (h : Profile k s L B w) (hw : Law J P W) {n m : ℕ}
     {c η δ : ℝ} (hc : 1/2 ≤ c) (hu : c < 1) (he : 0 < η)
     (hs : ∀ a ∈ Ioc k n, (1+η)*c*a+1 < (a:ℝ))
@@ -35,10 +43,9 @@ theorem Profile.count (h : Profile k s L B w) (hw : Law J P W) {n m : ℕ}
       (∀ g ∈ S, AdjOk (k+1) g) ∧ (∀ g ∈ S, ∀ j ∈ J, (g.count j:ℝ) ≤ c*M j) ∧
       1-δ ≤ ∑ g ∈ S, W i g) :
     (m:ℝ) * flowEntropy J M E ≤ (∑ i ∈ J, M i) *
-      (log (sets n lmCap).card + 1 +
+      (log (countAt n m) + 1 +
        (δ + n*exp (-(((1+η)*log (1+η)-η)*(c*k)/2)))*(m*log (k+s:ℕ))) := by
-  have hn : 1 ≤ (sets n lmCap).card :=
-    card_pos.mpr ⟨∅,by simp [sets,Marks.sorted,Marks.differences]⟩
+  have hn : 1 ≤ countAt n m := le_max_left _ _
   have hsize : (J).card ≤ k+s := by rw [Nat.card_Icc]; have := h.low; omega
   refine hw.count (fun _ hi j _ => h.flux hi j) h.invariant
     (fun _ hi => (h.mass hi).1.le) hn (by have := h.pos; omega) hsize ?_
@@ -56,16 +63,20 @@ theorem Profile.count (h : Profile k s L B w) (hw : Law J P W) {n m : ℕ}
     have hsplit : (∑ g ∈ S.filter bad, W i g) + ∑ g ∈ G, W i g = ∑ g ∈ S, W i g :=
       sum_filter_add_sum_filter_not S bad (W i)
     linarith
-  have hsub : G.image marks ⊆ sets n lmCap := by
+  have hsub : G.image marks ⊆ slice n m := by
     intro A hh
     obtain ⟨g,hg',rfl⟩ := mem_image.mp hh
     obtain ⟨hx,hn⟩ := hg g hg'
-    exact h.ruler (by linarith) hu hspan (letters g hx) (hv g hx) (ha g hx) hn
+    refine mem_filter.mpr ⟨h.ruler (by linarith) hu hspan (letters g hx) (hv g hx) (ha g hx) hn,?_⟩
+    have hp : ∀ x ∈ g, 0 < x := fun x h' => lt_of_lt_of_le h.low (mem_Icc.mp (letters g hx x h')).1
+    have ht := congrArg List.length (sorted_marks hp)
+    rw [sorted,Finset.length_sort,length_points,(mem_words.mp (hS hx)).2] at ht
+    exact ht
   have hp (g) (hh : g ∈ G) (x) (hx : x ∈ g) : 0 < x :=
     lt_of_lt_of_le h.low (mem_Icc.mp (letters g (hg g hh).1 x hx)).1
   have hinj : Set.InjOn marks (G : Set (List ℕ)) :=
     fun a ha b hb e => marks_injective (hp _ ha) (hp _ hb) e
-  exact (card_image_of_injOn hinj).symm.trans_le (card_le_card hsub)
+  exact (card_image_of_injOn hinj).symm.trans_le ((card_le_card hsub).trans (le_max_right _ _))
 
 end RulerInterval.Layers
 #print axioms RulerInterval.Layers.Profile.count

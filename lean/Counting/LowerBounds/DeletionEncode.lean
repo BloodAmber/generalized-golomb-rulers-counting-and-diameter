@@ -39,14 +39,20 @@ private lemma recover {F : Finset (Finset ℕ)} {m : ℕ}
     have hu := ih ((erase_subset x A).trans ha) hh (by rw [card_erase_of_mem hx]; omega)
     exact Or.inr (mem_image.mpr ⟨(x,A.erase x),mem_product.mpr ⟨ha hx,hu⟩,insert_erase hx⟩)
 
+lemma compare_families {U V : Finset (Finset ℕ)} {m : ℕ}
+    (hu : ∀ A ∈ U, A ⊆ range n)
+    (h : ∀ A ∈ U, ∃ B ∈ V, B ⊆ A ∧ A.card ≤ B.card + m) :
+    U.card ≤ V.card*(n+1)^m := by
+  refine le_trans (card_le_card ?_) (size _ _ _)
+  intro A ha
+  obtain ⟨B,hb,hs,hc⟩ := h A ha
+  exact recover (hu A ha) hb hs hc
+
 lemma compare {m : ℕ}
     (h : ∀ A ∈ sets n f, ∃ B ∈ sets n g, B ⊆ A ∧ A.card ≤ B.card + m) :
     (sets n f).card ≤ (sets n g).card*(n+1)^m := by
   classical
-  refine le_trans (card_le_card ?_) (size _ _ _)
-  intro A ha
-  obtain ⟨B,hb,hs,hc⟩ := h A ha
-  exact recover (mem_powerset.mp (mem_filter.mp ha).1) hb hs hc
+  exact compare_families (fun _ ha => mem_powerset.mp (mem_filter.mp ha).1) h
 
 end RulerInterval.Deletion
 #print axioms RulerInterval.Deletion.compare

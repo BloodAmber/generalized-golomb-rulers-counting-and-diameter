@@ -42,6 +42,8 @@ For example, `import Counting.Exact.ShortTotal` exposes the theorem `LMTransfer.
 
 | Statement | Lean entry point |
 | --- | --- |
+| Stability at prescribed size, Section 12 | [Deletion.universal_fixed and universal_point](Counting/LowerBounds/DeletionLocal.lean), [universal_concentration](Counting/LowerBounds/DeletionConcentration.lean), [slice comparison](Counting/LowerBounds/DeletionSlice.lean) |
+| Prescribed size and concentration, Section 12 | [MarkTilt.fixed_marks and point_probability](Counting/Interval/MarkTiltCount.lean), [typical](Counting/Interval/MarkTiltTypical.lean), [deviations](Counting/Interval/MarkTiltTail.lean), [positive count](Counting/LowerBounds/LayerLocalPositive.lean), [fixed-size construction](Counting/LowerBounds/LayerApply.lean) |
 | Stability of the third coefficient, Section 11 | [Deletion.stable_third_term](Counting/LowerBounds/DeletionThird.lean), [logarithmic comparison](Counting/LowerBounds/DeletionRate.lean), [finite comparison](Counting/LowerBounds/DeletionCompare.lean), [deletion step](Counting/LowerBounds/DeletionStep.lean) |
 | LM interval counts, third coefficient | [Scale.count_third_term](Counting/LowerBounds/LayerThird.lean), [fixed grid](Counting/LowerBounds/LayerLiminf.lean), [integer construction](Counting/LowerBounds/LayerApply.lean), [Basel approximation](Counting/LowerBounds/LayerBasel.lean) |
 | Preliminary third-term bounds | [Soft.third_bounds](Counting/Interval/SoftRemainder.lean), [Soft.curve_sum](Counting/Interval/SoftBasel.lean), [Soft.upper](Counting/Interval/SoftUpper.lean), [RulerInterval.Blend.third_order](Counting/LowerBounds/BlendScale.lean), [finite parameters](Counting/LowerBounds/BlendParameters.lean), [stationary entropy](Counting/LowerBounds/ShannonCount.lean) |

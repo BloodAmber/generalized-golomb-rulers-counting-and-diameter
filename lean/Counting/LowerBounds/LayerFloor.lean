@@ -14,22 +14,17 @@ def gridPenalty (K k s : ℕ) (G : ℝ) :=
   (K:ℝ)*(K+1)/4+8*(s:ℝ)^2-((k:ℝ)-2*s)*G
 
 set_option maxHeartbeats 800000 in
-theorem Profile.rounded (h : Profile k s L B w)
+theorem Profile.by_size {m : ℕ} (h : Profile k s L B w)
     (hk : k ≤ K) (hu : K ≤ k+s) (hk' : 2 ≤ K)
     (hn : (n:ℝ) ≤ U^4) (he : 0 < η) (he' : η ≤ 1/6)
     (ht : 192*log U ≤ η^2*(p*L)) (hl : 1 ≤ η*(p*L))
     (hz : 10*η*A < Z) (hs : ∑ b ∈ B, w b * Blend.moment b < n)
-    (hd : 0 ≤ gridPenalty K k s (gain k s B w)) :
-    (Z-9*η*A-1)*log K - gridPenalty K k s (gain k s B w) - 1 - 2*U ≤
-      log (sets n lmCap).card := by
-  let m := ⌊Z-9*η*A⌋₊
+    (hd : 0 ≤ gridPenalty K k s (gain k s B w)) (hm : (m:ℝ) ≤ Z-9*η*A) :
+    (m:ℝ)*log K - gridPenalty K k s (gain k s B w) - 1 - 2*U ≤
+      log (countAt n m) := by
   have ha : 0 ≤ A := (sq_nonneg _).trans h.upper_mass.2.2.1
   have hx := mul_nonneg he.le ha
   have hZ : 0 < Z := by linarith
-  have hm : (m:ℝ) ≤ Z-9*η*A := Nat.floor_le (by linarith)
-  have hm' : Z-9*η*A-1 ≤ (m:ℝ) := by
-    unfold m
-    linarith [Nat.lt_floor_add_one (Z-9*η*A)]
   have hmz : (m:ℝ) ≤ Z := by linarith
   have hb : 2 ≤ U := by exact_mod_cast hk'.trans hu
   have hc : 0 < U := by linarith
@@ -58,13 +53,35 @@ theorem Profile.rounded (h : Profile k s L B w)
     rw [div_mul_eq_mul_div,div_le_iff₀ (by positivity)]
     linarith [mul_le_mul_of_nonneg_right (hmz.trans h.upper_mass.2.1) hlog,
       mul_le_mul_of_nonneg_left (log_le_sub_one_of_pos hc) (sq_nonneg U),sq_nonneg U]
-  have hkm := mul_le_mul_of_nonneg_right hm'
-    (log_nonneg (by exact_mod_cast (show 1 ≤ K by omega)) : 0 ≤ log K)
   have hpen := mul_le_mul_of_nonneg_right hmz hd
   apply le_of_mul_le_mul_left _ hZ
   unfold gridPenalty at hpen ⊢
-  linarith only [hv,hpen,mul_le_mul_of_nonneg_left (herr.trans hsmall) hZ.le,
-    mul_le_mul_of_nonneg_left hkm hZ.le]
+  linarith only [hv,hpen,mul_le_mul_of_nonneg_left (herr.trans hsmall) hZ.le]
+
+set_option maxHeartbeats 800000 in
+theorem Profile.rounded (h : Profile k s L B w)
+    (hk : k ≤ K) (hu : K ≤ k+s) (hk' : 2 ≤ K)
+    (hn : (n:ℝ) ≤ U^4) (he : 0 < η) (he' : η ≤ 1/6)
+    (ht : 192*log U ≤ η^2*(p*L)) (hl : 1 ≤ η*(p*L))
+    (hz : 10*η*A < Z) (hs : ∑ b ∈ B, w b * Blend.moment b < n)
+    (hd : 0 ≤ gridPenalty K k s (gain k s B w)) :
+    (Z-9*η*A-1)*log K - gridPenalty K k s (gain k s B w) - 1 - 2*U ≤
+      log (sets n lmCap).card := by
+  let m := ⌊Z-9*η*A⌋₊
+  have ha : 0 ≤ A := (sq_nonneg _).trans h.upper_mass.2.2.1
+  have hx := mul_nonneg he.le ha
+  have hZ : 0 < Z := by linarith
+  have hm : (m:ℝ) ≤ Z-9*η*A := Nat.floor_le (by linarith)
+  have hm' : Z-9*η*A-1 ≤ (m:ℝ) := by
+    unfold m
+    linarith [Nat.lt_floor_add_one (Z-9*η*A)]
+  have hu' := h.by_size hk hu hk' hn he he' ht hl hz hs hd hm
+  have hp : 0 < (countAt n m:ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _))
+  have hh := log_le_log hp (Nat.cast_le.mpr (countAt_le n m))
+  have hkm := mul_le_mul_of_nonneg_right hm'
+    (log_nonneg (by exact_mod_cast (show 1 ≤ K by omega)) : 0 ≤ log K)
+  linarith
 
 end RulerInterval.Layers
+#print axioms RulerInterval.Layers.Profile.by_size
 #print axioms RulerInterval.Layers.Profile.rounded

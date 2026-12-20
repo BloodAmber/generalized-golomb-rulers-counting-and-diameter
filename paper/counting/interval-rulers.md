@@ -34,6 +34,8 @@ In particular for $f(d)=d-1$ this gives
 $\log C_f(n)=\tfrac12(3n)^{2/3}(\tfrac13\log(3n)-\tfrac12)+o(n^{2/3})$.
 For [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2), Theorem 1 gives two terms for the logarithm of the interval count. [Theorem 1a](#10-the-exact-third-coefficient) adds the term $\pi^2 K^2/(6\log K)$ with error $o(K^2/\log K)$. [Theorem 1b](#11-stability-under-changes-of-capacity) extends this third term to $f(d)=d+o(d/(\log d)^2)$. Theorem 3 gives two terms for the logarithm of the count at minimum diameter with the number of marks fixed. Both estimates have Lean proofs. The separate [truncation theorem](relative-transfer.md) uses these lower bounds to obtain relative error $o(1)$ for both counts. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
 
+[Section 12](#12-counting-at-a-prescribed-number-of-marks) determines the logarithmic count at a prescribed number of marks and the second term of the typical cardinality. Both results extend to the capacities of Theorem 1b.
+
 **Theorem 2.** [Lean probability limits](../../lean/Probability/Windows/IntervalProbability.lean) · [Window proof](../../lean/Guides/windows.md) · [Gap count](../../lean/Counting/Interval/GapLimit.lean)
 
 Choose a set uniformly from those counted. With probability tending to one the number of gaps between successive marks is $(1+o(1))N$. For each fixed positive $r$, the empirical distribution of consecutive $r$-tuples of gaps divided by $K$ converges weakly in probability to the stationary Markov law. We state this in terms of convergence in probability against each fixed bounded continuous test. The initial distribution and transition law are
@@ -81,6 +83,8 @@ letters. [The truncated-chain argument](../../lean/Guides/linear-lower.md) prove
 [FiniteLower](../../lean/Counting/LowerBounds/FiniteLower.lean) turns this mass into a lower bound using the maximum probability of a retained word and the injectivity of the partial-sums map. [LowerScale](../../lean/Counting/LowerBounds/LowerScale.lean) checks the ceiling, strict diameter inequality and capacity margins. The resulting loss is at most $(20c+20)\eta K^2(\log K+1)=o(K^2)$. Combining the bounds gives [Theorem 1](../../lean/Counting/Interval/LinearCount.lean).
 
 ## 3. Number of gaps in Theorem 2
+
+For the LM interval model, [Section 12](#12-counting-at-a-prescribed-number-of-marks) sharpens the first-order result below to an explicit second term and gives point probabilities on the logarithmic scale.
 
 For $m$ gaps the [deterministic estimate](../../lean/Counting/LowerBounds/GapCeiling.lean) is $Km\le n+\sum_{i\le K}(K-i)f(i)$. This gives $m\le N+o(K^2)$. The total weight of all subsets under the weight $K^{-|A|}$ is $(1+1/K)^n$. Every set with at most $m$ gaps weighs at least $K^{-(m+1)}$. [IntervalShort](../../lean/Counting/Interval/IntervalShort.lean) compares this bound with Theorem 1. For each fixed $\varepsilon>0$, [GapLimit](../../lean/Counting/Interval/GapLimit.lean) bounds the fraction with $|m-N|>\varepsilon N$ by $\exp(-\varepsilon cK^2\log K/4)$ eventually.
 
@@ -400,10 +404,10 @@ $$
  +n\exp\left(-\frac{ck}{2}((1+\eta)\log(1+\eta)-\eta)\right).
 $$
 
-Then [Profile.finite](../../lean/Counting/LowerBounds/LayerFinite.lean) gives
+Let $C_m(n)$ count the LM sets in the interval with exactly $m+1$ marks. The construction uses words of exactly $m$ positive gaps, so each resulting set has this cardinality. We use $\max(1,C_m(n))$ in the entropy inequality to allow an empty family. This number is at most $C(n)$ since the empty set is always admissible. Then [Profile.finite](../../lean/Counting/LowerBounds/LayerFinite.lean) gives
 
 $$
- \log C(n)\ge mQ/Z-1-\varepsilon m\log(k+s).
+ \log\max(1,C_m(n))\ge mQ/Z-1-\varepsilon m\log(k+s).
 $$
 
 The distance estimates below permit $L=1$. For the counting bound the additional condition $\eta pL\ge1$ must also hold.
@@ -467,7 +471,7 @@ $$
 in place of the row-sum formula and the original span test. Then
 
 $$
- \log C(n)\ge\frac mZ\left(Z\log K-\frac{K(K+1)}4-8s^2+(k-2s)G\right)
+ \log\max(1,C_m(n))\ge\frac mZ\left(Z\log K-\frac{K(K+1)}4-8s^2+(k-2s)G\right)
  -1-\varepsilon m\log(k+s).
 $$
 
@@ -634,6 +638,110 @@ $$
 $$
 
 Interchanging $f,g$ and then taking $\varepsilon$ arbitrarily small proves that the difference is $o(K^2/\ell)$. The choice $g(d)=d-1$ for $d>0$ transfers Theorem 1a to $f$.
+
+## 12. Counting at a prescribed number of marks
+
+For the LM interval model set
+
+$$
+ \ell=\log K,\quad F=\frac{K^2}{2}(\ell-1/2),\quad
+ B=K^2/\ell,\quad W=K^2/\ell^2,\quad z=\pi^2/6.
+$$
+
+Write $C_m(n)$ for the number of sets with exactly $m+1$ marks. In this section $A$ is uniform among all $C(n)$ sets, including the empty set.
+
+**Theorem 2a.** Let $m=m(n)$ be any sequence of nonnegative integers such that $(K^2/2-m)/W\to d$ for a fixed $d>0$. Then $C_m(n)>0$ eventually and
+
+$$
+ \log C_m(n)=F+\bigl(2\sqrt z\sqrt d-d+o(1)\bigr)B.
+$$
+
+Equivalently, with $I(d)=(\sqrt d-\sqrt z)^2$,
+
+$$
+ \frac1B\log\Pr\{|A|=m+1\}\longrightarrow -I(d).
+$$
+
+See the [Lean proofs of both limits](../../lean/Counting/Interval/MarkTiltCount.lean). These are point probabilities on a logarithmic scale. No averaging over nearby integers is required.
+
+**Theorem 2b.** Put $D(A)=(K^2/2-|A|)/W$. For $0<d<z$ consider the event $D(A)\le d$ and for $d>z$ consider $D(A)\ge d$. For every $v<I(d)$ either event in its indicated range has probability at most $e^{-vB}$ eventually. In particular, for each $\varepsilon>0$ there exists $v>0$ such that for all sufficiently large $n$,
+
+$$
+ \Pr\{|D(A)-z|\ge\varepsilon\}\le 2e^{-vB}.
+$$
+
+Thus the typical number of marks is $K^2/2-(z+o(1))W$ in probability. The [one-sided estimates](../../lean/Counting/Interval/MarkTiltTail.lean) and [concentration theorem](../../lean/Counting/Interval/MarkTiltTypical.lean) use actual set cardinality. The difference of one between marks and gaps has no effect on either limit.
+
+### An upper bound with a weight per gap
+
+Fix $c>0$. Put $\beta=c\ell/K$, $a=\beta/4$ and $t=(c-1)\ell$. Replace the odds $u_x$ in Section 8 by $H(x)e^{t-\beta x}$ and use the resulting prices $w(x)$. Multiplication by $e^t$ preserves the bound on $u_{x+y}/u_x$. Thus the [row inequality](../../lean/Counting/Interval/MarkTiltRows.lean) still holds when each transition includes the factor $e^t$.
+
+For any family $S$ of admissible sets with $t\,\mathrm{gaps}(A)\ge h$ throughout $S$, the [prefix tree estimate](../../lean/Counting/Interval/MarkTiltTree.lean) and [sum over lengths](../../lean/Counting/Interval/MarkTiltFamily.lean) give
+
+$$
+ |S|\le (n+1)^3\exp\left(\beta n+\sum_{x=1}^{2n}(x-1)w(x)-h\right).
+$$
+
+Indeed each word of length $m$ receives the additional factor $e^{tm}$ in its terminal weight. For nonempty sets the bound uses at most $n$ translations, $n+1$ possible gap counts, and initial height $n+1$. If the empty set belongs to $S$, then $h\le0$ and the displayed factor covers that extra set too.
+
+The [height correction](../../lean/Counting/Interval/MarkTiltCost.lean) costs at most $a^{-2}$ as in Section 8. The [two sides of the sum](../../lean/Counting/Interval/MarkTiltSides.lean) now use $\beta K=\ell+t$. Below $K$ the linear part of each summand gains $tx$, while the two error sums retain the rates $\beta$ and $\beta-3/K$. With $J=\pi^2/12$, the resulting [bound](../../lean/Counting/Interval/MarkTiltEstimate.lean) for the exponent including $3\log(n+1)$ is
+
+$$
+ F+tK(K+1)/2-h+20K\ell+2\beta K^2+
+ KJ/\beta+KJ/(\beta-3/K)+a^{-2}.
+$$
+
+If $(1-c)D(A)\ge u$ on $S$, we may take $h=tK(K+1)/2+uB-2(c+1)K\ell$. This allows for the difference between marks and gaps and for the linear term in $K(K+1)/2$. Hence for large $K$
+
+$$
+ |S|\le\exp(F+(E_c(K)-u)B),
+$$
+
+$$
+ E_c(K)=(24+4c)\ell^2/K+J/c+J/(c-3/\ell)+16/(c^2\ell)\longrightarrow z/c.
+$$
+
+See [the finite inequality](../../lean/Counting/Interval/MarkTiltBound.lean) and [its normalization](../../lean/Counting/Interval/MarkTiltScale.lean). For the one-sided events take $c=\sqrt z/\sqrt d$ and $u=(1-c)d$. Then $z/c-u=2\sqrt z\sqrt d-d=z-I(d)$. Dividing by the count in Theorem 1a proves the one-sided assertions. Apply these bounds at $z\pm\min(\varepsilon,z/2)$ for concentration. For sets with exactly $m+1$ marks take $u=(1-c)(K^2/2-m-1)/W$. This gives the [upper bound for a single size](../../lean/Counting/Interval/MarkTiltLocal.lean).
+
+### Matching the bound for one integer size
+
+Use Section 9 with $m$ prescribed. Given any $t<2\sqrt z\sqrt d-d$, choose $0<e<\min(z,d)$ so small that $t+d<2\sqrt{z-e}\sqrt{d-e}$. By Section 10 some finite grid with step $a_0>0$ has $2a_0H_*-a_0^2D>z-e$. Here $D=\sum_i(2i+1)u_i>0$ is the grid moment from Section 9. Completing a square gives $H_*>\sqrt{z-e}\sqrt D$. Keep its weights and [change the step](../../lean/Counting/LowerBounds/LayerRescale.lean) to $a=\sqrt{d-e}/\sqrt D$. Now
+
+$$
+ a^2D<d,\qquad 2aH_*>t+d.
+$$
+
+Choose $2a^2D<b<a^2D+d$ and use the integer construction of Section 10. The same span and probability bounds hold. Since $V/W\to a^2D-b>-d$, eventually $m\le K^2/2+V\le Z-9\eta A_0$, where $A_0=U^2/p^2$ denotes the mixing cost. The [fixed-size form](../../lean/Counting/LowerBounds/LayerFloor.lean) of the counting inequality gives
+
+$$
+ \log\max(1,C_m(n))-F\ge
+ (m-K^2/2)\ell+(k-2s)2RH_*-8s^2-6K.
+$$
+
+After division by $B$ the right-hand side tends to $-d+2aH_*>t$. This proves the [lower bound](../../lean/Counting/LowerBounds/LayerLocalLower.lean). Taking $t=-d$ already shows $\log\max(1,C_m(n))>0$ eventually since $F/B\to\infty$. Thus the [positive count](../../lean/Counting/LowerBounds/LayerLocalPositive.lean) itself satisfies the bound. Combining the two sides proves Theorem 2a, and subtracting Theorem 1a gives the probability limit.
+
+### Transfer to nonmonotone capacities
+
+**Theorem 2c.** For every capacity satisfying Theorem 1b, the [fixed-size count and point probability](../../lean/Counting/LowerBounds/DeletionLocal.lean) of Theorem 2a and the [two-sided concentration inequality](../../lean/Counting/LowerBounds/DeletionConcentration.lean) of Theorem 2b hold with the same $z,B,W$. Here $C_{f,m}(n)$ counts the sets of $m+1$ marks satisfying $f$, and the probability is uniform among all sets satisfying $f$ in the interval.
+
+For two such capacities let $J(f,g;n)$ be the smallest number of deletions sufficient to turn every admissible set for $f$ into one for $g$, allowing a different choice of marks for each set. Section 11 shows that $J=J(f,g;n)$ satisfies $J\le16\varepsilon W$ eventually for every $\varepsilon>0$. Thus [the required number of deletions](../../lean/Counting/LowerBounds/DeletionDistance.lean) is $o(W)$ in either direction and $J\log(n+1)=o(B)$.
+
+A set of $m+J+1$ marks leaves at least $m+1$ marks after the conversion. Discard any further marks required to leave exactly $m+1$. Admissibility is hereditary, and recording all removed positions gives the [fixed-size comparison](../../lean/Counting/LowerBounds/DeletionSlice.lean)
+
+$$
+ C_{f,m+J}(n)\le C_{g,m}(n)(n+1)^J.
+$$
+
+Let $g$ be the LM capacity and $J'=J(g,f;n)$. For the sequence in Theorem 2a we have $m\ge J$ eventually. Applying the comparison in both directions yields
+
+$$
+ C_{g,m+J'}(n)(n+1)^{-J'}\le C_{f,m}(n)
+ \le C_{g,m-J}(n)(n+1)^J.
+$$
+
+Both shifted sequences have the same limiting deficit $d$. In particular the left side is positive eventually. Theorem 2a and the [logarithmic comparison](../../lean/Counting/LowerBounds/DeletionPoint.lean) give the stated count. Subtract Theorem 1b to obtain the probability limit.
+
+Finally, an exceptional set with $|D(A)-z|\ge\varepsilon$ can be converted by at most $J$ deletions into an LM set with $|D-z|\ge\varepsilon/2$, since [the change in deficit](../../lean/Counting/LowerBounds/DeletionTypical.lean) is at most $J/W$. Recording the deletions and comparing the two total counts in the reverse direction multiplies the LM exceptional fraction by at most $(n+1)^{J+J'}$. If the LM bound is $2e^{-vB}$, the resulting bound is at most $2e^{-vB/2}$ eventually.
 
 ## Related notes
 

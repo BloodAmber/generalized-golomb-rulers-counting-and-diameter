@@ -187,6 +187,32 @@ $$
 
 [三段容量界](lean/Counting/LowerBounds/LayerCapacity.lean) · [长距离尾界](lean/Counting/LowerBounds/LayerLongTail.lean) · [首次超限分组](lean/Counting/LowerBounds/LayerFirstFailure.lean)
 
+### 一把随机标尺通常有多少个刻度
+
+在区间内所有线性重数标尺中等概率抽取一个集合 $A$。设 $z=\pi^2/6$，$W=K^2/(\log K)^2$，$B=K^2/\log K$。刻度数通常比 $K^2/2$ 少约 $zW$。更准确地说，对每个固定的 $\varepsilon>0$，存在 $v>0$，使充分大的 $n$ 都满足
+
+$$
+ \Pr\left(\left|\frac{K^2/2-|A|}{W}-z\right|\ge\varepsilon\right)\le2e^{-vB}.
+$$
+
+[正文第 12 节](paper/counting/interval-rulers.md#12-counting-at-a-prescribed-number-of-marks)还给出了指定刻度数的计数。令 $C_m(n)$ 表示恰有 $m+1$ 个刻度的集合数，其中 $m$ 是相邻间隙数。只要整数序列 $m=m(n)$ 满足 $(K^2/2-m)/W\to d>0$，就有
+
+$$
+ \log C_m(n)=\frac{K^2}{2}(\log K-1/2)+(2\sqrt z\sqrt d-d+o(1))B.
+$$
+
+减去总数的对数，得到恰有 $m+1$ 个刻度的概率为 $\exp(-((\sqrt d-\sqrt z)^2+o(1))B)$。例如缺口系数为 $4z$ 时，概率为 $\exp(-(z+o(1))B)$。缺口系数为 $z$ 时，指数主项为零，单凭这个公式无法判断某个具体整数的概率有多大。
+
+上界给每个间隙附加同一个权重，调整权重就能分别估计刻度偏多或偏少的集合。下界保留指定的间隙数，重新选择对称阈值之间的距离。证明还单独验证了目标集合在充分大时非空。这里没有对相邻的整数刻度数做平均，也没有假设各个间隙独立。
+
+[指定刻度数与单点概率](lean/Counting/Interval/MarkTiltCount.lean) · [非空性](lean/Counting/LowerBounds/LayerLocalPositive.lean) · [指数集中](lean/Counting/Interval/MarkTiltTypical.lean)
+
+**容量变化时，为什么仍能精确指定刻度数？** [定理 2c](paper/counting/interval-rulers.md#transfer-to-nonmonotone-capacities)把指定刻度数的对数计数、单点概率极限和双侧指数集中推广到了所有满足 $(f(d)-d)(\log d)^2/d\to0$ 的容量。
+
+令 $J$ 为从容量 $f$ 转到线性重数限制所需的最坏删点数，$J'$ 为反方向所需的最坏删点数。两者都是 $o(W)$。为了得到恰好 $m+1$ 个刻度，从标准模型中有 $m+J'+1$ 个刻度的标尺出发，先删点满足新限制，再删掉多余刻度，直到恰好剩下 $m+1$ 个。反向比较则从目标集合删到标准模型的 $m-J+1$ 个刻度。这两种偏移都不改变极限中的 $d$，记录删点位置带来的对数代价也是 $o(B)$。
+
+[指定刻度数的推广](lean/Counting/LowerBounds/DeletionLocal.lean) · [双侧集中的推广](lean/Counting/LowerBounds/DeletionConcentration.lean)
+
 ### 短距离的容量用了多少
 
 从区间内所有合法标尺中等概率抽一把。距离 $d$ 最多允许出现 $d-1$ 次，实际出现次数 $R_A(d)$ 包括中间隔着其他刻度的点对。令 $K=\lfloor(3n)^{1/3}\rfloor$，$B=K^2/\log K$。前 $K$ 个距离总共有 $K(K-1)/2$ 个可用名额。对充分大的 $n$ 和任意 $u\ge0$，有

@@ -27,13 +27,15 @@ lemma clean {L : ℕ} (h : ∀ d, hits A d ≤ f d) :
   have hx' := (mem_sdiff.mp (starts_sub _ _ hx)).2
   exact hx' (mem_biUnion.mpr ⟨d,mem_range.mpr hd,starts_mono sdiff_subset _ hx⟩)
 
-theorem comparison {m L : ℕ}
+def repair (f g : ℕ → ℕ) (n j : ℕ) : Prop :=
+  ∀ A ∈ sets n f, ∃ B ∈ sets n g, B ⊆ A ∧ A.card ≤ B.card+j
+
+theorem repairs {m L : ℕ}
     (hm : 0 < M) (hs : ∀ A ∈ sets n f, (A.card:ℝ) ≤ M) (hr : 0 < r)
     (hg : ∀ d ≥ L, r ≤ g d)
     (hc : ∀ d ≥ L, (f d:ℝ) ≤ (1+δ)*g d)
     (ht : log ((n:ℝ)+1)+r*δ ≤ r/2/M*m) :
-    (sets n f).card ≤ (sets n g).card*(n+1)^((∑ i ∈ range L, f i)+m) := by
-  apply compare
+    repair f g n ((∑ i ∈ range L, f i)+m) := by
   intro A ha
   obtain ⟨hn,hf⟩ := valid.mp ha
   obtain ⟨B,hb,hb',hb0⟩ := clean (L:=L) hf
@@ -52,6 +54,14 @@ theorem comparison {m L : ℕ}
   · exact hCg d (mem_Ico.mpr ⟨by omega,hd⟩)
   rw [outside hn' (by omega)]
   exact Nat.zero_le _
+
+theorem comparison {m L : ℕ}
+    (hm : 0 < M) (hs : ∀ A ∈ sets n f, (A.card:ℝ) ≤ M) (hr : 0 < r)
+    (hg : ∀ d ≥ L, r ≤ g d)
+    (hc : ∀ d ≥ L, (f d:ℝ) ≤ (1+δ)*g d)
+    (ht : log ((n:ℝ)+1)+r*δ ≤ r/2/M*m) :
+    (sets n f).card ≤ (sets n g).card*(n+1)^((∑ i ∈ range L, f i)+m) := by
+  exact compare (repairs hm hs hr hg hc ht)
 
 end RulerInterval.Deletion
 #print axioms RulerInterval.Deletion.comparison

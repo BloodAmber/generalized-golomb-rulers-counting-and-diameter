@@ -33,7 +33,7 @@ theorem Profile.variational (h : Profile k s L B w) {n m K : ℕ}
     (hbudget : (m:ℝ) + (2*c+4)*η*A ≤ c*Z) :
     (m:ℝ) * (Z*log K - ((K:ℝ)*(K+1)/4 + 8*(s:ℝ)^2) +
       ((k:ℝ)-2*s)*gain k s B w) ≤ Z *
-      (log (sets n lmCap).card + 1 +
+      (log (countAt n m) + 1 +
        ((J).card * exp (-(log (1+η)*η*(w (k+s)*L))) +
         n*exp (-(((1+η)*log (1+η)-η)*(c*k)/2)))*(m*log (k+s:ℕ))) := by
   have hZ : (∑ i ∈ J, M i) = Z := h.total_mass

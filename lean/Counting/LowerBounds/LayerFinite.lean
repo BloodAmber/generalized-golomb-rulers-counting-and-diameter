@@ -45,7 +45,7 @@ theorem Profile.finite (h : Profile k s L B w) {n m : ℕ}
     (hz : 2*η*A < ∑ j ∈ J, M j)
     (hbudget : (m:ℝ) + (2*c+4)*η*A ≤ c*(∑ j ∈ J, M j)) :
     (m:ℝ) * flowEntropy J M E ≤ (∑ i ∈ J, M i) *
-      (log (sets n lmCap).card + 1 +
+      (log (countAt n m) + 1 +
        ((J).card * exp (-(log (1+η)*η*(w (k+s)*L))) +
         n*exp (-(((1+η)*log (1+η)-η)*(c*k)/2)))*(m*log (k+s:ℕ))) := by
   refine h.count h.law hc hu he hs hspan ?_

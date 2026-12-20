@@ -181,6 +181,36 @@ $$
 
 [英文证明](paper/counting/relative-transfer.md#one-adaptive-horizon-for-many-spans) · [区间与跨度的比较](lean/Counting/Relative/FineCompare.lean) · [反射等价类](lean/Counting/Relative/FineOrbits.lean) · [第三项系数](lean/Counting/Relative/FineSpanThird.lean)
 
+### 同时指定跨度和刻度数
+
+上一节把所有刻度数的结果相加。现在同时指定跨度 $S$ 和刻度数 $k\ge2$。沿用上一节的区间参数和跨度范围，记 $V_k(S)$ 为只消除平移的计数，$U_k(S)$ 为同时消除平移和反射的计数。令
+
+$$
+ z=\pi^2/6,\qquad d_k=\frac{K^2/2-k}{W},\qquad I(d)=(\sqrt d-\sqrt z)^2\quad(d\ge0).
+$$
+
+任选固定的 $0<a\le b<\infty$。只要 $d_k\in[a,b]$，对充分大的 $n$，范围内的每一对 $(S,k)$ 都有合法标尺。无论用哪种计数方式，以下公式都对这些整数对一致成立，
+
+$$
+ \log X_k(S)=\frac{K^2}{2}(\log K-1/2)+\big(z-I(d_k)+o(1)\big)B.
+$$
+
+这里 $X$ 可以取 $V$ 或 $U$。比如取 $d_k$ 接近 $4z$，则 $I(d_k)$ 接近 $z$，对数计数里的第三项系数接近零。这一规模的标尺在相同跨度的标尺中只占约 $\exp((-z+o(1))B)$ 的比例，其中假设 $d_k\to4z$。
+
+**如何得到相对误差保证？** 给定常数 $v,\varepsilon>0$，只要递推检查到的整数距离满足
+
+$$
+ H\ge6\big(I(d_k)+v+\varepsilon\big)W,
+$$
+
+就能用 $T_H(k-1,S)$ 估计 $V_k(S)$，用它的一半估计 $U_k(S)$，两种相对误差都至多为 $e^{-vB}$。这个距离是充分条件。要让一张表覆盖整个刻度数范围，可以把 $I(d_k)$ 换成该范围内的最大值。
+
+**为什么切去末段还能控制刻度数？** 末段最多有 $q=\lfloor K^2/\ell^4\rfloor$ 个刻度。先从有 $k-1+q$ 个刻度的集合出发，切去末段后继续删除，直到恰好剩 $k-1$ 个刻度。再补一个长间隙，便同时得到所需的跨度和刻度数。记录被删刻度的位置、原起点和跨度只带来 $o(B)$ 的对数损失。
+
+**固定跨度下的抽样。** 从全部有向标尺或全部反射等价类中等概率抽取一个，$d_k$ 满足速度为 $B$、速率函数为 $I$ 的大偏差原理，负半轴上定义 $I=+\infty$。零点的邻域也满足开集下界。上面的单个刻度数公式要求 $d_k$ 与零保持固定正距离，不能直接代入最大刻度数。
+
+[英文证明](paper/counting/relative-transfer.md#prescribing-both-span-and-number-of-marks) · [联合计数](lean/Counting/Relative/FineJointUniform.lean) · [相对误差](lean/Counting/Relative/FineSizeRatio.lean) · [闭集上界](lean/Counting/Relative/FineSpanClosed.lean) · [开集下界](lean/Counting/Relative/FineSpanOpen.lean)
+
 ### 区间计数的定量误差
 
 更一般地，定理 1 允许距离 $d$ 出现至多 $f(d)=cd+O(d^{1-\alpha})$ 次，其中 $c,\alpha>0$。[第一部分正文](paper/counting/interval-rulers.md)给出完整假设和证明。

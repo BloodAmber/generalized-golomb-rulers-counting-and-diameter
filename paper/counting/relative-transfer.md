@@ -477,9 +477,86 @@ $$
  P(S)\le V(S)\exp\left(-\frac{k^2}{4}(\log k-1/2)+k^2\right)\le V(S)e^{-W/2}.
 $$
 
-The [last step](../../lean/Counting/Relative/FineSymmetry.lean) uses $W\le K^2$ and $\log k\ge40$ eventually. Both $V_J(S)-V(S)$ and $P(S)$ lie in the same interval from zero to $V(S)e^{-W/2}$. Their difference is $V_J(S)-2U(S)$, and $2U(S)\ge V(S)$. This proves the [orbit estimate](../../lean/Counting/Relative/FineOrbits.lean).
+In fact for each fixed $t>0$ the [mirror comparison](../../lean/Counting/Relative/FineSymmetry.lean) gives $P(S)\le V(S)e^{-tB}$ eventually. Use $tB\le K^2\le9k^2$ and $\log k\ge44$. Taking $t=1$ gives the displayed bound. Both $V_J(S)-V(S)$ and $P(S)$ lie in the same interval from zero to $V(S)e^{-W/2}$. Their difference is $V_J(S)-2U(S)$, and $2U(S)\ge V(S)$. This proves the [orbit estimate](../../lean/Counting/Relative/FineOrbits.lean).
 
 Finally $V(S)/2\le U(S)\le V(S)$, so [the two log counts](../../lean/Counting/Relative/FineSpanLog.lean) differ from $\log C(n)$ by at most $W/2+\log 2\le W$ eventually. Divide by $B$ and use $W/B=1/\ell\to0$ together with the interval third term.
+
+## Prescribing both span and number of marks
+
+Retain $K,\ell,A,B,W,L$ and the range $n-\lfloor L/2\rfloor\le S<n$ from the simultaneous span theorem. Write $z=\pi^2/6$. Let $k\ge2$ be the number of marks, $m=k-1$ the number of gaps, and put
+
+$$
+ d_k=\frac{K^2/2-k}{W},\qquad I(d)=(\sqrt d-\sqrt z)^2\quad(d\ge0).
+$$
+
+Use $I(d)=+\infty$ for $d<0$. Write $V_k(S)=N(m,S)$ and let $U_k(S)$ be the number of reflection classes of these oriented words.
+
+**Joint enumeration theorem.** Fix any compact $E\subset(0,\infty)$. For all sufficiently large $n$, every pair $(S,k)$ in the specified span range with $d_k\in E$ is attained. Uniformly over these pairs, for either $X=V$ or $X=U$,
+
+$$
+ \log X_k(S)=A+\big(z-I(d_k)+o(1)\big)B,\qquad
+ \frac{1}{B}\log\frac{X_k(S)}{X(S)}=-I(d_k)+o(1).
+$$
+
+There is also a [relative estimate](../../lean/Counting/Relative/FineSizeRatio.lean). Fix $v,\varepsilon>0$. For every integer horizon
+
+$$
+ H\ge 6\big(I(d_k)+v+\varepsilon\big)W
+$$
+
+one has, uniformly for all the above pairs once $n$ is large enough,
+
+$$
+ 1\le\frac{T_H(m,S)}{V_k(S)}\le1+e^{-vB},\qquad
+ \left|\frac{T_H(m,S)}{2U_k(S)}-1\right|\le e^{-vB}.
+$$
+
+One may replace $I(d_k)$ by an upper bound on $I$ over $E$ to use a common table. This gives a sufficient horizon. No optimality is asserted. The stopping test for the interval total alone need not certify the same relative accuracy for a rare size.
+
+**Conditional large deviations.** Choose uniformly among the $V(S)$ oriented words or among the $U(S)$ classes. Let $D$ be $d_k$ for the sampled size. The laws of $D$ satisfy a large deviation principle at speed $B$ with good rate $I$, uniformly in $S$ and in the choice of law. More explicitly,
+
+- For closed $F$ and $0\le v<w$ with $I(x)\ge w$ on $F$, eventually $\Pr(D\in F)\le e^{-vB}$.
+- For open $G$, any $x\in G$ with $x\ge0$ and any $v>I(x)$, eventually $\Pr(D\in G)\ge e^{-vB}$.
+
+Taking $n=S+1$ specializes all three assertions to arbitrary sufficiently large integer spans. The open-set result includes neighborhoods of zero. The local estimates require a compact subset strictly inside the positive half-line.
+
+### Controlling the size after padding
+
+Let $C_j(t)$ count interval sets with exactly $j$ marks in $[0,t)$. Put $p=n-L$, $u=K/\ell^2$ and $b=\lfloor u^2\rfloor$. For the final piece of length $L$, the layer index $j=\lfloor(3L)^{1/3}\rfloor$ satisfies $j\le u$ and tends to infinity. The [mark ceiling](../../lean/Counting/Relative/DistanceCut.lean) gives at most $j^2/2+4j\le u^2$ marks there. Thus $b$ is a valid integer bound.
+
+Start with $k-1+b$ marks in $[0,n)$. Discard the last piece and, if necessary, delete further marks to retain exactly $k-1$ marks in the first piece. Deletion preserves every upper bound on pair counts. The [deletion encoding](../../lean/Counting/Relative/FineTrim.lean) gives
+
+$$
+ C_{k-1+b}(n)\le C_{k-1}(p)(n+1)^b.
+$$
+
+For $d_k>0$ one has $k-2\le K^2$. Since $L\ge8K^2$ eventually, $p+(k-2)+2\le S$. Fixing the starting point and the original span leaves at most $V_k(S)$ choices by prepending the required long gap. There are at most $p^2$ choices for these two indices. Conversely a word of span $S$ started at zero is an interval set. The [fixed-size comparison](../../lean/Counting/Relative/FineFiber.lean) and the [combined bounds](../../lean/Counting/Relative/FineJointBounds.lean) give
+
+$$
+ C_{k-1+b}(n)\le(n+1)^{b+2}V_k(S),\qquad V_k(S)\le C_k(n).
+$$
+
+Since $U_k(S)\le V_k(S)\le2U_k(S)$, increasing $b+2$ to $b+3$ suffices for either convention. The [normalized cost](../../lean/Counting/Relative/FineJointCost.lean) is at most $4(b+3)/W=o(1)$ because $\log(n+1)\le4\ell$ and $b/W\le1/\ell^2$.
+
+For a sequence with $d_k\to d>0$, the two interval counts have gap counts $k-2+b$ and $k-1$. Their normalized deficits both converge to $d$. The [interval local theorem](../../lean/Counting/Interval/MarkTiltCount.lean) gives eventual positivity and coefficient $2\sqrt z\sqrt d-d=z-I(d)$ on both sides. Squeezing gives the [joint count](../../lean/Counting/Relative/FineJoint.lean), and subtracting the span expansion gives the [point probability](../../lean/Counting/Relative/FinePoint.lean).
+
+For uniformity, any failure on $E$ yields a subsequence of bad sizes whose deficits converge to some $d\in E$. Extend their gap parameters $k-2$ to the missing indices by $\lfloor K^2/2-dW\rfloor$. The added two marks change the deficit by $2/W\to0$. The [extension argument](../../lean/Counting/Relative/FineSizeCompact.lean) now contradicts the sequence result by continuity of $I$. This proves [uniformity in size and span](../../lean/Counting/Relative/FineJointUniform.lean).
+
+### The cost of selecting one size
+
+Each extra word at the specified size contributes to the interval excess. For $H\ge(\varepsilon/2)W$ the [single-size excess](../../lean/Counting/Relative/FineSingleExcess.lean) is eventually at most
+
+$$
+ \exp\big(A+(z+\varepsilon/2)B-H\ell/6\big).
+$$
+
+The oriented count is at least $\exp(A+(z-I(d_k)-\varepsilon/2)B)$ eventually. The stated horizon then bounds the [relative excess](../../lean/Counting/Relative/FineSizeExcess.lean) by $e^{-vB}$. The number of symmetric words of this size is at most $P(S)$. Choose $u_0\ge0$ bounding $I$ on $E$. The mirror bound at speed $B$ with exponent $u_0+v+1$ and the point probability with error one imply that the [symmetric fraction within the size](../../lean/Counting/Relative/FineSizeMirror.lean) is at most $e^{-vB}$. Subtract the two nonnegative errors as in the simultaneous span proof.
+
+### Conditional laws
+
+For either sampling convention, the [event count](../../lean/Counting/Relative/FineSpanLaw.lean) for a set of deficits is bounded by the interval event count. Indeed each size contributes at most its oriented count, which injects into the corresponding interval size by starting at zero. The size families are disjoint. The denominator differs from $C(n)$ by at most a factor $e^W$. For a closed set, apply the interval upper bound with exponent strictly between $v$ and $w$, absorbing $W=o(B)$ to get the [closed-set estimate](../../lean/Counting/Relative/FineSpanClosed.lean).
+
+For the [open-set estimate](../../lean/Counting/Relative/FineSpanOpen.lean), choose $y>x$ still in $G$ with $I(y)<v$. The size $k=\lfloor K^2/2-yW\rfloor+2$ has deficit tending to $y$ and supplies the lower bound by itself. Compactness of finite sublevel sets follows from the [interval rate proof](../../lean/Counting/LowerBounds/CriticalLDP.lean).
 
 ## The size of the reflection correction
 

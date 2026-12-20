@@ -110,19 +110,27 @@ def check_span(s, counts):
     """Enumerate endpoint-containing sets independently of the gap recurrence."""
     reps = set()
     oriented = fixed = 0
+    by_gap, symmetric = Counter(), Counter()
     for k in range(s):
         for inner in combinations(range(1, s), k):
             a = (0,) + inner + (s,)
             if not valid(a):
                 continue
             oriented += 1
+            by_gap[len(a)-1] += 1
             reflected = tuple(s-x for x in reversed(a))
             reps.add(min(a, reflected))
             if a == reflected:
                 fixed += 1
+                symmetric[len(a)-1] += 1
                 left = a[:(len(a)+1)//2]
                 pairs = Counter(y-x for x, y in combinations(left, 2))
                 assert all(2*v < d for d, v in pairs.items())
+    classes = Counter(len(a)-1 for a in reps)
+    for m in range(s+1):
+        assert N(m, s) == by_gap[m], (m, s)
+        assert palindrome(m, s) == symmetric[m], (m, s)
+        assert by_gap[m] + symmetric[m] == 2*classes[m], (m, s)
     assert counts[s+1] - 2*counts[s] + counts[s-1] == oriented
     assert sum(N(r, s) for r in range(s+1)) == oriented
     assert sum(palindrome(r, s) for r in range(s+1)) == fixed
@@ -160,6 +168,7 @@ def check_cutoffs(n):
             subsets.append((a, first))
     exact = [a for a, first in subsets if n < first]
     exact_spans = Counter(a[-1] for a in exact if a and a[0] == 0)
+    exact_cells = Counter((len(a)-1, a[-1]) for a in exact if a and a[0] == 0)
     for H in range(n+1):
         accepted = [a for a, first in subsets if H < first]
         assert interval(n, H) == len(accepted)
@@ -175,6 +184,8 @@ def check_cutoffs(n):
         for m in range(n):
             for D in range(n):
                 assert N(m, D, H) == spans[m, D]
+                extra = spans[m, D] - exact_cells[m, D]
+                assert 0 <= (n-D)*extra <= len(accepted)-len(exact), (n, H, m, D)
 
 
 if __name__ == "__main__":

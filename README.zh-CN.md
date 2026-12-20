@@ -187,6 +187,24 @@ $$
 
 [三段容量界](lean/Counting/LowerBounds/LayerCapacity.lean) · [长距离尾界](lean/Counting/LowerBounds/LayerLongTail.lean) · [首次超限分组](lean/Counting/LowerBounds/LayerFirstFailure.lean)
 
+### 稳定性范围还能扩大吗
+
+[定理 1c](paper/counting/interval-rulers.md#13-the-critical-scale-for-stability)表明，把上面的条件放宽到同阶误差，原系数就可能失效。设 $(f(d)-d)(\log d)^2/d\to\lambda$，记 $\ell=\log K$，$F=K^2(\ell-1/2)/2$，$B=K^2/\ell$。对任意 $v>\pi^2/6+\lambda/6$，当 $n$ 充分大时，
+
+$$
+\log C_f(n)\le F+vB.
+$$
+
+例如，对 $d\ge3$ 取 $f(d)=\lfloor d-d/(\log d)^2\rfloor$，更小的距离沿用原限制。此时 $\lambda=-1$。虽然容量的相对变化趋于零，但对任意固定的 $0<v<1/6$，最终都有
+
+$$
+C_f(n)/C_{\mathrm{LM}}(n)\le \exp(-vB).
+$$
+
+系数 $1/6$ 来自距离不超过 $K$ 的主要计数费用。取总数估计使用的参数 $c=1$，这部分的主项为 $K^2\ell/6$。乘以容量的相对变化 $\lambda/\ell^2$，就得到 $\lambda B/6$。证明分别控制了短距离、接近 $K$ 的距离和超过 $K$ 的距离，允许容量不单调。对于非零 $\lambda$，目前证明的是上界，相应的下界仍待证明。
+
+[Lean 加权上界](lean/Counting/Interval/CriticalUpper.lean) · [取整例子与计数比](lean/Counting/Interval/CriticalSharp.lean)
+
 ### 一把随机标尺通常有多少个刻度
 
 在区间内所有线性重数标尺中等概率抽取一个集合 $A$。设 $z=\pi^2/6$，$W=K^2/(\log K)^2$，$B=K^2/\log K$。刻度数通常比 $K^2/2$ 少约 $zW$。更准确地说，对每个固定的 $\varepsilon>0$，存在 $v>0$，使充分大的 $n$ 都满足

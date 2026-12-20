@@ -10,10 +10,8 @@ open Greedy
 
 def smooth (a t : ℝ) (x : ℕ) := log (1+(x:ℝ)*exp (t-4*a*x))
 
-lemma surcharge (ha : 0 < a) (hx : x ∈ Icc 1 (2*n)) :
-    (lmCap x:ℝ)*fee a t n x ≤ (x:ℝ)*smooth a t x + exp (-(a*x))/a := by
-  have hcap : (lmCap x:ℝ) ≤ x := Nat.cast_le.mpr (Nat.sub_le x 1)
-  apply (mul_le_mul_of_nonneg_right hcap (nn ha t n x)).trans
+lemma surcharge_id (ha : 0 < a) (hx : x ∈ Icc 1 (2*n)) :
+    (x:ℝ)*fee a t n x ≤ (x:ℝ)*smooth a t x + exp (-(a*x))/a := by
   let z := exp (t-4*a*x)
   let d := exp (-(a*x))/a
   have hz : 0 < z := exp_pos _
@@ -31,6 +29,12 @@ lemma surcharge (ha : 0 < a) (hx : x ∈ Icc 1 (2*n)) :
     rw [mul_sub,← mul_div_assoc,sub_le_iff_le_add,div_le_iff₀ (by positivity)]
     linarith
   linarith
+
+lemma surcharge (ha : 0 < a) (hx : x ∈ Icc 1 (2*n)) :
+    (lmCap x:ℝ)*fee a t n x ≤ (x:ℝ)*smooth a t x + exp (-(a*x))/a := by
+  have hcap : (lmCap x:ℝ) ≤ x := Nat.cast_le.mpr (Nat.sub_le x 1)
+  apply (mul_le_mul_of_nonneg_right hcap (nn ha t n x)).trans
+  exact surcharge_id ha hx
 
 def total (a t : ℝ) (n : ℕ) :=
   4*a*n + ∑ x ∈ Icc 1 (2*n), (x:ℝ)*smooth a t x

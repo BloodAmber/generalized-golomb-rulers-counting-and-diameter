@@ -743,6 +743,72 @@ Both shifted sequences have the same limiting deficit $d$. In particular the lef
 
 Finally, an exceptional set with $|D(A)-z|\ge\varepsilon$ can be converted by at most $J$ deletions into an LM set with $|D-z|\ge\varepsilon/2$, since [the change in deficit](../../lean/Counting/LowerBounds/DeletionTypical.lean) is at most $J/W$. Recording the deletions and comparing the two total counts in the reverse direction multiplies the LM exceptional fraction by at most $(n+1)^{J+J'}$. If the LM bound is $2e^{-vB}$, the resulting bound is at most $2e^{-vB/2}$ eventually.
 
+## 13. The critical scale for stability
+
+**Theorem 1c.** Suppose $(f(x)-x)(\log x)^2/x\to\lambda$ for a real number $\lambda$. Retain $F,B,W,z,D$ from Section 12. For every $v>z+\lambda/6$, eventually
+
+$$
+ \log C_f(n)\le F+vB.
+$$
+
+In particular, if $\lambda<0$, then for every $0<v<-\lambda/6$,
+
+$$
+ C_f(n)\le C_{\mathrm{LM}}(n)\exp(-vB)
+$$
+
+for all sufficiently large $n$. Thus the little-oh assumption in Theorem 1b cannot be replaced by a big-oh assumption. For example, take the nonnegative integer part of $x(1+\lambda/(\log x)^2)$ for $x\ge2$ and assign any capacities for $x=0,1$. The expression is positive eventually and rounding contributes at most $(\log x)^2/x$ to the scaled error. See the [rounded example and comparison](../../lean/Counting/Interval/CriticalSharp.lean). For nonzero $\lambda$ the bound on the coefficient is one-sided.
+
+We prove the following [weighted estimate](../../lean/Counting/Interval/CriticalUpper.lean). Fix $c>0$ and $u\in\mathbb R$. For every $v>z/c+c\lambda/6-u$, eventually every family $S$ of $f$-admissible sets with $(1-c)D(A)\ge u$ throughout $S$ satisfies
+
+$$
+ |S|\le \exp(F+vB).
+$$
+
+Take $c=1,u=0$ for the total count. For the comparison, choose a coefficient strictly between $z+\lambda/6$ and $z-v$ and use Theorem 1a for the LM count.
+
+### Locating the contribution of the perturbation
+
+Fix $r>\lambda$, write $p_r=1+r/\ell^2$, $X=K/\ell^2$, and $L=\lfloor X\rfloor$. For all large $K$ the following three bounds hold simultaneously.
+
+$$
+\begin{aligned}
+ f(x)&\le 3X &&(x<L),\\
+ f(x)&\le p_r x &&(L\le x\le K),\\
+ f(x)&\le p_{|r|} x &&(x>K).
+\end{aligned}
+$$
+
+Indeed $f(x)\le2x$ eventually, so the finite exceptions fit under $3X$ eventually. For the [middle range](../../lean/Counting/Interval/CriticalBand.lean), choose $s$ strictly between $\lambda$ and $r$. The scaled error is at most $s$ for all $x\ge L$ eventually. On $[L,K]$ the ratio $\log x/\ell$ lies between $\log(X/2)/\ell$ and $1$, both tending to one. Hence $s\le r(\log x/\ell)^2$ uniformly, including for negative $r$. Beyond $K$ use $\log x\ge\ell$ and $|r|\ge r$.
+
+Use the prices of Section 12, extended by zero outside $[1,2n]$. For $x\le K$ we have $H(x)\le 2K$ since $\beta K\ge4$ eventually. Thus $w(x)\le\log(1+2e^{\beta K})\le\beta K+2$. The [short range](../../lean/Counting/Interval/CriticalShort.lean) contributes at most $3X^2(\beta K+2)=o(B)$.
+
+Put $J=\pi^2/12$ and
+
+$$
+ Q=\beta K\frac{K(K+1)}2-\frac{K(K-1)}4
+       -\beta\frac{K(K+1)(2K+1)}6.
+$$
+
+The [two price sums](../../lean/Counting/Interval/CriticalCharge.lean) use the majorant $x\log(1+xe^{t-\beta x})+e^{-ax}/a$ for $xw(x)$. On $[1,K]$ its sum is at most $Q+K+KJ/\beta+a^{-2}$ by the weighted logarithm estimate of Section 8 and $\ell+t=\beta K$. On $(K,2n]$ it is at most $KJ/(\beta-3/K)+a^{-2}$. As $p_r$ is eventually positive we can extend the middle sum down to one. The [combined bound](../../lean/Counting/Interval/CriticalCost.lean) is
+
+$$
+\begin{aligned}
+ \sum_{x=1}^{2n} f(x)w(x)
+ &\le 3X^2(\beta K+2)+p_r(Q+K+KJ/\beta+a^{-2})\\
+ &\quad +p_{|r|}(KJ/(\beta-3/K)+a^{-2}).
+\end{aligned}
+$$
+
+In the prefix tree estimate replace $x-1$ by $f(x)$, keeping the same $h$ as in Section 12. The terms $\beta n+Q-h+3\log(n+1)$ are bounded above by $F-uB+(24+4c)K\ell$ using $3n\le(K+1)^3$. The two terms involving $J$ together contribute $(z/c+o(1))B$. Both height corrections are $o(B)$. The remaining perturbation has the exact normalization
+
+$$
+ \frac{(p_r-1)Q}{B}
+ =r\left[\frac c6(1-K^{-2})-\frac{1-K^{-1}}{4\ell}\right].
+$$
+
+This is the source of the factor $1/6$. Choose $r$ close enough to $\lambda$ that $z/c+cr/6-u<v$, then use the [finite bound](../../lean/Counting/Interval/CriticalBound.lean) and its [limit](../../lean/Counting/Interval/CriticalRate.lean).
+
 ## Related notes
 
 The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof](../../lean/Probability/Circuits/PartitionLaw.lean) gives the same probability and error bound for every partition of the arcs into directed rectangles. See the [exact checks](../../tools/check_tree.py).

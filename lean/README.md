@@ -42,6 +42,7 @@ For example, `import Counting.Exact.ShortTotal` exposes the theorem `LMTransfer.
 
 | Statement | Lean entry point |
 | --- | --- |
+| Critical perturbations, Section 13 | [Critical.upper and Profile.tilt](Counting/Interval/CriticalUpper.lean), [rounded_profile and Profile.loss](Counting/Interval/CriticalSharp.lean) |
 | Stability at prescribed size, Section 12 | [Deletion.universal_fixed and universal_point](Counting/LowerBounds/DeletionLocal.lean), [universal_concentration](Counting/LowerBounds/DeletionConcentration.lean), [slice comparison](Counting/LowerBounds/DeletionSlice.lean) |
 | Prescribed size and concentration, Section 12 | [MarkTilt.fixed_marks and point_probability](Counting/Interval/MarkTiltCount.lean), [typical](Counting/Interval/MarkTiltTypical.lean), [deviations](Counting/Interval/MarkTiltTail.lean), [positive count](Counting/LowerBounds/LayerLocalPositive.lean), [fixed-size construction](Counting/LowerBounds/LayerApply.lean) |
 | Stability of the third coefficient, Section 11 | [Deletion.stable_third_term](Counting/LowerBounds/DeletionThird.lean), [logarithmic comparison](Counting/LowerBounds/DeletionRate.lean), [finite comparison](Counting/LowerBounds/DeletionCompare.lean), [deletion step](Counting/LowerBounds/DeletionStep.lean) |

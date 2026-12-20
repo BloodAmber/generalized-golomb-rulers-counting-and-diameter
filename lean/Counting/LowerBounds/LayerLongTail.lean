@@ -41,9 +41,9 @@ theorem Profile.long_tail (h : Profile k s L B w) (hw : Law J P W) (hi : i ∈ J
     (m : ℕ) (depth : ∀ g ∈ S, g.length = m)
     (adj : ∀ g ∈ S, AdjOk (k+1) g)
     (hv : ∀ g ∈ S, ∀ j ∈ J, (g.count j:ℝ) ≤ c*M j)
-    (hb : ∀ g ∈ S, ∀ j ∈ Ioc k (k+6*s), (segSums g).count j ≤ j)
+    (hb : ∀ g ∈ S, ∀ j ∈ Ioc k (k+6*s), (segSums g).count j ≤ 2*j)
     {u : ℝ} (bad : ∀ g ∈ S, u ≤ ((segSums g).count a:ℝ)) :
-    (S.map (W i)).sum ≤ exp (-(t*u-(exp t-1)*(c*a))) := by
+    (S.map (W i)).sum ≤ exp (-(t*u-(exp t-1)*(c*(min a (4*k):ℕ)))) := by
   rw [exp_neg,← one_div,le_div_iff₀ (exp_pos _)]
   apply le_trans _ (h.tilt_bound hw hi ha t S nd letters m depth)
   apply sum_compare

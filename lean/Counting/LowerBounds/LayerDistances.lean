@@ -19,8 +19,8 @@ theorem Profile.short (h : Profile k s L B w) (a : ℕ) :
 theorem Profile.long (h : Profile k s L B w) {c : ℝ} (hc : 1/2 ≤ c)
     (ha : 2*k+2 ≤ a) (hg : AdjOk (k+1) g) (hi : ∀ x ∈ g, x ∈ J)
     (hv : ∀ i ∈ J, (g.count i:ℝ) ≤ c*M i)
-    (hb : ∀ i ∈ Ioc k (k+6*s), (segSums g).count i ≤ i) :
-    tally (forecast J P a) g ≤ c*a := by
+    (hb : ∀ i ∈ Ioc k (k+6*s), (segSums g).count i ≤ 2*i) :
+    tally (forecast J P a) g ≤ c*(min a (4*k):ℕ) := by
   refine forecast_budget hc h.pos h.narrow ha rfl h.low (fun _ hy => h.mass hy)
     h.bulk ?_ ?_ hg hi hv hb
   · intro y hy x _

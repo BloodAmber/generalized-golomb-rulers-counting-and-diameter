@@ -29,10 +29,10 @@ lemma Profile.upper_mass (h : Profile k s L B w) :
     rw [← Nat.cast_add,le_div_iff₀ (by positivity)]
     exact mul_le_of_le_one_right (by positivity) (pow_le_one₀ ht.le hp)
 
-lemma Profile.errors (h : Profile k s L B w) (hu : 2 ≤ U) (hn : (n:ℝ) ≤ U^4)
+lemma Profile.errors (h : Profile k s L B w) {c : ℝ} (hc' : 1/2 ≤ c) (hu : 2 ≤ U) (hn : (n:ℝ) ≤ U^4)
     (he : 0 < η) (he' : η ≤ 1/6) (ht : 192*log U ≤ η^2*(p*L)) :
     ((J).card:ℝ) * exp (-(log (1+η)*η*(p*L))) +
-      n*exp (-(((1+η)*log (1+η)-η)*((1-3*η)*k)/2)) ≤ 2/U^2 := by
+      n*exp (-(((1+η)*log (1+η)-η)*(c*k)/2)) ≤ 2/U^2 := by
   have hp := h.top_pos
   have hl : p*L ≤ U := by
     have := h.small
@@ -42,9 +42,9 @@ lemma Profile.errors (h : Profile k s L B w) (hu : 2 ≤ U) (hn : (n:ℝ) ≤ U^
   have hk : U ≤ 2*k := by
     exact_mod_cast (show k+s ≤ 2*k by have := h.narrow; omega)
   have hx : 0 < U := by linarith
-  have hc : 1/4 ≤ (1-3*η)*k/U := by
+  have hc : 1/4 ≤ c*k/U := by
     rw [le_div_iff₀ hx]
-    linarith [mul_le_mul_of_nonneg_right he' (Nat.cast_nonneg (α:=ℝ) k)]
+    linarith [mul_le_mul_of_nonneg_right hc' (Nat.cast_nonneg (α:=ℝ) k)]
   have hh := scaled_prob hu (Nat.cast_nonneg n) hn (by positivity) hl he (by linarith)
     (by norm_num) (by norm_num) hc (by linarith)
   rw [div_mul_cancel₀ _ hx.ne'] at hh

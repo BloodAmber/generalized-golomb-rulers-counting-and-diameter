@@ -38,12 +38,13 @@ lemma Profile.degree_le (h : Profile k s L B w) (y : ℕ) : M y ≤ y := by
   apply Nat.cast_le.mpr
   exact (card_le_card hs).trans (by rw [Nat.card_Ioc]; omega)
 
-lemma Profile.ruler (h : Profile k s L B w) {c : ℝ} (hc : 0 ≤ c) (hu : c < 1)
+lemma Profile.ruler (h : Profile k s L B w) {c : ℝ} (hc : 0 ≤ c) {f : ℕ → ℕ}
+    (hu : ∀ i ∈ J, c*i < ((f i+1:ℕ):ℝ))
     {n : ℕ} (hs : c*(∑ i ∈ J, M i * i) < n)
     (hg : ∀ i ∈ g, i ∈ J) (hv : ∀ i ∈ J, (g.count i:ℝ) ≤ c*M i)
     (ha : AdjOk (k+1) g)
-    (hd : ¬ ∃ a ∈ Ioc k n, a ≤ (segSums g).count a)
-    : marks g ∈ sets n lmCap := by
+    (hd : ¬ ∃ a ∈ Ioc k n, f a + 1 ≤ (segSums g).count a)
+    : marks g ∈ sets n f := by
   classical
   have hp (i) (hi : i ∈ g) := h.low.trans (mem_Icc.mp (hg i hi)).1
   have hh : g.sum < n := by exact_mod_cast (cost hg hv).trans_lt hs
@@ -62,18 +63,16 @@ lemma Profile.ruler (h : Profile k s L B w) {c : ℝ} (hc : 0 ≤ c) (hu : c < 1
         add_zero]
       by_cases hh : a ∈ g
       · have ht := (hv a (hg a hh)).trans (mul_le_mul_of_nonneg_left (h.degree_le a) hc)
-        have ha' := ht.trans_lt (mul_lt_of_lt_one_left (Nat.cast_pos.mpr hpos) hu)
+        have ha' := ht.trans_lt (hu a (hg a hh))
         have := Nat.cast_lt (α:=ℝ) |>.mp ha'
-        unfold lmCap
         omega
       · simp [List.count_eq_zero_of_not_mem hh]
     · have hle : a ≤ n := by
         obtain ⟨l,s,t,rfl,_,rfl⟩ := mem_segSums_iff.mp hm
         simp only [List.sum_append] at hh
         omega
-      have : ¬ a ≤ (segSums g).count a := fun he =>
+      have : ¬ f a + 1 ≤ (segSums g).count a := fun he =>
         hd ⟨a,mem_Ioc.mpr ⟨by omega,hle⟩,he⟩
-      unfold lmCap
       omega
   · simp [List.count_eq_zero_of_not_mem hm]
 

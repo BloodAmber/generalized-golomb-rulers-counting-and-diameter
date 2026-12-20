@@ -34,7 +34,7 @@ In particular for $f(d)=d-1$ this gives
 $\log C_f(n)=\tfrac12(3n)^{2/3}(\tfrac13\log(3n)-\tfrac12)+o(n^{2/3})$.
 For [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2), Theorem 1 gives two terms for the logarithm of the interval count. [Theorem 1a](#10-the-exact-third-coefficient) adds the term $\pi^2 K^2/(6\log K)$ with error $o(K^2/\log K)$. [Theorem 1b](#11-stability-under-changes-of-capacity) extends this third term to $f(d)=d+o(d/(\log d)^2)$. Theorem 3 gives two terms for the logarithm of the count at minimum diameter with the number of marks fixed. Both estimates have Lean proofs. The separate [truncation theorem](relative-transfer.md) uses these lower bounds to obtain relative error $o(1)$ for both counts. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
 
-[Section 12](#12-counting-at-a-prescribed-number-of-marks) determines the logarithmic count at a prescribed number of marks and the second term of the typical cardinality. Both results extend to the capacities of Theorem 1b.
+[Section 12](#12-counting-at-a-prescribed-number-of-marks) determines the logarithmic count at a prescribed number of marks and the second term of the typical cardinality. Both results extend to the capacities of Theorem 1b. [Section 13](#13-the-critical-scale-for-stability) determines the exact change of the coefficient under critical perturbations of either sign. [Section 14](#14-a-local-count-and-a-large-deviation-principle) gives the local count and a large deviation principle for the shifted deficit.
 
 **Theorem 2.** [Lean probability limits](../../lean/Probability/Windows/IntervalProbability.lean) · [Window proof](../../lean/Guides/windows.md) · [Gap count](../../lean/Counting/Interval/GapLimit.lean)
 
@@ -442,16 +442,16 @@ Fix $a\ge2k+2$. Consider appending a letter $x$ after a nonempty prefix ending i
 
 Summing over prefixes on the visit event gives at most $c(2(k+s)+4s)$, as at most $2s$ letters have $y+s>k$. This suffices for $a>2k+6s$. For $2k+2\le a\le2k+6s$ we use a saving. When $y+s\le k$, the required suffix of $g$ has sum $a-x-y$ strictly positive and at most $k+6s$. Unless $g$ has a suffix with sum in $(k,k+6s]$, that suffix must be a single gap. Hence there is [at most one candidate](../../lean/Counting/LowerBounds/LayerSuffix.lean).
 
-For these low rows subtract $1/(k+s)$ from the charge $2/d_y$ and restore it whenever $g$ has such an exceptional suffix. The reduced charge is nonnegative. Also $d_y\ge y$ for $y+s\le k$ in the alphabet, by counting the last $y$ neighbours in each layer. Summing over $s+1\le y\le k-s$ gives [low-row mass](../../lean/Counting/LowerBounds/LayerProfile.lean) at least $k^2/4$. The [number of exceptions](../../lean/Counting/LowerBounds/LayerExceptions.lean) is bounded by the total number of segments with sum in $(k,k+6s]$, by their distinct ending positions. If all smaller distances satisfy their constraints this is at most $6s(k+6s)$. Consequently the total conditional hit probability summed along the path is at most
+For these low rows subtract $1/(k+s)$ from the charge $2/d_y$ and restore it whenever $g$ has such an exceptional suffix. The reduced charge is nonnegative. Also $d_y\ge y$ for $y+s\le k$ in the alphabet, by counting the last $y$ neighbours in each layer. Summing over $s+1\le y\le k-s$ gives [low-row mass](../../lean/Counting/LowerBounds/LayerProfile.lean) at least $k^2/4$. The [number of exceptions](../../lean/Counting/LowerBounds/LayerExceptions.lean) is bounded by the total number of segments with sum in $(k,k+6s]$, by their distinct ending positions. We allow up to $2d$ hits at each smaller distance $d$ for use in Section 13. Thus there are at most $12s(k+6s)$ exceptions. Consequently the total conditional hit probability summed along the path is at most
 
 $$
- c\left(2k+6s-\frac{k^2}{4(k+s)}\right)+\frac{6s(k+6s)}{k+s}
+ c\left(2k+6s-\frac{k^2}{4(k+s)}\right)+\frac{12s(k+6s)}{k+s}
  \le 2ck\le ca.
 $$
 
-Here $c\ge1/2$ and $1000s\le k$. The [formal bound](../../lean/Counting/LowerBounds/LayerDistances.lean) even allows the forecast after the final letter and counts all exceptional prefixes.
+Here $c\ge1/2$ and $1000s\le k$. Both ranges give a bound of $c\min(a,4k)$. The [formal bound](../../lean/Counting/LowerBounds/LayerDistances.lean) even allows the forecast after the final letter and counts all exceptional prefixes.
 
-For each step the hit indicator $X$ with conditional mean $q$ satisfies $\mathbb E[\exp(tX-(e^t-1)q)\mid\text{prefix}]\le1$. The first letter cannot hit. Iterating on the original probability tree gives the [long-distance estimate](../../lean/Counting/LowerBounds/LayerLongTail.lean) $\exp(-tu+(e^t-1)ca)$ for paths meeting the stated constraints with at least $u$ hits. Use $t=\log(1+\eta)$ and $u=(1+\eta)ca$. Group bad paths by the [least failed distance](../../lean/Counting/LowerBounds/LayerFirstFailure.lean). Smaller distances then obey the required bounds on those paths. The exponential argument uses the original transitions throughout, without conditioning the walk on earlier successes. Summing over at most $n$ distances gives the second term in $\varepsilon$. Finally apply the [stationary entropy count](../../lean/Counting/LowerBounds/LayerCount.lean) as in Section 7.
+For each step the hit indicator $X$ with conditional mean $q$ satisfies $\mathbb E[\exp(tX-(e^t-1)q)\mid\text{prefix}]\le1$. The first letter cannot hit. Iterating on the original probability tree gives the [long-distance estimate](../../lean/Counting/LowerBounds/LayerLongTail.lean) $\exp(-tu+(e^t-1)c\min(a,4k))$ for paths meeting the stated constraints with at least $u$ hits. Use $t=\log(1+\eta)$ and $u=(1+\eta)ca$. Group bad paths by the [least failed distance](../../lean/Counting/LowerBounds/LayerFirstFailure.lean). Smaller distances then obey the required bounds on those paths. The exponential argument uses the original transitions throughout, without conditioning the walk on earlier successes. Summing over at most $n$ distances gives the second term in $\varepsilon$. Finally apply the [stationary entropy count](../../lean/Counting/LowerBounds/LayerCount.lean) as in Section 7.
 
 ### A bound using only the threshold distribution
 
@@ -757,7 +757,7 @@ $$
  C_f(n)\le C_{\mathrm{LM}}(n)\exp(-vB)
 $$
 
-for all sufficiently large $n$. Thus the little-oh assumption in Theorem 1b cannot be replaced by a big-oh assumption. For example, take the nonnegative integer part of $x(1+\lambda/(\log x)^2)$ for $x\ge2$ and assign any capacities for $x=0,1$. The expression is positive eventually and rounding contributes at most $(\log x)^2/x$ to the scaled error. See the [rounded example and comparison](../../lean/Counting/Interval/CriticalSharp.lean). For nonzero $\lambda$ the bound on the coefficient is one-sided.
+for all sufficiently large $n$. Thus the little-oh assumption in Theorem 1b cannot be replaced by a big-oh assumption. For example, take the nonnegative integer part of $x(1+\lambda/(\log x)^2)$ for $x\ge2$ and assign any capacities for $x=0,1$. The expression is positive eventually and rounding contributes at most $(\log x)^2/x$ to the scaled error. See the [rounded example and comparison](../../lean/Counting/Interval/CriticalSharp.lean). Theorem 1d below identifies the coefficient for both signs of $\lambda$.
 
 We prove the following [weighted estimate](../../lean/Counting/Interval/CriticalUpper.lean). Fix $c>0$ and $u\in\mathbb R$. For every $v>z/c+c\lambda/6-u$, eventually every family $S$ of $f$-admissible sets with $(1-c)D(A)\ge u$ throughout $S$ satisfies
 
@@ -808,6 +808,158 @@ $$
 $$
 
 This is the source of the factor $1/6$. Choose $r$ close enough to $\lambda$ that $z/c+cr/6-u<v$, then use the [finite bound](../../lean/Counting/Interval/CriticalBound.lean) and its [limit](../../lean/Counting/Interval/CriticalRate.lean).
+
+### Matching lower bound for all real perturbations
+
+**Theorem 1d.** Under the hypothesis of Theorem 1c, for every real $\lambda$,
+
+$$
+ \log C_f(n)=F+\left(\frac{\pi^2+\lambda}{6}+o(1)\right)B.
+$$
+
+The [Lean limit](../../lean/Counting/LowerBounds/CriticalLimit.lean) includes $\lambda=-\pi^2$, where the coefficient vanishes. The hypothesis imposes no monotonicity and allows arbitrary changes at finitely many distances.
+
+Write $x_+=\max(x,0)$ and $x_-=\min(x,0)$, so $x_-\le0$. Fix $r<\lambda$ and let $j$ denote an auxiliary integer scale. Write $l=\log j$, $c=1+r/l^2$, $\eta=l^{-3}$, $L=\lfloor j/l^2\rfloor$ and $g(i)=\min(f(i),2i)$. We first prove the following [uniform capacity bound](../../lean/Counting/LowerBounds/CriticalWide.lean) for all sufficiently large $j$.
+
+$$
+ (1+\eta)cx<g(i)\qquad(i\ge L,\ 0\le x\le\min(i,4j)).
+$$
+
+Take $r<u<v<\lambda$, choosing $u>0$ if $\lambda>0$. Eventually $(1+\eta)c<1+u/l^2<2$ since $c\to1$ and $\eta l^2\to0$. The scaled capacity error is greater than $v$ uniformly for $i\ge L$. When $\lambda\le0$, the maximum of $u(\log i/l)^2$ over $i\ge L$ occurs at $L$ and tends to $u$. Thus $u(\log i/l)^2<v$ and $f(i)>(1+u/l^2)i$ throughout this range. See the [negative case](../../lean/Counting/LowerBounds/CriticalFloor.lean). When $\lambda>0$, the same argument works up to $8j$ using $\log(8j)/l\to1$ at the upper endpoint. For $i>8j$ we have $g(i)\ge i>2x$, which suffices.
+
+### A uniform limit on long-distance forecasts
+
+Use the grid of Section 10 at scale $j$. Its parameters satisfy $k\le j\le k+s\le2j$. For $i\le k$, adjacency forces every occurrence to be a single gap. No gap is below $L$, and $cd_i\le ci<g(i)$ for each gap letter. For $i>k$ put $a_i=\min(i,4k)$. The uniform bound gives $(1+\eta)ca_i+1<g(i)+1$. We verify that $ca_i$ suffices as the forecast budget.
+
+For $i<2k+2$ the short-distance argument is unchanged. For $i>2k+6s$ the candidate bound of Section 9 gives $c(2k+6s)\le ca_i$. In the remaining range use the [first failed distance](../../lean/Counting/LowerBounds/LayerFirstFailure.lean), with failure defined by reaching $g(i)+1$ hits. All smaller distances $d>k$ then have counts at most $g(d)\le 2d$. This doubles the bound on the number of exceptional suffixes in Section 9. The [revised estimate](../../lean/Counting/LowerBounds/LayerLongBudget.lean) is
+
+$$
+ c\left(2k+6s-\frac{k^2}{4(k+s)}\right)+\frac{12s(k+6s)}{k+s}\le2ck\le ca_i.
+$$
+
+Indeed $k^2/(4(k+s))\ge100s$, the last fraction is at most $36s$, and $c\ge1/2$. The exponential estimate now uses $a_i$ throughout, with $a_i\ge k$. The walk still uses the original transitions. In particular, grouping failures does not require conditional independence of distance counts.
+
+### The span and the count at the auxiliary scale
+
+Fix a grid with $b>2a^2D+r_+/3$. The [span estimate](../../lean/Counting/LowerBounds/CriticalExpense.lean) now requires only
+
+$$
+ (1+r_-/l^2)j^3/3\le n\le(j+1)^3/3.
+$$
+
+Indeed the cubic bound of Section 10 gives $M(T)+(2T+1)R^2D<j^3/3-r_+j^3/(3l^2)$ eventually. Multiplication by $c$ proves the strict span inequality, since $(1+r/l^2)(1-r_+/l^2)\le1+r_-/l^2$.
+
+Keep $V,A,Z,P,U$ from Section 10 at scale $j$. Take $m=\lfloor c(j^2/2+V)\rfloor$. Since $3/4<c$ eventually, $9c\ge2c+4$, and hence
+
+$$
+ m+(2c+4)\eta A\le c(Z-9\eta A-1)+(2c+4)\eta A\le cZ.
+$$
+
+The error estimate still uses $ck/U\ge1/4$. Importantly, $m$ may exceed $Z$. Use $m\le cZ$ in both the penalty $mP/Z\le cP$ and the error $\varepsilon m\log U\le 2cU$. The [finite entropy bound](../../lean/Counting/LowerBounds/LayerFloor.lean) gives $\log C_f(n)\ge m l-cP-1-2cU$ since every $g$-admissible set is $f$-admissible. Define
+
+$$
+ V'=c(j^2/2+V)-1-j^2/2,\qquad
+ Q' = c\left((k-2s)2RH_*-8s^2-6j\right)-(c-1)j^2/4.
+$$
+
+Writing $F(x)=x^2(\log x-1/2)/2$ and $B(x)=x^2/\log x$, the [finite construction](../../lean/Counting/LowerBounds/CriticalConstruct.lean) gives $\log C_f(n)\ge F(j)+V'l+Q'$ because $cj/4+1+2cU\le6cj$. The [two limits](../../lean/Counting/LowerBounds/CriticalReserve.lean) are
+
+$$
+ \frac{V'l}{B(j)}\longrightarrow a^2D-b+r/2,\qquad
+ \frac{Q'}{B(j)}\longrightarrow 2aH_*.
+$$
+
+For $y<z$ choose a grid with $S=2aH_*-a^2D>y$ and set $b=2a^2D+\lambda_+/3+(S-y)/2$. Then eventually $\log C_f(n)>F(j)+(y-\lambda_+/3+r/2)B(j)$.
+
+### Returning to the original scale
+
+Let $h=-\lambda_-/3$ and $j=K+\lfloor hK/\ell^2\rfloor$. Then $j/K\to1$ and $\log j/\ell\to1$. If $r<0$ we have $(j-K)(\log j)^2/j\to h<-r/3$, so the [span test](../../lean/Counting/LowerBounds/CriticalSpan.lean) follows from
+
+$$
+ (j^3-K^3)/3\le(j-K)j^2\le -rj^3/(3(\log j)^2).
+$$
+
+For $r\ge0$ we have $j=K$. The upper restriction on $n$ follows in either case from $j\ge K$. Moreover $B(j)/B(K)\to1$ and eventually
+
+$$
+ F(j)-F(K)\ge (j-K)K(\ell-1/2).
+$$
+
+The right side divided by $B(K)$ tends to $h$. Hence every coefficient below $h+y-\lambda_+/3+r/2$ is [attained as a lower bound](../../lean/Counting/LowerBounds/CriticalLift.lean). For a given target choose $r<\lambda$ and $y<z$ sufficiently close to their endpoints before sending $n$ to infinity. The [resulting lower coefficient](../../lean/Counting/LowerBounds/CriticalLower.lean) is $-\lambda_-/3+z-\lambda_+/3+\lambda/2=z+\lambda/6$, as required.
+
+## 14. A local count and a large deviation principle
+
+**Theorem 2d.** Assume the critical profile of Theorem 1c with arbitrary real $\lambda$. Put $z=\pi^2/6$. Under the uniform distribution on the $C_f(n)$ admissible sets, define
+
+$$
+ X_n(A)=\frac{K^2/2-|A|}{W}+\lambda/6,\qquad
+ I(x)=\begin{cases}(\sqrt{x}-\sqrt z)^2& x\ge0,\\
+ +\infty& x<0.\end{cases}
+$$
+
+For every integer sequence $m=m(n)\ge0$ with $(K^2/2-m)/W\to d$ and $x=d+\lambda/6>0$, the number $C_{f,m}(n)$ of admissible sets with $m+1$ marks is eventually positive and
+
+$$
+ \log C_{f,m}(n)=F+(2\sqrt z\sqrt x-d+o(1))B,\qquad
+ B^{-1}\log\Pr(|A|=m+1)\longrightarrow -I(x).
+$$
+
+In particular $d$ itself may be negative. The distribution of $X_n$ satisfies a large deviation principle at speed $B$ with good rate function $I$. Here are the precise exponential bounds formalized in Lean.
+
+- For every [closed set](../../lean/Counting/LowerBounds/CriticalClosed.lean) $E$ and $0\le v<w$ such that $w\le I(x)$ throughout $E\cap[0,\infty)$, eventually $\Pr(X_n\in E)\le e^{-vB}$.
+- For every [open set](../../lean/Counting/LowerBounds/CriticalOpen.lean) $G$, every $x\in G\cap[0,\infty)$ and every $v>I(x)$, eventually $\Pr(X_n\in G)\ge e^{-vB}$.
+
+These formulations avoid taking logarithms of zero probabilities. They give the usual upper and lower bounds by approaching the respective infima. For each finite $v$ the sublevel set is closed in $[0,\infty)$ and lies in $[0,2v+2z]$ since $x\le2I(x)+2z$ for $x\ge0$. The [Lean formalization](../../lean/Counting/LowerBounds/CriticalLDP.lean) includes separate proofs of compactness and $B\to\infty$. In particular, for each $\varepsilon>0$ there is $v>0$ such that eventually
+
+$$
+ \Pr\left(\left||A|-\left(K^2/2-(z-\lambda/6)W\right)\right|\ge\varepsilon W\right)
+ \le 2e^{-vB}.
+$$
+
+See the [concentration theorem](../../lean/Counting/LowerBounds/CriticalTypical.lean). At $x=0$ the open-set lower bound is a neighborhood statement. We make no assertion about feasibility at every prescribed integer size with limiting shifted deficit zero.
+
+### Prescribing an integer size
+
+Use $h=-\lambda_-/3$ and the raised scale $j$ of Section 13. Write $W(j)=j^2/(\log j)^2$. The [change of deficit](../../lean/Counting/LowerBounds/CriticalShift.lean) is
+
+$$
+ \frac{j^2/2-m}{W(j)}
+ =\left(\frac{K^2/2-m}{W}+\frac{j-K}{K/\ell^2}\frac{j/K+1}{2}\right)
+ \frac{(\log j/\ell)^2}{(j/K)^2}\longrightarrow d+h.
+$$
+
+Fix $t<2\sqrt z\sqrt x-d$. By [rescaling the grid](../../lean/Counting/LowerBounds/LayerRescale.lean) as in Section 12, obtain $a^2D<x$ and $2aH_*>t+d$. Choose
+
+$$
+ 2(a^2D+\lambda/3-d)<r<\lambda,\qquad
+ 2a^2D+r_+/3<b<a^2D+d+h+r/2.
+$$
+
+The first interval is nonempty because $a^2D<d+\lambda/6$. For the second use $r_+\le\lambda_+$ and $h=-\lambda_-/3$. Thus $d+h+a^2D-b+r/2>0$. Adding the limits of the deficit and $V'/W(j)$ gives $m\le j^2/2+V'$ eventually. This permits the [prescribed-size construction](../../lean/Counting/LowerBounds/CriticalConstruct.lean) with the same span budget. Write $g(i)=\min(f(i),2i)$. Keeping the actual length in the entropy bound gives
+
+$$
+ \log\max(1,C_{g,m}(n))\ge F(j)+(m-j^2/2)\log j+Q'.
+$$
+
+The last two terms divided by $B(j)$ tend to $2aH_*-d-h>t-h$. Returning to scale $K$ gives the [strict lower bound](../../lean/Counting/LowerBounds/CriticalLocalLower.lean) $F+tB$. Taking $t=-d$ shows that the count is [eventually positive](../../lean/Counting/LowerBounds/CriticalPositive.lean), since $F-dB>0$ eventually. Every resulting set satisfies $f$.
+
+For the upper bound take $c=\sqrt z/\sqrt x$ in Theorem 1c. On this slice $(1-c)D(A)\to(1-c)d$ because $W\to\infty$. Take $u$ arbitrarily close to this limit from below. The [upper coefficient](../../lean/Counting/LowerBounds/CriticalFixed.lean) becomes
+
+$$
+ z/c+c\lambda/6-(1-c)d=z/c+cx-d=2\sqrt z\sqrt x-d.
+$$
+
+Subtract Theorem 1d for the [single-size probability](../../lean/Counting/LowerBounds/CriticalPoint.lean).
+
+### From single sizes to sets of deficits
+
+If $(1-c)X_n\ge u$ on a family, the [tilted bound](../../lean/Counting/LowerBounds/CriticalTail.lean) and Theorem 1d give probability at most $e^{-vB}$ eventually for every $v<z+u-z/c$. The capacity terms cancel after shifting the deficit. For $y>0$ take $c=\sqrt z/\sqrt y$ and $u=(1-c)y$ to obtain this bound for $(y-z)(X_n-y)\ge0$ whenever $v<I(y)$.
+
+For the closed-set bound split $E$ at $z$. To the right take $y=(\sqrt z+\sqrt q)^2$ with $v<q<w$. To the left, if $v<z$, take $y=(\sqrt z-\sqrt q)^2$ with $v<q<\min(w,z)$. These [two cuts](../../lean/Counting/LowerBounds/CriticalSides.lean) enclose the required parts of $E$ in the corresponding tails. If $v\ge z$, the set $E$ misses $[0,z]$ and by closedness its left part lies in $(-\infty,-\delta]$ for some $\delta>0$. Take $c=1+(v+1)/\delta$ and $u=(1-c)(-\delta)$ in the tilted bound. This gives the desired estimate even when $E$ contains only negative points.
+
+Adding the two tail bounds gives a factor of two. First apply the argument with an intermediate exponent $v<u<w$, then use $\log 2\le(u-v)B$ eventually to obtain the stated bound.
+
+For the open-set bound choose $y>x$ in $G$ sufficiently close to $x$ that $I(y)<v$. Put $d=y-\lambda/6$ and [round down](../../lean/Counting/LowerBounds/CriticalTarget.lean) $K^2/2-dW$ to get $m$. This expression is eventually positive and the rounding error divided by $W$ tends to zero. Every set of that size $m+1$ eventually has $X_n\in G$, so the single-size probability supplies the lower bound.
 
 ## Related notes
 

@@ -38,17 +38,18 @@ lemma Profile.adj (h : Profile k s L B w) (hw : Law J P W)
       exact ht (by rw [hw.step,kernel,h.unsupported (by omega : x+y ≤ k),zero_div,zero_mul])
 
 theorem Profile.finite (h : Profile k s L B w) {n m : ℕ}
-    {c η : ℝ} (hc : 1/2 ≤ c) (hu : c < 1) (he : 0 < η)
-    (hs : ∀ a ∈ Ioc k n, (1+η)*c*a+1 < (a:ℝ))
+    {c η : ℝ} (hc : 1/2 ≤ c) {f : ℕ → ℕ}
+    (hf : ∀ i, f i ≤ 2*i) (hu : ∀ i ∈ J, c*i < ((f i+1:ℕ):ℝ)) (he : 0 < η)
+    (hs : ∀ a ∈ Ioc k n, (1+η)*c*(min a (4*k):ℕ)+1 < ((f a+1:ℕ):ℝ))
     (hspan : c*(∑ i ∈ J, M i * i) < n)
     (hlow : 1 ≤ η*(w (k+s)*L))
     (hz : 2*η*A < ∑ j ∈ J, M j)
     (hbudget : (m:ℝ) + (2*c+4)*η*A ≤ c*(∑ j ∈ J, M j)) :
     (m:ℝ) * flowEntropy J M E ≤ (∑ i ∈ J, M i) *
-      (log (countAt n m) + 1 +
+      (log (countFor f n m) + 1 +
        ((J).card * exp (-(log (1+η)*η*(w (k+s)*L))) +
         n*exp (-(((1+η)*log (1+η)-η)*(c*k)/2)))*(m*log (k+s:ℕ))) := by
-  refine h.count h.law hc hu he hs hspan ?_
+  refine h.count h.law hc hf hu he hs hspan ?_
   intro i hi
   let good := fun g : List ℕ => ∀ j ∈ J, (g.count j:ℝ) ≤ c*M j
   let S := words J m

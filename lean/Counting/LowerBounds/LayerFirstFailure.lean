@@ -15,11 +15,13 @@ variable {i : ℕ} {W : ℕ → List ℕ → ℝ} {t : ℝ}
 open Classical
 
 def prior (k a : ℕ) (g : List ℕ) :=
-  ∀ j ∈ Ioc k a, j < a → (segSums g).count j ≤ j
+  ∀ j ∈ Ioc k a, j < a → (segSums g).count j ≤ 2*j
 
-lemma first_failure {n : ℕ} (hex : ∃ j ∈ Ioc k n, j ≤ (segSums g).count j) :
-    ∃ j ∈ Ioc k n, prior k j g ∧ j ≤ (segSums g).count j := by
-  let S := (Ioc k n).filter (fun j => j ≤ (segSums g).count j)
+variable {f : ℕ → ℕ}
+
+lemma first_failure (hf : ∀ i, f i ≤ 2*i) {n : ℕ} (hex : ∃ j ∈ Ioc k n, f j + 1 ≤ (segSums g).count j) :
+    ∃ j ∈ Ioc k n, prior k j g ∧ f j + 1 ≤ (segSums g).count j := by
+  let S := (Ioc k n).filter (fun j => f j + 1 ≤ (segSums g).count j)
   have hs : S.Nonempty := by
     obtain ⟨j,hj,hh⟩ := hex
     exact ⟨j,mem_filter.mpr ⟨hj,hh⟩⟩
@@ -28,7 +30,7 @@ lemma first_failure {n : ℕ} (hex : ∃ j ∈ Ioc k n, j ≤ (segSums g).count 
   intro i hi hlt
   by_contra! hn
   exact (not_le_of_gt hlt) (S.min'_le _ (mem_filter.mpr
-    ⟨mem_Ioc.mpr ⟨(mem_Ioc.mp hi).1,hlt.le.trans (mem_Ioc.mp hj).2⟩,hn.le⟩))
+    ⟨mem_Ioc.mpr ⟨(mem_Ioc.mp hi).1,hlt.le.trans (mem_Ioc.mp hj).2⟩,by have := hf i; omega⟩))
 
 lemma list_sum (S : Finset (List ℕ)) :
     (S.toList.map (W i)).sum = ∑ g ∈ S, W i g := by
@@ -37,14 +39,14 @@ lemma list_sum (S : Finset (List ℕ)) :
 
 theorem Profile.discard {c η : ℝ} (h : Profile k s L B w) (hw : Law J P W)
     (hi : i ∈ J) (hc : 1/2 ≤ c) (he : 0 < η)
-    (n m : ℕ) (hs : ∀ a ∈ Ioc k n, (1+η)*c*a+1 < (a:ℝ))
+    (n m : ℕ) (hf : ∀ i, f i ≤ 2*i) (hs : ∀ a ∈ Ioc k n, (1+η)*c*(min a (4*k):ℕ)+1 < ((f a+1:ℕ):ℝ))
     (S : Finset (List ℕ)) (hg : ∀ g ∈ S, ∀ x ∈ g, x ∈ J)
     (depth : ∀ g ∈ S, g.length = m)
     (adj : ∀ g ∈ S, AdjOk (k+1) g)
     (cap : ∀ g ∈ S, ∀ j ∈ J, (g.count j:ℝ) ≤ c*M j)
-    (bad : ∀ g ∈ S, ∃ a ∈ Ioc k n, a ≤ (segSums g).count a) :
+    (bad : ∀ g ∈ S, ∃ a ∈ Ioc k n, f a + 1 ≤ (segSums g).count a) :
     (∑ g ∈ S, W i g) ≤ n*exp (-(((1+η)*log (1+η)-η)*(c*k)/2)) := by
-  let A := fun a => S.filter fun g => prior k a g ∧ a ≤ (segSums g).count a
+  let A := fun a => S.filter fun g => prior k a g ∧ f a + 1 ≤ (segSums g).count a
   have h1 (a) (ha : a ∈ Ioc k n) :
       (∑ g ∈ A a, W i g) ≤ exp (-(((1+η)*log (1+η)-η)*(c*k)/2)) := by
     have hh (g) (hx : g ∈ (A a).toList) := mem_filter.mp (mem_toList.mp hx : g ∈ A a)
@@ -61,7 +63,7 @@ theorem Profile.discard {c η : ℝ} (h : Profile k s L B w) (hw : Law J P W)
   simp only [A,sum_filter]
   rw [sum_comm (s:=Ioc k n)]
   refine sum_le_sum fun g hx => ?_
-  obtain ⟨a,ha,hh⟩ := first_failure (bad g hx)
+  obtain ⟨a,ha,hh⟩ := first_failure hf (bad g hx)
   have hn := hw.nonneg i hi g (hg g hx)
   apply le_trans _ (single_le_sum (fun j _ => by split <;> simp [hn]) ha)
   simp [hh]

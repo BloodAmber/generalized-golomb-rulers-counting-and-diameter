@@ -187,23 +187,49 @@ $$
 
 [三段容量界](lean/Counting/LowerBounds/LayerCapacity.lean) · [长距离尾界](lean/Counting/LowerBounds/LayerLongTail.lean) · [首次超限分组](lean/Counting/LowerBounds/LayerFirstFailure.lean)
 
-### 稳定性范围还能扩大吗
+### 临界尺度上的精确系数
 
-[定理 1c](paper/counting/interval-rulers.md#13-the-critical-scale-for-stability)表明，把上面的条件放宽到同阶误差，原系数就可能失效。设 $(f(d)-d)(\log d)^2/d\to\lambda$，记 $\ell=\log K$，$F=K^2(\ell-1/2)/2$，$B=K^2/\ell$。对任意 $v>\pi^2/6+\lambda/6$，当 $n$ 充分大时，
-
-$$
-\log C_f(n)\le F+vB.
-$$
-
-例如，对 $d\ge3$ 取 $f(d)=\lfloor d-d/(\log d)^2\rfloor$，更小的距离沿用原限制。此时 $\lambda=-1$。虽然容量的相对变化趋于零，但对任意固定的 $0<v<1/6$，最终都有
+[定理 1d](paper/counting/interval-rulers.md#matching-lower-bound-for-all-real-perturbations)同时覆盖收紧和放宽容量两种情形。沿用前面的 $K,\ell,F,B$，如果
 
 $$
-C_f(n)/C_{\mathrm{LM}}(n)\le \exp(-vB).
+\frac{(f(d)-d)(\log d)^2}{d}\longrightarrow\lambda\in\mathbb R,
 $$
 
-系数 $1/6$ 来自距离不超过 $K$ 的主要计数费用。取总数估计使用的参数 $c=1$，这部分的主项为 $K^2\ell/6$。乘以容量的相对变化 $\lambda/\ell^2$，就得到 $\lambda B/6$。证明分别控制了短距离、接近 $K$ 的距离和超过 $K$ 的距离，允许容量不单调。对于非零 $\lambda$，目前证明的是上界，相应的下界仍待证明。
+那么
 
-[Lean 加权上界](lean/Counting/Interval/CriticalUpper.lean) · [取整例子与计数比](lean/Counting/Interval/CriticalSharp.lean)
+$$
+\log C_f(n)=F+\left(\frac{\pi^2+\lambda}{6}+o(1)\right)B.
+$$
+
+例如，令 $f(d)$ 为 $d+\lambda d/(\log d)^2$ 向下取整后与零的较大值，$d=0,1$ 的限制任意指定。这时相对原模型的容量变化趋于零，对数计数的变化却达到 $(\lambda/6+o(1))B$。当 $\lambda=-\pi^2$ 时第三项消失，再收紧容量就会使这一项变成负数。这个结论说明定理 1b 中的小量条件不能直接放宽为同阶误差。
+
+证明中有两笔变化。改变间距的访问次数会让第三项系数改变 $\lambda/2$。为了让标尺仍放得进原区间，还要重新分配跨度，带来的修正是 $-\lambda/3$。两者合起来得到 $\lambda/6$。实际构造先取比 $\lambda$ 略小的固定数，留出严格余量，最后再逼近目标。
+
+放宽容量时还有一个难点。远距离上的相对增幅可能比中间距离小得多。证明利用间距序列的结构，对每个长距离分别控制整条路径上条件命中概率的总和。即使先前各距离允许的配对数增加到距离值的两倍，扣除只有一个候选间距的情形后，余量仍然足够。按第一次超限的距离分组，就能处理不同配对共用刻度的相关性。
+
+[加权上界](lean/Counting/Interval/CriticalUpper.lean) · [长距离估计](lean/Counting/LowerBounds/LayerLongBudget.lean) · [有限构造](lean/Counting/LowerBounds/CriticalConstruct.lean) · [Lean 极限](lean/Counting/LowerBounds/CriticalLimit.lean)
+
+### 临界扰动如何影响随机标尺
+
+[定理 2d](paper/counting/interval-rulers.md#14-a-local-count-and-a-large-deviation-principle)把随机标尺的刻度数与指定刻度数的计数联系起来。记 $W=K^2/\ell^2$，$z=\pi^2/6$。从满足限制的集合中等概率抽取 $A$，定义
+
+$$
+ X_n=\frac{K^2/2-|A|}{W}+\frac{\lambda}{6}.
+$$
+
+对任意固定的 $\varepsilon>0$，存在 $v>0$，使得 $\Pr(|X_n-z|\ge\varepsilon)\le 2e^{-vB}$ 最终成立。这意味着容量放宽时，典型刻度数会增加，增加量的主项为 $\lambda W/6$。
+
+如果要求恰好有 $m+1$ 个刻度，且 $(K^2/2-m)/W\to d$，令 $x=d+\lambda/6$。当 $x>0$ 时，这个规模的集合最终一定存在，并且
+
+$$
+ \log C_{f,m}(n)=F+(2\sqrt z\sqrt x-d+o(1))B.
+$$
+
+把这个计数除以总数，就得到恰好取到这一规模的概率。对概率取对数再除以 $B$，极限为 $-(\sqrt x-\sqrt z)^2$。
+
+更一般地，$X_n$ 满足大偏差原理。速率函数在 $x\ge0$ 时为 $I(x)=(\sqrt x-\sqrt z)^2$，在 $x<0$ 时为正无穷。它描述的是落入一段范围的概率在指数尺度上衰减得多快。闭集给出概率上界，开集给出概率下界。零点的下界通过邻近的正数取得，因此不能据此保证每个趋向零边界的指定整数规模都有解。
+
+[单点计数](lean/Counting/LowerBounds/CriticalFixed.lean) · [单点概率](lean/Counting/LowerBounds/CriticalPoint.lean) · [集中界](lean/Counting/LowerBounds/CriticalTypical.lean) · [大偏差原理](lean/Counting/LowerBounds/CriticalLDP.lean)
 
 ### 一把随机标尺通常有多少个刻度
 

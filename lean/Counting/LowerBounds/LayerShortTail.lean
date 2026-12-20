@@ -57,23 +57,24 @@ theorem Profile.distance_tail {c η : ℝ} (h : Profile k s L B w) (hw : Law J P
     (n : ℕ) (depth : ∀ g ∈ S, g.length = n)
     (adj : ∀ g ∈ S, AdjOk (k+1) g)
     (cap : ∀ g ∈ S, ∀ j ∈ J, (g.count j:ℝ) ≤ c*M j)
-    (prior : ∀ g ∈ S, ∀ j ∈ Ioc k a, j < a → (segSums g).count j ≤ j)
-    (bad : ∀ g ∈ S, (1+η)*c*a+1 < ((segSums g).count a:ℝ)) :
+    (prior : ∀ g ∈ S, ∀ j ∈ Ioc k a, j < a → (segSums g).count j ≤ 2*j)
+    (bad : ∀ g ∈ S, (1+η)*c*(min a (4*k):ℕ)+1 < ((segSums g).count a:ℝ)) :
     (S.map (W i)).sum ≤ exp (-(((1+η)*log (1+η)-η)*(c*k)/2)) := by
   have hp : 0 < c := by linarith
   by_cases hu : a < 2*(k+1)
-  · exact h.short_tail hw hi ha hu hp he S nd hg n depth adj cap bad
+  · rw [min_eq_left (by have := h.pos; omega : a ≤ 4*k)] at bad
+    exact h.short_tail hw hi ha hu hp he S nd hg n depth adj cap bad
   have ht : 0 < log (1+η) := log_pos (by linarith)
-  have hb (g) (hh : g ∈ S) (j) (hj : j ∈ Ioc k (k+6*s)) : (segSums g).count j ≤ j := by
+  have hb (g) (hh : g ∈ S) (j) (hj : j ∈ Ioc k (k+6*s)) : (segSums g).count j ≤ 2*j := by
     have := h.narrow
     rw [mem_Ioc] at hj
     exact prior g hh j (mem_Ioc.mpr ⟨hj.1,by omega⟩) (by omega)
   apply le_trans (h.long_tail hw hi hc (by omega : 2*k+2 ≤ a) ht.le S nd hg n depth
-    adj cap hb (u:=(1+η)*c*a) (fun g hh => by linarith [bad g hh]))
+    adj cap hb (u:=(1+η)*c*(min a (4*k):ℕ)) (fun g hh => by linarith [bad g hh]))
   rw [exp_log (by positivity),exp_le_exp]
   have hx : 0 ≤ (1+η)*log (1+η)-η := by linarith [log_rate he.le]
   have hh := mul_nonneg hx hp.le
-  linarith [mul_le_mul_of_nonneg_left (Nat.cast_le.mpr ha.le) hh,
+  linarith [mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (show k ≤ min a (4*k) by omega)) hh,
     mul_nonneg hh (Nat.cast_nonneg (α:=ℝ) k)]
 
 end RulerInterval.Layers

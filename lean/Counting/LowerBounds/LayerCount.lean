@@ -35,35 +35,39 @@ lemma countAt_le (n m : ℕ) : countAt n m ≤ (sets n lmCap).card := by
   apply max_le _ (card_le_card (filter_subset _ _))
   exact card_pos.mpr ⟨∅,by simp [sets,Marks.sorted,Marks.differences]⟩
 
+def countFor (f : ℕ → ℕ) (n m : ℕ) :=
+  max 1 ((sets n f).filter fun A => A.card = m+1).card
+
 theorem Profile.count (h : Profile k s L B w) (hw : Law J P W) {n m : ℕ}
-    {c η δ : ℝ} (hc : 1/2 ≤ c) (hu : c < 1) (he : 0 < η)
-    (hs : ∀ a ∈ Ioc k n, (1+η)*c*a+1 < (a:ℝ))
+    {c η δ : ℝ} (hc : 1/2 ≤ c) {f : ℕ → ℕ}
+    (hf : ∀ i, f i ≤ 2*i) (hu : ∀ i ∈ J, c*i < ((f i+1:ℕ):ℝ)) (he : 0 < η)
+    (hs : ∀ a ∈ Ioc k n, (1+η)*c*(min a (4*k):ℕ)+1 < ((f a+1:ℕ):ℝ))
     (hspan : c*(∑ i ∈ J, M i * i) < n)
     (visits : ∀ i ∈ J, ∃ S : Finset (List ℕ), S ⊆ words J m ∧
       (∀ g ∈ S, AdjOk (k+1) g) ∧ (∀ g ∈ S, ∀ j ∈ J, (g.count j:ℝ) ≤ c*M j) ∧
       1-δ ≤ ∑ g ∈ S, W i g) :
     (m:ℝ) * flowEntropy J M E ≤ (∑ i ∈ J, M i) *
-      (log (countAt n m) + 1 +
+      (log (countFor f n m) + 1 +
        (δ + n*exp (-(((1+η)*log (1+η)-η)*(c*k)/2)))*(m*log (k+s:ℕ))) := by
-  have hn : 1 ≤ countAt n m := le_max_left _ _
+  have hn : 1 ≤ countFor f n m := le_max_left _ _
   have hsize : (J).card ≤ k+s := by rw [Nat.card_Icc]; have := h.low; omega
   refine hw.count (fun _ hi j _ => h.flux hi j) h.invariant
     (fun _ hi => (h.mass hi).1.le) hn (by have := h.pos; omega) hsize ?_
   intro i hi
   obtain ⟨S,hS,ha,hv,hm⟩ := visits i hi
-  let bad := fun g => ∃ a ∈ Ioc k n, a ≤ (segSums g).count a
+  let bad := fun g => ∃ a ∈ Ioc k n, f a + 1 ≤ (segSums g).count a
   let G := S.filter (fun g => ¬bad g)
   have hg (g) (hh : g ∈ G) := mem_filter.mp hh
   have letters (g) (hh : g ∈ S) := (mem_words.mp (hS hh)).1
   refine ⟨G,fun g hh => hS (hg g hh).1,?_,?_⟩
-  · have hd := h.discard hw hi hc he n m hs (S.filter bad) (fun g hh =>
+  · have hd := h.discard hw hi hc he n m hf hs (S.filter bad) (fun g hh =>
       letters g (mem_filter.mp hh).1) (fun _ hh => (mem_words.mp (hS (mem_filter.mp hh).1)).2)
       (fun g hh => ha g (mem_filter.mp hh).1) (fun g hh => hv g (mem_filter.mp hh).1)
       (fun g hh => (mem_filter.mp hh).2)
     have hsplit : (∑ g ∈ S.filter bad, W i g) + ∑ g ∈ G, W i g = ∑ g ∈ S, W i g :=
       sum_filter_add_sum_filter_not S bad (W i)
     linarith
-  have hsub : G.image marks ⊆ slice n m := by
+  have hsub : G.image marks ⊆ (sets n f).filter (fun A => A.card = m+1) := by
     intro A hh
     obtain ⟨g,hg',rfl⟩ := mem_image.mp hh
     obtain ⟨hx,hn⟩ := hg g hg'

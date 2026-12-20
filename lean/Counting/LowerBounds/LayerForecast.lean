@@ -38,8 +38,8 @@ theorem forecast_budget {L : ℕ} {c : ℝ} (hc : 1/2 ≤ c)
     (hz : ∀ y ∈ I, ∀ x ∈ I, y+x ≤ k → P y x = 0)
     (hg : AdjOk (k+1) g) (hi : ∀ x ∈ g, x ∈ I)
     (hv : ∀ i ∈ I, (g.count i:ℝ) ≤ c*d i)
-    (hb : ∀ i ∈ Ioc k (k+6*s), (segSums g).count i ≤ i) :
-    tally (forecast I P a) g ≤ c*a :=
+    (hb : ∀ i ∈ Ioc k (k+6*s), (segSums g).count i ≤ 2*i) :
+    tally (forecast I P a) g ≤ c*(min a (4*k):ℕ) :=
   long_budget hc hk hs ha he hl hd hm (by simp [forecast])
     (fun g y hy _ => step_bound (hp y hy) (hz y hy) g a) hg hi hv hb
 

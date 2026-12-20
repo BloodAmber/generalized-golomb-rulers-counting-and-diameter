@@ -42,6 +42,9 @@ For example, `import Counting.Exact.ShortTotal` exposes the theorem `LMTransfer.
 
 | Statement | Lean entry point |
 | --- | --- |
+| Large deviations, Section 14 | [large_deviations, compact_rate and speed](Counting/LowerBounds/CriticalLDP.lean), [closed_upper](Counting/LowerBounds/CriticalClosed.lean), [open_lower](Counting/LowerBounds/CriticalOpen.lean), [typical](Counting/LowerBounds/CriticalTypical.lean) |
+| Critical local counts, Section 14 | [positive_fixed](Counting/LowerBounds/CriticalPositive.lean), [fixed_limit](Counting/LowerBounds/CriticalFixed.lean), [point_probability](Counting/LowerBounds/CriticalPoint.lean) |
+| Exact coefficient for all real perturbations, Section 13 | [Critical.coefficient](Counting/LowerBounds/CriticalLimit.lean), [finite construction](Counting/LowerBounds/CriticalConstruct.lean), [change of scale](Counting/LowerBounds/CriticalLift.lean) |
 | Critical perturbations, Section 13 | [Critical.upper and Profile.tilt](Counting/Interval/CriticalUpper.lean), [rounded_profile and Profile.loss](Counting/Interval/CriticalSharp.lean) |
 | Stability at prescribed size, Section 12 | [Deletion.universal_fixed and universal_point](Counting/LowerBounds/DeletionLocal.lean), [universal_concentration](Counting/LowerBounds/DeletionConcentration.lean), [slice comparison](Counting/LowerBounds/DeletionSlice.lean) |
 | Prescribed size and concentration, Section 12 | [MarkTilt.fixed_marks and point_probability](Counting/Interval/MarkTiltCount.lean), [typical](Counting/Interval/MarkTiltTypical.lean), [deviations](Counting/Interval/MarkTiltTail.lean), [positive count](Counting/LowerBounds/LayerLocalPositive.lean), [fixed-size construction](Counting/LowerBounds/LayerApply.lean) |

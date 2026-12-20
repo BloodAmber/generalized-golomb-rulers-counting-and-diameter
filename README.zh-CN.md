@@ -107,6 +107,33 @@ $$
 
 放宽刻度数后，前面的“两种选择”不再有保证。替代办法是在一段长度为 $6K$ 的区间里数候选配对点。间隙很小时，每种间隙的使用次数受到限制。间隙大时，它们要占据更多长度。两项合起来，候选点不超过 $16K^{2/3}$ 个。再对更远的配对点使用指数衰减的权重，就能控制整个递推中多算的数量。[完整证明](paper/counting/relative-transfer.md#a-shorter-recurrence-without-a-prescribed-inventory) · [局部计数](lean/Counting/Relative/TargetBound.lean) · [状态数上界](lean/Counting/Relative/IntervalDepth.lean)
 
+### 区间计数可以边算边决定检查多远
+
+如果只求区间内的标尺总数，还能进一步缩小递推表。仍记 $K=\lfloor(3n)^{1/3}\rfloor$，令 $\ell=\log K$、$B=K^2/\ell$、$W=B/\ell$。上面的固定方案始终检查到约 $2400W$。新方案从 $12K$ 开始逐步增加检查距离 $H$，每次用刚算出的截断总数 $C_H(n)$ 判断能否停止。
+
+具体地，令 $b=\pi^2/12$，并计算
+
+$$
+ R_K=\frac{28\ell^2}{K}+\frac3{\ell^2}\left(1+\frac2\ell\right)
+ +\frac{\ell}{K}+b+\frac b{1-3/\ell}+\frac{32}{\ell},
+$$
+
+$$
+ E_K(H)=\frac{K^2}2(\ell-1/2)+(R_K+2/\ell)B-H\ell/6.
+$$
+
+把 $\log C_H(n)-E_K(H)-2W$ 估算到绝对误差不超过 $1$，估计值首次达到或超过 $1$ 时停止，记此时的距离为 $J$。对充分大的区间，
+
+$$
+ J=o(W),\qquad 1\le \frac{C_J(n)}{C(n)}\le1+e^{-W}.
+$$
+
+判断依据是多算的数量至多为 $\exp(E_K(H))$。通过检查时，这个上界已经不超过当前截断总数的 $e^{-2W}$ 倍。整个判断不需要知道真实总数。为了证明检查会提前通过，我们用到了真实总数的第三项系数 $\pi^2/6$ 与 $R_K$ 的极限相等。
+
+所有轮次合计只需 $\exp(o(n^{2/3}/\log n))$ 个表项。代价是误差保证从 $e^{-B}$ 放宽到 $e^{-W}$。这是渐近的表规模上界，证明中的显式条件包括 $\log K\ge12000000$，不能据此推断实际规模上的运行速度。Lean 验证了误差界、停止规则和状态数上界，数值计算对数时的舍入实现另需验证。
+
+[英文证明](paper/counting/relative-transfer.md#adaptive-truncation-for-the-interval-count) · [多算数量的上界](lean/Counting/Relative/FineTotal.lean) · [停止条件](lean/Counting/Relative/FineChoose.lean) · [状态数和误差](lean/Counting/Relative/FineBudget.lean) · [所有轮次的总表项数](lean/Counting/Relative/FineTables.lean)
+
 ### 任意整数跨度与镜像对称
 
 现在可以直接指定跨度 $S$，无需先找到一个最小直径恰好等于 $S$ 的刻度数。令 $K=\lfloor(3S)^{1/3}\rfloor-2$，$M=K(K+1)/2+3K$，按这个 $K$ 计算上文的 $B,D$。将间隙数从零到 $M$ 的截断计数相加再除以二，就得到平移和反射视为等价时的计数近似。对每个充分大的整数 $S$，[相对误差至多为 $e^{-B}$](lean/Counting/Relative/SpanUniform.lean)。

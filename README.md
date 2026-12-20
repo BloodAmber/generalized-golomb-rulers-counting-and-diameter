@@ -43,6 +43,8 @@ Put $B=K^2/\log K$ and $R=K^{37/20}$. In the interval problem $K=\lfloor(3n)^{1/
 | Exactly $n$ marks at $L(n)$ | $\exp(O(n^{37/40}))$ | $e^{-10R}$ | [ShorterOptimal](lean/Counting/Relative/ShorterOptimal.lean) |
 | All sizes at $L(n)$ | $\exp(O(n/\log n))$ | $e^{-B}$ | [SpanTotal](lean/Counting/Relative/SpanTotal.lean) |
 
+For intervals the [adaptive stopping rule](paper/counting/relative-transfer.md#adaptive-truncation-for-the-interval-count) reduces the table bound to $\exp(o(n^{2/3}/\log n))$ with relative error at most $\exp(-B/\log K)$. It tests the computed truncated count against an explicit upper bound on the excess. [Lean proof](lean/Counting/Relative/FineTables.lean)
+
 These estimates use the [two-choice bound](paper/counting/relative-transfer.md#a-subexponential-recurrence-for-a-fixed-number-of-marks) for fixed-size minimizers and [local counting with weighted transitions](paper/counting/relative-transfer.md#a-shorter-recurrence-without-a-prescribed-inventory) for the other two counts. Lean verifies the frontier and counter state bounds. The polynomial factors for span and gap count are detailed in the paper.
 
 **Prior work on diameter.** [Williams](https://doi.org/10.5281/zenodo.24362078) gives the exact LM diameter for every size (Problem 7). [Ivers](https://doi.org/10.5281/zenodo.25140821) also reports a Lean formalization for every size. [Van Doorn and Gupta, Theorem 1](https://arxiv.org/abs/2612.08564) give the leading diameter asymptotic for $p\ge1$. We use our own large-size attainment argument in the enumeration proofs. Part III studies eventual exact equality and enumeration for $p>1$.

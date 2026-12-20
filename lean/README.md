@@ -16,6 +16,8 @@ The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion 
 
 [ShorterOptimal](Counting/Relative/ShorterOptimal.lean) gives the smaller horizon for fixed-size minimizers, including the subexponential state bound. The proof combines [two choices](Counting/Relative/TwoChoices.lean), [the tilted counting tree](Counting/Relative/TiltTree.lean) and [the finite error estimate](Counting/Relative/TiltTail.lean).
 
+For adaptive interval truncation, [FineTotal](Counting/Relative/FineTotal.lean) bounds the excess uniformly in the horizon. [FineTest](Counting/Relative/FineTest.lean) and [FineMargin](Counting/Relative/FineMargin.lean) prove reliability and eventual acceptance. [FineChoose](Counting/Relative/FineChoose.lean) and [FineBudget](Counting/Relative/FineBudget.lean) give the relative error and state bounds for the first accepted horizon, including margins computed to absolute error at most one. [FineTables](Counting/Relative/FineTables.lean) bounds the sum of table budgets including three polynomial indices and proves convergence of the count ratio to one. The numerical implementation of this tolerance is outside the formalization.
+
 [IntervalTotal](Counting/Relative/IntervalTotal.lean) and [SpanTotal](Counting/Relative/SpanTotal.lean) handle the two counts without a prescribed inventory. The [candidate bound](Counting/Relative/TargetBound.lean) and [weighted row](Counting/Relative/IntervalTilt.lean) control overlapping pairs. See [IntervalDepth](Counting/Relative/IntervalDepth.lean) for the state budget.
 
 [Saturation](Counting/Relative/Saturation.lean) proves the weighted tail `deficit_tail` and the unweighted bound `saturation` for unused short-distance capacity in interval rulers.

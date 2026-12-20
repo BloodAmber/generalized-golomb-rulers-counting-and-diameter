@@ -254,6 +254,89 @@ For intervals there are at most $n^3$ choices of start, number of gaps and span.
 
 For fixed span $S$, the [oriented minimum count](../../lean/Counting/Relative/SpanLower.lean) gives $2U(S)\ge N(m,S)\ge\exp(A-70B)$. Indeed the log reference denominator differs from the leading term by at most $10K(\log K+1)$, and the entropy loss is at most $40K^{37/20}\le40B$ eventually. Summing the per-span excess over $m+1$ possible gap counts now gives the required upper bound. For the opposite inequality, the palindrome estimate above bounds the entire correction by $\exp(A-K^2/4-K^2/8)$ eventually. This is at most $2U(S)e^{-B}$ for large $K$.
 
+## Adaptive truncation for the interval count
+
+The interval count admits a smaller table if we allow a weaker error bound. Put $\ell=\log K$, $B=K^2/\ell$, $W=B/\ell$, $A=(K^2/2)(\ell-1/2)$ and $b=\pi^2/12$. Define
+
+$$
+ R_K=\frac{28\ell^2}{K}+\frac{3}{\ell^2}\left(1+\frac2\ell\right)
+ +\frac{\ell}{K}+b+\frac{b}{1-3/\ell}+\frac{32}{\ell},
+$$
+
+$$
+ E_K(H)=A+(R_K+2/\ell)B-H\ell/6.
+$$
+
+Here $R_K$ is the [critical upper rate](../../lean/Counting/Interval/CriticalRate.lean) at parameters $1,0$. It tends to $\pi^2/6$.
+
+**Adaptive interval theorem.** For each integer $H$ starting at $12K$, compute $C_H(n)$ by the truncated transfer. Estimate
+
+$$
+ M_n(H)=\log C_H(n)-E_K(H)-2W
+$$
+
+to absolute error at most one, and stop at the first $H$ for which the estimate is at least one. Call this horizon $J$. For all sufficiently large $n$ this rule stops and satisfies
+
+$$
+ J=o(W),\qquad 1\le\frac{C_J(n)}{C(n)}\le 1+e^{-W}.
+$$
+
+The frontier and counter state bound is $\exp(o(B))$ throughout the search. Even counting all horizons separately and including the polynomial factors for length, span and initial position gives $\exp(o(n^{2/3}/\log n))$ table entries. This is a bound on table size. It does not estimate bit complexity. The fixed horizon $D$ above gives the stronger error $e^{-B}$.
+
+The test uses only the truncated count. In particular it does not use a lower bound computed from unknown exact counts. The tolerance permits rational approximations without testing equality of real numbers. The [Lean theorem](../../lean/Counting/Relative/FineBudget.lean) covers the exact margin and any estimates meeting the tolerance. The numerical evaluation of logarithms is outside its scope. All guarantees here are asymptotic. The finite estimates below use $\ell\ge12000000$.
+
+### An upper bound uniform in the horizon
+
+For all sufficiently large $n$ and every $H\ge12K$ we prove
+
+$$
+ 0\le C_H(n)-C(n)\le \exp E_K(H).
+$$
+
+To keep the coefficient of $B$ sharp, take $a=\ell/(4K)$ and $u=\ell/6$. Use the [soft row](../../lean/Counting/Interval/MarkTiltRows.lean) with zero mark parameter and cutoff $6K$. For positive $x$ put
+
+$$
+ Y_0(x)=x+e^{-ax}/a,\qquad w_0(x)=\log(1+Y_0(x)e^{-4ax}).
+$$
+
+Use $Y(x)=Y_0(x)$ through $6K$ and $Y(x)=6K+1$ beyond. Use $w(x)=w_0(x)$ through $12K$ and zero beyond. For a previous gap $y$ (default $12K$) let $p_y(x)=Y(x)\exp(-4ax-w(x)-w(x+y))$. Through $6K$ the sum is at most $Y(y)$ and each term is at most one. For $x>6K$ each term is at most $7K e^{-6\ell}$. The [remote sum](../../lean/Counting/Relative/FineKernel.lean) through $n\le K^4$ is at most one.
+
+For a fixed distance $d$, write $I_d(x)$ for the indicator that prepending $x$ creates a pair at that distance. The same suffix argument as above gives at most $16K^{2/3}$ hits through $6K$. As $Y(y)\ge K/\ell$, the [reserve estimate](../../lean/Counting/Relative/FineReserve.lean) yields
+
+$$
+ \sum_{x=1}^n p_y(x)e^{u I_d(x)}
+ \le Y(y)+1+(16K^{2/3}+1)e^u
+ \le Y(y)e^{1/\ell^2}.
+$$
+
+The [row inequality](../../lean/Counting/Relative/FineRow.lean) holds for every legal suffix. In the [prefix tree](../../lean/Counting/Relative/FineCapital.lean) multiply the earlier path weight by $e^{-m/\ell^2}$ at depth $m$, using $4a$ in place of $\beta$ and the new prices through $12K$. The additional factor pays for the row increase at each step. The weight at the root is $6K+1$. Thus with
+
+$$
+ P=4an+\sum_{i=1}^{12K}(i-1)w(i)
+$$
+
+the [excess at fixed span](../../lean/Counting/Relative/FineTail.lean) is at most $(m+1)(6K+1)\exp(P+m/\ell^2-Hu)$. Every nonempty truncated class has $Km\le n+K^3$ by the gap deficit bound, so $m\le2K^2$ and $m/\ell^2\le2W$. The [depth estimate](../../lean/Counting/Relative/FineDepth.lean) bounds the prefactor by $K^6$. Summing over at most $n^3\le K^{12}$ triples adds at most $18\ell$ to the log bound. Applying the critical cost estimate to the price sum with cutoff $6K$ and retaining the actual span allowance $4an$ gives [the inequality](../../lean/Counting/Relative/FineCost.lean) $P+18\ell\le A+R_K B$. This proves the [uniform upper bound](../../lean/Counting/Relative/FineTotal.lean).
+
+### Why the search stops early
+
+At acceptance $M_n(H)\ge0$. Thus the excess is at most $C_H(n)e^{-2W}$. For $x=e^{-W}\le1/2$, $(1-x^2)^{-1}\le1+x$, giving the [relative estimate](../../lean/Counting/Relative/FineTest.lean).
+
+For every fixed $\varepsilon>0$, eventually $\varepsilon W\ge12K$. Uniformly for $H\ge\varepsilon W$, use $C_H(n)\ge C(n)$ and the [third term](../../lean/Counting/LowerBounds/LayerThird.lean) $\log C(n)=A+(\pi^2/6+o(1))B$. Then
+
+$$
+ M_n(H)\ge(\pi^2/6-R_K-4/\ell+\varepsilon/6+o(1))B.
+$$
+
+This tends to infinity. In particular the [margin is at least two](../../lean/Counting/Relative/FineMargin.lean), forcing acceptance even with the allowed error. The [first accepted horizon](../../lean/Counting/Relative/FineChoose.lean) is at most $\lceil\varepsilon W\rceil$ eventually, proving $J=o(W)$. For $H\le J$ the logarithm of the state budget is $(H+1)\log(2(H+1))\le3(J+1)\ell=o(B)$. No monotonicity of the estimated margins is required.
+
+For completeness, the [cumulative table bound and ratio limit](../../lean/Counting/Relative/FineTables.lean) include all horizons from zero to $J$, even those skipped at the start. With $Q(H)=2^{H+1}(H+1)^{H+1}$, for each $\varepsilon>0$ and all sufficiently large $n$,
+
+$$
+ \sum_{H=0}^J (n+1)^3 Q(H)\le K^{14}e^{\varepsilon B/2}\le e^{\varepsilon B}.
+$$
+
+Indeed $J+1\le K^2$, $n+1\le K^4$ and $K\ell\le B$ eventually. The three indices allow separate entries for the initial position, remaining gap count and span.
+
 ## The generating polynomial by number of marks
 
 Let $\mathcal A_n$ be the LM rulers in $[0,n)$, including the empty set. Write

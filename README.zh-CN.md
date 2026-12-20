@@ -11,7 +11,7 @@ Gupta 和 O’Bryant 在第 7 节问题 5 中问了两个计数问题。所谓�
 | 如何算出一个具体整数？ | [四点标尺算例与递推](paper/counting/exact-transfer.zh-CN.md) |
 | 规模增大时，数量如何增长？ | [两种计数](#两种计数) · [为什么第二问更难](#为什么第二问更难) |
 | 随机标尺上相邻间距有什么规律？ | [最短标尺的间距](#随机选出的最短标尺是什么样) · [窗口频率](#单把标尺上窗口频率的三个极限) |
-| 改变每种距离允许出现的次数会怎样？ | [幂律容量和直径常数](#幂律容量和直径常数) |
+| 改变每种距离允许出现的次数会怎样？ | [临界扰动](#临界尺度上的精确系数) · [幂律容量和直径常数](#幂律容量和直径常数) |
 | 如何核对形式化的结论？ | [核验和范围](#核验和范围) |
 
 ## 论文与证明索引
@@ -230,6 +230,27 @@ $$
 更一般地，$X_n$ 满足大偏差原理。速率函数在 $x\ge0$ 时为 $I(x)=(\sqrt x-\sqrt z)^2$，在 $x<0$ 时为正无穷。它描述的是落入一段范围的概率在指数尺度上衰减得多快。闭集给出概率上界，开集给出概率下界。零点的下界通过邻近的正数取得，因此不能据此保证每个趋向零边界的指定整数规模都有解。
 
 [单点计数](lean/Counting/LowerBounds/CriticalFixed.lean) · [单点概率](lean/Counting/LowerBounds/CriticalPoint.lean) · [集中界](lean/Counting/LowerBounds/CriticalTypical.lean) · [大偏差原理](lean/Counting/LowerBounds/CriticalLDP.lean)
+
+### 最多能放多少个刻度
+
+记 $M$ 为区间内满足容量限制的集合最多能有的刻度数。[定理 1e](paper/counting/interval-rulers.md#15-counting-in-terms-of-the-maximum-number-of-marks)证明，在上述临界范围内，
+
+$$
+ M=\frac{K^2}{2}+\left(\frac{\lambda}{6}+o(1)\right)W.
+$$
+
+上界只用到相邻刻度间距的总和不超过区间长度，以及长度为 $i$ 的相邻间距至多出现 $f(i)$ 次。下界则利用指定刻度数的计数定理，从可行的一侧逼近边界。
+
+把典型刻度数与这个最大值相比，可以看到一个不依赖 $\lambda$ 的规律。无论容量收紧还是放宽，随机标尺通常都比最大值少 $(\pi^2/6+o(1))W$ 个刻度。如果已知 $M$，还可以直接写出对数计数的展开式，
+
+$$
+ \log C_f(n)=\frac M2(\log(2M)-1)+
+ \left(\frac{\pi^2}{6}+o(1)\right)\frac{4M}{\log(2M)}.
+$$
+
+参数 $\lambda$ 已经包含在 $M$ 的变化中。这个关系没有给出精确求 $M$ 的算法，也没有把对数误差缩小到计数本身的相对误差。
+
+[最大刻度数](lean/Counting/LowerBounds/CriticalMaximum.lean) · [与最大值的差距](lean/Counting/LowerBounds/CriticalDistance.lean) · [用最大值表示计数](lean/Counting/LowerBounds/CriticalUniversal.lean)
 
 ### 一把随机标尺通常有多少个刻度
 

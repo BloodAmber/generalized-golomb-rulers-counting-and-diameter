@@ -34,7 +34,7 @@ In particular for $f(d)=d-1$ this gives
 $\log C_f(n)=\tfrac12(3n)^{2/3}(\tfrac13\log(3n)-\tfrac12)+o(n^{2/3})$.
 For [Gupta and O'Bryant, Problem 5](https://arxiv.org/abs/2605.14229v2), Theorem 1 gives two terms for the logarithm of the interval count. [Theorem 1a](#10-the-exact-third-coefficient) adds the term $\pi^2 K^2/(6\log K)$ with error $o(K^2/\log K)$. [Theorem 1b](#11-stability-under-changes-of-capacity) extends this third term to $f(d)=d+o(d/(\log d)^2)$. Theorem 3 gives two terms for the logarithm of the count at minimum diameter with the number of marks fixed. Both estimates have Lean proofs. The separate [truncation theorem](relative-transfer.md) uses these lower bounds to obtain relative error $o(1)$ for both counts. For related work on minimum diameters see [van Doorn and Gupta](https://arxiv.org/abs/2612.08564).
 
-[Section 12](#12-counting-at-a-prescribed-number-of-marks) determines the logarithmic count at a prescribed number of marks and the second term of the typical cardinality. Both results extend to the capacities of Theorem 1b. [Section 13](#13-the-critical-scale-for-stability) determines the exact change of the coefficient under critical perturbations of either sign. [Section 14](#14-a-local-count-and-a-large-deviation-principle) gives the local count and a large deviation principle for the shifted deficit.
+[Section 12](#12-counting-at-a-prescribed-number-of-marks) determines the logarithmic count at a prescribed number of marks and the second term of the typical cardinality. Both results extend to the capacities of Theorem 1b. [Section 13](#13-the-critical-scale-for-stability) determines the exact change of the coefficient under critical perturbations of either sign. [Section 14](#14-a-local-count-and-a-large-deviation-principle) gives the local count and a large deviation principle for the shifted deficit. [Section 15](#15-counting-in-terms-of-the-maximum-number-of-marks) expresses the count in terms of the maximum feasible size.
 
 **Theorem 2.** [Lean probability limits](../../lean/Probability/Windows/IntervalProbability.lean) · [Window proof](../../lean/Guides/windows.md) · [Gap count](../../lean/Counting/Interval/GapLimit.lean)
 
@@ -961,10 +961,62 @@ Adding the two tail bounds gives a factor of two. First apply the argument with 
 
 For the open-set bound choose $y>x$ in $G$ sufficiently close to $x$ that $I(y)<v$. Put $d=y-\lambda/6$ and [round down](../../lean/Counting/LowerBounds/CriticalTarget.lean) $K^2/2-dW$ to get $m$. This expression is eventually positive and the rounding error divided by $W$ tends to zero. Every set of that size $m+1$ eventually has $X_n\in G$, so the single-size probability supplies the lower bound.
 
+## 15. Counting in terms of the maximum number of marks
+
+**Theorem 1e.** Assume $(f(i)-i)(\log i)^2/i\to\lambda\in\mathbb R$ and write $M=M_f(n)$ for the maximum cardinality of any $f$-admissible subset of $[0,n)$. Then
+
+$$
+ M=K^2/2+(\lambda/6+o(1))W
+$$
+
+and the count has the following expansion in terms of $M$ alone.
+
+$$
+ \log C_f(n)=\frac M2(\log(2M)-1)
+   +\left(\frac{\pi^2}{6}+o(1)\right)\frac{4M}{\log(2M)}.
+$$
+
+Here $B=K^2/\log K$ and $W=K^2/(\log K)^2$ as before. For a uniformly chosen admissible set $A$, the typical shortfall $M-|A|$ is $(z+o(1))W$ in probability, independently of $\lambda$. More precisely, for every $\varepsilon>0$ there is $v>0$ such that eventually
+
+$$
+ \Pr\left(\left|\frac{M-|A|}{W}-z\right|\ge\varepsilon\right)\le 2e^{-vB}.
+$$
+
+For integers $m\ge0$ with $(M-m-1)/W\to x>0$ we also have $B^{-1}\log\Pr(|A|=m+1)\to-I(x)$. The result describes the count once the extremal size is known. It gives no algorithm for computing that size exactly.
+
+### The extremal size
+
+Take $r>\lambda$ and $X=K/(\log K)^2$. For any admissible $A$ the sum of its consecutive gaps is at most $n$, and there are at most $f(i)$ gaps of length $i$. Thus the [gap inequality](../../lean/Counting/LowerBounds/GapCeiling.lean) gives
+
+$$
+ K(|A|-1)\le n+\sum_{i=1}^K f(i)(K-i)
+ \le n+\left(1+\frac r{(\log K)^2}\right)\frac{K^3-K}6+3X^2K.
+$$
+
+The last inequality follows from Section 13. Below $\lfloor X\rfloor$ use $f(i)\le3X$ and above that cutoff use $\sum_{i=1}^K i(K-i)=(K^3-K)/6$. Since $n\le(K+1)^3/3$, the [finite upper bound](../../lean/Counting/LowerBounds/CriticalCeiling.lean) is
+
+$$
+ |A|\le K^2/2+(r/6)W+3X^2+4K.
+$$
+
+Both error terms are $o(W)$. Conversely, for any $d>-\lambda/6$ take $m=\lfloor K^2/2-dW\rfloor$. Theorem 2d gives an admissible set with $m+1$ marks eventually. Letting $r$ decrease to $\lambda$ and $d$ decrease to $-\lambda/6$ proves the [maximum-size formula](../../lean/Counting/LowerBounds/CriticalMaximum.lean).
+
+The difference between $(M-|A|)/W$ and $X_n(A)$ tends to zero uniformly in $A$. Apply the concentration bound with tolerance $\varepsilon/2$. For the single-size assertion, $(K^2/2-m)/W\to x-\lambda/6$ since $1/W\to0$. Both [shortfall estimates](../../lean/Counting/LowerBounds/CriticalDistance.lean) follow.
+
+### Eliminating the perturbation parameter
+
+Put $u=M-K^2/2$ and $H(M)=M(\log(2M)-1)/2$. Applying $\log t\le t-1$ to $t=2M/K^2$ and to its reciprocal gives the [two inequalities](../../lean/Counting/LowerBounds/CriticalIntrinsic.lean)
+
+$$
+ 0\le H(M)-F-u\log K\le u^2/K^2.
+$$
+
+In fact the middle expression is $M(\log t-1+1/t)/2$. Now $u\log K/B\to\lambda/6$ and $u^2/(K^2B)\to0$. Moreover $t\to1$ and $\log(2M)=2\log K+\log t$, giving $4M/\log(2M)\sim B$. Subtraction from Theorem 1d gives the [expansion in terms of the maximum](../../lean/Counting/LowerBounds/CriticalUniversal.lean).
+
 ## Related notes
 
-The [single-circuit probability note](single-circuit.md) gives an exact recurrence for the randomized threshold graph in Part II. It identifies the maximizing layer and proves a uniform relative error bound of order $\log K/K$. The [Lean proof](../../lean/Probability/Circuits/PartitionLaw.lean) gives the same probability and error bound for every partition of the arcs into directed rectangles. See the [exact checks](../../tools/check_tree.py).
+The [single-circuit note](single-circuit.md) gives an exact recurrence, the maximizing layer and a uniform relative error of order $\log K/K$. See the [Lean proof for rectangular arc partitions](../../lean/Probability/Circuits/PartitionLaw.lean) and [exact checks](../../tools/check_tree.py).
 
-The [Lean proof for large minimum-diameter LM rulers](../../lean/Guides/attainment.md) covers every distance range and gives a finite lower bound on the number of distinct oriented minimizers. Its explicit size threshold is very conservative. [Williams](https://doi.org/10.5281/zenodo.24362078) treats the diameter question for all sizes.
+The [attainment proof](../../lean/Guides/attainment.md) bounds the number of oriented minimizers from below for sufficiently large sizes. [Williams](https://doi.org/10.5281/zenodo.24362078) treats the diameter question for all sizes.
 
 [Exponential concentration on a single optimal ruler](../statistics/empirical.md) gives a tail bound for spatial averages of bounded tests of growing windows. For fixed tolerance the exceptional fraction is at most $2\exp(-c m/r)$. The [Lean proof](../../lean/Probability/Windows/Exponential.lean) covers arbitrary deterministic orientations and position-dependent tests against the exact rounded forecast.

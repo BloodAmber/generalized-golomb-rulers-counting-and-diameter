@@ -42,6 +42,7 @@ For example, `import Counting.Exact.ShortTotal` exposes the theorem `LMTransfer.
 
 | Statement | Lean entry point |
 | --- | --- |
+| Maximum size and the count, Section 15 | [maximum_limit](Counting/LowerBounds/CriticalMaximum.lean), [distance_probability and distance_concentration](Counting/LowerBounds/CriticalDistance.lean), [intrinsic_count](Counting/LowerBounds/CriticalUniversal.lean) |
 | Large deviations, Section 14 | [large_deviations, compact_rate and speed](Counting/LowerBounds/CriticalLDP.lean), [closed_upper](Counting/LowerBounds/CriticalClosed.lean), [open_lower](Counting/LowerBounds/CriticalOpen.lean), [typical](Counting/LowerBounds/CriticalTypical.lean) |
 | Critical local counts, Section 14 | [positive_fixed](Counting/LowerBounds/CriticalPositive.lean), [fixed_limit](Counting/LowerBounds/CriticalFixed.lean), [point_probability](Counting/LowerBounds/CriticalPoint.lean) |
 | Exact coefficient for all real perturbations, Section 13 | [Critical.coefficient](Counting/LowerBounds/CriticalLimit.lean), [finite construction](Counting/LowerBounds/CriticalConstruct.lean), [change of scale](Counting/LowerBounds/CriticalLift.lean) |

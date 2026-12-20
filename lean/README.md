@@ -12,6 +12,14 @@ The [relative formulas](Counting/Relative/Transfer.lean) use the same recursion 
 [SpanUniform](Counting/Relative/SpanUniform.lean) extends the relative estimate to every sufficiently large integer span.
 [FineCompare](Counting/Relative/FineCompare.lean) compares each span near the interval end with the total count. [FineDirected](Counting/Relative/FineDirected.lean) and [FineOrbits](Counting/Relative/FineOrbits.lean) transfer the adaptive estimate to all these spans simultaneously. [FineSpanThird](Counting/Relative/FineSpanThird.lean) proves the uniform third term and its specialization to every sufficiently large integer span.
 [FineJointUniform](Counting/Relative/FineJointUniform.lean) gives joint span and size counts and point probabilities on compact subsets of positive deficits. [FineSizeRatio](Counting/Relative/FineSizeRatio.lean) gives the sufficient horizon for relative enumeration. [FineSpanLaw](Counting/Relative/FineSpanLaw.lean), [FineSpanClosed](Counting/Relative/FineSpanClosed.lean) and [FineSpanOpen](Counting/Relative/FineSpanOpen.lean) cover normalization and the two conditional large deviation bounds.
+
+[FineTiltTail](Counting/Relative/FineTiltTail.lean) bounds the absolute excess for a prescribed gap count $m$ and span $S$. For parameters in [TiltRange](Counting/Relative/FineTiltTargets.lean), $S\le n\le K^4$ and $H\ge 2RK$, put $t=(c-1)\log K$ and let $P$ denote `tiltBill K R c n`. Then
+
+$$
+T_H(m,S)-N(m,S)\le (m+1)(RK+1)\exp\left(P-tm+\frac{m}{(\log K)^2}-\frac{H\log K}{6}\right).
+$$
+
+The [row estimate](Counting/Relative/FineTiltRow.lean) holds for each legal suffix. The [tree argument](Counting/Relative/FineTiltCapital.lean) multiplies the weight at depth $j$ by $\exp(tj)$, so the comparison at the leaves subtracts $tm$ in the exponent. The sharp relative horizon for rare sizes remains open.
 [SpanDifference](Counting/Relative/SpanDifference.lean) relates exact span counts to second differences of interval counts.
 [MirrorCount](Counting/Relative/MirrorCount.lean) proves the two-term logarithmic estimate for reflection-fixed rulers and bounds their fraction among oriented rulers.
 [MirrorEquivalent](Counting/Relative/MirrorEquivalent.lean) proves the relative estimate for a two-ended recurrence on this subfamily. [MirrorCross](Counting/Relative/MirrorCross.lean) controls pairs crossing the axis and [MirrorCache](Counting/Relative/MirrorCache.lean) proves that equal half-word states admit identical completions.

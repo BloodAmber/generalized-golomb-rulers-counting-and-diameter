@@ -1013,6 +1013,89 @@ $$
 
 In fact the middle expression is $M(\log t-1+1/t)/2$. Now $u\log K/B\to\lambda/6$ and $u^2/(K^2B)\to0$. Moreover $t\to1$ and $\log(2M)=2\log K+\log t$, giving $4M/\log(2M)\sim B$. Subtraction from Theorem 1d gives the [expansion in terms of the maximum](../../lean/Counting/LowerBounds/CriticalUniversal.lean).
 
+## 16. Weighted enumeration by number of marks
+
+**Theorem 1f.** Under the assumptions of Theorem 1e put $z=\pi^2/6$, $\ell=\log K$, $B=K^2/\ell$ and $W=K^2/\ell^2$. Sum over all admissible subsets of $[0,n)$, including the empty set. Define
+
+$$
+ Z_n(y)=\sum_A y^{|A|},\qquad
+ \mu_n(y)=\frac{\sum_A |A|y^{|A|}}{Z_n(y)}.
+$$
+
+For any real sequence $c_n\to c>0$ take $y_n=K^{c_n-1}$ for large $n$. Then
+
+$$
+ \log Z_n(y_n)=F+\frac{K^2}2\log y_n+
+ \left(\frac zc+\frac{c\lambda}6+o(1)\right)B,
+$$
+
+$$
+ \mu_n(y_n)=\frac{K^2}2+\left(\frac{\lambda}6-\frac z{c^2}+o(1)\right)W.
+$$
+
+For any real sequence $h_n\to h$ one also has
+
+$$
+ \log\frac{Z_n(y_n e^{h_n})}{Z_n(y_n)}
+ =h_n\frac{K^2}2+\left[h\left(\frac{\lambda}6-\frac z{c^2}\right)+o(1)\right]W.
+$$
+
+In particular, for each fixed $y>0$,
+
+$$
+ \log\frac{Z_n(y)}{C_f(n)}
+ =(\log y)\left[\frac{K^2}2+\left(\frac{\lambda}6-z\right)W\right]+o(W).
+$$
+
+The last estimate resolves a term lost by subtracting two expansions with errors $o(B)$. Its error is still logarithmic and need not tend to zero.
+
+A smaller change in weight permits a relative estimate. If $h_n W\to t\in\mathbb R$, then
+
+$$
+ \frac{Z_n(y_n e^{h_n})}{Z_n(y_n)}
+ =(1+o(1))\exp\left\{h_n\frac{K^2}2+t\left(\frac{\lambda}6-\frac z{c^2}\right)\right\}.
+$$
+
+This compares two weighted counts. It does not give a relative approximation to either count separately.
+
+### The generating function
+
+Write $P_n(t)=(\log Z_n(K^{t-1})-F-(t-1)\ell K^2/2)/B$ and $p(t)=z/t+t\lambda/6$. First fix $t>0$ and $r>\lambda$. Split the sum by cardinality $j$. With $D_j=(K^2/2-j)/W$, the tilted upper bound of Section 13 gives at most
+
+$$
+ \exp\{F+[z/t+tr/6+o(1)-(1-t)D_j]B\}
+$$
+
+sets in each class. The error is uniform in $j$ because the [finite bound](../../lean/Counting/LowerBounds/CriticalPolynomial.lean) uses the same rate for every class. Multiplication by $K^{(t-1)j}$ cancels the deficit term exactly after centering. Since $\log(n+1)=o(B)$, letting $r$ decrease to $\lambda$ gives the [upper bound](../../lean/Counting/LowerBounds/CriticalActivity.lean) $\limsup P_n(t)\le p(t)$.
+
+For fixed $0<u<c<v$, eventually $u<c_n<v$. Each summand of $\exp(BP_n(t))$ is the exponential of an affine function of $t$, so its value at $c_n$ is bounded by the sum of its endpoint values. This [comparison](../../lean/Counting/LowerBounds/CriticalBracket.lean) costs at most $(\log 2)/B$ above the larger endpoint pressure. Let both endpoints approach $c$.
+
+For the lower bound take $d=z/c^2-\lambda/6$ and $m=\lfloor K^2/2-dW\rfloor$. Retain just the sets of size $m+1$. Since $d+\lambda/6>0$, Theorem 2d applies. Their contribution gives
+
+$$
+ \liminf P_n(c_n)\ge 2\sqrt z\sqrt{d+\lambda/6}-d+(1-c)d=p(c).
+$$
+
+Here $D_{m+1}=D_m-1/W$. This proves the [moving parameter limit](../../lean/Counting/LowerBounds/CriticalPressure.lean).
+
+### Means and changes of weight
+
+Set $L_n(a)=\log Z_n(e^a)$. Under weights proportional to $e^{a|A|}$ the random variable $T=(b-a)|A|-(L_n(b)-L_n(a))$ satisfies $\mathbb E e^T=1$. Averaging $1+T\le e^T$ gives the [supporting inequality](../../lean/Counting/LowerBounds/CriticalSlope.lean)
+
+$$
+ (b-a)\mu_n(e^a)\le L_n(b)-L_n(a)\le (b-a)\mu_n(e^b),
+$$
+
+where the upper bound follows by interchanging $a,b$. Consequently $(\mu_n(y_n)-K^2/2)/W$ lies between the left and right secant slopes of $P_n$ through $c_n$ with endpoints $u,v$. For either endpoint $t$ the limiting slope is
+
+$$
+ \frac{p(t)-p(c)}{t-c}=\frac{\lambda}6-\frac z{tc}.
+$$
+
+Letting $u,v$ approach $c$ proves the [mean limit](../../lean/Counting/LowerBounds/CriticalMean.lean). Finally take $a=\log y_n$, $b=a+h_n$. The second weight corresponds to $c_n+h_n/\ell\to c$. Subtract $h_nK^2/2$ from all three terms of the supporting inequality and divide by $W$. Both bounds have the same limit, proving the [ratio formula](../../lean/Counting/LowerBounds/CriticalResponse.lean). Taking $c_n=1$ and $h_n=\log y$ yields the [fixed weight formula](../../lean/Counting/LowerBounds/CriticalFugacity.lean).
+
+For the [relative estimate](../../lean/Counting/LowerBounds/CriticalRatio.lean), $h_nW\to t$ implies $h_n\to0$. Again subtract $h_nK^2/2$ in the supporting inequality, this time keeping the difference unscaled. Each bound is $h_nW$ times a centered mean divided by $W$, hence converges to $t(\lambda/6-z/c^2)$. Exponentiation gives the claim. The leading term retains $h_n$ because replacing it by $t/W$ can introduce an unbounded error in the exponent.
+
 ## Related notes
 
 The [single-circuit note](single-circuit.md) gives an exact recurrence, the maximizing layer and a uniform relative error of order $\log K/K$. See the [Lean proof for rectangular arc partitions](../../lean/Probability/Circuits/PartitionLaw.lean) and [exact checks](../../tools/check_tree.py).

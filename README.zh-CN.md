@@ -252,6 +252,38 @@ $$
 
 [最大刻度数](lean/Counting/LowerBounds/CriticalMaximum.lean) · [与最大值的差距](lean/Counting/LowerBounds/CriticalDistance.lean) · [用最大值表示计数](lean/Counting/LowerBounds/CriticalUniversal.lean)
 
+### 每增加一个刻度，权重乘以多少
+
+给每个合法集合 $A$ 赋予权重 $y^{|A|}$，把所有权重相加得到 $Z_n(y)$。例如 $Z_n(1)$ 就是原来的计数，$Z_n(2)$ 则统计每个刻度可独立选两种颜色的标尺，颜色不影响距离限制。
+
+[定理 1f](paper/counting/interval-rulers.md#16-weighted-enumeration-by-number-of-marks)给出了加权抽样时的平均刻度数。令 $z=\pi^2/6$，取 $y_n=K^{c_n-1}$，其中 $c_n\to c>0$。按权重比例抽取集合，平均刻度数为
+
+$$
+ \frac{K^2}{2}+\left(\frac{\lambda}{6}-\frac{z}{c^2}+o(1)\right)W.
+$$
+
+与最大值相比，平均少了约 $zW/c^2$ 个刻度。例如把每个刻度的权重从 $1$ 提到 $K$，相当于把 $c$ 从 $1$ 提到 $2$，平均差距缩小到原来的四分之一。任何固定正权重都对应 $c=1$，在这个尺度上看不到平均差距的变化。
+
+对于固定的 $y>0$，加权总数与原计数之比满足
+
+$$
+ \log\frac{Z_n(y)}{C_f(n)}
+ =(\log y)\left[\frac{K^2}{2}+\left(\frac{\lambda}{6}-z\right)W\right]+o(W).
+$$
+
+直接相减两个对数计数公式只能保证误差为 $o(B)$。这里用两种权重下的平均刻度数从两侧夹住对数差，将误差缩小到 $o(W)$。由于 $W$ 本身趋于无穷，这仍不足以推出比值的相对误差趋零。
+
+若只把每个刻度的权重乘以 $e^{h_n}$，且 $h_nW\to t$ 为有限实数，就能得到[相对误差趋零的比值公式](lean/Counting/LowerBounds/CriticalRatio.lean)，
+
+$$
+ \frac{Z_n(y_ne^{h_n})}{Z_n(y_n)}
+ =(1+o(1))\exp\left\{h_n\frac{K^2}{2}+t\left(\frac{\lambda}{6}-\frac z{c^2}\right)\right\}.
+$$
+
+例如取 $y_n=1$、$h_n=1/W$，这个比值就等于 $\exp((\log K)^2/2+\lambda/6-z)(1+o(1))$。这里的相对精度仅适用于小幅改变权重前后的比值，不能单独确定分母 $C_f(n)$。
+
+[生成函数](lean/Counting/LowerBounds/CriticalPressure.lean) · [平均刻度数与权重变化](lean/Counting/LowerBounds/CriticalResponse.lean) · [固定权重](lean/Counting/LowerBounds/CriticalFugacity.lean)
+
 ### 一把随机标尺通常有多少个刻度
 
 在区间内所有线性重数标尺中等概率抽取一个集合 $A$。设 $z=\pi^2/6$，$W=K^2/(\log K)^2$，$B=K^2/\log K$。刻度数通常比 $K^2/2$ 少约 $zW$。更准确地说，对每个固定的 $\varepsilon>0$，存在 $v>0$，使充分大的 $n$ 都满足

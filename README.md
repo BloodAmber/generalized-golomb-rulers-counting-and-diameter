@@ -93,7 +93,7 @@ These estimates use the [two-choice bound](paper/counting/relative-transfer.md#a
 Run `python -B tools/check_transfer.py` with Python 3.10+ for small exhaustive comparisons.
 The [bidirectional factorization](paper/counting/optimal.md#7-exact-factorization-at-the-first-unsaturated-distance) gives the exact distribution of the first unsaturated distance under the adjacency restriction. The [run formula](lean/Counting/Complements/RunFormula.lean) replaces the local recursion by a finite sum of polynomial coefficients. For distinct complementary letters the [joint law](lean/Counting/Complements/RunRank.lean) reduces to two products of univariate polynomials. [Integer checks](tools/check_stages.py) include both orientations and the center.
 
-The [finite dependence theorem](paper/counting/optimal.md#8-finite-dependence-for-a-band-of-distances) decomposes the joint counts at distances $T$ through $T+h$ for $2h<T$ into an $h$-dependent sequence of row vectors. The dependence range is sharp for general inventories.
+The [finite dependence theorem](paper/counting/optimal.md#8-finite-dependence-for-a-band-of-distances) decomposes the joint counts at distances $T$ through $T+h$ for $2h<T$ into an $h$-dependent sequence of row vectors. The dependence range is sharp for general inventories. A [rank bound for overlapping triples](paper/counting/optimal.md#9-rank-bounds-for-transition-tables) controls dependence across two groups of middle letters at fixed pair counts.
 
 Other checks cover [Euler tours](tools/check_tours.py), [tree counts](tools/check_tree.py), [complement counts](tools/check_complements.py) and [scaled weights](tools/check_scaling.py).
 

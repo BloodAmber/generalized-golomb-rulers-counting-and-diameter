@@ -1,6 +1,6 @@
 # Entropy at the exact minimum diameter
 
-Companion to [Counting linear-multiplicity rulers](interval-rulers.md). Research draft, 20 December 2026. AI-generated mathematical work, not peer reviewed.
+Companion to [Counting linear-multiplicity rulers](interval-rulers.md). Research draft, revised 26 December 2026. AI-generated mathematical work, not peer reviewed.
 
 [Lean proof of the count](../../lean/Counting/Optimal/PointCount.lean) · [Random-start TV limit](../../lean/Probability/Windows/OrientationRule.lean) · [Joint TV with a distant prefix](../../lean/Probability/Windows/PastLimit.lean) · [Counting proof guide](../../lean/Guides/attainment.md) · [Integral comparison](../../lean/Guides/rounding.md)
 
@@ -300,3 +300,53 @@ $$
 The first two are low and compatible with both highs. The two high letters can be ordered in two ways, and the two lows placed in distinct slots among the three available in six ways. In these twelve equiprobable words, $Y_{2,0}$ records contact of $2$ with $T-2$, and $Y_{h+2,h}$ records contact of $h+2$ with $T-2$. Neither cell can receive a triple. Exactly two slots touch $T-2$. Each low is therefore in contact with probability $2/3$, and both are in contact with probability $1/3$. Their [covariance](../../lean/Counting/Complements/BandSharp.lean) equals $-1/9$. Thus $h$ cannot be replaced uniformly by $h-1$ in the row dependence statement.
 
 This result applies before conditioning on the remaining distance capacities. For the greedy inventory take $T=K+2$. A formula for the joint probability of satisfying all those capacities is still needed for a relative equivalent without the large transfer table.
+
+## 9. Rank bounds for transition tables
+
+The rank-two formula in Section 7 need not persist across distances. For instance take $T=10$ and the multiset $2,3,7,8,12$. Both distances 10 and 11 arise only from adjacent pairs. Index the rows by the counts of increasing pairs of sums 10 and 11, and the columns by the analogous decreasing counts. In the order $(0,0),(0,1),(1,0),(2,0)$ on both axes, [direct enumeration](../../tools/check_orientation.py) gives the count matrix
+
+$$
+ \begin{pmatrix}0&2&4&2\\2&0&4&2\\4&4&8&0\\2&2&0&0\end{pmatrix}.
+$$
+
+Its entries sum to 36 and its determinant is 128, with [both the histogram and determinant checked in Lean](../../lean/Counting/Complements/MaskExample.lean). We give a different bound for a partition of transition rows, then apply it to overlapping triples.
+
+### Rooted words
+
+Fix a finite alphabet $V$, a root $r$ and a nonnegative integer matrix $M$ on $V$. Require equal row and column sums at each vertex, with common degree $d_i>0$ and $d_r=1$. Write $W(M)$ for the number of lists $w$ with transition counts $M$ in the string $r,w,r$. The empty list contributes one transition from $r$ to itself. The root degree excludes interior occurrences of $r$.
+
+Partition the rows into $S$ and its complement with $r\notin S$. Choose the rows in $S$ from one of a finite family of arrays indexed by $x$, and the remaining rows from another family indexed by $y$. Write $M(x,y)$ for the resulting table. **Every** combination must meet the degree conditions. Connectivity is unrestricted.
+
+**Row separation theorem.** The matrix $K_{xy}=W(M(x,y))$ has real rank at most $\binom{|V|-1}{|S|}$. In fact, for functions $f_J,g_J$ independent of the tests $u,v$,
+
+$$
+ \sum_{x,y}K_{xy}u(x)v(y)=
+ \sum_J\left(\sum_x f_J(x)u(x)\right)
+       \left(\sum_y g_J(y)v(y)\right),
+$$
+
+where $J$ ranges over subsets of $V$ avoiding $r$ with $|J|=|S|$. The factors may be signed. See [the rank and test statements](../../lean/Counting/Complements/MaskLaw.lean).
+
+**Proof.** Use the classical BEST and directed matrix-tree theorems. Replace each transition $i\to j$ by $M_{ij}$ distinct edges. The sole outgoing root edge fixes the first edge of an Euler tour. Forgetting edge labels gives precisely the required words. Indeed, assigning the edges of each type bijectively to their occurrences in $r,w,r$ recovers a tour, and there are $\prod_{ij}M_{ij}!$ such assignments. This also handles loops and parallel edges. See the formal [label count](../../lean/Counting/Complements/MaskLabels.lean) and [word bijection](../../lean/Counting/Complements/MaskPath.lean).
+
+Write $e_i$ for the $i$th unit row. Form $D$ with root row $e_r$ and other rows $\sum_j M_{ij}(e_i-e_j)$. Its determinant counts directed trees into $r$ by expansion along the root row. BEST multiplies this count by $\prod_i(d_i-1)!$ to count labeled tours. Thus $W(M)=\det N$, where row $i$ of $N$ is row $i$ of $D$ multiplied by
+
+$$
+ \frac{(d_i-1)!}{\prod_j M_{ij}!}.
+$$
+
+Crucially, the entire [normalization](../../lean/Counting/Complements/MaskRows.lean) uses only that row. Disconnected tables give zero.
+
+Split each column of $N$ into its restrictions to the two row groups, padded with zeros. By multilinearity sum the determinants of the matrices $P_J$ retaining the first restriction on columns in $J$ and the second elsewhere. A nonzero permutation term matches $J$ to $S$ and uses the root column for the root row. This proves the [index restriction](../../lean/Counting/Complements/MaskCuts.lean).
+
+For a fixed $J$, if all retained determinants vanish use a zero factor. Otherwise choose a fixed invertible matrix $Q$ with the same zero pattern outside the two retained rectangles. The product $P_J Q^{\top}$ is block diagonal along the row partition. The first block depends only on $x$, the second only on $y$. Multiply their determinants and divide by the constant $\det Q$ to obtain $f_J(x)g_J(y)$. This [factorization](../../lean/Counting/Complements/MaskFactor.lean) yields the test identity by summation and the rank bound by matrix multiplication.
+
+### Overlapping triples with prescribed pair counts
+
+Adjoin a fresh sentinel to a word and read cyclically. Fix the counts of all ordered pairs, including those touching the sentinel. Use only positive-count pairs as states $V$, with $d_{ab}$ their counts. The unique pair starting with the sentinel is the root. Transitions are allowed only from $(a,b)$ to $(b,c)$. They record the triple $(a,b,c)$.
+
+For each middle letter $b$, independently **choose a table** of nonnegative integers $T_b(a,c)$ with row sums $d_{ab}$ and column sums $d_{bc}$, using zero for absent pairs. This describes a Cartesian product of candidate tables. Their probabilities under the word law can be dependent. Indeed a choice may form disconnected cycles.
+
+Divide middle letters into two groups with the second letter of the root in the second group. Let $S$ consist of the states ending in the first group. Every splice is balanced because all transitions leaving $(a,b)$ come from table $T_b$, and all entering $(b,c)$ come from that same table. Both sums are therefore fixed by the margins. A rooted walk in the pair states recovers the word by reading the first component of each state after the root. Overlap and the return to the root force all second components, so this is a bijection. Hence the same rank bound applies to the counts of original words indexed by the two groups of tables. See the [pair encoding](../../lean/Counting/Complements/MaskLift.lean) and [fixed-margin theorem](../../lean/Counting/Complements/MaskBlocks.lean).
+
+For Section 8, single and double contributions are fixed by the pair counts. The remaining contribution at distance $T+k$ is $\sum_{a+b+c=T+k} T_b(a,c)$ with the sentinel excluded. Thus the two groups contribute additively, and their generating weights multiply, even when consecutive triples share two letters. One can apply the test identity with one variable per distance and sum coefficients meeting all the capacities. This is conditional on the pair inventory. The number of inventories and the binomial rank bound may both grow with the alphabet. No asymptotic saving for the full ruler count follows from this bound alone.

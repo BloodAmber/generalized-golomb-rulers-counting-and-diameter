@@ -1,3 +1,5 @@
+import Counting.Complements.MaskExample
+import Counting.Complements.MaskBlocks
 import Counting.Complements.BandLaw
 import Counting.Complements.BandSharp
 import Counting.Complements.RunRank
@@ -152,6 +154,16 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #check RulerInterval.Relative.Fine.greedy_test
 #print axioms RulerInterval.Relative.Fine.greedy_test
 
+#check Orientation.Example.determinant
+#print axioms Orientation.Example.determinant
+#check Orientation.inventory_det
+#print axioms Orientation.inventory_det
+#check Orientation.inventory_rank
+#print axioms Orientation.inventory_rank
+#check Orientation.joint_tests
+#print axioms Orientation.joint_tests
+#check Orientation.fixed_pair_rank
+#print axioms Orientation.fixed_pair_rank
 #check ComplementPairs.Stage.band_independent
 #print axioms ComplementPairs.Stage.band_independent
 #check ComplementPairs.Stage.row_sum

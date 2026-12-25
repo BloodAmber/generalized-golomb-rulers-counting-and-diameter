@@ -2,7 +2,30 @@ import Counting.Relative.FirstSpanOrbits
 import Counting.Relative.WeightedTotal
 import Counting.Relative.MirrorEquivalent
 import Counting.Relative.ShorterOptimal
+import Counting.Relative.JointAggregate
 import Counting.Interval.IntervalRemainder
+
+-- Exact counting by sparse inclusion-exclusion
+#check RulerInterval.Relative.Joint.interval_exact
+#print axioms RulerInterval.Relative.Joint.interval_exact
+#check RulerInterval.Relative.Joint.exact_span
+#print axioms RulerInterval.Relative.Joint.exact_span
+#check RulerInterval.Relative.Joint.classes_exact
+#print axioms RulerInterval.Relative.Joint.classes_exact
+#check RulerInterval.Relative.Joint.all_eq
+#print axioms RulerInterval.Relative.Joint.all_eq
+#check RulerInterval.Relative.Joint.mirror_cache
+#print axioms RulerInterval.Relative.Joint.mirror_cache
+#check RulerInterval.Relative.Joint.order_bound
+#print axioms RulerInterval.Relative.Joint.order_bound
+#check RulerInterval.Relative.Joint.reach_live
+#print axioms RulerInterval.Relative.Joint.reach_live
+#check RulerInterval.Relative.Joint.span_states
+#print axioms RulerInterval.Relative.Joint.span_states
+#check RulerInterval.Relative.Joint.optimal_states
+#print axioms RulerInterval.Relative.Joint.optimal_states
+#check RulerInterval.Relative.Joint.cap_bound
+#print axioms RulerInterval.Relative.Joint.cap_bound
 
 -- Exact counts and bounded diameter search
 #check LMTransfer.interval_count

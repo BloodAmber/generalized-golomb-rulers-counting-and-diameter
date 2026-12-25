@@ -6,8 +6,7 @@
 asks two counting questions. We count all subsets of $[0,n)$ and, for
 the second question, minimum-diameter rulers with **exactly $n$ marks**
 up to translation and reflection. The formulas below use a finite recursion.
-Their running time can be large. We make no claim of a simple closed form,
-a complexity improvement over enumeration in the worst case, or priority.
+The [sparse inclusion-exclusion algorithm](#exact-counting-by-sparse-inclusion-exclusion) below gives smaller state bounds. We make no claim of a simple closed form or priority.
 
 For the first question, John Akwei's [OEIS A400045](https://oeis.org/A400045) entry gives a recursive enumeration that stores all selected marks and updates their difference counts. The interval values below agree with the published sequence for $0\le n\le14$. The transfer here fixes the number of gaps and uses that number to bound the distances retained in the state.
 
@@ -116,3 +115,68 @@ adjacency product with a rejection term](../../lean/Counting/Exact/FreeProduct.l
 Run `python -B tools/check_transfer.py` for small comparisons with exhaustive
 point-set counts. The Python implementation is a separate check. The
 formal proofs concern the Lean definitions.
+
+## Exact counting by sparse inclusion-exclusion
+
+**Theorem.** With memoization and integer arithmetic the following exact counts have the indicated upper bounds on bit operations and space.
+
+| Count | Upper bound |
+| --- | --- |
+| All LM subsets of an interval of length $n$ | $\exp(O(n^{4/9}\log n))$ |
+| Minimum span with $n$ marks, modulo translation and reflection | $\exp(O(\sqrt n\log^2 n))$ |
+| All sizes at that span, modulo translation and reflection | $\exp(O(n^{2/3}\log n))$ |
+
+These are asymptotic complexity bounds. In the last two rows we use the greedy span for sufficiently large $n$, justified by the attainment proof in the [minimum-diameter chapter](optimal.md). Smaller exceptional inputs can use the preceding finite search. The fixed-size relative approximation in the [joint sieve](relative-transfer.md#a-sieve-for-joint-distance-violations) uses a smaller order of inclusion-exclusion. Here a deterministic estimate makes the error exactly zero.
+
+### How many distances can fail?
+
+Take an integer $K\ge1$, $m\le K^2$ and a set $A$ of at most $m+1$ integer marks in the nonnegative half-line. Write $r_d$ for the number of increasing pairs with difference $d$, with $r_0=0$. Suppose only that $r_d\le K$ for $0<d<K$. Define
+
+$$
+ p(K)=1+\sum_{j=1}^K\left\lfloor\frac{8K}{j}\right\rfloor
+ \le 1+8K(1+\log K).
+$$
+
+Fewer than $p(K)$ distances $d\ge K$ can have $r_d\ge d$. To prove this, split the line into cells $[iK,(i+1)K)$ with occupancies $c_i$. Each same-cell pair has distance below $K$, so
+
+$$
+ \sum_i c_i^2\le |A|+2\sum_{d<K} r_d\le 4K^2.
+$$
+
+For a distance in $[jK,(j+1)K)$ the two cell indices differ by $j$ or $j+1$. For each shift $s$, summing $2c_i c_{i+s}\le c_i^2+c_{i+s}^2$ gives $\sum_i c_i c_{i+s}\le\sum_i c_i^2$. Thus the block contains at most $8K^2$ pairs. Each violating distance in this block uses at least $jK$ of them. Also $r_d\le m$ for positive $d$ since the last mark cannot be a start. Summing the integer bounds over $1\le j\le K$ proves the claim. See the [cell inequality](../../lean/Counting/Relative/JointCell.lean) and [packing bound](../../lean/Counting/Relative/JointPacking.lean). The proof allows arbitrary dependence between the distances.
+
+### The exact sum
+
+Fix $m$ gaps and span $S$. First impose the LM constraints through $64K$. This cutoff is convenient for sharing the relative sieve's recurrence. Put $F=[64K+1,m]\cap\mathbb{Z}$. Let $A_D$ consist of the surviving oriented words in which every $d\in D$ violates its constraint, regardless of the other distances in $F$. Then
+
+$$
+ N(m,S)=\sum_{j=0}^{p(K)-1}\ \sum_{D\subseteq F,\ |D|=j}(-1)^j |A_D|.
+$$
+
+Indeed a word has a set $B$ of violations of cardinality below $p(K)$. It contributes the full alternating sum over subsets of $B$, which is one for $B$ empty and zero otherwise. The same identity holds with the initial family restricted to any subfamily, in particular palindromes. This [identity](../../lean/Counting/Relative/JointExact.lean) counts each word once before taking reflection classes.
+
+**General spans.** Use the [projected transfer](../../lean/Counting/Relative/JointVisit.lean) for each $D$. Take $H=64K+m$ as the offset cutoff. Keep the offset set through $H$ as above, retaining counters only through $64K$ and on $D$. Reject immediately on a violation through $64K$. At exhaustion require zero remaining span and at least $d$ hits for every $d\in D$. The offset update is independent of the counters. Addition of new hits commutes with projection onto any set of coordinates. This proves the recurrence, since reversing the generated word preserves each distance multiplicity.
+
+For an interval with $n>0$, choose $b=\lceil n^{1/3}\rceil$ and $K=2b$. A valid word of span below $n$ has $m\le K^2$. Indeed each gap of size $i<b$ leaves deficit $b-i$ against price $b$, and there are at most $i$ such gaps. Hence $bm\le S+b^3\le2b^3$. The [interval sum](../../lean/Counting/Relative/JointInterval.lean) uses zero above this length bound and includes translations, singletons and the empty set. For $n=0$ the answer is one.
+
+**Minimum span.** Now use the layer parameter $K$ with $m=K(K+1)/2+t$, $0\le t\le K$. At the greedy span, the initial constraints force the cheapest gap inventory and every adjacent pair sums to at least $K+2$. For $K\ge128$ we have $64K\le m\le K^2$. Compute the same intersections using the [inventory window](../../lean/Counting/Relative/JointWalk.lean), rejecting a forbidden adjacency at the time of insertion. The first $2K$ gaps of the current suffix suffice because $2K+2$ gaps span at least $(K+1)(K+2)>m$. Reversal acts freely by the odd multiplicities argument. Thus whenever this count is positive it is exactly twice the number of minimizing classes.
+
+**All sizes at the greedy span.** No valid ruler here has more gaps than the greedy inventory, by the greedy lower bound. For each permitted gap count $r$, apply the general-span procedure with $m=r$. Add the corresponding count of palindromes, then divide the total by two. To compute the [palindrome intersections](../../lean/Counting/Relative/JointMirror.lean), choose the outermost matching gaps first. If $L$ is the remaining span, a choice $x$ in $[1,\lfloor L/2\rfloor]$ consumes $2x$. Prepend $x$ to the right half $g$. After $\lfloor r/2\rfloor$ choices use the empty center for $L=0$ and the single gap $L$ otherwise. Test the length, near constraints and selected violations on the complete word. Prune an invalid near count in $g$ since it persists in the full word.
+
+For caching, retain the half length and its projected state, together with the recursion parameters. If $g,l$ have the same length and state, every common prefix gives the same projected state after prepending. Given a palindromic middle $p$, replace $g$ by $l$ on the right of $g^{\mathrm{rev}} p g$. Reverse the resulting mixed word, preserving all tests, then replace the right half again. The result is $l^{\mathrm{rev}} p l$. This [two-step replacement](../../lean/Counting/Relative/JointCache.lean) includes all pairs crossing the axis. One representative per state suffices even for the terminal test.
+
+### State counts and bit costs
+
+There are at most $p(K)(K^2+1)^{p(K)}$ sets to process. Generate each size directly by increasing indices. The number of selected and near counters together is at most $64K+1+p(K)$, each between zero and $m$. With forced inventory there are at most $(K+2)^{K+1}$ remaining inventories and $(K+3)^{2K}$ padded windows. Thus the total state bound is $\exp(O(K\log^2 K))$.
+
+In the general transfer, a retained offset corresponds to a mark within $H$ of the endpoint. If there are $q$ such marks, the first $q-1$ gaps span at most $H$. For any integer $1\le c\le64K$, the same gap deficit estimate gives
+
+$$
+ cq\le H+c+c^3.
+$$
+
+Only states passing the near checks need to be stored. To see why the encoding covers both transfers, start with the empty word and allow any positive gap at each step, ignoring the span budget and stopping after at most $m$ steps. By the projection identity, induction on the depth gives exactly the projections of positive gap words of that length. The ordinary transfer follows these steps directly. The palindrome transfer prepends to a half-word, so its projections follow the same steps for at most $\lfloor m/2\rfloor$ gaps. The completed palindrome is tested directly without storing a new state. In either transfer the near checks on the projection agree with those on its word.
+
+Set $a=\lceil K^{1/3}\rceil$ and $c=a^2$. Then $c\le64K$ and $q\le68a^4$ since $H\le64K+K^2$. Hence a sorted list padded with an extra symbol encodes the frontier in $O(K^{4/3}\log K)$ bits. The counter and subset costs of $O(K\log^2 K)$ bits fit within this order. This gives $\exp(O(K^{4/3}\log K))$ states including the polynomial factors for span, lengths and translations. Substitution of the two scales for $K$ gives the displayed bounds.
+
+Each state has polynomially many children, and each update and key comparison takes polynomial time. A representative word for a palindrome state also uses polynomial space. Even without cancellation a continuation count is at most $(S+1)^m$, and summing absolute values across intersections and outer parameters still uses only polynomially many bits. Thus exact integer arithmetic and memoization preserve the stated orders. Lean verifies the [state encoding](../../lean/Counting/Relative/JointSpace.lean) and [finite aggregate bounds](../../lean/Counting/Relative/JointAggregate.lean) for fixed recursion parameters. The asymptotic substitutions and bit costs of a memoized implementation are the written argument above.

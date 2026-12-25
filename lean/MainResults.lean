@@ -4,7 +4,7 @@ import Counting.Complements.PieceSeparation
 import Counting.Complements.SignedRecursive
 import Counting.Complements.SignedPolynomial
 import Counting.Complements.SignedOptimal
-import Counting.Relative.JointState
+import Counting.Relative.JointAggregate
 import Counting.Complements.SignedBlank
 import Counting.Complements.FrontPGF
 import Counting.Complements.MaskExample
@@ -229,6 +229,27 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms SignedCover.Window.estimate_eq
 #check SignedCover.Window.estimate_limit
 #print axioms SignedCover.Window.estimate_limit
+#check RulerInterval.Relative.Joint.interval_exact
+#print axioms RulerInterval.Relative.Joint.interval_exact
+#check RulerInterval.Relative.Joint.exact_span
+#print axioms RulerInterval.Relative.Joint.exact_span
+#check RulerInterval.Relative.Joint.classes_exact
+#print axioms RulerInterval.Relative.Joint.classes_exact
+#check RulerInterval.Relative.Joint.all_eq
+#print axioms RulerInterval.Relative.Joint.all_eq
+#check RulerInterval.Relative.Joint.mirror_cache
+#print axioms RulerInterval.Relative.Joint.mirror_cache
+#check RulerInterval.Relative.Joint.order_bound
+#print axioms RulerInterval.Relative.Joint.order_bound
+#check RulerInterval.Relative.Joint.reach_live
+#print axioms RulerInterval.Relative.Joint.reach_live
+#check RulerInterval.Relative.Joint.span_states
+#print axioms RulerInterval.Relative.Joint.span_states
+#check RulerInterval.Relative.Joint.optimal_states
+#print axioms RulerInterval.Relative.Joint.optimal_states
+#check RulerInterval.Relative.Joint.cap_bound
+#print axioms RulerInterval.Relative.Joint.cap_bound
+
 #check RulerInterval.Relative.Joint.relative
 #print axioms RulerInterval.Relative.Joint.relative
 #check RulerInterval.Relative.Joint.total_eq

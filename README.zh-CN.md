@@ -58,6 +58,28 @@ $$
 
 对数的前两项能说明增长速度。若对数误差为 $R(n)$，换回计数时就会多出因子 $\exp(R(n))$。上面的误差估计还不足以推出这个因子趋于 1。
 
+### 用稀疏容斥精确计数
+
+下面的上界包括记忆化递推和大整数计算。第一行的 $n$ 是区间长度，后两行的 $n$ 决定最小直径 $L(n)$。
+
+| 精确计数对象 | 时间与空间上界 |
+| --- | --- |
+| 区间内全部标尺 | $\exp(O(n^{4/9}\log n))$ |
+| 恰有 $n$ 个刻度的最短标尺 | $\exp(O(\sqrt n\log^2 n))$ |
+| 直径为 $L(n)$ 的所有标尺 | $\exp(O(n^{2/3}\log n))$ |
+
+关键是一个确定性限制。取正整数 $K$，设间距个数 $m\le K^2$。先检查短距离，把数轴按宽度 $K$ 分格，记第 $i$ 格内的刻度数为 $c_i$。同格的两个刻度距离小于 $K$，所以只要这些短距离都合格，就有
+
+$$
+ \sum_i c_i^2\le m+1+2K^2\le4K^2.
+$$
+
+距离落在 $[jK,(j+1)K)$ 的两个刻度，格号只可能相差 $j$ 或 $j+1$。任意平移量 $s$ 都满足 $\sum_i c_i c_{i+s}\le\sum_i c_i^2$。所以这一段最多有 $8K^2$ 对刻度，而每个超限距离至少占用 $jK$ 对。对 $j=1,\ldots,K$ 求和，超限距离个数至多为 $8K(1+\log K)$。
+
+于是，初筛通过后，只要计算到这个阶数的容斥，后续交集就一定为空。每个子问题只保留初筛距离和选定距离的计数器。最短跨度强制库存时，还能利用相邻间距之和至少为 $K+2$ 来缩短窗口。允许任意刻度数时，需另计镜像对称的排列。跨越对称轴的距离也要参与检验。
+
+[英文完整证明](paper/counting/exact-transfer.md#exact-counting-by-sparse-inclusion-exclusion) · [区间计数](lean/Counting/Relative/JointInterval.lean) · [固定刻度数](lean/Counting/Relative/JointExact.lean) · [镜像修正](lean/Counting/Relative/JointMirror.lean) · [状态预算](lean/Counting/Relative/JointAggregate.lean)
+
 ### 用更短的递推把相对误差压到零
 
 [截断递推](paper/counting/relative-transfer.md)只检查距离 $1$ 到 $H$。记 $T_H(m,S)$ 为这样数到的标尺数，要求起点为零、跨度为 $S$、恰有 $m$ 个间隙，镜像分别计数。对充分大的 $K$，取
@@ -129,7 +151,7 @@ $$
  \left|\frac{Z}{2E(n)}-1\right|\le \exp(-10K^{37/20}).
 $$
 
-每个子问题只需保存剩余库存、最近的 $2K$ 个间距和至多 $65K$ 个距离计数器。记忆化后，全部子问题合计只需 $\exp(O(K\log K))$ 时间和空间。这里的误差可能有正有负。该结论尚未推广到区间计数和不限刻度数的情形，也仍然需要递推。
+每个子问题只需保存剩余库存、最近的 $2K$ 个间距和至多 $65K$ 个距离计数器。记忆化后，全部子问题合计只需 $\exp(O(K\log K))$ 时间和空间。这里的误差可能有正有负。这个较快的相对近似仍需递推，且只适用于固定刻度数的最短标尺。区间计数和不限刻度数的情形可用上文的稀疏容斥精确计算，时间上界不同。
 
 [完整证明](paper/counting/relative-transfer.md#a-sieve-for-joint-distance-violations) · [联合超限界](lean/Counting/Relative/JointTail.lean) · [相对误差](lean/Counting/Relative/JointLimit.lean) · [整数递推](lean/Counting/Relative/JointTotal.lean) · [状态编码和总数](lean/Counting/Relative/JointState.lean)
 

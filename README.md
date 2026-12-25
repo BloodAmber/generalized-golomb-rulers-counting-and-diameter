@@ -21,6 +21,8 @@ We treat both readings of the second question. At diameter $L(4)=8$, for example
 | Minimum diameter | Exactly $n$ marks, up to translation and reflection | [Recurrence and symmetry correction](paper/counting/exact-transfer.md#minimum-diameter-with-a-fixed-number-of-marks) | [Theorem 3](paper/counting/optimal.md) |
 | Diameter $L(n)$ | Any number of marks, up to translation and reflection | [Sum over sizes](paper/counting/relative-transfer.md#fixed-diameter-with-any-number-of-marks) | [Relative error at most $\exp(-K^2/8)$ eventually](lean/Counting/Relative/SpanOrbits.lean) |
 
+[Exact counting by sparse inclusion-exclusion](paper/counting/exact-transfer.md#exact-counting-by-sparse-inclusion-exclusion) gives memoized bit-complexity bounds of $\exp(O(n^{4/9}\log n))$ for intervals, $\exp(O(\sqrt n\log^2 n))$ for fixed-size minimizers and $\exp(O(n^{2/3}\log n))$ across all sizes at $L(n)$. Short-distance constraints deterministically bound how many other distances can violate their capacities. [Lean counting formulas](lean/Problem5.lean) · [State bounds](lean/Counting/Relative/JointAggregate.lean)
+
 John Akwei's [OEIS A400045](https://oeis.org/A400045) entry already gives a recursive enumeration for the interval question using all previously selected marks. Our recurrence for $m$ gaps retains offsets and distance counts only through $m$. The counts agree for $0\le n\le14$.
 
 The [exact recurrence](paper/counting/exact-transfer.md) counts finite instances. Its worst-case speedup over enumeration is unknown. Theorems 1 and 3 give two terms in the **logarithm** of each count. The [truncated recurrences](paper/counting/relative-transfer.md) give relative errors tending to zero. A simple closed asymptotic formula remains open here.

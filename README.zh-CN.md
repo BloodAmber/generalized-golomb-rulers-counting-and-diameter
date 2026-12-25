@@ -207,6 +207,26 @@ $$
 
 [英文证明](paper/counting/relative-transfer.md#a-sharper-comparison-near-the-endpoint) · [Lean 定理](lean/Counting/Relative/SparseBridge.lean)
 
+### 一张表能覆盖多远
+
+不指定刻度数时，上面两种相对误差界都可以扩大到
+
+$$
+ 1\le n-S\le K^3/(4\ell^3).
+$$
+
+仍只需在长度 $n$ 运行一次自适应递推。证明中另取长度 $S+1$ 对应的截断距离 $H$，只用来比较计数。令 $d=n-S$，删掉长度 $d+2H$ 的稀疏区段内的刻度，将右边左移 $d+H$，留下 $H$ 个空位。这样，跨切口的距离全都大于 $H$。
+
+记录区段的起点后，恢复时只需知道哪些局部位置有刻度。长度 $w$ 的区段若至多有 $m$ 个刻度，可能的记录数至多为 $K^m(1+1/K)^w$。这是因为给每个大小为 $i$ 的子集赋予权重 $K^{-i}$，每条记录的权重至少是 $K^{-m}$。由此，对任意固定的 $0<\delta\le1$，当 $n$ 充分大且 $1\le d\le\delta n/6$ 时，
+
+$$
+ 0\le\log C(n)-\log V(S)\le(3/2+2\delta)d\ell/K+5\delta K/\ell.
+$$
+
+取 $\delta=1/8$，扩大后的范围内右边仍不超过 $W/2$，原来的误差控制就能沿用。这个结论没有消除递推，也没有证明上界中的系数 $3/2$ 最优。
+
+[英文证明](paper/counting/relative-transfer.md#local-encoding-and-a-wider-range-of-spans) · [计数比较](lean/Counting/Relative/BlockSlope.lean) · [两种相对误差](lean/Counting/Relative/BlockRatios.lean)
+
 ### 同时指定跨度和刻度数
 
 上一节把所有刻度数的结果相加。现在同时指定跨度 $S$ 和刻度数 $k\ge2$。沿用上一节的区间参数和跨度范围，记 $V_k(S)$ 为只消除平移的计数，$U_k(S)$ 为同时消除平移和反射的计数。令

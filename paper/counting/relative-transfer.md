@@ -505,6 +505,43 @@ For a nonempty truncated set fix its start, gap count and span $D<p$. Prepend th
 
 Finally $n<2a(q+1)\le4aq$ and $K^3\le3n$, so [the deletion cost](../../lean/Counting/Relative/SparseParameters.lean) satisfies $bK\le12a$. Thus $b\le12\delta K/\ell^2$. Since $\log(n+1)\le4\ell$ and $40/\varepsilon\le K/\ell^2$ eventually, $(b+5)\log(n+1)\le\varepsilon K/\ell$. Translation to start zero proves the lower bound.
 
+### Local encoding and a wider range of spans
+
+Write $d=n-S$. For each fixed $0<\delta\le1$, eventually for all $1\le d\le\delta n/6$ we have the [one-sided bound](../../lean/Counting/Relative/BlockSlope.lean)
+
+$$
+ 0\le\log C(n)-\log V(S)
+ \le(3/2+2\delta)d\ell/K+5\delta K/\ell.
+$$
+
+Consequently both relative estimates of the simultaneous span theorem hold for the [larger range](../../lean/Counting/Relative/BlockRatios.lean)
+
+$$
+ 1\le n-S\le K^3/(4\ell^3).
+$$
+
+The conclusion here concerns the two ratios with $V_J(S)$, with no prescribed number of marks. The table used for them is still the single table at length $n$.
+
+**Proof.** For the comparison only, take the exact stopping distance $H$ for length $S+1$. The endpoint result there gives $V_H(S)\le 2V(S)$. Also $2H\le\delta W$ eventually, uniformly since $S\ge n/2$ and $x/\log x$ increases for $x>e$. More explicitly, for $e\le j\le K$, $\log(K/j)\le K/j-1\le(K/j-1)\log j$. Apply this with $j=\lfloor(3(S+1))^{1/3}\rfloor$. See the [horizon bound](../../lean/Counting/Relative/BlockHorizon.lean).
+
+Use blocks of length $w=d+2H$. Since $W\le n/6$ eventually, $w\le\delta n/3\le\delta n/(2+\delta)$. With $q=\lfloor n/w\rfloor$, the bound $qw>n-w$ gives $n/q\le(1+\delta/2)w$. Some block contains at most $m=\lfloor(K^2/2+4K)/q\rfloor$ marks. By $K^3\le3n$,
+
+$$
+ mK\le(3/2+12/K)(1+\delta/2)w\le(3/2+\delta)w
+$$
+
+for all sufficiently large $K$ at fixed $\delta$. This is the [density estimate](../../lean/Counting/Relative/BlockDensity.lean).
+
+Delete those marks and shift the right side left by $d+H$, leaving $H$ vacant positions. Again no crossing pair has a tested distance. The remaining interval has length $S-H$, so the same padding argument applies. Given the block location, record the deleted subset of the block. Each possible record has weight at least $K^{-m}$ when a subset of size $i$ gets weight $K^{-i}$. All subsets have total weight $(1+1/K)^w\le e^{w/K}$. Thus the [record count](../../lean/Counting/Relative/BlockEntropy.lean) is at most $\exp(m\ell+w/K)$. Including at most $n$ locations and the padding data gives
+
+$$
+ C(n)\le V(S)(n+1)^5\exp(m\ell+w/K).
+$$
+
+The [encoding](../../lean/Counting/Relative/BlockCode.lean) uses only one selected block per input. The [polynomial factor](../../lean/Counting/Relative/BlockFactor.lean) includes the factor two from truncation. Eventually $1\le\delta\ell$ and $5\log(n+1)\le20\ell\le\delta K/\ell$. Substitute $w\le d+\delta W$ and use $W\ell/K=K/\ell$ to obtain the claimed [bound](../../lean/Counting/Relative/BlockCost.lean).
+
+Now take $\delta=1/8$. In the larger range $d\le n/48$ eventually and $d\ell/K\le W/4$. The log difference is therefore at most $7W/16+5K/(8\ell)\le W/2$ eventually. Return to the stopping distance $J$ at length $n$. The same slice inequality as before gives $0\le V_J(S)-V(S)\le e^{-W/2}V(S)$. For reflection, $n\le2S$ gives $K\le3j$ eventually by the layer bounds. The previous endpoint mirror bound at $S+1$ gives $P(S)/V(S)\le\exp(-j^2/\log j)$. Since $K^2/\ell\le9j^2/\log j$ and $\ell\ge5$ eventually, this is at most $e^{-W/2}$. Substitution in $2U(S)=V(S)+P(S)$ completes the proof.
+
 ## Prescribing both span and number of marks
 
 Retain $K,\ell,A,B,W,L$ and the range $n-\lfloor L/2\rfloor\le S<n$ from the simultaneous span theorem. Write $z=\pi^2/6$. Let $k\ge2$ be the number of marks, $m=k-1$ the number of gaps, and put

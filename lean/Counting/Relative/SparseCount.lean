@@ -18,8 +18,11 @@ theorem sparse_count {n a H m : ℕ} (hh : H < a)
   unfold intervals
   apply compare_families (fun _ ha => (Deletion.valid.mp ha).1)
   intro A ha
-  obtain ⟨t,ht,hu,hs⟩ := sparse_pick A (by omega) (hc A ha)
-  obtain ⟨B,hb,hsub,hm⟩ := compress_cut ha hh hu hs
-  exact ⟨_,mem_biUnion.mpr ⟨t,mem_range.mpr ht,mem_image.mpr ⟨B,hb,rfl⟩⟩,hsub,hm⟩
+  obtain ⟨t,ht,hu,hs⟩ := block_pick A (by omega) (hc A ha)
+  obtain ⟨B,hb,he⟩ := block_cut (a:=a) (H:=H) ha (by omega) hu
+  refine ⟨_,mem_biUnion.mpr ⟨t,mem_range.mpr ht,mem_image.mpr ⟨B,hb,rfl⟩⟩,?_,?_⟩
+  · exact union_subset_iff.mp (le_of_eq he) |>.1
+  · exact (congrArg Finset.card he.symm).le.trans
+      ((card_union_le _ _).trans (Nat.add_le_add_left hs _))
 
 end RulerInterval.Relative.Fine

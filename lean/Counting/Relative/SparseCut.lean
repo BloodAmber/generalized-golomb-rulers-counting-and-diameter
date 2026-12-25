@@ -5,14 +5,13 @@ open Greedy Finset Deletion Marks Layers
 
 def liftCut (t a y : ℕ) := if y < t then y else y+a
 
-lemma compress_cut {A : Finset ℕ} {n H a t m : ℕ}
-    (ha : A ∈ sets n lmCap) (hh : H < a) (ht : t+2*a ≤ n)
-    (hs : (A.filter fun x => t ≤ x ∧ x < t+2*a).card ≤ m) :
+lemma block_cut {A : Finset ℕ} {n H a t w : ℕ}
+    (ha : A ∈ sets n lmCap) (hh : a + H ≤ w) (ht : t+w ≤ n) :
     ∃ B ∈ sets (n-a) (capTo (n-a) H),
-      B.image (liftCut t a) ⊆ A ∧ A.card ≤ (B.image (liftCut t a)).card + m := by
-  let B := (range (n-a)).filter fun y => (y < t ∨ t+a ≤ y) ∧ liftCut t a y ∈ A
+      B.image (liftCut t a) ∪ (A.filter fun x => t ≤ x ∧ x < t+w) = A := by
+  let B := (range (n-a)).filter fun y => (y < t ∨ t+H ≤ y) ∧ liftCut t a y ∈ A
   obtain ⟨hn,hg⟩ := Deletion.valid.mp ha
-  refine ⟨B,Deletion.valid.mpr ⟨filter_subset _ _,?_⟩,⟨?_,?_⟩⟩
+  refine ⟨B,Deletion.valid.mpr ⟨filter_subset _ _,?_⟩,Subset.antisymm ?_ ?_⟩
   · intro d
     unfold capTo
     split
@@ -32,9 +31,11 @@ lemma compress_cut {A : Finset ℕ} {n H a t m : ℕ}
     · exact (card_le_card ((filter_subset _ B).trans (filter_subset _ _))).trans
         (card_range _).le
   · intro x hx
-    obtain ⟨y,hy,rfl⟩ := mem_image.mp hx
-    exact (mem_filter.mp hy).2.2
-  · have hu : A ⊆ B.image (liftCut t a) ∪ (A.filter fun x => t ≤ x ∧ x < t+2*a) := by
+    rcases mem_union.mp hx with hx | hx
+    · obtain ⟨y,hy,rfl⟩ := mem_image.mp hx
+      exact (mem_filter.mp hy).2.2
+    exact (mem_filter.mp hx).1
+  · have hu : A ⊆ B.image (liftCut t a) ∪ (A.filter fun x => t ≤ x ∧ x < t+w) := by
       intro x hx
       have h := mem_range.mp (hn hx)
       rw [mem_union]
@@ -42,11 +43,11 @@ lemma compress_cut {A : Finset ℕ} {n H a t m : ℕ}
       · have he : liftCut t a x = x := if_pos hx1
         exact Or.inl (mem_image.mpr ⟨x,mem_filter.mpr
           ⟨mem_range.mpr (by omega),Or.inl hx1,by rw [he]; exact hx⟩,he⟩)
-      by_cases hx2 : x < t+2*a
+      by_cases hx2 : x < t+w
       · exact Or.inr (mem_filter.mpr ⟨hx,by omega,hx2⟩)
       have he : liftCut t a (x-a) = x := by unfold liftCut; split <;> omega
       exact Or.inl (mem_image.mpr ⟨x-a,mem_filter.mpr
         ⟨mem_range.mpr (by omega),Or.inr (by omega),by rw [he]; exact hx⟩,he⟩)
-    exact (card_le_card hu).trans ((card_union_le _ _).trans (Nat.add_le_add_left hs _))
+    exact hu
 
 end RulerInterval.Relative.Fine

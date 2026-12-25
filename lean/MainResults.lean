@@ -1,7 +1,7 @@
 import Counting.Complements.RunAdjacent
 import Counting.Complements.RunJoin
 import Counting.Complements.PieceSeparation
-import Counting.Complements.SignedStep
+import Counting.Complements.SignedRecursive
 import Counting.Complements.SignedBlank
 import Counting.Complements.FrontPGF
 import Counting.Complements.MaskExample
@@ -204,6 +204,20 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms SignedCover.blank_factor
 #check SignedCover.capped_graph
 #print axioms SignedCover.capped_graph
+#check SignedCover.grouped_step
+#print axioms SignedCover.grouped_step
+#check SignedCover.two_ports
+#print axioms SignedCover.two_ports
+#check SignedCover.loopless
+#print axioms SignedCover.loopless
+#check SignedCover.Future.compress
+#print axioms SignedCover.Future.compress
+#check SignedCover.Future.aggregate_eq
+#print axioms SignedCover.Future.aggregate_eq
+#check SignedCover.Future.recursive_sweep
+#print axioms SignedCover.Future.recursive_sweep
+#check SignedCover.Future.band_states
+#print axioms SignedCover.Future.band_states
 #check EarlyRank.test_rank
 #check ComplementPairs.Stage.folded_rank
 #print axioms EarlyRank.test_rank

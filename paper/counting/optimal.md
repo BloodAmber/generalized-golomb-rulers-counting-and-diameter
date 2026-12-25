@@ -421,13 +421,13 @@ $$
  R\le (m+1)^{3(h+1)} 2^{2(h+1)}.
 $$
 
-For every $h,n\ge1$ an inventory of length $8hn+1$ gives $R\ge(n+1)^h$ already for two adjacent rows. Thus the optimal polynomial exponent in $m$ for row statistics grows linearly in $h$.
+For every $h,n\ge1$ an inventory of length $8hn+1$ gives $R\ge(n+1)^h$ already for two adjacent rows. Write $d(h)$ for the least nonnegative integer $r$ with $R\le C_h(m+1)^r$ uniformly over all inventories and cuts under consideration. Then $h\le d(h)\le 3(h+1)$. Indeed if $r<h$, the adjacent-row examples would give $(n+1)^{h-r}\le C_h(8h+2)^r$ for arbitrarily large $n$.
 
-For the early word, the least uniform polynomial degree is between $\binom{h}{2}$ and $\binom{h+2}{2}$. In particular its leading term is $h^2/2$. This bound allows arbitrary positive gap inventories. It does not imply the same lower bound for the greedy inventory alone.
+For the early word, the least uniform polynomial degree is between $\binom{h}{2}$ and $\binom{h+2}{2}$. In particular its leading term is $h^2/2$. For $h\ge8$ this degree strictly exceeds $d(h)$, since $\binom{8}{2}=28>27$ and the lower bound increases by $h$ at the next step while $3(h+1)$ increases by three. Using $m+2$ instead of $m+1$ changes the prefactor by at most $2^r$, so the two degrees are comparable. This bound allows arbitrary positive gap inventories. It does not imply the same lower bound for the greedy inventory alone.
 
 ### Joining runs for the upper bound
 
-Call letters of stage below $c$ early and all others late. If there is no late letter the second vector need not be constant, since high-high pairs may contribute to row $q$. In that case only this row can vary on the second side, giving at most $(m+1)^{h+1}$ values. Otherwise decompose each word uniquely as
+Call letters of stage below $c$ early and all others late. If a late letter occurs, decompose each word uniquely as
 
 $$
  P L_1 E_1 L_2 \cdots E_{a-1} L_a S,
@@ -444,10 +444,13 @@ Make two copies of the label set, called starts and ends of early pieces, and ad
 * $P$ goes from $r$ to its end label, and $S$ from its start label to $r$.
 * Each $E$ goes from its start to its end.
 * Each $L$ goes from the end on its left to the start on its right.
+* With no late letters use one early loop at $r$ carrying the whole word, even for the empty word. Its contribution to $H$ can still vary with the word.
 
-Group by the two vectors of start and end frequencies and by $H$. Each entry is between zero and $m$, as there are at most $m$ late runs and each distance occurs at most $m$ times. Delete zero-frequency vertices. For each profile take all early arc tables with the specified margins, including the two root arcs, and all late arc tables with the matching margins. Every combination is balanced with positive degrees and root degree one. Impossible profiles contribute zero.
+Group by the two vectors of start and end frequencies and by $H$. Each entry lies between zero and $m$. There are at most $m$ late runs, and a segment of a given sum is unique once its starting position is fixed, by positivity. The two frequency vectors count occurrences of the respective vertices along the trace. Each such occurrence has one incoming and one outgoing arc. Delete vertices of frequency zero and keep the root, of degree one.
 
-For each early table, prepare an ordered list of pieces for each ordered vertex pair, one piece per occurrence. Sum the early test over all such list systems with the exact early inventory, compatible internal adjacencies, the specified exposed labels and vector $H$. For each late table do the same with the late inventory, including the boundary contributions and adding $H$ to the last row before testing. These sums depend on opposite tables only through the profile.
+For each ordered vertex pair list the pieces on its arcs in traversal order. At a fixed profile take the set of distinct early list systems that occur in admissible words of this profile, and separately the set of distinct late systems. An empty profile contributes nothing. Each early system has the whole early inventory, and each late system the whole late inventory. Evaluate the early test on the sum of its pieces' early rows. Evaluate the late test on the sum of its pieces' late rows including boundary contacts, adding the common $H$ to row $q$ once.
+
+Now pair the two sets freely. At a start vertex the incoming arcs are all late and the outgoing arcs all early. At an end vertex the roles reverse. Thus matching frequencies ensure balance for every pairing. Each exposed early endpoint has already passed the high-letter check before labeling. A zero label can conceal a missing endpoint or an invisible high, but in either case imposes no further restriction and contributes no hit. Hence a new pairing preserves all local rules and both test values. Connectivity is still required.
 
 For a fixed pair of list systems the number of ways to join them is exactly the rooted vertex-trace count of Section 9. Traverse the trace from the root, consuming each list in order. The arc types enforce alternation and the boundary rules enforce admissibility. Conversely the unique run decomposition recovers the trace and each ordered list. Repeated identical pieces give no extra factorial. A disconnected table admits no trace.
 
@@ -541,4 +544,4 @@ To finish, write $b=\binom{h}{2}$. If $r<b$ and an integer $C$ worked uniformly,
 
 ### Formal scope
 
-[RunTests](../../lean/Counting/Complements/RunTests.lean) and [FrontCompact](../../lean/Counting/Complements/FrontCompact.lean) use the same uniform average of tests on the early word and the remaining rows. [FrontExponent](../../lean/Counting/Complements/FrontExponent.lean) proves both bounds on the least uniform integer exponent. For the earlier-row upper bound, [RunJoin](../../lean/Counting/Complements/RunJoin.lean) proves the rank bound for weighted sums of rooted trace counts. The decomposition from words into ordered run lists remains a paper proof. The bounds do not assert a computational lower bound for arbitrary enumeration algorithms or a relative asymptotic formula for the full ruler count.
+[RunTests](../../lean/Counting/Complements/RunTests.lean) and [FrontCompact](../../lean/Counting/Complements/FrontCompact.lean) use the same uniform average of tests on the early word and the remaining rows. [FrontExponent](../../lean/Counting/Complements/FrontExponent.lean) proves both bounds on the least uniform integer exponent. For the row tests, [RunFibre](../../lean/Counting/Complements/RunFibre.lean) counts the words for fixed ordered lists. [PieceTotal](../../lean/Counting/Complements/PieceTotal.lean) proves the local validity and row identities. [PieceAssembly](../../lean/Counting/Complements/PieceAssembly.lean) regroups the uniform average, so [PieceRank](../../lean/Counting/Complements/PieceRank.lean) can apply the rooted trace bound. [PieceLower](../../lean/Counting/Complements/PieceLower.lean) gives the normalized adjacent-row example. [PieceExponent](../../lean/Counting/Complements/PieceExponent.lean) bounds the least degree and [PieceSeparation](../../lean/Counting/Complements/PieceSeparation.lean) proves strict separation for $h\ge8$. The bounds do not assert a computational lower bound for arbitrary enumeration algorithms or a relative asymptotic formula for the full ruler count.

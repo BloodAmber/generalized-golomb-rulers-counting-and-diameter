@@ -410,3 +410,108 @@ For a later insertion multiply by the selected slot multiplicity. After a batch 
 There are at most $3h+2$ early symbols after merging, at most $(h+2)^2$ slot cells within a stage and $h+1$ distance counters. Each counter is at most $m$ since a fixed starting position admits at most one segment of a given sum. This gives $(m+2)^{O((h+1)^2)}$ possible records per step, polynomial in $m$ for fixed $h$. This implementation bound follows from the stated data layout. Lean checks the probability identities and the cut rank, without verifying the Python optimization or a runtime bound.
 
 For $K=6,t=3$ there are $749537153164800$ admissible greedy words at $T=8$. Of these, $738451316526000$ satisfy both $M_8<8$ and $M_9<9$. The calculation leaves the larger distances unrestricted. The narrow band does not reach the growing horizon used for relative enumeration.
+
+## 11. A rank separation between row statistics and the early word
+
+Use the hypotheses and notation of Section 10. Let $R$ be the rank of the joint probability table of $(Y_0,\ldots,Y_{c-1})$ and $(Y_c,\ldots,Y_q)$. Let $R_*$ use $U_c$ in place of the first vector. Equivalently these are the maximum ranks obtained by arbitrary finite families of real tests on the two arguments. Indeed, testing multiplies the table on the left and right by matrices, and indicator tests recover the table.
+
+**Theorem.** For every admissible inventory,
+
+$$
+ R\le (m+1)^{3(h+1)} 2^{2(h+1)}.
+$$
+
+For every $h,n\ge1$ an inventory of length $8hn+1$ gives $R\ge(n+1)^h$ already for two adjacent rows. Thus the optimal polynomial exponent in $m$ for row statistics grows linearly in $h$.
+
+For every $d,n\ge1$ there is an inventory with $h=3d$, $m=7d^2 n$ and
+
+$$
+ R_*\ge(n+1)^{d^2}.
+$$
+
+In particular no bound $C(h)(m+1)^{O(h)}$ holds for $R_*$ uniformly in the inventory. Fix a sufficiently large $d$ and let $n$ grow. Together with Section 10 this pins down the order of the worst-case polynomial exponent for the early word along these bandwidths. The two bounds concern different observables.
+
+### Joining runs for the upper bound
+
+Call letters of stage below $c$ early and all others late. If there is no late letter the second vector need not be constant, since high-high pairs may contribute to row $q$. In that case only this row can vary on the second side, giving at most $(m+1)^{h+1}$ values. Otherwise decompose each word uniquely as
+
+$$
+ P L_1 E_1 L_2 \cdots E_{a-1} L_a S,
+$$
+
+where $L$ denotes a nonempty maximal late run, $E$ a nonempty internal early run, and the early prefix $P$ and suffix $S$ may be empty.
+
+At any contact with a late run the early endpoint must be high. An early low is below $c$, and every late letter is at most $T-c$. Use the $h+1$ labels of Section 10 for exposed high endpoints. Label zero also represents an empty prefix or suffix. Every early high is compatible with every late letter, and zero always gives zero band contribution. For a nonzero label and the adjacent late letter we know both the row and the column of any hit.
+
+All early rows are sums over the early pieces. Indeed each pair in them touches an early low and each contributing triple has early low outer letters and an early middle letter. The only late-row contributions internal to early pieces are high-high pairs in row $q$. Record their vector $H$ separately, counting only actual adjacencies within each piece. This avoids counting false adjacencies across deleted runs. Every other late-row contribution is read from a late run and its two labels.
+
+Make two copies of the label set, called starts and ends of early pieces, and add a root $r$. Use the following directed arcs.
+
+* $P$ goes from $r$ to its end label, and $S$ from its start label to $r$.
+* Each $E$ goes from its start to its end.
+* Each $L$ goes from the end on its left to the start on its right.
+
+Group by the two vectors of start and end frequencies and by $H$. Each entry is between zero and $m$, as there are at most $m$ late runs and each distance occurs at most $m$ times. Delete zero-frequency vertices. For each profile take all early arc tables with the specified margins, including the two root arcs, and all late arc tables with the matching margins. Every combination is balanced with positive degrees and root degree one. Impossible profiles contribute zero.
+
+For each early table, prepare an ordered list of pieces for each ordered vertex pair, one piece per occurrence. Sum the early test over all such list systems with the exact early inventory, compatible internal adjacencies, the specified exposed labels and vector $H$. For each late table do the same with the late inventory, including the boundary contributions and adding $H$ to the last row before testing. These sums depend on opposite tables only through the profile.
+
+For a fixed pair of list systems the number of ways to join them is exactly the rooted vertex-trace count of Section 9. Traverse the trace from the root, consuming each list in order. The arc types enforce alternation and the boundary rules enforce admissibility. Conversely the unique run decomposition recovers the trace and each ordered list. Repeated identical pieces give no extra factorial. A disconnected table admits no trace.
+
+The late arcs occupy the end rows of the table and all other rows are early. Thus Section 9 applies with the root on the early side. There are at most $2(h+1)+1$ vertices. Each profile costs at most $2^{2(h+1)}$ rank by the binomial bound. Summing over profiles and dividing by the number of words proves the assertion. This argument gives a rank bound, with no claim that enumerating the lists is efficient.
+
+### Two adjacent rows already require a linear exponent
+
+Fix $h,n\ge1$. Put $T=2h+6$, $p=h+1$, $c=h+2$, and $a_i=h+5+i$ for $0\le i<h$. The cut is just before row $c$. In each word let
+
+$$
+ L_i=Y_{p,i},\qquad R_i=Y_{c,i+1}.
+$$
+
+These count contacts of $a_i$ with $p$ and $c$ respectively, in either order. Indeed $p,c$ exceed every column index and lie below $q$. Hence triples are excluded, the row fixes the smaller letter and the sum fixes the larger one.
+
+For $x\in\{0,\ldots,n\}^h$ start a word with $T$. Visit the pairs $(i,j)$ with $0\le i<h$ and $0\le j<n$ once each in any fixed order. At each pair append a block of the form
+
+$$
+ (u,a_i,u,T,v,T,v,T).
+$$
+
+Take $(u,v)=(p,c)$ when $j<x_i$, and $(c,p)$ in the rest. All words have the same inventory, length $8hn+1$ and adjacent sums at least $T$, since $p+a_i=T+i$. They realize $L_i=2x_i$ and $R_i=2(n-x_i)$ simultaneously.
+
+Count all admissible permutations of this inventory with $L=2x$ and $R=2(n-y)$, where subtraction is componentwise. For every permutation, $L_i+R_i\le2n$ because there are $n$ copies of $a_i$, each with at most two neighbours. Thus the count vanishes unless $x\le y$ coordinatewise. In any linear extension this matrix is upper triangular with positive diagonal by the construction. Dividing by the total count preserves rank. Even these two adjacent rows therefore give $R\ge(n+1)^h$.
+
+[RunAdjacent](../../lean/Counting/Complements/RunAdjacent.lean) proves the count matrix rank on the actual set of admissible words. Its determinant proof uses the fact that a permutation decreasing every coordinate weakly must fix every vector, by summing each coordinate over the box.
+
+For $h=2,n=1$, [direct enumeration](../../tools/check_run_rank.py) of the $1039500$ words gives the following matrix, with both indices in lexicographic order:
+
+$$
+ \begin{pmatrix}
+ 7560&7560&7560&1260\\
+ 0&15120&0&7560\\
+ 0&0&15120&7560\\
+ 0&0&0&7560
+ \end{pmatrix}.
+$$
+
+### Reading a table back from late rows
+
+Set $h=3d$, $c=h+1$, $T=10d+4$. For $0\le i,j<d$ put
+
+$$
+ A_i=T-c+1+i,\quad B_j=T-c+1+d+j,\quad D=T-c+1+2d.
+$$
+
+For a matrix $X$ with entries in $\{0,\ldots,n\}$ concatenate, in lexicographic order of $(i,j)$, $X_{ij}$ copies of the first block followed by $n-X_{ij}$ copies of the second:
+
+$$
+ (T,A_i,B_j,T,D,T),\qquad (T,A_i,D,T,B_j,T).
+$$
+
+Call this early word $w_X$. The inventory is independent of $X$. All these letters are early highs. Add $dn$ copies of each late low $c+i$. Since $2(c+d-1)<T$ and $c+A_0=T+1$, completions are precisely placements of lows in distinct slots, including the ends. The resulting length is $7d^2 n$.
+
+Test $U_c=w_X$ against the following test indexed by another matrix $Z$ of the same kind. In row $c+i$ require $dn$ contacts with $A_i$, exactly $Z_{ij}$ with each $B_j$, and $dn-\sum_j Z_{ij}$ with $D$. These are distinct columns within that row, respectively $1+2i$, $1+d+i+j$ and $1+2d+i$, all at most $h$. The letter $T$ is invisible. The row is above $h$ and below $q$, so it contains only pairs with the specified low.
+
+Every slot touches at most one $A_i$ and at most one member of the set of all $B_j$ and $D$. Both totals must saturate at $dn$. Thus every copy must use a slot touching both, precisely the $dn$ slots immediately to the right of $A_i$. They force $Z_{ij}=X_{ij}$. Conversely filling them works simultaneously for all $i$ and yields exactly one unlabelled completion. The test matrix is the identity divided by the number of admissible words. This proves the lower bound. On this inventory all early rows vanish.
+
+### Formal scope
+
+[RunJoin](../../lean/Counting/Complements/RunJoin.lean) proves the profile bound for weighted sums of rooted trace counts with varying active vertex sets. [RunSlots](../../lean/Counting/Complements/RunSlots.lean) proves the saturation argument, uniqueness and exact matrix rank for the slot model. The reductions from words to the profile and slot models are given above and have not yet been mechanized. Neither estimate establishes an explicit relative asymptotic formula for the full ruler count.

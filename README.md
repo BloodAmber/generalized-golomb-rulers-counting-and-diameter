@@ -97,6 +97,8 @@ The [finite dependence theorem](paper/counting/optimal.md#8-finite-dependence-fo
 
 The [joint band transfer](paper/counting/optimal.md#10-joint-enumeration-without-fixing-adjacent-pairs) removes the pair-count condition. For a fixed gap multiset it computes the joint histogram at distances $T$ through $T+h$ with $2h<T$. Its [Lean proof](lean/Counting/Complements/FrontPGF.lean) keeps a table of free slots between stages. [Run the integer checks](tools/check_frontier.py) with `python -B tools/check_frontier.py`.
 
+[Section 11](paper/counting/optimal.md#11-a-rank-separation-between-row-statistics-and-the-early-word) shows why the observable matters. The joint table of earlier and later rows has rank at most $(m+1)^{3(h+1)} 4^{h+1}$. The exponent is linear in $h$ even in the lower bound. [Two adjacent rows](lean/Counting/Complements/RunAdjacent.lean) can give rank at least $(n+1)^h$ for $m=8hn+1$. Retaining the entire early word can require rank at least $(n+1)^{d^2}$ for $h=3d$ and $m=7d^2n$. Lean checks the adjacent-row example on words and the other two matrix arguments. The profile and slot reductions remain in the text. This is a rank result, with no corresponding runtime guarantee.
+
 Other checks cover [Euler tours](tools/check_tours.py), [tree counts](tools/check_tree.py), [complement counts](tools/check_complements.py) and [scaled weights](tools/check_scaling.py).
 
 The [formal verification guide](lean/README.md) distinguishes individual Lean statements from the surrounding mathematical exposition.

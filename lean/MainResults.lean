@@ -1,6 +1,7 @@
 import Counting.Complements.RunAdjacent
 import Counting.Complements.RunJoin
 import Counting.Complements.PieceSeparation
+import Counting.Complements.SignedStep
 import Counting.Complements.FrontPGF
 import Counting.Complements.MaskExample
 import Counting.Complements.MaskBlocks
@@ -176,6 +177,16 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms Pieces.row_degree
 #check Pieces.strict_separation
 #print axioms Pieces.strict_separation
+#check SignedCover.weighted
+#print axioms SignedCover.weighted
+#check SignedCover.repeated
+#print axioms SignedCover.repeated
+#check SignedCover.row_step
+#print axioms SignedCover.row_step
+#check SignedCover.column_step
+#print axioms SignedCover.column_step
+#check SignedCover.reorder
+#print axioms SignedCover.reorder
 #check EarlyRank.test_rank
 #check ComplementPairs.Stage.folded_rank
 #print axioms EarlyRank.test_rank

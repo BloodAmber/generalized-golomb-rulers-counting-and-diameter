@@ -99,6 +99,8 @@ The [joint band transfer](paper/counting/optimal.md#10-joint-enumeration-without
 
 [Section 11](paper/counting/optimal.md#11-a-rank-separation-between-row-statistics-and-the-early-word) shows why the observable matters. The joint table of earlier and later rows has rank at most $(m+1)^{3(h+1)} 4^{h+1}$. The exponent is linear in $h$ even in the lower bound. [Two adjacent rows](lean/Counting/Complements/RunAdjacent.lean) can give rank at least $(n+1)^h$ for $m=8hn+1$. For the entire early word the [least uniform degree](lean/Counting/Complements/FrontExponent.lean) lies between $\binom{h}{2}$ and $\binom{h+2}{2}$. Both bounds use the actual distribution on admissible words. The [row degree](lean/Counting/Complements/PieceExponent.lean) lies between $h$ and $3(h+1)$ and is [strictly smaller](lean/Counting/Complements/PieceSeparation.lean) than the early-word degree for $h\ge8$. These ranks do not bound the running time of arbitrary algorithms.
 
+[Section 12](paper/counting/optimal.md#12-a-signed-transfer-with-linear-dependence-on-bandwidth-in-the-exponent) computes the full narrow-band histogram in $(m+2)^{O(h+1)}$ arithmetic operations. The [signed transfer](tools/check_signed.py) removes extra cycles by cancellation. Lean checks the algebraic steps. The algorithm and complexity bound have a written proof.
+
 Other checks cover [Euler tours](tools/check_tours.py), [tree counts](tools/check_tree.py), [complement counts](tools/check_complements.py) and [scaled weights](tools/check_scaling.py).
 
 The [formal verification guide](lean/README.md) distinguishes individual Lean statements from the surrounding mathematical exposition.

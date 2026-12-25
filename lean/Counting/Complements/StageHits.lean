@@ -56,3 +56,5 @@ theorem strip (u v : ℕ) (l : List ℕ) (hu : u ≠ 0) (hv : v ≠ 0) :
     simpa [List.cons_append] using h
 
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.insert_edges
+#print axioms ComplementPairs.Stage.strip

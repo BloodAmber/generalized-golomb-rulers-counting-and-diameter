@@ -24,3 +24,4 @@ lemma row_low {T j k : ℕ} (hj : 0 < j) (hlt : j < T/2) (hne : j ≠ k) (w : Li
     exact if_neg (by unfold rowIndex; omega)
 
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.row_low

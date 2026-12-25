@@ -40,3 +40,4 @@ lemma four_mean {a b A B T : ℕ} (hab : a < b) (hb : 2*b < T) (ha : T ≤ a+A)
   ring
 
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.four_mean

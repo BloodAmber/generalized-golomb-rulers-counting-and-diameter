@@ -3,7 +3,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 from itertools import product
-from math import factorial, prod
+from math import comb, factorial, prod
 
 
 def histogram(T, stock):
@@ -64,12 +64,34 @@ def factor(R, B, n, center):
     return {k: v // labels for k, v in out.items()}
 
 
+def hyper(a, b, k):
+    """Unnormalized hypergeometric coefficient polynomial, returned by degree."""
+    return {j: comb(b, j) * comb(a, k-j)
+            for j in range(max(0, k-a), min(b, k)+1)}
+
+
+def separated_law(R, B, n):
+    """Two products, including the single surviving term when n = D."""
+    assert 0 < B and 0 < n <= R+B
+    out = Counter()
+    for shift in (0, 1):
+        k = n-shift
+        if k > R+B-1:
+            continue
+        for p, a in hyper(R, B-1, k).items():
+            for q, b in hyper(R+B-1-k, k, B).items():
+                out[p+shift, q] += a*b
+    return dict(out)
+
+
 def factors(T, stock):
     b = Counter(dict(enumerate(stock, 1)))
     R = 1 + sum(stock[T-1:])
     for i in range(1, T // 2 + 1):
         B, n = b[T-i], b[i] if 2*i < T else 0
         law = factor(R, B, n, 2*i == T)
+        if law and B and n:
+            assert separated_law(R, B, n) == law
         yield law
         if not law:
             return

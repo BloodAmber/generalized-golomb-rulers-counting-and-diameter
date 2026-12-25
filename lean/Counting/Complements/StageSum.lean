@@ -71,3 +71,8 @@ lemma charge_sum {i b : ℕ} (hi : 0 < i) (hb : 0 < b) (u v z : ℝ) (l : List �
 
 end
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.insert_sum
+#print axioms ComplementPairs.Stage.walk_atom
+#print axioms ComplementPairs.Stage.walk_right
+#print axioms ComplementPairs.Stage.walk_left
+#print axioms ComplementPairs.Stage.charge_sum

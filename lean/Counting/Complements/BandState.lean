@@ -69,3 +69,7 @@ lemma state_edges {T c u v : ℕ} (hc : 0 < c) (hu : c ≤ stage T u) (hv : c �
 
 end
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.shade_ne
+#print axioms ComplementPairs.Stage.shade_toll
+#print axioms ComplementPairs.Stage.state_edit
+#print axioms ComplementPairs.Stage.state_edges

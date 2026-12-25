@@ -107,3 +107,4 @@ theorem distance {T : ℕ} {w : List ℕ} (hp : ∀ x ∈ w, 0 < x) (ha : AdjOk 
     omega
 
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.distance

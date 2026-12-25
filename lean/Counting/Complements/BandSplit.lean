@@ -72,3 +72,6 @@ lemma labelled_split (hc : 0 < c) (ord : List Item) (hv : ValidOrder T ord)
 
 end
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.avg_scale
+#print axioms ComplementPairs.Stage.keep_early
+#print axioms ComplementPairs.Stage.labelled_split

@@ -181,6 +181,71 @@ These probabilities depend only on the current stage state and deterministic cou
 
 Equivalently start with a terminal function $f_i(p,q)$ and, in reverse insertion order for this stage, replace its value at each state by the weighted mean at its successors. Evaluate at the zero state. For the center use $f_i(s,s)$. This is the [backward evaluation](../../lean/Counting/Complements/StageFactor.lean) used in Lean. Only one stage changes its test at each step. Multiplication of the resulting factors gives the joint expectation without enumerating full words.
 
+### A coefficient formula for one stage
+
+Write $B=b_h$ for the **total** number of copies of $h$ in this stage. Before the stage there are $R=1+\sum_{a>h}b_a-\sum_{a<i}b_a$ available slots. Put $D=R+B$. For $B>0$ feasibility forces $R>0$. Define
+
+$$
+ w_r=\frac{\binom Rr\binom{B-1}{r-1}}{\binom{D-1}B},
+ \qquad 1\le r\le\min(R,B).
+$$
+
+For $B=0$ use only $r=0$ with weight one, even if $R=0$. For $i<h$ put $n=b_i$. The joint generating function is
+
+$$
+ \mathbb E[u^{P_i}v^{Q_i}]=
+ \frac{1}{\binom Dn}\sum_r w_r [x^n]
+ (1+x)^{R-r}(1+ux)^r(1+vx)^r(1+uvx)^{B-r}.
+$$
+
+At the center use $\sum_r w_r u^{B-r}$ for the common count taken once. Substituting $u=v=z$ in the noncentral factors and $u=z$ at the center gives the product in Section 7 after multiplication by $z^{b_T}$.
+
+**Proof.** Each old available slot can receive a run of copies of $h$. A run of length $j$ offers $j+1$ slots for the next copy. After $k$ copies the vector of run lengths is uniform over weak compositions of $k$ into $R$ parts. Indeed, any vector of total $k+1$ receives probability from its predecessors proportional to the sum of its positive entries divided by $R+k$, a constant. The empty initial vector starts the induction. Choosing the $r$ occupied slots and then a positive composition gives $w_r$. Equivalently, if $N_{k,r}$ counts these vectors, the transition is
+
+$$
+ (k+1)N_{k+1,r+1}=(k+r+1)N_{k,r+1}+(R-r)N_{k,r}.
+$$
+
+This is the [count identity](../../lean/Counting/Complements/RunMass.lean) used in the [normalized recursion](../../lean/Counting/Complements/RunHigh.lean). There are $B-r$ internal bonds, proving the center formula.
+
+Otherwise the $n$ low insertions consume distinct slots uniformly without replacement. Each run contributes two boundary slots, one for each orientation, and its internal slots give both hits at once. The $R-r$ untouched slots give neither. Selecting an unordered subset gives exactly the displayed coefficient, since all $n!$ orders have the same probability. For a direct check against the recursion, differentiate the product in $x$. Each differentiated factor selects one first slot and leaves the product for the remaining slots. Taking degree $n-1$ counts every selection $n$ times, canceled by $n\binom Dn=D\binom{D-1}{n-1}$ for $n>0$. The constant term handles $n=0$. See the [coefficient identity](../../lean/Counting/Complements/RunPoly.lean), [draw recursion](../../lean/Counting/Complements/RunLow.lean) and [full formula](../../lean/Counting/Complements/RunFormula.lean).
+
+### Two products suffice for both orientations
+
+Suppose $i<h$ and $B,n>0$. Define the unnormalized hypergeometric polynomial
+
+$$
+ H(a,b,k;z)=[t^k]\, (1+t)^a(1+zt)^b.
+$$
+
+Write $L=D-1$. For $0\le k\le L$ set
+
+$$
+ S_k(u,v)=H(R,B-1,k;u)H(L-k,k,B;v),
+$$
+
+and set $S_{L+1}=0$. Then
+
+$$
+ \binom Dn\binom LB\mathbb E[u^{P_i}v^{Q_i}]
+ = S_n(u,v)+u S_{n-1}(u,v).
+$$
+
+In particular the joint probability matrix has rank at most two, since each product gives an outer product of coefficient vectors. This bound need not be one. With $R=B=n=1$ the generating function is $(u+v)/2$.
+
+**Proof.** Form the bivariate polynomial
+
+$$
+ (1+ux)\big((1+x)+y(1+vx)\big)^R
+ \big((1+ux)+y(1+uvx)\big)^{B-1}.
+$$
+
+Take $[y^B]$ first. Choosing $r$ factors of $y$ from the first power forces $B-r$ from the second. The multiplicity is $\binom Rr\binom{B-1}{r-1}$, and the prefactor raises the exponent of $1+ux$ from $r-1$ to $r$. Taking $[x^n]$ now gives the unnormalized run sum above.
+
+In the other order, rewrite the two bases as $(1+y)+x(1+vy)$ and $(1+y)+ux(1+vy)$. Selecting $k$ copies of $x$ from the powers gives $H(R,B-1,k;u)(1+y)^{L-k}(1+vy)^k$. The prefactor leaves the choices $k=n,n-1$ with weights $1,u$. Taking $[y^B]$ proves the identity. For $n=D$ only the second choice survives and the normalized result is $(uv)^B$. If either letter is absent both orientation counts vanish.
+
+The formal proof [exchanges coefficients](../../lean/Counting/Complements/RunSwap.lean), evaluates the [first](../../lean/Counting/Complements/RunLeft.lean) and [second](../../lean/Counting/Complements/RunRight.lean) expansions and [applies the identity to the uniform word average](../../lean/Counting/Complements/RunRank.lean). Lean uses natural subtraction in $L-k$ even at $k=L+1$, where the first polynomial already vanishes.
+
 ### Application to the greedy inventory
 
 Take the inventory from the beginning of this chapter and $T=K+2$. The single gaps saturate every capacity below $T$. Thus the constraints below $T$ are equivalent to adjacent sums at least $T$. The product above gives the exact distribution of the next distance, including its $t$ single gaps. Sum the coefficients through degree $K+1$ to obtain the fraction passing this test. For example, at $K=32$ the [integer calculation](../../tools/check_stages.py) gives fractions approximately $0.964707$, $0.101036$ and $2.40447\cdot10^{-9}$ for $t=0,16,32$ respectively. These are finite examples. Additional distance tests above $T$ are still necessary for the full ruler count.

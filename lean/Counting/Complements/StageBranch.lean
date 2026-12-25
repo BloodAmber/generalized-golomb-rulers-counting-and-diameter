@@ -60,3 +60,5 @@ lemma local_step (hi : 0 < i) (hl : 2*i<T) (hx : stage T x.1 = i)
   rfl
 
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.end_stage
+#print axioms ComplementPairs.Stage.local_step

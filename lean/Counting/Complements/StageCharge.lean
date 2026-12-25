@@ -55,3 +55,6 @@ def step (i x B D : ℕ) (F : Test) : Test := fun p q z =>
 
 end
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.live
+#print axioms ComplementPairs.Stage.dead
+#print axioms ComplementPairs.Stage.filter_sum

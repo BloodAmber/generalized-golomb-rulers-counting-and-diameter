@@ -75,3 +75,6 @@ lemma stable (hi : 0 < i) (hl : 2*i≤T) (hne : i ≠ stage T x.1)
   · exact stable_low hi hlt hne hv ho hpos hw hf h
 
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.absent
+#print axioms ComplementPairs.Stage.stable_low
+#print axioms ComplementPairs.Stage.stable

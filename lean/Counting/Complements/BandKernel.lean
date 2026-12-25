@@ -77,3 +77,6 @@ lemma initial (hc : 0 < c) (hs : ∀ y ∈ xs, stage T y.1 < c)
 
 end
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.insert_walk
+#print axioms ComplementPairs.Stage.advance
+#print axioms ComplementPairs.Stage.initial

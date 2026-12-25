@@ -59,3 +59,6 @@ lemma row_early {T c j k : ℕ} (hc : c ≤ T/2) (hj : j < c)
     rfl
 
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.doubles_sum
+#print axioms ComplementPairs.Stage.row_sum
+#print axioms ComplementPairs.Stage.row_early

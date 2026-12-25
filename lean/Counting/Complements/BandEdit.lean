@@ -36,3 +36,5 @@ theorem walk_congr (g f : ℕ → ℕ → ℝ) (a : ℕ) (l : List ℕ)
       ih b (fun x hx y hy => h x (List.mem_cons_of_mem a hx) y (List.mem_cons_of_mem a hy))]
 
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.walk_edit
+#print axioms ComplementPairs.Stage.walk_congr

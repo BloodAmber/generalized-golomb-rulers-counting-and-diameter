@@ -1,6 +1,6 @@
 import Counting.Complements.BandLaw
 import Counting.Complements.BandSharp
-import Counting.Complements.StageGenerating
+import Counting.Complements.RunRank
 import Counting.Relative.BlockRatios
 import Counting.Relative.EdgeTest
 import Counting.Relative.EdgeMaximum
@@ -164,6 +164,10 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms ComplementPairs.Stage.bidirectional
 #check ComplementPairs.Stage.evaluate
 #print axioms ComplementPairs.Stage.evaluate
+#check ComplementPairs.Stage.joint_rank_two
+#print axioms ComplementPairs.Stage.joint_rank_two
+#check ComplementPairs.Stage.distance_runs
+#print axioms ComplementPairs.Stage.distance_runs
 #check ComplementPairs.Stage.distance_product
 #print axioms ComplementPairs.Stage.distance_product
 #check RulerInterval.Relative.Fine.block_slope

@@ -68,3 +68,4 @@ theorem short_band {T d : ℕ} (hd : d < 2 * T) {w : List ℕ} (hp : ∀ x ∈ w
     omega
 
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.short_band

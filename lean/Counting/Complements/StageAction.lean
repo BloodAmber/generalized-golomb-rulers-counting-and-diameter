@@ -58,3 +58,5 @@ lemma update {T i b : ℕ} {x : Item} (hi : 0 < i) (hl : 2*i < T)
 
 end
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.edit
+#print axioms ComplementPairs.Stage.update

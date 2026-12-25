@@ -68,3 +68,5 @@ lemma center_step {T i : ℕ} {x : Item} {xs l : List Item} (hi : 0 < i)
 
 end
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.touch_sum
+#print axioms ComplementPairs.Stage.center_step

@@ -97,3 +97,5 @@ theorem avg_prod {α : Type} {L : List α} (hl : 0 < L.length) (S : Finset ℕ) 
     exact (hconst i hi (fun h => ha (h ▸ hi))).symm
 
 end ComplementPairs.Stage
+#print axioms ComplementPairs.Stage.avg_flat
+#print axioms ComplementPairs.Stage.avg_prod

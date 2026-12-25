@@ -66,30 +66,47 @@ def check_adjacent():
     print("adjacent rows", matrix)
 
 
-def check_slots(d, n):
-    T, c = 10*d+4, 3*d+1
-    base = T-c+1
-    D = base+2*d
-    for X in product(range(n+1), repeat=d*d):
-        w = []
-        for i, j in product(range(d), repeat=2):
-            a, b = base+i, base+d+j
-            x = X[i*d+j]
-            w += [T,a,b,T,D,T]*x + [T,a,D,T,b,T]*(n-x)
-        # Scan every possible row placement using only the observed distance columns.
-        hits = []
-        for i in range(d):
-            ok = []
-            for slots in combinations(range(len(w)+1), d*n):
-                counts = Counter(c+i+w[t]-T for s in slots for t in (s-1,s)
-                                 if 0 <= t < len(w) and c+i+w[t]-T <= 3*d)
-                row = tuple(counts[d+1+i+j] for j in range(d))
-                if counts[1+2*i] == d*n and sum(row)+counts[2*d+1+i] == d*n:
-                    ok.append((slots, row))
-            assert len(ok) == 1 and ok[0][1] == X[i*d:(i+1)*d]
-            hits.extend(ok[0][0])
-        assert len(set(hits)) == d*d*n
-    print("slot identity of order", (n+1)**(d*d))
+def check_early(h, n):
+    T, c = 8*h+4, h+1
+    cells = list(combinations(range(h), 2))
+    highs = [T-1-i for i in range(h)]
+    lows = [c+i for i in range(h)]
+
+    def witness(x):
+        w = [T]
+        for (i, j), copies in zip(cells, x):
+            for k in range(n):
+                u, v = (highs[j], T) if k < copies else (T, highs[j])
+                w.extend((highs[i], lows[i], u, v, T))
+        return w
+
+    stock = Counter(witness([0]*len(cells)))
+
+    def read(w):
+        early = [z for z in w if stage(z, T) < c]
+        rows = Counter((min(a, b), a+b-T) for a, b in zip(w, w[1:]) if T <= a+b <= T+h)
+        left, right = [], []
+        for i, j in cells:
+            pair = {highs[i], highs[j]}
+            e = sum(a in pair and b in pair for a, b in zip(early, early[1:]))
+            r = rows[lows[i], h+i-j]
+            assert rows[lows[i], h] + r <= stock[lows[i]] + e
+            left.append(e)
+            right.append(r)
+        return tuple(left), tuple(right), all(rows[l, h] == stock[l] for l in lows)
+
+    box = list(product(range(n+1), repeat=len(cells)))
+    for x in box:
+        w = witness(x)
+        assert Counter(w) == stock and all(a+b >= T for a, b in zip(w, w[1:]))
+        assert read(w) == (x, x, True)
+    if h == 2:
+        hist = Counter(read(w) for w in _gen_valid_perms(stock, T))
+        matrix = [[hist[x, y, True] for y in box] for x in box]
+        assert all(row[i] and not any(row[i+1:]) for i, row in enumerate(matrix))
+        print("early tests", sum(hist.values()), "words", matrix)
+    else:
+        print("early witnesses", h, n, len(box))
 
 
 if __name__ == "__main__":
@@ -97,5 +114,5 @@ if __name__ == "__main__":
     check_join(10, 4, 2, {7: 2, 8: 1, 10: 1, 4: 2, 6: 1})
     check_join(8, 3, 1, {4: 3})
     check_adjacent()
-    for case in [(1, 1), (1, 2), (1, 3), (2, 1)]:
-        check_slots(*case)
+    for case in [(2, 1), (2, 2), (3, 2), (4, 1)]:
+        check_early(*case)

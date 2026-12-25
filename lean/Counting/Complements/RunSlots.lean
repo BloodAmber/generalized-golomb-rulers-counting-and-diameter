@@ -1,105 +1,68 @@
-import Mathlib.Data.Matrix.Rank
-import Mathlib.Tactic
+import Counting.Complements.RunValues
 
-namespace RunSlots
-open Finset
+namespace EarlyRank
+open Adjacency Finset
 noncomputable section
-
-abbrev Pattern (d n : ℕ) := Fin d → Fin d → Fin (n+1)
-abbrev Slot (d n : ℕ) := (Fin d × Fin d × Fin n) ⊕ Fin (5*d*d*n+1)
-abbrev Placement (d n : ℕ) := Fin d → Finset (Slot d n)
 variable {d n : ℕ}
 
-def full (i : Fin d) : Finset (Slot d n) :=
-  univ.image (fun p : Fin d × Fin n => Sum.inl (i,p))
-
-lemma size (i : Fin d) : (full (n:=n) i).card = d*n := by
-  unfold full
-  rw [card_image_of_injective _ (by intro a b h; simpa using h)]
-  simp
-
-def right (X : Pattern d n) (j : Fin d) : Slot d n → Bool
-  | .inl (a,b,k) => decide (b = j ∧ k.val < (X a b).val)
-  | .inr _ => false
-
-lemma read (X : Pattern d n) (i j : Fin d) :
-    ((full i).filter (fun s => right X j s)).card = (X i j).val := by
-  let f : Fin (X i j).val → Slot d n := fun k => .inl (i,j,⟨k.val,by omega⟩)
-  have h : (full i).filter (fun s => right X j s) = univ.image f := by
-    ext s
-    rcases s with ⟨a,b,k⟩ | t
-    · simp [full,right,f]
-      rintro rfl
-      constructor
-      · rintro ⟨rfl,hk⟩
-        exact ⟨rfl,⟨k.val,hk⟩,rfl⟩
-      · rintro ⟨rfl,l,hl⟩
-        subst k
-        exact ⟨rfl,l.isLt⟩
-    · simp [full,f]
-  rw [h,card_image_of_injective _ (by intro a b e; simp [f] at e; exact Fin.ext e)]
-  simp
-
-def legal (P : Placement d n) :=
-  (∀ i, (P i).card = d*n) ∧ ∀ i j, i ≠ j → Disjoint (P i) (P j)
-
-def accepts (X Y : Pattern d n) (P : Placement d n) :=
-  legal P ∧ ∀ i, (P i ∩ full i).card = d*n ∧
-    ∀ j, ((P i).filter (fun s => right X j s)).card = (Y i j).val
-
-theorem forced (X Y : Pattern d n) (P : Placement d n) :
-    accepts X Y P ↔ X = Y ∧ P = full := by
-  constructor
-  · rintro ⟨⟨hs,_⟩,ht⟩
-    have hp : P = full := by
-      funext i
-      have he := (ht i).1
-      exact (eq_of_subset_of_card_le inter_subset_left (by rw [hs,he])).symm.trans
-        (eq_of_subset_of_card_le inter_subset_right (by rw [size,he]))
-    subst P
-    refine ⟨?_,rfl⟩
-    funext i j
-    exact Fin.ext ((read X i j).symm.trans ((ht i).2 j))
-  · rintro ⟨rfl,rfl⟩
-    refine ⟨⟨size,?_⟩,fun i => ⟨by rw [inter_self,size],read X i⟩⟩
-    intro i j hij
-    rw [disjoint_left]
-    intro s hi hj
-    obtain ⟨a,_,rfl⟩ := mem_image.mp hi
-    obtain ⟨b,_,h⟩ := mem_image.mp hj
-    simp at h
-    exact hij h.1.symm
-
-/-- A and B are the slots touching the requested left colour and any
-right colour respectively. Separate saturated counters detect their intersection. -/
-lemma saturate {S A B : Finset (Slot d n)} {i : Fin d}
-    (hs : S.card = d*n) (hab : A ∩ B = full i) :
-    (S ∩ A).card = d*n ∧ (S ∩ B).card = d*n ↔ (S ∩ full i).card = d*n := by
-  have aux (C : Finset (Slot d n)) : (S ∩ C).card = d*n ↔ S ⊆ C := by
-    constructor
-    · intro h
-      have e : S ∩ C = S := eq_of_subset_of_card_le inter_subset_left (by omega)
-      exact inter_eq_left.mp e
-    · intro h
-      rw [inter_eq_left.mpr h,hs]
-  rw [← hab,aux,aux,aux,subset_inter_iff]
+def stock (d n : ℕ) := witness (fun _ => 0 : Grid d n)
 
 open scoped Classical in
-theorem slot_rank (d n : ℕ) :
-    (Matrix.of fun X Y : Pattern d n =>
-      (((univ.filter (accepts X Y)).card : ℕ) : ℝ)).rank = (n+1)^(d^2) := by
+def family (d n : ℕ) := (stock d n).permutations.toFinset.filter (AdjOk (T d))
+
+lemma mem (w : List ℕ) (d n : ℕ) :
+    w ∈ family d n ↔ w.Perm (stock d n) ∧ AdjOk (T d) w := by
   classical
-  have he : (Matrix.of fun X Y : Pattern d n =>
-      (((univ.filter (accepts X Y)).card : ℕ) : ℝ)) = 1 := by
-    ext X Y
-    have eq : accepts X Y = fun p => X = Y ∧ p = full := funext fun p => propext (forced X Y p)
-    simp only [Matrix.of_apply,eq]
-    by_cases h : X = Y <;> simp [Matrix.one_apply,eq,h,Finset.filter_eq']
-  rw [he,Matrix.rank_one]
-  simp [Pattern,Fintype.card_fun,pow_two,pow_mul]
+  simp [family,List.mem_permutations]
+
+lemma belongs (X : Grid d n) : witness X ∈ family d n :=
+  (mem _ _ _).mpr ⟨same X (fun _ => 0) _,valid _ _⟩
+
+/-- X tests only the early subword. Y and the saturation conditions
+test only rows at and above the cut, with constants from the inventory. -/
+def tests (X Y : Grid d n) (w : List ℕ) :=
+  (∀ s, left w s = (X s).val) ∧
+  (∀ i : Fin d, hitA w i = (stock d n).count (low i)) ∧
+  (∀ s, hitB w s = (Y s).val)
+
+open scoped Classical in
+def table (d n : ℕ) : Matrix (Grid d n) (Grid d n) ℝ :=
+  Matrix.of fun X Y => (((family d n).filter (tests X Y)).card : ℝ)
+
+lemma entry (X Y : Grid d n) :
+    table d n X Y ≠ 0 ↔ ∃ w ∈ family d n, tests X Y w := by
+  classical
+  simp [table,← Finset.nonempty_iff_ne_empty,Finset.Nonempty]
+
+theorem support (X Y : Grid d n) (h : table d n X Y ≠ 0) : Y ≤ X := by
+  obtain ⟨w,hw,hl,ha,hb⟩ := (entry X Y).mp h
+  intro s
+  have he := ((mem w d n).mp hw).1.count_eq (low s.val.1)
+  have hle := constraint w s
+  rw [ha,hb,hl,he] at hle
+  exact Nat.le_of_add_le_add_left hle
+
+theorem diagonal (X : Grid d n) : table d n X X ≠ 0 := by
+  refine (entry X X).mpr ⟨witness X,belongs X,fun s => (values X s).1,?_,
+    fun s => (values X s).2⟩
+  intro i
+  exact (countA X (indices d n) i).1.trans
+    (((mem _ d n).mp (belongs X)).1.count_eq (low i))
+
+theorem early_rank (d n : ℕ) :
+    (stock d n).length = 5*(d.choose 2*n)+1 ∧
+    (∀ z ∈ stock d n, 0 < z) ∧ (family d n).Nonempty ∧
+    (table d n).rank = (n+1)^(d.choose 2) := by
+  refine ⟨?_,positive _ _,⟨_,belongs (fun _ => 0)⟩,?_⟩
+  · simp [stock,witness,size,indices,Idx,cells]
+  · have h := RunContacts.grid_rank (table d n).transpose
+      (fun i => diagonal i) (fun x y => support y x)
+    rw [Matrix.rank_transpose,cells] at h
+    exact h
 
 end
-end RunSlots
-#print axioms RunSlots.forced
-#print axioms RunSlots.slot_rank
-#print axioms RunSlots.saturate
+end EarlyRank
+#print axioms EarlyRank.columns
+#print axioms EarlyRank.support
+#print axioms EarlyRank.diagonal
+#print axioms EarlyRank.early_rank

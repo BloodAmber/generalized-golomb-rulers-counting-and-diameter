@@ -423,13 +423,7 @@ $$
 
 For every $h,n\ge1$ an inventory of length $8hn+1$ gives $R\ge(n+1)^h$ already for two adjacent rows. Thus the optimal polynomial exponent in $m$ for row statistics grows linearly in $h$.
 
-For every $d,n\ge1$ there is an inventory with $h=3d$, $m=7d^2 n$ and
-
-$$
- R_*\ge(n+1)^{d^2}.
-$$
-
-In particular no bound $C(h)(m+1)^{O(h)}$ holds for $R_*$ uniformly in the inventory. Fix a sufficiently large $d$ and let $n$ grow. Together with Section 10 this pins down the order of the worst-case polynomial exponent for the early word along these bandwidths. The two bounds concern different observables.
+For the early word, the least uniform polynomial degree is between $\binom{h}{2}$ and $\binom{h+2}{2}$. In particular its leading term is $h^2/2$. This bound allows arbitrary positive gap inventories. It does not imply the same lower bound for the greedy inventory alone.
 
 ### Joining runs for the upper bound
 
@@ -492,26 +486,59 @@ $$
  \end{pmatrix}.
 $$
 
-### Reading a table back from late rows
+### The sharp quadratic coefficient for the early word
 
-Set $h=3d$, $c=h+1$, $T=10d+4$. For $0\le i,j<d$ put
-
-$$
- A_i=T-c+1+i,\quad B_j=T-c+1+d+j,\quad D=T-c+1+2d.
-$$
-
-For a matrix $X$ with entries in $\{0,\ldots,n\}$ concatenate, in lexicographic order of $(i,j)$, $X_{ij}$ copies of the first block followed by $n-X_{ij}$ copies of the second:
+For fixed $h$, define $e(h)$ as the least nonnegative integer $r$ such that
+$R_*\le C_h(m+2)^r$ uniformly over all inventories, thresholds and cuts of Section 10. The constant may depend on $h$. We prove
 
 $$
- (T,A_i,B_j,T,D,T),\qquad (T,A_i,D,T,B_j,T).
+ \binom{h}{2}\le e(h)\le\binom{h+2}{2}.
 $$
 
-Call this early word $w_X$. The inventory is independent of $X$. All these letters are early highs. Add $dn$ copies of each late low $c+i$. Since $2(c+d-1)<T$ and $c+A_0=T+1$, completions are precisely placements of lows in distinct slots, including the ends. The resulting length is $7d^2 n$.
+**Folding the slot table.** Keep each diagonal count and replace each pair of opposite off-diagonal counts by its sum. The same code predicts every test of the remaining rows. Indeed, a low inserted between $a,b$ records the same two contacts in either order. A high $x$ splits the slot into the unordered slots $\{a,x\},\{x,b\}$ with multiplicity, even when $a=b$. The terminal high-high readout is symmetric. The chance of selecting an unordered slot type is its combined count divided by the total slot count. Thus backward induction works for every terminal test. No symmetry of the early word distribution is needed.
 
-Test $U_c=w_X$ against the following test indexed by another matrix $Z$ of the same kind. In row $c+i$ require $dn$ contacts with $A_i$, exactly $Z_{ij}$ with each $B_j$, and $dn-\sum_j Z_{ij}$ with $D$. These are distinct columns within that row, respectively $1+2i$, $1+d+i+j$ and $1+2d+i$, all at most $h$. The letter $T$ is invisible. The row is above $h$ and below $q$, so it contains only pairs with the specified low.
+For precision, the [formal induction](../../lean/Counting/Complements/FrontSym.lean) identifies states agreeing on every symmetric slot weight and every symmetric edge weight. Reversing the selected slot preserves this relation after insertion. In particular the expected continuation used as a slot weight is itself symmetric. [The terminal test](../../lean/Counting/Complements/FrontVisible.lean) reads each cell by evaluating the symmetric edge indicator of the prescribed row and sum, then taking the natural-number floor. On a word the result is already an integer. To check that equal folded codes give equivalent states, add the slot-weight sum to the same sum with the indices interchanged. This doubles the answer and uses only the folded entries.
 
-Every slot touches at most one $A_i$ and at most one member of the set of all $B_j$ and $D$. Both totals must saturate at $dn$. Thus every copy must use a slot touching both, precisely the $dn$ slots immediately to the right of $A_i$. They force $Z_{ij}=X_{ij}$. Conversely filling them works simultaneously for all $i$ and yields exactly one unlabelled completion. The test matrix is the identity divided by the number of admissible words. This proves the lower bound. On this inventory all early rows vanish.
+Allow $m+2$ possibilities per diagonal entry and $2m+3$ per off-diagonal sum, even for unreachable codes. The outer-product argument of Section 10 now gives the [bound](../../lean/Counting/Complements/FrontCompact.lean)
+
+$$
+ R_* \le (m+2)^{h+1}(2m+3)^{\binom{h+1}{2}}.
+$$
+
+This proves the upper bound on $e(h)$. The integer transfer uses this symmetry even inside a stage. In the greedy example $K=8,t=4,h=1$, the largest number of records immediately after a single later insertion falls from $833139$ to $98620$. Both versions give the same $203$ histogram entries. This example concerns the narrow band only.
+
+**A contact inequality.** In any word delete all letters outside some set of early values. Let $a,b$ be distinct retained values and $\ell$ a deleted value. Write $E$ for the number of adjacent pairs in the resulting subword with both endpoints in $\{a,b\}$. Include $aa$ and $bb$. Let $N(\ell,z)$ count contacts of $\ell$ with $z$ in the original word, in either order. Then
+
+$$
+ N(\ell,a)+N(\ell,b)\le \#\{\text{copies of }\ell\}+E.
+$$
+
+Each copy pays for one contact. For a second contact the two neighbours must both survive. They become adjacent upon deletion, and their original positions determine the intervening copy uniquely. Hence different second contacts use distinct edges, even when those edges share a vertex. The [Lean proof](../../lean/Counting/Complements/RunInside.lean) scans from right to left, retaining one unused unit if the leading letter is $\ell$ without a selected right neighbour.
+
+**A triangular family.** Fix $h\ge2,n\ge1$. Put $T=8h+4$, $c=h+1$, and write $a_i=T-1-i$ and $\ell_i=c+i$ for $0\le i<h$. The $a_i$ and $T$ are early highs. The $\ell_i$ are late lows. Use one coordinate for each $i<j$ and let $X$ range over the box $\{0,\ldots,n\}^{\binom{h}{2}}$.
+
+Start with $T$. For each $i<j$ append $n$ blocks, $X_{ij}$ of the first kind and the rest of the second kind, in any fixed order of block indices:
+
+$$
+ (a_i,\ell_i,a_j,T,T),\qquad (a_i,\ell_i,T,a_j,T).
+$$
+
+The inventory is independent of $X$, with $m=5n\binom{h}{2}+1$. All adjacent sums meet the threshold since $\ell_i+a_i=T+h$ and $\ell_i+a_j=T+h+i-j>T$ for $i<j$. In the early subword, let $E_{ij}$ count the edges internal to $\{a_i,a_j\}$ as above. For the constructed word $E_{ij}=X_{ij}$. The only such edges are the pairs left by the first kind of block, and every block ends in $T$.
+
+For an arbitrary admissible word of this inventory test $E=X$ against the following late conditions indexed by $Y$ in the same box. For all $i$ require $N(\ell_i,a_i)$ to equal the number of copies of $\ell_i$. For $i<j$ require $N(\ell_i,a_j)=Y_{ij}$. These are cells in row $\ell_i$ at columns $h$ and $h+i-j$, respectively. The row lies strictly above $h$ and below $q$, so no triple contributes and the row fixes the lower endpoint. The contact inequality gives $Y_{ij}\le X_{ij}$ for every coordinate. Each constructed word realizes $Y=X$ since only first-kind blocks place $a_j$ next to $\ell_i$. Thus the joint test matrix is lower triangular in a linear extension of the coordinate order with strictly positive diagonal. In these examples the early rows are all zero.
+
+Consequently $R_*\ge(n+1)^{\binom{h}{2}}$. For instance $h=n=2$ gives the following unnormalized test matrix over $34020$ admissible words:
+
+$$
+ \begin{pmatrix}
+ 540&0&0\\
+ 1320&960&0\\
+ 690&960&150
+ \end{pmatrix}.
+$$
+
+To finish, write $b=\binom{h}{2}$. If $r<b$ and an integer $C$ worked uniformly, then $(n+1)^b\le C(5b+3)^r(n+1)^r$. Taking $n=C(5b+3)^r$ contradicts $b\ge r+1$ for positive $C$. A real constant can always be rounded up. The lower bound is automatic for $h<2$. Thus $e(h)=h^2/2+O(h)$.
 
 ### Formal scope
 
-[RunJoin](../../lean/Counting/Complements/RunJoin.lean) proves the profile bound for weighted sums of rooted trace counts with varying active vertex sets. [RunSlots](../../lean/Counting/Complements/RunSlots.lean) proves the saturation argument, uniqueness and exact matrix rank for the slot model. The reductions from words to the profile and slot models are given above and have not yet been mechanized. Neither estimate establishes an explicit relative asymptotic formula for the full ruler count.
+[RunTests](../../lean/Counting/Complements/RunTests.lean) and [FrontCompact](../../lean/Counting/Complements/FrontCompact.lean) use the same uniform average of tests on the early word and the remaining rows. [FrontExponent](../../lean/Counting/Complements/FrontExponent.lean) proves both bounds on the least uniform integer exponent. For the earlier-row upper bound, [RunJoin](../../lean/Counting/Complements/RunJoin.lean) proves the rank bound for weighted sums of rooted trace counts. The decomposition from words into ordered run lists remains a paper proof. The bounds do not assert a computational lower bound for arbitrary enumeration algorithms or a relative asymptotic formula for the full ruler count.

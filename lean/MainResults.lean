@@ -1,6 +1,6 @@
 import Counting.Complements.RunAdjacent
 import Counting.Complements.RunJoin
-import Counting.Complements.RunSlots
+import Counting.Complements.FrontExponent
 import Counting.Complements.FrontPGF
 import Counting.Complements.MaskExample
 import Counting.Complements.MaskBlocks
@@ -162,8 +162,12 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms RunContacts.adjacent_rank
 #check Orientation.profile_rank
 #print axioms Orientation.profile_rank
-#check RunSlots.slot_rank
-#print axioms RunSlots.slot_rank
+#check ComplementPairs.Stage.cut_degree
+#print axioms ComplementPairs.Stage.cut_degree
+#check EarlyRank.test_rank
+#check ComplementPairs.Stage.folded_rank
+#print axioms EarlyRank.test_rank
+#print axioms ComplementPairs.Stage.folded_rank
 #check ComplementPairs.Stage.frontier_rank
 #print axioms ComplementPairs.Stage.frontier_rank
 #check ComplementPairs.Stage.row_transfer

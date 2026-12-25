@@ -5,7 +5,7 @@ namespace ComplementPairs.Stage
 open Adjacency Finset
 noncomputable section
 
-private lemma avg_dot {ι α : Type} [Fintype ι] (L : List α) (tag : α → ι)
+lemma avg_dot {ι α : Type} [Fintype ι] (L : List α) (tag : α → ι)
     (u : α → ℝ) (v : ι → ℝ) [DecidableEq ι] :
     avg L (fun w => v (tag w) * u w) =
       ∑ i, avg L (fun w => if tag w = i then u w else 0) * v i := by

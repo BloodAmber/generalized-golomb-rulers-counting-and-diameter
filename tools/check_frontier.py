@@ -8,12 +8,17 @@ def stage(x, T):
     return min(x, max(0, T-x))
 
 
+def _pair(a, b):
+    """A slot and its reverse have identical future distance statistics."""
+    return (a, b) if a <= b else (b, a)
+
+
 def _slot(slots, a, b, T):
     """Record a free slot at initialization, including the two ends."""
     if (a and 2*a < T) or (b and 2*b < T):
         return slots
     table = dict(slots)
-    key = (a if a < T else 0, b if b < T else 0)
+    key = _pair(a if a < T else 0, b if b < T else 0)
     table[key] = table.get(key, 0) + 1
     return tuple(sorted(table.items()))
 
@@ -62,7 +67,7 @@ def _batch(states, x, copies, T, h):
                 else:
                     s[a, b] -= 1
                 if 2*x >= T:
-                    for key in ((a, x), (x, b)):
+                    for key in (_pair(a, x), _pair(x, b)):
                         s[key] = s.get(key, 0) + 1
                 else:
                     for y in (a, b):
@@ -80,7 +85,7 @@ def _forget(states, upper):
     for (counts, slots), mass in states.items():
         table = Counter()
         for (a, b), n in slots:
-            table[0 if a > upper else a, 0 if b > upper else b] += n
+            table[_pair(0 if a > upper else a, 0 if b > upper else b)] += n
         out[counts, tuple(sorted(table.items()))] += mass
     return out
 

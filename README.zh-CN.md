@@ -80,6 +80,12 @@ $$
 
 [英文完整证明](paper/counting/exact-transfer.md#exact-counting-by-sparse-inclusion-exclusion) · [区间计数](lean/Counting/Relative/JointInterval.lean) · [固定刻度数](lean/Counting/Relative/JointExact.lean) · [镜像修正](lean/Counting/Relative/JointMirror.lean) · [状态预算](lean/Counting/Relative/JointAggregate.lean)
 
+### 哪些距离能同时超限
+
+对于一般的距离限制，可以先排除不可能同时超限的组合。例如六个刻度中没有相邻整数时，距离 10 和 11 的起点集互不相交。两种距离分别都可能出现四次以上，却不可能同时各出现至少四次。
+
+[联合超限生成函数](paper/counting/exact-transfer.md#arbitrary-thresholds-and-joint-violations)把这种起点重叠限制与任意有限模板的平移不等式结合起来。每个距离都可以有自己的阈值和变量。把变量全部设为零，就只计算没有超限的对象。所有筛选上界必须对整个候选族成立。这套方法能排除部分交集，尚未降低上表的复杂度指数。[Lean 证明](lean/Counting/Relative/JointDifference.lean)
+
 ### 用更短的递推把相对误差压到零
 
 [截断递推](paper/counting/relative-transfer.md)只检查距离 $1$ 到 $H$。记 $T_H(m,S)$ 为这样数到的标尺数，要求起点为零、跨度为 $S$、恰有 $m$ 个间隙，镜像分别计数。对充分大的 $K$，取

@@ -4,10 +4,12 @@ namespace RulerInterval.Relative.Joint
 open Finset RulerGrid
 variable {A : Finset ℕ} {K : ℕ}
 
-def cross (A : Finset ℕ) (f g : ℕ → ℕ) : ℝ :=
+variable {ι : Type}
+
+def cross (A : Finset ι) (f g : ι → ℕ) : ℝ :=
   ∑ x ∈ A, ∑ y ∈ A, if f x = g y then 1 else 0
 
-lemma group_cross (A I : Finset ℕ) (f g : ℕ → ℕ) (hs : ∀ x ∈ A, f x ∈ I) :
+lemma group_cross (A : Finset ι) (I : Finset ℕ) (f g : ι → ℕ) (hs : ∀ x ∈ A, f x ∈ I) :
     cross A f g = ∑ i ∈ I, ((A.filter fun x => f x = i).card:ℝ) *
       ((A.filter fun x => g x = i).card:ℝ) := by
   unfold cross
@@ -18,7 +20,7 @@ lemma group_cross (A I : Finset ℕ) (f g : ℕ → ℕ) (hs : ∀ x ∈ A, f x 
   rw [(mem_filter.mp hx).2]
   simp [eq_comm]
 
-lemma cross_shift (A : Finset ℕ) (f : ℕ → ℕ) (j : ℕ) :
+lemma cross_shift (A : Finset ι) (f : ι → ℕ) (j : ℕ) :
     cross A (fun x => f x + j) f ≤ cross A f f := by
   let I := A.image f ∪ A.image (fun x => f x+j)
   have h1 : ∀ x ∈ A, f x ∈ I := fun x hx => mem_union_left _ (mem_image_of_mem _ hx)

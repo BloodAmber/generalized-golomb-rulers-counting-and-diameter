@@ -180,3 +180,44 @@ Only states passing the near checks need to be stored. To see why the encoding c
 Set $a=\lceil K^{1/3}\rceil$ and $c=a^2$. Then $c\le64K$ and $q\le68a^4$ since $H\le64K+K^2$. Hence a sorted list padded with an extra symbol encodes the frontier in $O(K^{4/3}\log K)$ bits. The counter and subset costs of $O(K\log^2 K)$ bits fit within this order. This gives $\exp(O(K^{4/3}\log K))$ states including the polynomial factors for span, lengths and translations. Substitution of the two scales for $K$ gives the displayed bounds.
 
 Each state has polynomially many children, and each update and key comparison takes polynomial time. A representative word for a palindrome state also uses polynomial space. Even without cancellation a continuation count is at most $(S+1)^m$, and summing absolute values across intersections and outer parameters still uses only polynomially many bits. Thus exact integer arithmetic and memoization preserve the stated orders. Lean verifies the [state encoding](../../lean/Counting/Relative/JointSpace.lean) and [finite aggregate bounds](../../lean/Counting/Relative/JointAggregate.lean) for fixed recursion parameters. The asymptotic substitutions and bit costs of a memoized implementation are the written argument above.
+
+## Arbitrary thresholds and joint violations
+
+A bound on the number of violations ignores which distances occur together. The following two tests use the actual distances. They apply to any finite family $X$ of finite subsets of the nonnegative integers. Write $C_A(d)$ for the number of $x\in A$ with $x+d\in A$. In particular $C_A(0)=|A|$, unlike the convention for $r_0$ above. For a finite set $F$ of distances with integer thresholds $\tau(d)\ge0$, let
+
+$$
+ B_A=\{d\in F:C_A(d)\ge\tau(d)\},\qquad
+ f_D(d)=\tau(d)\mathbf{1}_{d\in D}
+$$
+
+for $D\subseteq F$, taking $f_D=0$ outside $F$. An integer upper capacity $c(d)$ corresponds to $\tau(d)=c(d)+1$.
+
+**Shift test.** For a finite template $T$ of nonnegative integers and $a\ge0$ integral put
+
+$$
+ H(T,a,f)=\sum_{t,u\in T}f(|t+a-u|).
+$$
+
+For every $A$, $H(T,a,C_A)\le H(T,0,C_A)$. Indeed let $v_i$ count representations $i=x+t$ with $x\in A$ and $t\in T$, extending by zero to all integers. Counting solutions to $x+t+a=y+u$ gives $H(T,a,C_A)=\sum_i v_i v_{i+a}$. The claim follows by summing $2v_i v_{i+a}\le v_i^2+v_{i+a}^2$. Thus a uniform upper bound $b$ on $H(T,0,C_A)$ gives the necessary condition $H(T,a,f_D)\le b$ for $D\subseteq B_A$. For example, one can bound the diagonal by $|T|$ times a size bound and the other terms by known capacities at positive differences of template elements.
+
+**Common starts.** For every finite $T$ we also have
+
+$$
+ 2\sum_{t\in T}C_A(t)\le 2|A|+\sum_{t,u\in T,\ t\ne u}C_A(|t-u|).
+$$
+
+For each $t$ take the set of starts counted by $C_A(t)$. A start belonging to $k$ such sets contributes at most $1+\binom{k}{2}$ memberships since $k\le 1+\binom{k}{2}$. A start common to $t$ and $u$ maps injectively to a start at distance $|t-u|$ by adding $\min(t,u)$. Summation proves the bound, with ordered pairs in the displayed sum. A uniform bound $b$ on its right side therefore requires $2\sum_{t\in T}f_D(t)\le b$.
+
+For instance, among six-mark sets with $C_A(1)=0$, the thresholds $\tau(10)=\tau(11)=4$ can each be exceeded separately by a six-term arithmetic progression. They cannot both be reached, since the two sets of starts must be disjoint. This example concerns general capacities.
+
+**Weighted identity.** Choose any finite lists of these tests with bounds valid throughout $X$. Let $\mathcal D$ consist of the subsets of $F$ passing all tests. In any commutative ring, for weights $w_A$ and variables $z_d$,
+
+$$
+ \sum_{A\in X} w_A\prod_{d\in B_A}z_d
+ =
+ \sum_{D\in\mathcal D}
+ \left(\sum_{A\in X,\ D\subseteq B_A}w_A\right)
+ \prod_{d\in D}(z_d-1).
+$$
+
+Expand each factor as $1+(z_d-1)$. Every resulting subset of $B_A$ passes both tests because $f_D\le C_A$ pointwise. Interchanging the two finite sums gives the identity. Setting all $z_d=0$ selects the sets with no violation. The tests are necessary only. The formula gives no general bound on the cost of the remaining intersection sums and does not improve the preceding LM exponents by itself. See the [shift proof](../../lean/Counting/Relative/JointProfile.lean) and [combined identity](../../lean/Counting/Relative/JointDifference.lean).

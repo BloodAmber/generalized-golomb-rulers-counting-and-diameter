@@ -3,9 +3,16 @@ import Counting.Relative.WeightedTotal
 import Counting.Relative.MirrorEquivalent
 import Counting.Relative.ShorterOptimal
 import Counting.Relative.JointAggregate
+import Counting.Relative.JointDifference
 import Counting.Interval.IntervalRemainder
 
 -- Exact counting by sparse inclusion-exclusion
+#check RulerInterval.Relative.Joint.test_shift
+#print axioms RulerInterval.Relative.Joint.test_shift
+#check RulerInterval.Relative.Joint.difference_test
+#print axioms RulerInterval.Relative.Joint.difference_test
+#check RulerInterval.Relative.Joint.screened_profile
+#print axioms RulerInterval.Relative.Joint.screened_profile
 #check RulerInterval.Relative.Joint.interval_exact
 #print axioms RulerInterval.Relative.Joint.interval_exact
 #check RulerInterval.Relative.Joint.exact_span

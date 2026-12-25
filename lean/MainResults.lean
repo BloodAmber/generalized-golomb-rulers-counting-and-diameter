@@ -1,3 +1,4 @@
+import Counting.Complements.FrontPGF
 import Counting.Complements.MaskExample
 import Counting.Complements.MaskBlocks
 import Counting.Complements.BandLaw
@@ -154,6 +155,12 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #check RulerInterval.Relative.Fine.greedy_test
 #print axioms RulerInterval.Relative.Fine.greedy_test
 
+#check ComplementPairs.Stage.frontier_rank
+#print axioms ComplementPairs.Stage.frontier_rank
+#check ComplementPairs.Stage.row_transfer
+#print axioms ComplementPairs.Stage.row_transfer
+#check ComplementPairs.Stage.band_pgf
+#print axioms ComplementPairs.Stage.band_pgf
 #check Orientation.Example.determinant
 #print axioms Orientation.Example.determinant
 #check Orientation.inventory_det

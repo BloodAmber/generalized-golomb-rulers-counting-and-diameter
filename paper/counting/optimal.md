@@ -350,3 +350,63 @@ For each middle letter $b$, independently **choose a table** of nonnegative inte
 Divide middle letters into two groups with the second letter of the root in the second group. Let $S$ consist of the states ending in the first group. Every splice is balanced because all transitions leaving $(a,b)$ come from table $T_b$, and all entering $(b,c)$ come from that same table. Both sums are therefore fixed by the margins. A rooted walk in the pair states recovers the word by reading the first component of each state after the root. Overlap and the return to the root force all second components, so this is a bijection. Hence the same rank bound applies to the counts of original words indexed by the two groups of tables. See the [pair encoding](../../lean/Counting/Complements/MaskLift.lean) and [fixed-margin theorem](../../lean/Counting/Complements/MaskBlocks.lean).
 
 For Section 8, single and double contributions are fixed by the pair counts. The remaining contribution at distance $T+k$ is $\sum_{a+b+c=T+k} T_b(a,c)$ with the sentinel excluded. Thus the two groups contribute additively, and their generating weights multiply, even when consecutive triples share two letters. One can apply the test identity with one variable per distance and sum coefficients meeting all the capacities. This is conditional on the pair inventory. The number of inventories and the binomial rank bound may both grow with the alphabet. No asymptotic saving for the full ruler count follows from this bound alone.
+
+## 10. Joint enumeration without fixing adjacent pairs
+
+Fix a multiset of $m$ positive gaps, a threshold $T$, and $0\le 2h<T$. Assume there is at least one ordering with adjacent sums at least $T$. Take the uniform law on these orderings, with **no prescribed pair counts**. We give an exact transfer for the joint law of $M_T,\ldots,M_{T+h}$, using the rows $Y_{j,k}$ of Section 8. Write $q=\lfloor T/2\rfloor$ and $Y_j=(Y_{j,k})_{0\le k\le h}$.
+
+### What must cross a cut
+
+For $h<c\le q$, let $U_c$ be the subword of stages below $c$. In $U_c$ take every available slot of Section 7, including available end slots. Record the ordered pair of its endpoints, keeping only the following values and using zero for any other value or missing endpoint:
+
+$$
+ T-c+1,\ldots,T-c+h.
+$$
+
+Let $C_c$ count these slot types. Its shape is $(h+1)\times(h+1)$. At most $m+1$ slots contribute.
+
+**Cut theorem.** The conditional law of $(Y_c,\ldots,Y_q)$ given $U_c$ depends only on $C_c$. In particular, for any finite families of real tests $G_x,F_y$, the matrix
+
+$$
+ K_{xy}=\mathbb E[G_x(U_c)F_y(Y_c,\ldots,Y_q)]
+$$
+
+has rank at most $(m+2)^{(h+1)^2}$. This includes the rows immediately on both sides of the cut. Section 8 gave independence after omitting a strip of rows. Here the strip is retained.
+
+**Proof.** A future row contains no triple, since triples in column $k$ belong to row $k\le h$. A contributing pair in a future row has both entries at least $c$, and their sum is at most $T+h$. Thus both entries lie in $[c,T-c+h]$. Among the letters of $U_c$, the only ones in this interval are precisely the retained high types. All actual adjacencies between two such letters are available slots. Forgetting blocked slots loses no such adjacency, because a blocked slot touches a low, and a low already present is smaller than $c$.
+
+During later insertions keep the available slot counts and the actual edge counts relevant to the future rows. At a free slot with endpoints $a,b$, inserting $x$ removes that slot and that adjacency. It creates the two adjacencies $(a,x),(x,b)$, and creates both new slots if $x$ is high, neither otherwise. Ignore edges with missing or hidden endpoints. An old high hidden by zero exceeds $T-c+h$, so it cannot give a hit with any later letter. A missing endpoint also gives no hit. Slots are chosen with probability equal to their multiplicity divided by the number available. The transition therefore uses no other information about $U_c$.
+
+In Lean the slot counts and actual edge counts act on arbitrary test functions. The [projection](../../lean/Counting/Complements/FrontDecode.lean) discards irrelevant edge counts; the [finite encoding](../../lean/Counting/Complements/FrontTable.lean) and [restoration](../../lean/Counting/Complements/FrontLaw.lean) recover exactly the projected state at the cut. The formal conditional statement tests against every function of $U_c$, so it requires no conditional probabilities on null events. To see the [rank bound](../../lean/Counting/Complements/FrontRank.lean), sum over codes $C$ the outer products with entries $\mathbb E[G_x(U_c)\mathbf 1_{C_c=C}]$ and the corresponding predicted values of $F_y$. There are at most $(m+2)^{(h+1)^2}$ codes.
+
+### A transfer for all the rows
+
+Start just after stage $h$. For $c=h+1,\ldots,q$ run only stage $c$ as above using the code $C_c$. Insert all copies of $T-c$ and then all copies of $c$ if distinct. During this stage the high type $T-c$ adds at most one endpoint label. Each insertion of a low produces permanent mixed pairs. Count those in the band in row $c$. At $c=q$ also count the surviving high-high pairs in the band, even if the stage has no insertions. Before this final stage such pairs can still be split. A zero endpoint cannot take part in a counted high-high pair because the other high is at least $c$.
+
+Before the next stage replace the oldest visible value $T-c+h$ by zero and merge equal slot types. All other labels are retained. When $h=0$ the new high itself is forgotten. This produces $C_{c+1}$ whenever another stage is required. The [one-stage identity](../../lean/Counting/Complements/FrontStep.lean) gives the joint output of row $c$ and the next code against any test of the earlier word.
+
+For real parameters $z_0,\ldots,z_h$ put $f_j(Y_j)=\prod_{k=0}^h z_k^{Y_{j,k}}$. Set $V_{q+1}=1$ and evaluate backwards
+
+$$
+ V_c(C)=\mathbb E_C[f_c(Y_c)V_{c+1}(C_{c+1})].
+$$
+
+Here the expectation uses just the stage transition. Only reachable codes matter. Then
+
+$$
+ \mathbb E\prod_{k=0}^h z_k^{M_{T+k}}
+ =\left(\prod_{k=0}^h z_k^{b_{T+k}}\right)
+ \mathbb E\left[V_{h+1}(C_{h+1})\prod_{j=0}^h f_j(Y_j)\right].
+$$
+
+The last expectation uses the uniform admissible ordering of just the early inventory, whose letters are at most $h$ or at least $T-h$. All later branch counts are deterministic, so each labeled early history has the same number of completions. Forgetting labels gives equal weights because the labeling multiplicity is constant. If $q=h$, this is the entire word, the code is unused and the last row includes the high-high pairs. Otherwise the rows through $h$ are already frozen. Successive application of the one-stage identity proves the formula by [backward induction](../../lean/Counting/Complements/FrontIterate.lean), [early averaging](../../lean/Counting/Complements/FrontSeed.lean) and the [row-sum identity](../../lean/Counting/Complements/FrontPGF.lean).
+
+### Computing the coefficients
+
+The [integer implementation](../../tools/check_frontier.py) propagates counts forwards. For the early average, merge all letters above $T+h$ into one symbol. They cannot contribute to a band sum and are compatible with every letter. If their total multiplicity is $b$, each merged word has $b!/\prod_{a>T+h}b_a!$ expansions. Append one available symbol at a time, checking the adjacency threshold. Retain the remaining inventory, the last two letters, the free-slot table for the completed adjacencies and the distance counters. Include the left boundary at the first append and close the right boundary at the end. An empty word has one slot. Record singles from the inventory, mixed pairs as soon as they occur, and triples at their last letter. Read high-high pairs only from the final surviving slots. These rules make the future updates identical for prefixes with the same data.
+
+For a later insertion multiply by the selected slot multiplicity. After a batch of $b_x$ equal letters divide by $b_x!$, since deleting labeled copies in reverse order recovers their unique history. Empty stages can be skipped by hiding all expired labels before the next occupied stage and always performing the final readout. If a required insertion has no slot the count is zero.
+
+There are at most $3h+2$ early symbols after merging, at most $(h+2)^2$ slot cells within a stage and $h+1$ distance counters. Each counter is at most $m$ since a fixed starting position admits at most one segment of a given sum. This gives $(m+2)^{O((h+1)^2)}$ possible records per step, polynomial in $m$ for fixed $h$. This implementation bound follows from the stated data layout. Lean checks the probability identities and the cut rank, without verifying the Python optimization or a runtime bound.
+
+For $K=6,t=3$ there are $749537153164800$ admissible greedy words at $T=8$. Of these, $738451316526000$ satisfy both $M_8<8$ and $M_9<9$. The calculation leaves the larger distances unrestricted. The narrow band does not reach the growing horizon used for relative enumeration.

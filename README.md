@@ -95,6 +95,8 @@ The [bidirectional factorization](paper/counting/optimal.md#7-exact-factorizatio
 
 The [finite dependence theorem](paper/counting/optimal.md#8-finite-dependence-for-a-band-of-distances) decomposes the joint counts at distances $T$ through $T+h$ for $2h<T$ into an $h$-dependent sequence of row vectors. The dependence range is sharp for general inventories. A [rank bound for overlapping triples](paper/counting/optimal.md#9-rank-bounds-for-transition-tables) controls dependence across two groups of middle letters at fixed pair counts.
 
+The [joint band transfer](paper/counting/optimal.md#10-joint-enumeration-without-fixing-adjacent-pairs) removes the pair-count condition. For a fixed gap multiset it computes the joint histogram at distances $T$ through $T+h$ with $2h<T$. Its [Lean proof](lean/Counting/Complements/FrontPGF.lean) keeps a table of free slots between stages. [Run the integer checks](tools/check_frontier.py) with `python -B tools/check_frontier.py`.
+
 Other checks cover [Euler tours](tools/check_tours.py), [tree counts](tools/check_tree.py), [complement counts](tools/check_complements.py) and [scaled weights](tools/check_scaling.py).
 
 The [formal verification guide](lean/README.md) distinguishes individual Lean statements from the surrounding mathematical exposition.

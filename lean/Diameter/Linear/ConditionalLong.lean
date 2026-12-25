@@ -25,7 +25,7 @@ include ht in
 theorem conditional_long (hm : m = K*(K+1)/2+t) (D : ℕ)
     (hl : 30 ≤ log K) (hd : 20 * K * (log K)^2 ≤ (D : ℝ)) :
     (Nat.card {s : (N).Experiment // ∃ d ≥ D, ∃ x, (N).Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
       Nat.card {s : (N).Experiment // ∃ w, (N).Reads w s} ≤ 12 / (K : ℝ)^2 := by
   have hs : K*(K+1)/2 ≤ K^2 := by
     rw [Nat.div_le_iff_le_mul_add_pred (by decide : 0 < 2)]

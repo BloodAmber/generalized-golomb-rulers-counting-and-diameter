@@ -28,10 +28,10 @@ theorem linear_moment (d q r B : ℕ)
     (hu : 0 < 1 - ((r*q : ℕ) : ℝ)^2 / (b : ℝ)^2)
     (hv : 0 < 1 - ((r*q : ℕ) : ℝ)^2 / B) :
     (Nat.card {s : (N).Experiment // ∃ x, (N).Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) *
-      (((d - q*(B^2+B) - 2*q*r)^r : ℕ) : ℝ) ≤ Nat.card (N).Experiment *
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) *
+      (((d - 1 - q*(B^2+B) - 2*q*r)^r : ℕ) : ℝ) ≤ Nat.card (N).Experiment *
       (loss (r*q) ((b : ℝ)^2) * loss (r*q) B * ((N).mass weight d q B)^r) := by
-  refine le_trans ?_ (lm_joint_hits hK b U m t d q r B hd hq hb (by exact_mod_cast hB) hu hv)
+  refine le_trans ?_ (lm_joint_hits hK b U m t d q r (d-1) B hd hq hb (by exact_mod_cast hB) hu hv)
   apply mul_le_mul _ _ (by positivity) (by positivity)
   · apply Nat.cast_le.mpr
     refine Nat.card_le_card_of_injective (fun s => ⟨s.val, ?_⟩) ?_
@@ -41,7 +41,7 @@ theorem linear_moment (d q r B : ℕ)
       (read_adj hK b U m hx) hcut)⟩
   · apply Nat.cast_le.mpr
     exact Nat.pow_le_pow_left (Nat.sub_le_sub_right
-      (Nat.sub_le_sub_left (Nat.mul_le_mul_left q (low_slots hK ht b U m B)) d) _) r
+      (Nat.sub_le_sub_left (Nat.mul_le_mul_left q (low_slots hK ht b U m B)) (d-1)) _) r
 
 #print axioms linear_moment
 end LMGraph

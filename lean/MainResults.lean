@@ -1,3 +1,6 @@
+import Counting.Relative.EdgeTest
+import Counting.Relative.EdgeMaximum
+import Counting.Relative.FineSharedRatio
 import Counting.Relative.MirrorCount
 import Counting.Relative.ShorterOptimal
 import Counting.Exact.ShortWitness
@@ -126,3 +129,27 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms RulerInterval.Relative.horizon_budget
 #check RulerInterval.Relative.horizon_subexponential
 #print axioms RulerInterval.Relative.horizon_subexponential
+
+#check RulerInterval.Relative.Fine.edge_minimum
+#print axioms RulerInterval.Relative.Fine.edge_minimum
+
+#check RulerInterval.Relative.Fine.all_span_lower
+#print axioms RulerInterval.Relative.Fine.all_span_lower
+
+#check RulerInterval.Relative.Fine.uniform_feasible
+#print axioms RulerInterval.Relative.Fine.uniform_feasible
+
+#check RulerInterval.Relative.Fine.tilt_ratio
+#print axioms RulerInterval.Relative.Fine.tilt_ratio
+
+#check RulerInterval.Relative.Fine.shared_ratio
+#print axioms RulerInterval.Relative.Fine.shared_ratio
+
+#check RulerInterval.Relative.Fine.greedy_test
+#print axioms RulerInterval.Relative.Fine.greedy_test
+
+#check RulerInterval.Relative.Fine.max_count
+#print axioms RulerInterval.Relative.Fine.max_count
+
+#check RulerInterval.Relative.Fine.max_fraction
+#print axioms RulerInterval.Relative.Fine.max_fraction

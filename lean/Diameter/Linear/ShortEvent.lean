@@ -9,7 +9,7 @@ local notation "G" => graph hK t b U
 local notation "N" => Rectangles.network (graph hK t b U) m
 
 def fails (d : ℕ) (s : (N).Experiment) : Prop :=
-  ∃ x, (N).Reads x s ∧ d ≤ (segSums (Network.readGaps weight x)).count d
+  ∃ x, (N).Reads x s ∧ d-1 ≤ (segSums (Network.readGaps weight x)).count d
 
 lemma marginal {X Y : Type} [Finite X] [Finite Y] (P : X × Y → Prop) (B : Finset Y)
     (δ : ℝ) (h0 : 0 ≤ δ) (h : ∀ s, P s → s.2 ∈ B)
@@ -38,9 +38,9 @@ lemma short_event {u : ℕ} (hu : u ≤ U) (huK : u ≤ K)
     s.2 ∈ overload (t:=t) hK b U u := by
   obtain ⟨x,hr,hx⟩ := h
   have hh := hx.trans (short_count (t:=t) hK b U m hu huK hr)
-  have he : 2*u+1 ≤ (Match.hits (eligible hK b U u) (triple hK b U u) s.2).card := by omega
+  have he : max 1 (2*u) ≤ (Match.hits (eligible hK b U u) (triple hK b U u) s.2).card := by omega
   exact in_level (incoming (t:=t) hK b U) (outgoing (t:=t) hK b U)
-    (eligible (t:=t) hK b U u) (triple (t:=t) hK b U u) s.2 (2*u+1) he
+    (eligible (t:=t) hK b U u) (triple (t:=t) hK b U u) s.2 (max 1 (2*u)) he
 
 #print axioms marginal
 #print axioms short_event

@@ -20,7 +20,7 @@ lemma factorial_power (K : ℝ) (hk : 0 < K) (n r : ℕ)
 lemma drift_power (K L M V D : ℝ) (r : ℕ) (hk : 4 ≤ K) (hl : 30 ≤ L)
     (hr : (r:ℝ) ≤ L) (hm : 0 ≤ M) (hm' : M ≤ L + 1)
     (hv : 0 ≤ V) (hv' : V ≤ K + 1) (hd : 20 * K * L ^ 2 ≤ D) :
-    -D + (exp 1 - 1) * (2 * M * (V * (1 + L))) ≤ -(r:ℝ)*L := by
+    -D + (1 + (exp 1 - 1) * (2 * M * (V * (1 + L)))) ≤ -(r:ℝ)*L := by
   have hd' : 20*K*L^2 ≤ 3/2*(D-r*L) := by
     linarith [mul_le_mul_of_nonneg_right hr (by linarith : 0 ≤ L),
       mul_le_mul_of_nonneg_right hk (sq_nonneg L),sq_nonneg L]
@@ -36,7 +36,7 @@ include ht in
 theorem arbitrary_long (hm : m = K*(K+1)/2+t) (D r : ℕ) (hr : exp ((r:ℝ)+3) ≤ log K)
     (hl : 30 ≤ log K) (hd : 20 * K * (log K)^2 ≤ (D : ℝ)) :
     (Nat.card {s : (N).Experiment // ∃ d ≥ D, ∃ x, (N).Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
       Nat.card (N).Experiment ≤ 6 / (K : ℝ)^r := by
   have hk : (4 : ℝ) ≤ K := by exact_mod_cast hK
   have hk0 : (0 : ℝ) < K := by linarith
@@ -79,7 +79,7 @@ theorem long_negligible {ε : ℝ} (hε : 0 < ε) :
     m = K*(K+1)/2+t → ∀ D : ℕ, 20 * K * (log K)^2 ≤ (D : ℝ) →
     let net := Rectangles.network (graph (weaker hK) t b U) m
     (m:ℝ) * ((Nat.card {s : net.Experiment // ∃ d ≥ D, ∃ x, net.Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
       Nat.card net.Experiment) < ε := by
   have hl : Tendsto (fun K : ℕ => log (K:ℝ)) atTop atTop :=
     tendsto_log_atTop.comp tendsto_natCast_atTop_atTop

@@ -1,4 +1,4 @@
-import Counting.Relative.FineGrid
+import Counting.Relative.FineTiltRatio
 
 noncomputable section
 namespace RulerInterval.Relative.Fine

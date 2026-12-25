@@ -12,18 +12,18 @@ variable {r : ℕ}
 
 variable {f : Reading}
 
-theorem cell_stop (hc : IsCompact E) (hp : ∀ d ∈ E, 0 < d)
+theorem cell_stop (hc : IsCompact E)
     (hf : precise f) (he : 0 < ε) :
-    ∀ᶠ n in atTop, ∀ r, depthAt n r ∈ E → ∀ S, nearEnd n S →
+    ∀ᶠ n in atTop, ∀ r, depthAt n r ∈ E → ∀ S, nearEnd n S → LMTransfer.firstSpan (r+1) ≤ S →
       certified f n r S (cellStop f n r S) ∧
       (cellStop f n r S:ℝ)+1 ≤ ε*scale (layer 1 n) := by
   let a := min (ε/2) 1
   have ha : 0 < a := by unfold a; positivity
   have hh := layer_limit one_pos
-  filter_upwards [cell_pass hc hp hf ha,hh.eventually (eventually_ge_atTop 3),
+  filter_upwards [cell_pass hc hf ha,hh.eventually (eventually_ge_atTop 3),
     (log_limit.comp hh).eventually (eventually_ge_atTop 1),
     (large_scale.comp hh).eventually (eventually_ge_atTop (4/ε))] with n ht hk hl hw
-  intro r hr S hs
+  intro r hr S hs hfeas
   let K := layer 1 n
   change 4/ε ≤ scale K at hw
   have h0 : 0 < scale K := lt_of_lt_of_le (by positivity) hw
@@ -38,7 +38,7 @@ theorem cell_stop (hc : IsCompact E) (hp : ∀ d ∈ E, 0 < d)
     apply (div_le_self (sq_nonneg _) (one_le_mul_of_one_le_of_one_le hl hl)).trans
     change (K:ℝ)^2 ≤ 1*(K:ℝ)^3/3
     nlinarith [mul_le_mul_of_nonneg_right hk' (sq_nonneg (K:ℝ))]
-  have hpass := ht r hr S hs J (Nat.le_ceil _)
+  have hpass := ht r hr S hs hfeas J (Nat.le_ceil _)
   have hx : ∃ H ≤ n, certified f n r S H := ⟨J,hJ,hpass⟩
   rw [cellStop,dif_pos hx]
   refine ⟨(Nat.find_spec hx).2,?_⟩

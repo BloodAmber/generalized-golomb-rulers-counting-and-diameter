@@ -491,11 +491,11 @@ $$
 
 Use $I(d)=+\infty$ for $d<0$. Write $V_k(S)=N(m,S)$ and let $U_k(S)$ be the number of reflection classes of these oriented words.
 
-**Joint enumeration theorem.** Fix any compact $E\subset(0,\infty)$. For all sufficiently large $n$, every pair $(S,k)$ in the specified span range with $d_k\in E$ is attained. Uniformly over these pairs, for either $X=V$ or $X=U$,
+**Joint enumeration theorem.** For the local formula put $I_0(d)=I(\max(d,0))$. Fix any compact $E\subset\mathbb R$. Consider the pairs $(S,k)$ in the specified span range satisfying $d_k\in E$ and $S\ge L(k)$. For sufficiently large $n$ every such pair is attained. When $E\subset(0,\infty)$ the span condition is automatic for large $n$. Uniformly over these pairs, for either $X=V$ or $X=U$,
 
 $$
- \log X_k(S)=A+\big(z-I(d_k)+o(1)\big)B,\qquad
- \frac{1}{B}\log\frac{X_k(S)}{X(S)}=-I(d_k)+o(1).
+ \log X_k(S)=A+\big(z-I_0(d_k)+o(1)\big)B,\qquad
+ \frac{1}{B}\log\frac{X_k(S)}{X(S)}=-I_0(d_k)+o(1).
 $$
 
 There is also a [relative estimate](../../lean/Counting/Relative/FineTiltRatio.lean). Fix $v,\varepsilon>0$. For every integer horizon
@@ -518,7 +518,7 @@ The horizon is common to all sizes in the stated range. The threshold for $n$ ma
 - For closed $F$ and $0\le v<w$ with $I(x)\ge w$ on $F$, eventually $\Pr(D\in F)\le e^{-vB}$.
 - For open $G$, any $x\in G$ with $x\ge0$ and any $v>I(x)$, eventually $\Pr(D\in G)\ge e^{-vB}$.
 
-Taking $n=S+1$ specializes all three assertions to arbitrary sufficiently large integer spans. The open-set result includes neighborhoods of zero. The local estimates require a compact subset strictly inside the positive half-line.
+Taking $n=S+1$ specializes all three assertions to arbitrary sufficiently large integer spans. The open-set result includes neighborhoods of zero. The local estimates include the boundary subject to the span condition. The large deviation rate on the negative half-line is still infinite.
 
 ### Controlling the size after padding
 
@@ -540,11 +540,51 @@ Since $U_k(S)\le V_k(S)\le2U_k(S)$, increasing $b+2$ to $b+3$ suffices for eithe
 
 For a sequence with $d_k\to d>0$, the two interval counts have gap counts $k-2+b$ and $k-1$. Their normalized deficits both converge to $d$. The [interval local theorem](../../lean/Counting/Interval/MarkTiltCount.lean) gives eventual positivity and coefficient $2\sqrt z\sqrt d-d=z-I(d)$ on both sides. Squeezing gives the [joint count](../../lean/Counting/Relative/FineJoint.lean), and subtracting the span expansion gives the [point probability](../../lean/Counting/Relative/FinePoint.lean).
 
-For uniformity, any failure on $E$ yields a subsequence of bad sizes whose deficits converge to some $d\in E$. Extend their gap parameters $k-2$ to the missing indices by $\lfloor K^2/2-dW\rfloor$. The added two marks change the deficit by $2/W\to0$. The [extension argument](../../lean/Counting/Relative/FineSizeCompact.lean) now contradicts the sequence result by continuity of $I$. This proves [uniformity in size and span](../../lean/Counting/Relative/FineJointUniform.lean).
+For uniformity, any failure on $E$ yields a subsequence of bad sizes whose deficits converge to some $d\in E$. Extend their gap parameters $k-2$ to the missing indices by $\lfloor K^2/2-dW\rfloor$. The added two marks change the deficit by $2/W\to0$. The [extension argument](../../lean/Counting/Relative/FineSizeCompact.lean) now contradicts the sequence result by continuity of $I$. For compact subsets of the positive half-line this proves [uniformity in size and span](../../lean/Counting/Relative/FineJointUniform.lean).
+
+### The endpoint and a lower bound at every larger span
+
+We first establish a bound with no upper limit on the span. For $r=k-2$ write $r=j(j+1)/2+t$ with $0\le t\le j$, and let $G=j(j+1)(j+2)/3+t(j+2)$. For every sufficiently large $r$ and **all** integers $S\ge L(r+2)$, both conventions satisfy
+
+$$
+ X_{r+2}(S)>0,\qquad
+ \log X_{r+2}(S)\ge\frac r2(\log(2r)-1)-120r^{37/40}.
+$$
+
+Indeed the [minimum-span construction](optimal.md) gives an oriented family of words with $r$ gaps and sum $G$ in which every distance $d\ge j+2$ has at most $d-2$ occurrences. This one unused place per distance is essential. The sorted-gap bound gives $L(r+2)\ge G+j+2$. For any $S\ge G+j+2$, prepend $a=S-G$ to each word. Every new distance is at least $a\ge j+2$, and each is created at most once since the old marks are distinct. This [injection](../../lean/Counting/Relative/EdgePadding.lean) works even for the very next greedy gap. Its image loses at most a factor of two on passing to reflection classes.
+
+In the notation of the entropy estimate for layer $j$, the logarithm of either count is therefore at least $\log Q-40j^{37/20}$, where $Q=(j+1)\left(\prod_{i=1}^j(i+2)^i\right)(j+3)^t$ is the reference denominator for the original inventory. By integral comparison for the sum of $i\log i$ and $0\le i\log(1+2/i)\le2$, the difference between $\log Q$ and $r(\log(2r)-1)/2$ is at most $10j(\log j+1)$ and $j^2\le 2r$. This gives the [displayed bound](../../lean/Counting/Relative/EdgeLower.lean). In particular the [minimum](../../lean/Counting/Relative/EdgeMinimum.lean) equals $G+j+2$ for $j\ge30$ and $\log j\ge12000000$. For $d_k$ in any fixed compact set, $r=K^2/2+O(W)$ uniformly. Thus $j$ tends to infinity uniformly, and the [feasibility test](../../lean/Counting/Relative/EdgeTest.lean) eventually uses just the greedy sum for every requested size. No evaluation of the exact transfer is needed.
+
+Now let $d_k\to0$ along feasible pairs. Then $r\sim K^2/2$ and $\delta=(K^2/2-r)/W=d_k+2/W\to0$. Convexity of $y(\log y-1)/4$, using its tangent at $K^2$ and setting $y=2r$, gives
+
+$$
+ \frac r2(\log(2r)-1)\ge A-\delta B.
+$$
+
+Since $r^{37/40}/B=O(K^{-3/20}\log K)\to0$, the [lower estimate](../../lean/Counting/Relative/EdgeScore.lean) is $A-o(B)$ uniformly in the allowed spans.
+
+For the reverse inequality fix $0<v<w<z$. The closed set $\{d:I_0(d)\ge w\}$ contains a neighborhood of zero. The closed-set estimate below uses only the interval law and the span total, so it is available independently of the endpoint result. It bounds the conditional mass of this set by $e^{-vB}$. In particular each individual size there satisfies
+
+$$
+ \log X_k(S)\le\log X(S)-vB=A+(z-v+o(1))B .
+$$
+
+Letting $v$ increase to $z$ proves the [endpoint estimate](../../lean/Counting/Relative/EdgeJoint.lean) $\log X_k(S)=A+o(B)$ and hence the log probability $(-z+o(1))B$.
+
+Finally the interval maximum has [normalized deficit tending to zero](../../lean/Counting/LowerBounds/CriticalMaximum.lean). A feasible $k$ cannot exceed that maximum since a minimum-span ruler fits in the interval. Thus no subsequence of feasible pairs has a strictly negative limiting deficit. Finite negative deficits can occur, and $I_0$ is continuous across zero. The compact subsequence argument above now proves [uniformity on all feasible pairs](../../lean/Counting/Relative/EdgeCompact.lean).
+
+**Maximum size at an exact span.** Take $n=S+1$ and let $k_*$ be the largest number of marks possible anywhere in $[0,n)$. Its realizing set has diameter at most $S$, so $L(k_*)\le S$. As $S\to\infty$ we have $d_{k_*}\to0$ by the interval maximum theorem. Thus the largest interval size also occurs at span exactly $S$, and
+
+$$
+ \log X_{k_*}(S)=A+o(B),\qquad
+ \frac{X_{k_*}(S)}{X(S)}=\exp((-z+o(1))B).
+$$
+
+The [maximum-size count](../../lean/Counting/Relative/EdgeMaximum.lean) applies to both orientations and reflection classes. The fraction follows by subtracting the span expansion, or directly from the endpoint probability bound.
 
 ### The cost of selecting one size
 
-Using the [total excess](../../lean/Counting/Relative/FineSingleExcess.lean) to bound the error at size $k$ would require an extra $6I(d_k)W$ in our sufficient horizon. We instead weight each gap and keep the size fixed throughout the estimate.
+Using the [total excess](../../lean/Counting/Relative/FineSingleExcess.lean) to bound the error at size $k$ would require an extra $6I_0(d_k)W$ in our sufficient horizon. We instead weight each gap and keep the size fixed throughout the estimate.
 
 Fix $c>0$ and choose an integer $R\ge1$ with $cR\ge c+6$. Put $a=c\ell/(4K)$ and $t=(c-1)\ell$. In the soft row above use cutoff $RK$ for $Y$ and $2RK$ for $w$. Thus $Y$ uses the new $a$ and equals $RK+1$ past its cutoff. Through its cutoff take $w(x)=\log(1+Y_0(x)e^{t-4ax})$, with $Y_0(x)=x+e^{-ax}/a$ as before. The new row entries are
 
@@ -568,17 +608,17 @@ $$
 
 Here $R_K(c)$ is the [critical rate](../../lean/Counting/Interval/CriticalRate.lean) at zero capacity perturbation. The bulk term contributes $tK(K+1)/2$. Subtracting $tm$ leaves $(c-1)d_kB+t(K/2+1)$, with the last term covered by the finite rate allowance. As before $m\le 2K^2$ when the truncated count is positive, so [the depth cost](../../lean/Counting/Relative/FineTiltDepth.lean) adds at most $2B/\ell$.
 
-Along any sequence $d_k\to d>0$ choose $c=\sqrt{z/d}$. Then $z/c+(c-1)d=z-I(d)$, and [the cutoff condition](../../lean/Counting/Relative/FineTiltRange.lean) $2RK\le H$ holds eventually for $H\ge(\varepsilon/2)W$. Continuity and the same compact subsequence argument as for the joint count give [uniformly](../../lean/Counting/Relative/FineTiltUniform.lean)
+Along any sequence $d_k\to d>0$ choose $c=\sqrt{z/d}$. Then $z/c+(c-1)d=z-I(d)$, and [the cutoff condition](../../lean/Counting/Relative/FineTiltRange.lean) $2RK\le H$ holds eventually for $H\ge(\varepsilon/2)W$. For a limiting deficit $d\le0$ take a fixed $c>\max(1,2z/\varepsilon)$. Then $(c-1)d\le0$ and $z/c<\varepsilon/2$. Approximating these choices by rationals preserves a strict margin. Continuity and the same compact subsequence argument as for the joint count give [uniformly](../../lean/Counting/Relative/FineTiltUniform.lean)
 
 $$
- T_H(m,S)-V_k(S)\le\exp\big(A+(z-I(d_k)+\varepsilon/2)B-H\ell/6\big).
+ T_H(m,S)-V_k(S)\le\exp\big(A+(z-I_0(d_k)+\varepsilon/2)B-H\ell/6\big).
 $$
 
-The oriented count is at least $\exp(A+(z-I(d_k)-\varepsilon/2)B)$ eventually. The stated horizon then bounds the [relative excess](../../lean/Counting/Relative/FineTiltRatio.lean) by $e^{-vB}$. The number of symmetric words of this size is at most $P(S)$. Choose $u_0\ge0$ bounding $I$ on $E$. The mirror bound at speed $B$ with exponent $u_0+v+1$ and the point probability with error one imply that the [symmetric fraction within the size](../../lean/Counting/Relative/FineSizeMirror.lean) is at most $e^{-vB}$. Subtract the two nonnegative errors as in the simultaneous span proof.
+The oriented count is at least $\exp(A+(z-I_0(d_k)-\varepsilon/2)B)$ eventually. The stated horizon then bounds the [relative excess](../../lean/Counting/Relative/FineTiltRatio.lean) by $e^{-vB}$. The number of symmetric words of this size is at most $P(S)$. Choose $u_0\ge0$ bounding $I_0$ on $E$. The mirror bound at speed $B$ with exponent $u_0+v+1$ and the point probability with error one imply that the [symmetric fraction within the size](../../lean/Counting/Relative/FineSizeMirror.lean) is at most $e^{-vB}$. Subtract the two nonnegative errors as in the simultaneous span proof.
 
 ### A common adaptive horizon for prescribed sizes
 
-Fix a compact $E\subset(0,\infty)$ as in the joint enumeration theorem. The following choice trades some accuracy for a smaller table. It uses only truncated counts, even when the requested size has exponentially small probability.
+Use the same compact set and the same feasible pairs as in the joint enumeration theorem. The following choice trades some accuracy for a smaller table. It uses only truncated counts, even when the requested size has exponentially small probability.
 
 **Theorem.** The search below gives a common integer $J$ such that, uniformly over all requested $(S,k)$ and every $H\ge J$,
 
@@ -610,19 +650,19 @@ $$
      +H\ell/6-2W.
 $$
 
-Use $n$ if no test passes. For a shared table take the maximum of the individual stopping distances over $S$ in the given span range and $2\le k\le n+1$ with $d_k\in E$, using zero for an empty family. All requested sizes eventually lie in this finite search by positivity and $k-1\le S<n$. The rational weights enter only the test. Each horizon needs just one integer recurrence, regardless of how many weights are tested.
+Use $n$ if no test passes. For a shared table take the maximum of the individual stopping distances over $S$ in the given span range and $2\le k\le n+1$ with $d_k\in E$ and $S\ge L(k)$, using zero for an empty family. All requested sizes eventually lie in this finite search by positivity and $k-1\le S<n$. The rational weights enter only the test. Each horizon needs just one integer recurrence, regardless of how many weights are tested.
 
 **Proof of accuracy.** An accepted estimate implies $M\ge0$. Thus the [weighted excess bound](../../lean/Counting/Relative/FineTiltDepth.lean) yields $T-V_k(S)\le T e^{-2W}$. Since $x=e^{-W}\le1/2$ eventually, $1/(1-x^2)\le1+x$. This gives the [oriented estimate](../../lean/Counting/Relative/FineCellTest.lean). The symmetric fraction is at most $e^{-B}\le e^{-W}$ eventually by the size mirror bound. The difference of the two nonnegative errors gives the [orbit estimate](../../lean/Counting/Relative/FineCellRatio.lean). Increasing $H$ can only remove extra words. The lower bound for the orbit ratio still follows from the exact oriented count and the mirror bound, even if the approximate margin is not monotone.
 
 **Proof of early acceptance.** Fix $\eta>0$. For $H\ge\eta W$ the [finite rational grid](../../lean/Counting/Relative/FineGrid.lean) eventually contains a $q$ for each requested size satisfying
 
 $$
- R_K(q)+(q-1)d_k+2/\ell+I(d_k)<z+\eta/24.
+ R_K(q)+(q-1)d_k+2/\ell+I_0(d_k)<z+\eta/24.
 $$
 
-Indeed, along a sequence with $d_k\to d\in E$ choose a fixed positive rational near $\sqrt{z/d}$ so that $z/q+(q-1)d+I(d)<z+\eta/24$. Choose a fixed integer $R$ with $qR\ge q+6$. Both parameters eventually meet the grid conditions, since $W/K\to\infty$. The strict inequality survives by continuity and $R_K(q)\to z/q$. The compact subsequence argument then gives uniformity.
+For a positive limiting deficit $d$ choose a fixed positive rational near $\sqrt{z/d}$ so that $z/q+(q-1)d+I_0(d)<z+\eta/24$. For $d\le0$ take an integer $q>\max(1,24z/\eta)$. Then $I_0(d)=z$ and $(q-1)d\le0$, giving the same strict bound. Choose a fixed integer $R$ with $qR\ge q+6$. Both parameters eventually meet the grid conditions, since $W/K\to\infty$. The strict inequality survives by continuity and $R_K(q)\to z/q$. The compact subsequence argument then gives uniformity.
 
-The joint lower bound gives $\log T\ge A+(z-I(d_k)-\eta/24)B$. Hence $M\ge\eta B/12-2W\ge2$ eventually, forcing [acceptance](../../lean/Counting/Relative/FineCellPass.lean) even with the allowed numerical error. In particular $H=\lceil\min(\eta/2,1)W\rceil\le n$ eventually, and applying the argument with $\min(\eta/2,1)$ gives [first acceptance](../../lean/Counting/Relative/FineCellStop.lean) by that horizon. Thus $J+1\le\eta W$ eventually for every $\eta>0$.
+The joint lower bound gives $\log T\ge A+(z-I_0(d_k)-\eta/24)B$. Hence $M\ge\eta B/12-2W\ge2$ eventually, forcing [acceptance](../../lean/Counting/Relative/FineCellPass.lean) even with the allowed numerical error. In particular $H=\lceil\min(\eta/2,1)W\rceil\le n$ eventually, and applying the argument with $\min(\eta/2,1)$ gives [first acceptance](../../lean/Counting/Relative/FineCellStop.lean) by that horizon. Thus $J+1\le\eta W$ eventually for every $\eta>0$.
 
 For each $H\le J$ the state budget obeys $\log Q(H)\le 3(J+1)\ell=o(B)$. Summing $(n+1)^3Q(H)$ through $J$ adds only $O(\log n)$ to the logarithm. The [individual](../../lean/Counting/Relative/FineCellTables.lean) and [shared](../../lean/Counting/Relative/FineSharedRatio.lean) theorems cover the exact margins. The shared result also permits any estimates satisfying the stated tolerance. These are asymptotic bounds on recurrence entries. They do not bound bit complexity or verify an implementation of real arithmetic or of membership in $E$.
 

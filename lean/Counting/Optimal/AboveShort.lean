@@ -37,14 +37,14 @@ include ht in
 theorem joint_above (hm : m = K*(K+1)/2+t) (h30 : 30 ≤ K)
     (hl : 12000000 ≤ log K) :
     (Nat.card {s : (N).Experiment // ∃ d ≥ K+4+cutoff K, ∃ x, (N).Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
       Nat.card (N).Experiment ≤ 7 / (K : ℝ)^4 := by
   let D := ⌊20 * K * log K^2⌋₊ + 1
   have hD : 20 * K * log K^2 ≤ (D : ℝ) := by
     unfold D; push_cast; exact (Nat.lt_floor_add_one _).le
   have h0 : 0 < (K : ℝ) := by positivity
   refine (split_tail (fun d s => ∃ x, (N).Reads x s ∧
-    d ≤ (segSums (Network.readGaps weight x)).count d) _ D (4/(K:ℝ)^10) _
+    d-1 ≤ (segSums (Network.readGaps weight x)).count d) _ D (4/(K:ℝ)^10) _
     (by positivity) (fun d ha hd => scaled_intermediate hK ht m hm h30 hl d ha
       ((Nat.cast_le.mpr (Nat.le_of_lt_succ hd)).trans (Nat.floor_le (by positivity))))
     (polynomial_long (by omega) ht (blocks K) (cutoff K) m hm D (by linarith) hD)).trans ?_
@@ -84,7 +84,7 @@ include ht in
 theorem conditional_above (hm : m = K*(K+1)/2+t) (h30 : 30 ≤ K)
     (hl : 12000000 ≤ log K) :
     (Nat.card {s : (N).Experiment // ∃ d ≥ K+4+cutoff K, ∃ x, (N).Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
       Nat.card {s : (N).Experiment // ∃ w, (N).Reads w s} ≤ 14 / (K : ℝ)^2 := by
   have hs : K*(K+1)/2 ≤ K^2 := by
     rw [Nat.div_le_iff_le_mul_add_pred (by decide : 0 < 2)]

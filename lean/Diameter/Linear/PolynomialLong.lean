@@ -27,7 +27,7 @@ lemma factorial_lower (K : ℝ) (hk : 0 < K) (n : ℕ)
 lemma drift (K L M V D : ℝ) (hk : 4 ≤ K) (hl : 30 ≤ L)
     (hm : 0 ≤ M) (hm' : M ≤ 2 * L + 1) (hv : 0 ≤ V) (hv' : V ≤ K + 1)
     (hd : 20 * K * L ^ 2 ≤ D) :
-    -D + (exp 1 - 1) * (2 * M * (V * (1 + L))) ≤ -4 * L := by
+    -D + (1 + (exp 1 - 1) * (2 * M * (V * (1 + L)))) ≤ -4 * L := by
   have h0 : 0 ≤ 1 + L := by linarith
   have h : (exp 1 - 1) * (2 * M * (V * (1 + L))) ≤
       2 * (2 * (9/4 * L) * (5/4 * K * (5/4 * L))) := by
@@ -51,7 +51,7 @@ include ht in
 theorem polynomial_long (hm : m = K*(K+1)/2+t) (D : ℕ)
     (hl : 30 ≤ log K) (hd : 20 * K * (log K)^2 ≤ (D : ℝ)) :
     (Nat.card {s : (N).Experiment // ∃ d ≥ D, ∃ x, (N).Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
       Nat.card (N).Experiment ≤ 6 / (K : ℝ)^4 := by
   have hk : (4 : ℝ) ≤ K := by exact_mod_cast hK
   have hk0 : (0 : ℝ) < K := by linarith

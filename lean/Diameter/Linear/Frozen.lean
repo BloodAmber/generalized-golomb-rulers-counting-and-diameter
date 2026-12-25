@@ -10,7 +10,7 @@ local notation "G" => graph hK t b U
 def pairSet (u : ℕ) := univ.filter (fun e : (G).Arc => num e.val.1 + num e.val.2 = K+1+u)
 
 lemma pair_size (u : ℕ) :
-    (pairSet (t:=t) hK b U u).card ≤ K+2-u := by
+    (pairSet (t:=t) hK b U u).card ≤ K+2-max 1 u := by
   let S := pairSet (t:=t) hK b U u
   have hi : Set.InjOn (fun e : (G).Arc => e.val.1) S := by
     intro e he f hf h
@@ -20,13 +20,14 @@ lemma pair_size (u : ℕ) :
     rw [h] at h1
     exact Subtype.ext (Prod.ext h (Fin.ext (Nat.succ.inj (Nat.add_left_cancel (h1.trans h2.symm)))))
   rw [← card_image_of_injOn hi]
-  apply num_bound _ u (K+2)
+  apply num_bound _ (max 1 u) (K+2)
   intro i hi
   obtain ⟨e,he,rfl⟩ := mem_image.mp hi
   have h := (mem_filter.mp he).2
   have h1 := weight_le e.val.1
   have h2 := weight_le e.val.2
   unfold weight at h1 h2
+  unfold num at *
   omega
 
 lemma frozen (p : Maps (G).color (G).color) (e : (G).Arc)
@@ -53,7 +54,7 @@ local notation "N" => Rectangles.network (graph hK t b U) m
 lemma short_count {u : ℕ} (hu : u ≤ U) (huK : u ≤ K) {s : (N).Experiment}
     {x : ZMod m → Vertex K t} (hr : (N).Reads x s) :
     (segSums (Network.readGaps weight x)).count (K+3+u) ≤
-      K+2-u + (Match.hits (eligible hK b U u) (triple hK b U u) s.2).card := by
+      K+2-max 1 u + (Match.hits (eligible hK b U u) (triple hK b U u) s.2).card := by
   have ha := read_adj hK b U m hr
   have hc := count_le_hits (weight ∘ x) (K+3+u) 3 (K+3) (fun _ => Nat.succ_pos _) ha (by omega)
   obtain ⟨e,_,hs,step⟩ := hr

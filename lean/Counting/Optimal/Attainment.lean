@@ -87,7 +87,7 @@ theorem attain (hm : m = K*(K+1)/2+t) (h30 : 30 ≤ K) (hl : 12000000 ≤ log K)
   have hp : 0 < Nat.card ((graph hK t (blocks K) (cutoff K)).network m).Experiment :=
     by exact_mod_cast AllLayers.space_pos hK ht (blocks K) (cutoff K) m
   have hpos := Nat.pos_of_mul_pos_left (hp.trans_le hc)
-  obtain ⟨s,x,hx,hs⟩ := (Nat.card_pos_iff.mp hpos).1.some
+  obtain ⟨s,x,hx,hs,_⟩ := (Nat.card_pos_iff.mp hpos).1.some
   obtain ⟨hv,he⟩ := read_diameter hK ht (blocks K) (cutoff K) m hm hx hs
   refine ⟨_,⟨hv,?_⟩,he⟩
   intro g hg

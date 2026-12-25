@@ -8,7 +8,7 @@ import re
 import subprocess
 import typst
 
-EDITION = datetime(2026, 12, 20, tzinfo=timezone.utc)
+EDITION = datetime(2026, 12, 26, tzinfo=timezone.utc)
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter"
 PARTS = {

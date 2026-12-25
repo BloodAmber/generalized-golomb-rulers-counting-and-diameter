@@ -56,21 +56,37 @@ lemma fiber_upper {P O I V C W : Type} [Fintype P] [Fintype O] [Fintype I]
 variable {K t : ℕ} (hK : 2 ≤ K) (ht : t ≤ K) (m : ℕ) [NeZero m]
 local notation "N" => Rectangles.network (graph hK t (blocks K) (cutoff K)) m
 
+/-- Greedy words with room for one new pair at every distance above the inventory. -/
+def spacious (K t : ℕ) :=
+  (ExactRuler.good lmCap (K+1) t).toFinset.filter
+    (fun g => ∀ d ≥ K+2, (segSums g).count d ≤ d-2)
+
+lemma spacious_le (K t : ℕ) :
+    (spacious K t).card ≤ (ExactRuler.good lmCap (K+1) t).length :=
+  (card_le_card (filter_subset _ _)).trans (List.toFinset_card_le _)
+
 include ht in
-theorem count_minima (hm : m = K*(K+1)/2+t) (h30 : 30 ≤ K) (hl : 12000000 ≤ log K) :
+theorem count_spacious (hm : m = K*(K+1)/2+t) (h30 : 30 ≤ K) (hl : 12000000 ≤ log K) :
     ways (N).col * ways (N).src ≤ 4*K^2 *
-      ((ExactRuler.good lmCap (K+1) t).length * (ways (N).outColor * ways (N).inColor)) := by
+      ((spacious K t).card * (ways (N).outColor * ways (N).inColor)) := by
   have hp : 0 < Nat.card (N).Experiment := by
     exact_mod_cast AllLayers.space_pos hK ht (blocks K) (cutoff K) m
   let s := (Nat.card_pos_iff.mp hp).1.some
   rw [← (N).full_count s]
   refine (success_count hK ht m hm h30 hl).trans (Nat.mul_le_mul_left _ ?_)
-  rw [← List.toFinset_card_of_nodup (ExactRuler.no_duplicates lmCap (K+1) t)]
   refine fiber_upper (N) _ _ (Network.readGaps weight) read_inj ?_
-  rintro r ⟨x,hr,hx⟩
-  refine ⟨x,hr,List.mem_toFinset.mpr ((ExactRuler.mem_good _ _ _ _).mpr ?_)⟩
+  rintro r ⟨x,hr,hx,hrm⟩
+  refine ⟨x,hr,mem_filter.mpr ⟨List.mem_toFinset.mpr ((ExactRuler.mem_good _ _ _ _).mpr ?_),hrm⟩⟩
   rw [cap_lmCap_eq, ← hm, greedySum_lmCap_eq]
   exact read_diameter hK ht (blocks K) (cutoff K) m hm hr hx
 
+include ht in
+theorem count_minima (hm : m = K*(K+1)/2+t) (h30 : 30 ≤ K) (hl : 12000000 ≤ log K) :
+    ways (N).col * ways (N).src ≤ 4*K^2 *
+      ((ExactRuler.good lmCap (K+1) t).length * (ways (N).outColor * ways (N).inColor)) := by
+  exact (count_spacious hK ht m hm h30 hl).trans
+    (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (spacious_le K t)))
+
+#print axioms count_spacious
 #print axioms count_minima
 end LMScale

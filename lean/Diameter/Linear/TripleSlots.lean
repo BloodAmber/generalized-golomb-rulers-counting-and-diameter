@@ -63,17 +63,17 @@ lemma triple_mean {u : ℕ} (hu : u ≤ K) (hu1 : 1 ≤ u) :
 
 include ht in
 lemma eligible_size {u : ℕ} (hu : u ≤ K) :
-    (eligible (t:=t) hK b U u).card ≤ u^2 := by
+    (eligible (t:=t) hK b U u).card ≤ (u-1)^2 := by
   let S := univ.filter fun v : Vertex K t => num v < u
-  have hS : S.card ≤ u := (num_bound S 0 u fun _ h =>
-    ⟨Nat.zero_le _,(mem_filter.mp h).2⟩).trans (Nat.sub_le _ _)
+  have hS : S.card ≤ u-1 := (num_bound S 1 u fun _ h =>
+    ⟨Nat.succ_pos _,(mem_filter.mp h).2⟩)
   have hsum := sum_fiberwise_of_maps_to (s:=eligible hK b U u) (t:=S)
     (g:=fun e : (G).Arc => e.val.1) (fun _ h => mem_filter.mpr ⟨mem_univ _,(mem_filter.mp h).2⟩)
     (fun _ => (1 : ℕ))
   simp only [sum_const,smul_eq_mul,mul_one] at hsum
   rw [← hsum]
   calc
-    _ ≤ ∑ _v ∈ S, u := by
+    _ ≤ ∑ _v ∈ S, (u-1) := by
       apply sum_le_sum
       intro v hv
       have hc : num v < u := (mem_filter.mp hv).2
@@ -81,8 +81,8 @@ lemma eligible_size {u : ℕ} (hu : u ≤ K) :
         (subset_univ _))) ?_
       rw [← Fintype.card_subtype, ← Nat.card_eq_fintype_card, out_degree hK ht,
         if_pos (by omega)]
-      exact hc.le
-    _ ≤ u^2 := by simpa [sq] using Nat.mul_le_mul_right u hS
+      omega
+    _ ≤ (u-1)^2 := by simpa [sq] using Nat.mul_le_mul_right (u-1) hS
 
 lemma few_predecessors (u : ℕ) (i : Vertex K t) :
     (smallPrior i u).card ≤ u-1 :=

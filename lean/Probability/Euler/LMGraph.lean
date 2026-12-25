@@ -109,16 +109,16 @@ theorem size (i j : Vertex K t) (he : edge i j) :
 
 def weight (v : Vertex K t) := num v + 1
 
-theorem lm_joint_hits (t d q r : ℕ) (B : ℝ)
+theorem lm_joint_hits (t d q r threshold : ℕ) (B : ℝ)
     (hd : 0 < d) (hq : q ≤ m) (hb : 0 < b) (hB : 0 < B)
     (hu : 0 < 1 - ((r*q : ℕ) : ℝ)^2 / (b : ℝ)^2)
     (hv : 0 < 1 - ((r*q : ℕ) : ℝ)^2 / B) :
     let N := (graph hK t b U).network m
-    (Nat.card {s // N.violation weight d q d s} : ℝ) *
-      (((d - q*(N.lowSlots B).card - 2*q*r)^r : ℕ) : ℝ) ≤ Nat.card N.Experiment *
+    (Nat.card {s // N.violation weight d q threshold s} : ℝ) *
+      (((threshold - q*(N.lowSlots B).card - 2*q*r)^r : ℕ) : ℝ) ≤ Nat.card N.Experiment *
       (loss (r*q) ((b : ℝ)^2) * loss (r*q) B * (N.mass weight d q B)^r) := by
   let G := graph hK t b U
-  refine (G.network m).tour_hits weight d q B r d (fun _ => rfl)
+  refine (G.network m).tour_hits weight d q B r threshold (fun _ => rfl)
     (fun _ => Nat.succ_pos _) hd hq (G.balanced m) _ (by positivity) hB ?_ hu hv
   intro i j hij
   rcases size hK b U m i j ((G.allowed_iff m i j).mp hij) with e|e

@@ -37,7 +37,7 @@ theorem intermediate (h30 : 30 ≤ K) (d q r B : ℕ) (ξ : ℝ)
     (hm : ξ * ((K : ℝ)+3+U) ≤ (U : ℝ)+1)
     (hj : 2 * ((q*(B^2+B)+2*q*r : ℕ) : ℝ) ≤ ξ * (d - 1 : ℝ)) :
     (Nat.card {s : (N).Experiment // ∃ x, (N).Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
       Nat.card (N).Experiment ≤ 4 * exp (-(r : ℝ) * ξ / 2) :=
   intermediate_bound hK ht b U m d q r B ξ (by omega) hcut hq hb hB hu hv hx
     (by linarith) hj (mass_slack hK ht b U m h30 d q B ξ hd hx' hm)

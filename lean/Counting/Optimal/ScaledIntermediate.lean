@@ -48,7 +48,7 @@ theorem scaled_intermediate (hm : m = K*(K+1)/2+t) (h30 : 30 ≤ K)
     (hl : 12000000 ≤ log K) (d : ℕ) (hd : K+4+cutoff K ≤ d)
     (hd' : (d : ℝ) ≤ 20*K*log K^2) :
     (Nat.card {s : (N).Experiment // ∃ x, (N).Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
       Nat.card (N).Experiment ≤ 4 / (K : ℝ)^10 := by
   let x := base K
   let r := ⌈x^20⌉₊

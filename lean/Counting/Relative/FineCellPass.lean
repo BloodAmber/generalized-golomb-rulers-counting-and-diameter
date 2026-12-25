@@ -1,3 +1,4 @@
+import Counting.Relative.EdgeCompact
 import Counting.Relative.FineCellTest
 
 noncomputable section
@@ -12,21 +13,21 @@ variable {r : ℕ}
 
 variable {f : Reading}
 
-theorem cell_pass (hc : IsCompact E) (hp : ∀ d ∈ E, 0 < d)
+theorem cell_pass (hc : IsCompact E)
     (hf : precise f) (he : 0 < ε) :
-    ∀ᶠ n in atTop, ∀ r, depthAt n r ∈ E → ∀ S, nearEnd n S →
+    ∀ᶠ n in atTop, ∀ r, depthAt n r ∈ E → ∀ S, nearEnd n S → LMTransfer.firstSpan (r+1) ≤ S →
       ∀ H : ℕ, ε*scale (layer 1 n) ≤ H → certified f n r S H := by
   have hh := layer_limit one_pos
   have ha : 0 < ε/24 := by positivity
-  filter_upwards [hf,grid_good hc hp he ha,uniform_joint hc hp ha,
+  filter_upwards [hf,grid_good hc he ha,uniform_feasible hc ha,
     hh.eventually Layers.Scale.positive,(large_scale.comp hh).eventually (eventually_ge_atTop 2),
     (log_limit.comp hh).eventually (eventually_ge_atTop (36/ε))] with n hu hg hj hK hw hl
-  intro r hr S hs H hH
+  intro r hr S hs hfeas H hH
   let K := layer 1 n
   have hB : 0 < loss K := div_pos (sq_pos_of_pos hK.1) hK.2
   have hlog : 0 < log K := hK.2
   obtain ⟨q,hq,hc'⟩ := hg r hr H hH
-  obtain ⟨hx,hx',_⟩ := hj r hr S hs false
+  obtain ⟨hx,hx',_⟩ := hj r hr S hs hfeas false
   have hN : 0 < (LMTransfer.N (r+1) S:ℝ) := Nat.cast_pos.mpr hx
   have hT : 0 < short H (r+1) S := lt_of_lt_of_le hx (exact_le H _ _)
   refine ⟨hT,q,hq,?_⟩

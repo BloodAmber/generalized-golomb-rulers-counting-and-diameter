@@ -12,18 +12,21 @@ lemma loss_two (a : ℕ) (D : ℝ) (h : (a : ℝ)^2 / D ≤ 1/2) :
   linarith
 
 lemma moment_slack (n z W ξ : ℝ) (r d j : ℕ)
-    (hz : 0 < z) (hW : 0 ≤ W) (hx : 0 ≤ ξ) (hx' : ξ ≤ 1) (hd : 1 < d)
+    (hz : 0 < z) (hW : 0 ≤ W) (hx : 0 ≤ ξ) (_hx' : ξ ≤ 1) (hd : 1 < d)
     (hj : 2 * (j : ℝ) ≤ ξ * (d - 1 : ℝ))
     (hw : W ≤ (1-ξ) * (d - 1 : ℝ))
-    (hm : n * ((d - j : ℕ) : ℝ)^r ≤ z * (4 * W^r)) :
+    (hm : n * ((d - 1 - j : ℕ) : ℝ)^r ≤ z * (4 * W^r)) :
     n / z ≤ 4 * exp (-(r : ℝ) * ξ / 2) := by
   have hd' : (1 : ℝ) < d := by exact_mod_cast hd
-  have hj' : (j : ℝ) < d := by nlinarith
-  have hjn : j < d := by exact_mod_cast hj'
-  have hpos : 0 < ((d-j : ℕ) : ℝ) := by exact_mod_cast Nat.sub_pos_of_lt hjn
-  have hbound : W ≤ exp (-ξ/2) * ((d-j : ℕ) : ℝ) := by
+  have hj' : (j : ℝ) < d-1 := by nlinarith
+  have hjn : j < d-1 := by
+    apply (Nat.cast_lt (α:=ℝ)).mp
+    rw [Nat.cast_sub (by omega), Nat.cast_one]
+    exact hj'
+  have hpos : 0 < ((d-1-j : ℕ) : ℝ) := by exact_mod_cast Nat.sub_pos_of_lt hjn
+  have hbound : W ≤ exp (-ξ/2) * ((d-1-j : ℕ) : ℝ) := by
     refine hw.trans (le_trans ?_ (mul_le_mul_of_nonneg_right (add_one_le_exp (-ξ/2)) hpos.le))
-    rw [Nat.cast_sub hjn.le]
+    rw [Nat.cast_sub hjn.le, Nat.cast_sub (by omega), Nat.cast_one]
     nlinarith [mul_nonneg hx (Nat.cast_nonneg (α := ℝ) j)]
   have hp := pow_le_pow_left₀ hW hbound r
   rw [mul_pow, ← exp_nat_mul, show (r : ℝ) * (-ξ/2) = -(r : ℝ) * ξ / 2 by ring] at hp
@@ -45,7 +48,7 @@ theorem intermediate_bound (d q r B : ℕ) (ξ : ℝ)
     (hj : 2 * ((q*(B^2+B)+2*q*r : ℕ) : ℝ) ≤ ξ * (d - 1 : ℝ))
     (hw : (N).mass weight d q B ≤ (1-ξ) * (d - 1 : ℝ)) :
     (Nat.card {s : (N).Experiment // ∃ x, (N).Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
       Nat.card (N).Experiment ≤ 4 * exp (-(r : ℝ) * ξ / 2) := by
   have hW : 0 ≤ (N).mass weight d q B := by
     unfold Network.mass Network.pathWeight
@@ -53,7 +56,7 @@ theorem intermediate_bound (d q r B : ℕ) (ξ : ℝ)
   refine moment_slack _ _ _ _ _ _ _ (AllLayers.space_pos hK ht b U m) hW hx hx' hd hj hw ?_
   have h := linear_moment hK ht b U m d q r B (by omega) hcut hq hb hB
     (by linarith) (by linarith)
-  rw [Nat.sub_sub, Nat.cast_pow] at h
+  rw [Nat.sub_sub (d-1), Nat.cast_pow] at h
   refine h.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right ?_
     (pow_nonneg hW _)) (by positivity))
   have h0 : 0 ≤ loss (r*q) B := by unfold loss; exact inv_nonneg.mpr (by linarith)

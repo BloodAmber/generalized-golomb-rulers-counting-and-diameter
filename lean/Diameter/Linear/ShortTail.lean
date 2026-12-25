@@ -11,7 +11,7 @@ local notation "I" => incoming (t:=t) hK b U
 local notation "O" => outgoing (t:=t) hK b U
 
 def overload (u : ℕ) := Match.level (eligible (t:=t) hK b U u)
-  (triple hK b U u) (I) (O) (2*u+1)
+  (triple hK b U u) (I) (O) (max 1 (2*u))
 
 include ht in
 theorem dense_tail {u : ℕ} (hu : u ≤ K) (hu1 : 1 ≤ u) :

@@ -52,11 +52,11 @@ local notation "N" => Rectangles.network (graph hK t b U) m
 include ht in
 theorem averaged_long (hm : m = K*(K+1)/2+t) (M D : ℕ) (hD : K+1 < D) :
     (Nat.card {s : (N).Experiment // ∃ d ≥ D, ∃ x, (N).Reads x s ∧
-      d ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
+      d-1 ≤ (segSums (Network.readGaps weight x)).count d} : ℝ) /
       Nat.card (N).Experiment ≤
     (Fintype.card (Vertex K t) : ℝ)^2 / (M+1).factorial +
-    2 * Real.exp (-(D : ℝ) + (Real.exp 1 - 1) *
-      (((2 * M : ℕ) : ℝ) * (Fintype.card (Vertex K t) * (1 + Real.log K)))) := by
+    2 * Real.exp (-(D : ℝ) + (1 + (Real.exp 1 - 1) *
+      (((2 * M : ℕ) : ℝ) * (Fintype.card (Vertex K t) * (1 + Real.log K))))) := by
   let B := univ.filter fun p => ∃ i j, M+1 ≤ (G).mult i j p
   refine average_bad B _ _ _ (by positivity) (by positivity) ?_ ?_
   · rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity), Nat.card_eq_fintype_card]

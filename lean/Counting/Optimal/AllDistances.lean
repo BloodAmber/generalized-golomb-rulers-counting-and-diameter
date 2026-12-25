@@ -9,7 +9,8 @@ local notation "N" => Rectangles.network (graph hK t (blocks K) (cutoff K)) m
 def bad (s : (N).Experiment) :=
   ∃ u : ℕ, fails hK (blocks K) (cutoff K) m (K+3+u) s
 def success (s : (N).Experiment) :=
-  ∃ x, (N).Reads x s ∧ ∀ d, (segSums (Network.readGaps weight x)).count d ≤ d-1
+  ∃ x, (N).Reads x s ∧ (∀ d, (segSums (Network.readGaps weight x)).count d ≤ d-1) ∧
+    ∀ d ≥ K+2, (segSums (Network.readGaps weight x)).count d ≤ d-2
 
 include ht in
 theorem all_bad (hm : m = K*(K+1)/2+t) (h30 : 30 ≤ K) (hl : 12000000 ≤ log K) :
@@ -19,7 +20,7 @@ theorem all_bad (hm : m = K*(K+1)/2+t) (h30 : 30 ≤ K) (hl : 12000000 ≤ log K
   let P (u : ℕ) (s : (N).Experiment) := fails hK (blocks K) U m (K+3+u) s
   have hi : (fun s => ∃ u ≥ U+1, P u s) =
       (fun s : (N).Experiment => ∃ d ≥ K+4+U, ∃ x, (N).Reads x s ∧
-        d ≤ (segSums (Network.readGaps weight x)).count d) := by
+        d-1 ≤ (segSums (Network.readGaps weight x)).count d) := by
     funext s
     apply propext
     constructor
@@ -55,7 +56,17 @@ theorem good_or_bad {s : (N).Experiment} (hr : ∃ w, (N).Reads w s) :
   by_cases hb : bad hK m s
   · exact Or.inr hb
   obtain ⟨x,hx⟩ := hr
-  refine Or.inl ⟨x,hx,?_⟩
+  have reserve (d : ℕ) (hd : K+2 ≤ d) :
+      (segSums (Network.readGaps weight x)).count d ≤ d-2 := by
+    by_cases hsmall : d ≤ K+2
+    · have := tiny_count hK ht (blocks K) (cutoff K) m hx d (by omega) hsmall
+      omega
+    by_contra! h
+    apply hb
+    refine ⟨d-(K+3),?_⟩
+    rw [show K+3+(d-(K+3)) = d by omega]
+    exact ⟨x,hx,by omega⟩
+  refine Or.inl ⟨x,hx,?_,reserve⟩
   intro d
   by_cases h0 : d = 0
   · subst d
@@ -67,11 +78,7 @@ theorem good_or_bad {s : (N).Experiment} (hr : ∃ w, (N).Reads w s) :
   by_cases hd : d ≤ K+2
   · have := tiny_count hK ht (blocks K) (cutoff K) m hx d (by omega) hd
     omega
-  by_contra! h
-  apply hb
-  refine ⟨d-(K+3),?_⟩
-  rw [show K+3+(d-(K+3)) = d by omega]
-  exact ⟨x,hx,by omega⟩
+  exact (reserve d (by omega)).trans (by omega)
 
 #print axioms all_bad
 #print axioms good_or_bad

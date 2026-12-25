@@ -21,15 +21,19 @@ lemma combine_credit {a b c d e k m u v w : ℝ}
   norm_num at hh
   exact ⟨he,by linarith⟩
 
-lemma finite_gap {K t : ℕ} (ht : t ≤ K) (m : ℕ) [NeZero m]
+lemma finite_gap {K t : ℕ} (ht : t ≤ K) {z : ℕ} (hz : (spacious K t).card ≤ 2*z) (m : ℕ) [NeZero m]
     (hm : m = K*(K+1)/2+t) (h30 : 30 ≤ K) (hl : 12000000 ≤ log K) :
-    0 < ((classes K t).card : ℝ) ∧
-    log (denom K t)-log ((classes K t).card : ℝ) ≤ 4*K+3+log 8+2*log K+
+    0 < (z : ℝ) ∧
+    log (denom K t)-log (z : ℝ) ≤ 4*K+3+log 8+2*log K+
     m*(2*(1+log (blocks K))/blocks K)+((K:ℝ)+1)*(cutoff K+4*(blocks K:ℝ)+3) := by
   have hK : 2 ≤ K := by omega
   have hx : 100000 ≤ base K := by nlinarith [base_large K hl]
   have hb : 0 < blocks K := Nat.floor_pos.mpr (one_le_pow₀ (by linarith))
-  have hh := class_lower hK ht m hm h30 hl
+  let N := Rectangles.network (graph hK t (blocks K) (cutoff K)) m
+  have hh : ways N.col * ways N.src ≤ 8*K^2 *
+      (z * (ways N.outColor * ways N.inColor)) := by
+    refine (count_spacious hK ht m hm h30 hl).trans ?_
+    exact (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hz)).trans_eq (by ring)
   refine combine_credit (ways_pos _) (ways_pos _) (ways_pos _) (ways_pos _)
     (Nat.cast_pos.mpr (by omega : 0 < K)) ?_
     (block_total hK t (blocks K) (cutoff K) m ht hm hb)
@@ -69,9 +73,9 @@ lemma scale_error {x k m b u : ℝ} (hx : 100000 ≤ x) (hk : x^120 = k)
 
 #print axioms scale_error
 
-theorem entropy_gap {K t : ℕ} (ht : t ≤ K) (h30 : 30 ≤ K) (hl : 12000000 ≤ log K) :
-    0 < ((classes K t).card : ℝ) ∧
-    log (denom K t)-log ((classes K t).card : ℝ) ∈ Set.Icc 0 (40*base K^222) := by
+theorem spacious_entropy {K t : ℕ} (ht : t ≤ K) {z : ℕ} (hz : (spacious K t).card ≤ 2*z) (h30 : 30 ≤ K) (hl : 12000000 ≤ log K) :
+    0 < (z : ℝ) ∧
+    log (denom K t)-log (z : ℝ) ≤ (40*base K^222) := by
   let m := K*(K+1)/2+t
   have hm : 0 < m ∧ m ≤ K^2 := by
     unfold m
@@ -79,13 +83,20 @@ theorem entropy_gap {K t : ℕ} (ht : t ≤ K) (h30 : 30 ≤ K) (hl : 12000000 �
     have : K*(K+1)+2*t ≤ 2*K^2 := by nlinarith
     omega
   letI : NeZero m := ⟨hm.1.ne'⟩
-  obtain ⟨hp,hg⟩ := finite_gap ht m rfl h30 hl
+  obtain ⟨hp,hg⟩ := finite_gap ht hz m rfl h30 hl
   have hx : 100000 ≤ base K := by nlinarith [base_large K hl]
   have hx0 : 0 < base K := by linarith
-  refine ⟨hp,sub_nonneg.mpr (log_le_log hp (class_upper K t)),hg.trans ?_⟩
+  refine ⟨hp,hg.trans ?_⟩
   exact scale_error hx (base_pow K (by omega)) (by nlinarith [base_large K hl])
     (by exact_mod_cast hm.2) (by positivity) (floor_big hx 48 (by decide))
     (Nat.floor_le (by positivity)) (Nat.floor_le (by positivity))
 
+theorem entropy_gap {K t : ℕ} (ht : t ≤ K) (h30 : 30 ≤ K) (hl : 12000000 ≤ log K) :
+    0 < ((classes K t).card : ℝ) ∧
+    log (denom K t)-log ((classes K t).card : ℝ) ∈ Set.Icc 0 (40*base K^222) := by
+  obtain ⟨hp,hu⟩ := spacious_entropy ht ((spacious_le K t).trans (twice K t)) h30 hl
+  exact ⟨hp,sub_nonneg.mpr (log_le_log hp (class_upper K t)),hu⟩
+
+#print axioms spacious_entropy
 #print axioms entropy_gap
 end LMScale

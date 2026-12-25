@@ -10,7 +10,7 @@ local notation "N" => Rectangles.network (graph hK t b U) m
 include ht in
 lemma tiny_count {s : (N).Experiment} {x : ZMod m → Vertex K t} (hr : (N).Reads x s)
     (d : ℕ) (hd : 0 < d) (hd' : d ≤ K+2) :
-    (segSums (Network.readGaps weight x)).count d < d := by
+    (segSums (Network.readGaps weight x)).count d < min d (K+1) := by
   have ha := read_adj hK b U m hr
   have hc := count_le_hits (weight ∘ x) d 1 (K+3) (fun _ => Nat.succ_pos _) ha (by omega)
   let H := hitStarts (weight ∘ x) d 1
@@ -20,7 +20,7 @@ lemma tiny_count {s : (N).Experiment} {x : ZMod m → Vertex K t} (hr : (N).Read
     · omega
     · exact he
   rcases H.eq_empty_or_nonempty with h|⟨i,hi⟩
-  · exact lt_of_le_of_lt hc (by change H.card < d; simpa [h])
+  · exact lt_of_le_of_lt hc (by change H.card < min d (K+1); rw [h,card_empty]; omega)
   obtain ⟨e,_,hs,_⟩ := hr
   have hsub : H.image e ⊆ univ.filter (fun a : (G).Arc => a.val.1 = x i) := by
     intro a ha

@@ -51,16 +51,22 @@ All other cells stay fixed. In each selected square give each row $b$ outgoing s
 
 ## 2. Short sums
 
-Take $K\ge30$ and $\log K\ge12\,000\,000$. The [short-distance proof](../../lean/Guides/attainment.md#short-distance-proof) uses exact degrees through $K+2$. At $K+3+u$, $0\le u\le U$, it reduces failure to an excess of matching hits. Swapping images of two inputs gives a forward and reverse count of the switches. The number of hits can change by two, which is accounted for in [MatchSwitch](../../lean/Probability/Paths/MatchSwitch.lean). [ScaledShort](../../lean/Counting/Optimal/ScaledShort.lean) gives the bound $1/(K^3(U+1))$ at each distance.
+Take $K\ge30$ and $\log K\ge12\,000\,000$. To reserve room for one extra representation at every distance from the largest permitted gap onward, we tighten the required upper bound to at most $d-2$ representations for every $d\ge K+2$, while keeping the usual bound $d-1$ for $1\le d\le K+1$.
+
+For $1\le d\le K+2$, adjacent weights sum to at least $K+3$, so only single gaps can equal $d$. The exact vertex outdegrees give at most $d-1$ occurrences for $1\le d\le K+1$ and at most $t\le K=(K+2)-2$ occurrences at $d=K+2$, recorded as strictly fewer than $\min(d,K+1)$ in [TinyCount](../../lean/Diameter/Linear/TinyCount.lean).
+
+For $d=K+3+u$ with $0\le u\le U$, failing the tightened bound means reaching at least $d-1=K+2+u$ representations. Four or more letters already weigh at least $2(K+3)>K+3+u$, and every contributing pair or triple uses only frozen arcs outside the randomized squares. A contributing pair $(i,j)$ satisfies $i+j=K+1+u$ with $1\le i,j\le K+1$, which forces $\max(1,u)\le i\le K+1$ and uniquely determines $j$, so at most $K+2-\max(1,u)$ pairs contribute. Failure therefore requires at least $(K+2+u)-(K+2-\max(1,u))=\max(1,2u)$ triple hits.
+
+Eligible incoming arcs for a triple have first label below $u$, so there are at most $\max(0,u-1)^2$ of them. Since $\max(0,u-1)^2<\max(1,2u)$ for $u\in\{0,1,2\}$, the failure event is empty for those three values. Swapping images of two inputs gives forward and reverse switch counts in which the number of hits changes by at most two, accounted for in [MatchSwitch](../../lean/Probability/Paths/MatchSwitch.lean). Put $x=K^{1/120}$. For $u\le x$ we have $4u\le K$, and discarding the at most $u-1$ eligible arcs with middle vertex $K+1$ leaves at least $2u-(u-1)=u+1\ge4$ required hits among at most $u^2$ ordinary arcs for $u\ge3$. Each ordinary arc has at least $K/2$ ineligible alternatives, so four switches yield probability at most $(2u^2/K)^4$. For $u>x$ we have $1\le u\le K$, the sum of reciprocal middle degrees over eligible inputs is at most $u$, and the dense switching bound at level $\max(1,2u)\ge2u$ gives $\exp(-u/12)$. [ScaledShort](../../lean/Counting/Optimal/ScaledShort.lean) bounds both regimes by $1/(K^3(U+1))$ at each distance.
 
 ## 3. Intermediate sums via disjoint paths
 
 Let $1\le q\le m$ be the maximum path length, $r\ge1$ the number of selected paths, $B>0$ the degree cutoff and $z$ the number of outgoing slots at vertices of degree below $B$. For $d>0$, sum over [base paths](../../lean/Probability/Paths/TourHits.lean) with $1\le\ell\le q$ arcs whose $\ell$ tails have total weight $d$. Include the final destination. Every internal vertex must have degree at least $B$. Write $W$ for the sum of the products of reciprocal degrees over the $\ell-1$ internal steps, with repetitions counted.
 
-Consider the joint event that a single circuit is read and at least $d$ cyclic starts reach weight $d$ within $q$ letters. Selecting paths in order leaves at least $\max(0,d-qz-2qr)$ eligible starts per selection. The term $qz$ excludes paths meeting a low-degree internal vertex. Each previous path excludes at most $2q$ starts by overlap. Exposing the disjoint paths costs falling factorials across the entire tuple for both pairings and routings. If $(rq)^2<\min(b^2,B)$ and $d>qz+2qr$, the [joint probability](../../lean/Probability/Euler/LMGraph.lean) is at most
+Consider the joint event that a single circuit is read and at least $d-1$ cyclic starts reach weight $d$ within $q$ letters. Selecting paths in order leaves at least $\max(0,d-1-qz-2qr)$ eligible starts per selection. The term $qz$ excludes paths meeting a low-degree internal vertex. Each previous path excludes at most $2q$ starts by overlap. Exposing the disjoint paths costs falling factorials across the entire tuple for both pairings and routings. If $(rq)^2<\min(b^2,B)$ and $d-1>qz+2qr$, the [joint probability](../../lean/Probability/Euler/LMGraph.lean) is at most
 
 $$
-\frac{W^r}{(d-qz-2qr)^r(1-(rq)^2/b^2)(1-(rq)^2/B)}.
+\frac{W^r}{(d-1-qz-2qr)^r(1-(rq)^2/b^2)(1-(rq)^2/B)}.
 $$
 
 For $K+4+U\le d\le20K(\log K)^2$ take $x=K^{1/120}$ and
@@ -70,29 +76,35 @@ $$
  B=\lfloor x^{45}\rfloor,\quad \xi=1/(10x^{18}).
 $$
 
-The [mass estimate](../../lean/Diameter/Linear/Intermediate.lean) gives $W\le(1-\xi)(d-1)$ by reversing the base walk. The [scale bounds](../../lean/Counting/Optimal/ScaledIntermediate.lean) give $q\le m$, $d<\lfloor(q+1)/2\rfloor(K+3)$ and $2(q(B^2+B)+2qr)\le\xi(d-1)$. Thus longer paths cannot hit $d$, and $z\le B^2+B$ leaves at least half the relative saving. Both loss fractions $(rq)^2/b^2$ and $(rq)^2/B$ are at most $1/2$. Since every linear hit also counts cyclically, the joint probability of a readable circuit and a linear violation at $d$ is at most $4\exp(-r\xi/2)\le4/K^{10}$.
+The [mass estimate](../../lean/Diameter/Linear/Intermediate.lean) gives $W\le(1-\xi)(d-1)$ by reversing the base walk. The [scale bounds](../../lean/Counting/Optimal/ScaledIntermediate.lean) give $q\le m$, $d<\lfloor(q+1)/2\rfloor(K+3)$ and $2j\le\xi(d-1)$ where $j=q(B^2+B)+2qr$. Thus longer paths cannot hit $d$, and $z\le B^2+B$ implies $j<d-1$ and
+
+$$
+ W\le(1-\xi)(d-1)\le\left(1-\frac\xi2\right)(d-1-j)\le e^{-\xi/2}(d-1-j).
+$$
+
+Both loss fractions $(rq)^2/b^2$ and $(rq)^2/B$ are at most $1/2$. Since every linear hit also counts cyclically, the joint probability of a readable circuit and at least $d-1$ linear occurrences at $d$ is at most $4\exp(-r\xi/2)\le4/K^{10}$.
 
 ## 4. Long sums via random exit lists
 
-Let $V$ be the vertex set. Fix a pairing with all arc multiplicities at most $M$. For $d>K+1$, the [exit-list injection](../../lean/Diameter/Linear/LMLong.lean) bounds the probability over routings of both reading a single circuit and violating the constraint at $d$ by
+Let $V$ be the vertex set. Fix a pairing with all arc multiplicities at most $M$. For $d>K+1$, evaluating the [exit-list injection](../../lean/Diameter/Linear/LMLong.lean) at threshold $d-1$ replaces $-d$ by $-(d-1)=-d+1$ and bounds the probability over routings of both reading a single circuit and having at least $d-1$ linear occurrences at $d$ by
 
 $$
-\exp(-d+(e-1)2M|V|(1+\log K)).
+\exp(-d+1+(e-1)2M|V|(1+\log K)).
 $$
 
 Summing the geometric tail from $D>K+1$ costs a factor $1/(1-e^{-1})<2$. Averaging over pairings and bounding the exceptional multiplicities gives the [joint tail bound](../../lean/Diameter/Linear/AveragedLong.lean)
 
 $$
- |V|^2/(M+1)!+2\exp(-D+(e-1)2M|V|(1+\log K)).
+ |V|^2/(M+1)!+2\exp(-D+1+(e-1)2M|V|(1+\log K)).
 $$
 
-With $M=\lceil2\log K\rceil$ and $D=\lfloor20K(\log K)^2\rfloor+1$ this is [at most $6/K^4$](../../lean/Diameter/Linear/PolynomialLong.lean). [AboveShort](../../lean/Counting/Optimal/AboveShort.lean) combines both ranges above $K+3+U$ at cost at most $7/K^4$. Summing all violations costs at most $2/K^3$. Subtraction from the circuit bound gives [success probability at least $1/(4K^2)$](../../lean/Counting/Optimal/AllDistances.lean).
+With $M=\lceil2\log K\rceil$ and $D=\lfloor20K(\log K)^2\rfloor+1$, the exponent still satisfies $-D+1+(e-1)2M|V|(1+\log K)\le-4\log K$ for $K\ge4$ and $\log K\ge30$, so this tail is [at most $6/K^4$](../../lean/Diameter/Linear/PolynomialLong.lean). [AboveShort](../../lean/Counting/Optimal/AboveShort.lean) combines both ranges above $K+3+U$ at cost at most $7/K^4$. Summing all failure probabilities for $d\ge K+3$ costs at most $2/K^3$. Subtraction from the circuit bound gives [success probability at least $1/(4K^2)$](../../lean/Counting/Optimal/AllDistances.lean) for reading a circuit that satisfies the LM bound at every distance and has at most $d-2$ representations at every $d\ge K+2$.
 
 ## 5. Count
 
-Write $W(h)=\prod_z|h^{-1}(z)|!$ for a map between finite sets. There are $W(\mathrm{col})W(\mathrm{src})$ experiments. A readable word fixes the sequence of sources and destinations and thus the block at each position. [TourFiber](../../lean/Probability/Euler/TourFiber.lean) counts its preimages as $W(\mathrm{outColor})W(\mathrm{inColor})$, where each color records the vertex and block on that side. Consequently the number of oriented good words is at least the ratio of these products divided by $4K^2$. Passing to reflection classes loses at most another factor two.
+Write $W(h)=\prod_z|h^{-1}(z)|!$ for a map between finite sets. There are $W(\mathrm{col})W(\mathrm{src})$ experiments. Call an oriented minimizing gap list *spacious* if it has at most $d-2$ representations at every distance $d\ge K+2$. Every successful experiment reads an oriented spacious word, which fixes the sequence of sources and destinations and thus the block at each position. [TourFiber](../../lean/Probability/Euler/TourFiber.lean) counts its preimages as $W(\mathrm{outColor})W(\mathrm{inColor})$, where each color records the vertex and block on that side. Consequently [CountingMinima](../../lean/Counting/Optimal/CountingMinima.lean) bounds the number of oriented spacious words, and hence also the number of all oriented minimizing words, below by the ratio of these products divided by $4K^2$. Passing to reflection classes loses at most another factor two.
 
-The [entropy calculation](../../lean/Guides/attainment.md#counting-all-minimizers) charges the exterior arcs separately. The full squares contribute at least $1-2(1+\log b)/b$ per arc to the log product difference. This cancels the leading loss in the row estimate. The reference chain starts uniformly and chooses successors of $i$ uniformly from $[\max(1,K-i),K+1]$. [RulerEntropy.likelihood](../../lean/Counting/Optimal/RulerEntropy.lean) bounds the probability of every attaining word below by the reciprocal of a common denominator. The log of this denominator exceeds $\log E(n)$ by at most $40K^{37/20}$. [PointCount](../../lean/Counting/Optimal/PointCount.lean) converts the resulting estimate to the stated point-set count, with absolute logarithmic error at most $120m^{37/40}$. The [empirical theorem](../statistics/empirical.md) proves the fixed-test assertion for each choice of orientation.
+The [entropy calculation](../../lean/Guides/attainment.md#counting-all-minimizers) charges the exterior arcs separately. The full squares contribute at least $1-2(1+\log b)/b$ per arc to the log product difference. This cancels the leading loss in the row estimate. The reference chain starts uniformly and chooses successors of $i$ uniformly from $[\max(1,K-i),K+1]$. [RulerEntropy.likelihood](../../lean/Counting/Optimal/RulerEntropy.lean) bounds the probability of every attaining word below by the reciprocal of a common denominator. [EntropyGap](../../lean/Counting/Optimal/EntropyGap.lean) proves that for any count $z$ with at least half as many elements as the oriented spacious subfamily, in particular both for the reflection classes of spacious minimizers and for $z=E(n)$, the log of this denominator exceeds $\log z$ by at most $40K^{37/20}$. [PointCount](../../lean/Counting/Optimal/PointCount.lean) converts the resulting estimate to the stated point-set count, with absolute logarithmic error at most $120m^{37/40}$. The [empirical theorem](../statistics/empirical.md) proves the fixed-test assertion for each choice of orientation.
 
 ## 6. A growing window in total variation
 

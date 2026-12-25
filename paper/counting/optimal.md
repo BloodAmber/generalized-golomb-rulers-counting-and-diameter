@@ -184,3 +184,54 @@ Equivalently start with a terminal function $f_i(p,q)$ and, in reverse insertion
 ### Application to the greedy inventory
 
 Take the inventory from the beginning of this chapter and $T=K+2$. The single gaps saturate every capacity below $T$. Thus the constraints below $T$ are equivalent to adjacent sums at least $T$. The product above gives the exact distribution of the next distance, including its $t$ single gaps. Sum the coefficients through degree $K+1$ to obtain the fraction passing this test. For example, at $K=32$ the [integer calculation](../../tools/check_stages.py) gives fractions approximately $0.964707$, $0.101036$ and $2.40447\cdot10^{-9}$ for $t=0,16,32$ respectively. These are finite examples. Additional distance tests above $T$ are still necessary for the full ruler count.
+
+## 8. Finite dependence for a band of distances
+
+Keep the uniform adjacency model of Section 7. Let $m_0=\lfloor T/2\rfloor$. We study all $M_{T+k}$ with $0\le 2k<T$ on the same random word. Here is a decomposition by rows $0\le j\le m_0$.
+
+* For each adjacent pair $(a,b)$ with $a+b=T+k$, add one to row $j=\min(m_0,a,b)$ in column $k$.
+* For each consecutive triple of sum $T+k$, add one to row $k$ in column $k$.
+
+Write $Y_{j,k}$ for the entries, initially zero. Every segment of four or more letters has sum at least $2T$ by considering its first two disjoint pairs. Thus [the column totals](../../lean/Counting/Complements/BandRows.lean) give
+
+$$
+ M_{T+k}=b_{T+k}+\sum_{j=0}^{m_0}Y_{j,k}.
+$$
+
+**Separation theorem.** For every $1\le c\le m_0$, the two random arrays
+
+$$
+ (Y_{j,k}: j<c),\qquad (Y_{j,k}: j\ge c+k)
+$$
+
+are independent, jointly over all columns $0\le 2k<T$. In particular, for $0\le 2h<T$ the sequence of row vectors $(Y_{j,0},\ldots,Y_{j,h})$ is $h$-dependent. Any initial segment and any final segment separated by more than $h$ in row index are independent. There is no stationarity assumption. The [Lean statement](../../lean/Counting/Complements/BandLaw.lean) fills omitted entries with zeros and factors the expectation of every product of two real test functions. The column totals themselves may be dependent.
+
+### What survives a cut
+
+The insertion stage of $a$ is $\sigma(a)=\min(a,\max(T-a,0))$. Letters at least $T$ have stage zero. Call a letter early if its stage is less than $c$. The subword of early letters in the final word is exactly the word just before stage $c$. It is admissible by the construction in Section 7.
+
+Every neighbour $b$ of a low letter $a$ satisfies $\sigma(b)\le a=\sigma(a)$, since $a+b\ge T$. Consequently an early low letter keeps its neighbours, including any missing neighbour at an end, through every later insertion. For a pair in row $j<c$ the smaller letter equals $j<m_0$ and is low. Such pairs can be read exactly from the early subword, with no false pairs created by deletion. This is the [frozen edge identity](../../lean/Counting/Complements/BandFrozen.lean).
+
+For a triple $(a,b,e)$ of sum $T+k$, both outer letters are at most $k$, by the two adjacency inequalities. They are low since $2k<T$. If its row $k$ is less than $c$, both outer letters and the middle letter are early. Conversely, a qualifying triple in the early subword has low outer letters, so both bonds survive. This proves the [triple identity](../../lean/Counting/Complements/BandEarly.lean). The entire first array is now a function of the early subword.
+
+### Why the remaining array forgets the early word
+
+For an edge in row $j\ge c+k$ both letters are at least $c+k$. Since they sum to $T+k$, both are at most $T-c$. Hence both stages are at least $c$. No triple contributes to this side because its row equals $k$. It suffices to show that the joint counts of all ordered late-to-late edges are independent of the early word.
+
+Hide the values of early letters by replacing them with zero when recording the endpoints of available slots. Use the same zero for a missing endpoint. Keep two tables of counts, one for available slots classified by their ordered visible endpoints, and one for actual adjacent pairs of late letters. Initially the second table is empty and the first has only type $(0,0)$. Its multiplicity is the known number of available slots, determined by the inventory alone.
+
+At each later insertion of $x$, select an available type $(a,b)$ in proportion to its multiplicity. Remove one slot of this type. If $x$ is high, add slots $(a,x)$ and $(x,b)$. If $x$ is low, neither slot is available. In the second table remove one edge $(a,b)$ if both entries are nonzero. Add $(a,x)$ if $a$ is nonzero and $(x,b)$ if $b$ is nonzero. Missing endpoints and hidden letters give exactly the same updates. No other slot or edge changes.
+
+The initial tables and their transition law are therefore independent of the particular early word. This proves [independence from the entire early subword](../../lean/Counting/Complements/BandTransport.lean) and hence the theorem. Lean represents each table by sums against arbitrary real weights. [The update](../../lean/Counting/Complements/BandState.lean) gives the new sums, [the kernel](../../lean/Counting/Complements/BandKernel.lean) averages over all possible insertions, and [backward induction](../../lean/Counting/Complements/BandSplit.lean) factors the expectation. This argument retains dependence among overlapping pairs and triples.
+
+### Sharpness for general inventories
+
+Fix any integer $h\ge1$ and $T\ge2h+6$. Use one copy each of
+
+$$
+ 2,\quad h+2,\quad T-2,\quad 2T.
+$$
+
+The first two are low and compatible with both highs. The two high letters can be ordered in two ways, and the two lows placed in distinct slots among the three available in six ways. In these twelve equiprobable words, $Y_{2,0}$ records contact of $2$ with $T-2$, and $Y_{h+2,h}$ records contact of $h+2$ with $T-2$. Neither cell can receive a triple. Exactly two slots touch $T-2$. Each low is therefore in contact with probability $2/3$, and both are in contact with probability $1/3$. Their [covariance](../../lean/Counting/Complements/BandSharp.lean) equals $-1/9$. Thus $h$ cannot be replaced uniformly by $h-1$ in the row dependence statement.
+
+This result applies before conditioning on the remaining distance capacities. For the greedy inventory take $T=K+2$. A formula for the joint probability of satisfying all those capacities is still needed for a relative equivalent without the large transfer table.

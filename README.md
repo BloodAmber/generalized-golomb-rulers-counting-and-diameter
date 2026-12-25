@@ -93,6 +93,8 @@ These estimates use the [two-choice bound](paper/counting/relative-transfer.md#a
 Run `python -B tools/check_transfer.py` with Python 3.10+ for small exhaustive comparisons.
 The [bidirectional factorization](paper/counting/optimal.md#7-exact-factorization-at-the-first-unsaturated-distance) gives the exact distribution of the first unsaturated distance under the adjacency restriction. [Integer checks](tools/check_stages.py) include both orientations and the center.
 
+The [finite dependence theorem](paper/counting/optimal.md#8-finite-dependence-for-a-band-of-distances) decomposes the joint counts at distances $T$ through $T+h$ for $2h<T$ into an $h$-dependent sequence of row vectors. The dependence range is sharp for general inventories.
+
 Other checks cover [Euler tours](tools/check_tours.py), [tree counts](tools/check_tree.py), [complement counts](tools/check_complements.py) and [scaled weights](tools/check_scaling.py).
 
 The [formal verification guide](lean/README.md) distinguishes individual Lean statements from the surrounding mathematical exposition.

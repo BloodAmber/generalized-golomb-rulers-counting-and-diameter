@@ -1,6 +1,6 @@
 # Build and verification tools
 
-Run commands from the repository root. The six numerical checks use only the Python standard library and test finite examples.
+Run commands from the repository root. The seven numerical checks use only the Python standard library and test finite examples.
 
 | Command | Scope |
 | --- | --- |
@@ -8,6 +8,7 @@ Run commands from the repository root. The six numerical checks use only the Pyt
 | `python -B tools/check_tours.py` | Euler tours and square pairings |
 | `python -B tools/check_tree.py` | Averaged tree formula |
 | `python -B tools/check_complements.py` | Joint directed complement counts |
+| `python -B tools/check_bands.py` | Simultaneous distance decomposition and separation at every stage cut in four inventories |
 | `python -B tools/check_stages.py` | Bidirectional independence, center pairs and threshold-distance counts |
 | `python -B tools/check_scaling.py` | Nested neighborhoods and scaled weights |
 

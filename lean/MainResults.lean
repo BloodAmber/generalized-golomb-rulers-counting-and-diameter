@@ -1,3 +1,5 @@
+import Counting.Complements.BandLaw
+import Counting.Complements.BandSharp
 import Counting.Complements.StageGenerating
 import Counting.Relative.BlockRatios
 import Counting.Relative.EdgeTest
@@ -150,6 +152,14 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #check RulerInterval.Relative.Fine.greedy_test
 #print axioms RulerInterval.Relative.Fine.greedy_test
 
+#check ComplementPairs.Stage.band_independent
+#print axioms ComplementPairs.Stage.band_independent
+#check ComplementPairs.Stage.row_sum
+#print axioms ComplementPairs.Stage.row_sum
+#check ComplementPairs.Stage.separated_rows
+#print axioms ComplementPairs.Stage.separated_rows
+#check ComplementPairs.Stage.boundary_covariance
+#print axioms ComplementPairs.Stage.boundary_covariance
 #check ComplementPairs.Stage.bidirectional
 #print axioms ComplementPairs.Stage.bidirectional
 #check ComplementPairs.Stage.evaluate

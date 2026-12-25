@@ -12,7 +12,8 @@ import Counting.Complements.MaskExample
 import Counting.Complements.MaskBlocks
 import Counting.Complements.BandLaw
 import Counting.Complements.BandSharp
-import Counting.Complements.RunRank
+import Counting.Complements.StableBernoulli
+import Counting.Complements.StableNext
 import Counting.Relative.BlockRatios
 import Counting.Relative.EdgeTest
 import Counting.Relative.EdgeMaximum
@@ -303,6 +304,16 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms ComplementPairs.Stage.bidirectional
 #check ComplementPairs.Stage.evaluate
 #print axioms ComplementPairs.Stage.evaluate
+#check ComplementPairs.Stage.Stable.stable
+#print axioms ComplementPairs.Stage.Stable.stable
+#check ComplementPairs.Stage.Stable.word_eq
+#print axioms ComplementPairs.Stage.Stable.word_eq
+#check ComplementPairs.Stage.Stable.word_roots
+#print axioms ComplementPairs.Stage.Stable.word_roots
+#check ComplementPairs.Stage.Stable.bernoulli
+#print axioms ComplementPairs.Stage.Stable.bernoulli
+#check ComplementPairs.Stage.Stable.next_nonreal
+#print axioms ComplementPairs.Stage.Stable.next_nonreal
 #check ComplementPairs.Stage.joint_rank_two
 #print axioms ComplementPairs.Stage.joint_rank_two
 #check ComplementPairs.Stage.distance_runs

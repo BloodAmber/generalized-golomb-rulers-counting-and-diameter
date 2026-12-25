@@ -621,6 +621,22 @@ $$
 
 [独立可读的证明](paper/counting/optimal.md#7-exact-factorization-at-the-first-unsaturated-distance) · [双向独立性](lean/Counting/Complements/StageLaw.lean) · [距离生成函数](lean/Counting/Complements/StageGenerating.lean) · [整数计算](tools/check_stages.py)
 
+### 第一条距离的总次数服从泊松二项分布
+
+固定任意一组正整数间距，从相邻和至少为 $T$ 的不同排列中均匀抽取一个，假设有这样的排列。令 $N_T$ 为所有和等于 $T$ 的连续非空段的数量。存在有限个参数 $0<p_j\le1$，使得
+
+$$
+ \mathbb E[z^{N_T}]=\prod_j(1-p_j+p_jz).
+$$
+
+也就是说，**总次数与一组独立伯努利变量之和同分布**。每个变量的成功概率可以不同。原排列里相互重叠的片段仍然可能相关。
+
+关键在于上面的秩二公式。当两个变量的虚部都为正时，两个乘积项无法恰好抵消。证明用超几何多项式相邻系数的方向关系，中心组则直接用一个超几何多项式。把两个方向的变量都设为 $z$，再把各组相乘，得到的多项式在上半平面没有零点。其系数为实数，非实根必成共轭对，正实数又不可能是根。因此每个根 $r$ 都是非正实数。把相应因子除以它在一处的值，便得到参数 $p=1/(1-r)$。
+
+**下一条距离就有反例。** 取 $T=5$，间距为 $2,3,3,4$。十二个排列都符合相邻和限制。距离 6 只可能来自两个 3 相邻，或 2 与 4 相邻。把相邻的两项捆成一组可知，两种情形各出现六次，同时出现四次。因此出现零次、一次、两次的排列各有四个，生成函数为 $(1+z+z^2)/3$，有非实根。[Lean 反例](lean/Counting/Complements/StableNext.lean)
+
+[英文证明](paper/counting/optimal.md#real-stability-and-a-poisson-binomial-law) · [实际排列的零点定理](lean/Counting/Complements/StableWord.lean) · [伯努利分解](lean/Counting/Complements/StableBernoulli.lean)
+
 ### 多个距离之间的有限依赖
 
 继续从相邻和至少为 $T$ 的合法排列中均匀抽样。考虑距离 $T+k$，其中 $k$ 是满足 $0\le 2k<T$ 的整数。连续四个间距的和至少为 $2T$，因此只需统计单个间距、相邻两项与连续三项。

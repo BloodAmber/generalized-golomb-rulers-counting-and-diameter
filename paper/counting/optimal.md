@@ -246,6 +246,53 @@ In the other order, rewrite the two bases as $(1+y)+x(1+vy)$ and $(1+y)+ux(1+vy)
 
 The formal proof [exchanges coefficients](../../lean/Counting/Complements/RunSwap.lean), evaluates the [first](../../lean/Counting/Complements/RunLeft.lean) and [second](../../lean/Counting/Complements/RunRight.lean) expansions and [applies the identity to the uniform word average](../../lean/Counting/Complements/RunRank.lean). Lean uses natural subtraction in $L-k$ even at $k=L+1$, where the first polynomial already vanishes.
 
+### Real stability and a Poisson binomial law
+
+**Theorem.** For every feasible inventory of positive gaps under the adjacent-sum constraint, the number of representations of $T$ in a uniform admissible word has a Poisson binomial distribution. More precisely, if $W$ is the set of these words and $N_T(w)$ counts all nonempty consecutive segments summing to $T$, there is a finite multiset of parameters $0<p_j\le1$ such that
+
+$$
+ |W|^{-1}\sum_{w\in W}z^{N_T(w)}=\prod_j(1-p_j+p_j z).
+$$
+
+For a noncentral complementary pair, the joint generating polynomial in the two orientations is real stable, meaning it has no zeros when both arguments have positive imaginary part.
+
+**A coefficient inequality.** Write $[x,y]=\operatorname{Im}(\bar x y)$ and fix $\operatorname{Im}z>0$. For $h_k=H(a,b,k;z)$ and $0\le k<a+b$ we claim
+
+$$
+ [h_k,h_{k+1}]\ge0,\qquad [h_{k+1},zh_k]\ge0.
+$$
+
+The first is strict if $b>0$, the second if $a>0$. Consequently all $h_k$ through degree $a+b$ are nonzero. The case $k=0$ follows from $h_0=1$ and $h_1=a+bz$. Induct on $k$ simultaneously for all $a,b$. Differentiation in the coefficient variable gives
+
+$$
+ (k+1)h_{k+1}=aH(a-1,b,k;z)+bzH(a,b-1,k;z),
+$$
+
+omitting terms with zero multiplier. For the first term let $x,y$ be coefficients $k-1,k$ after removing one ordinary factor. Then $h_k=y+x$. We have $[y+x,y]=[x,y]\ge0$ and $[y,z(y+x)]=|y|^2\operatorname{Im}z+[y,zx]>0$. For the second term take $x,y$ after removing one marked factor. Now $h_k=y+zx$, with
+
+$$
+ [y+zx,zy]=|y|^2\operatorname{Im}z+|z|^2[x,y]>0,\qquad
+ [zy,z(y+zx)]=|z|^2[y,zx]\ge0.
+$$
+
+In both cases $y\ne0$ by induction. Bilinearity over the reals proves the claim.
+
+**No cancellation.** Take $B,n>0$ and $R>0$, as required to insert a nonempty high batch. First let $n\le L$. Set $A_k=H(R,B-1,k;u)$ and $G_k=H(L-k,k,B;v)$. The coefficient inequality gives $[A_n,uA_{n-1}]>0$. We also have $[G_{n-1},G_n]>0$. Indeed, take $x,y$ to be coefficients $B-1,B$ for $H(L-n,n-1,\cdot;v)$. Then $G_{n-1}=y+x$ and $G_n=y+vx$. Their bracket is
+
+$$
+ [x,y]+[y,vx]+|x|^2\operatorname{Im}v>0.
+$$
+
+Here $x\ne0$ since $B\le L$. If $B=L$, $y=0$ and the last term alone suffices. For any $[s,t]>0$ and $[p,q]>0$, the sum $sq+tp$ is nonzero since its bracket against $sp$ in the first slot is $|s|^2[p,q]+|p|^2[s,t]>0$. This applies to the rank-two numerator with $(s,t,p,q)=(A_n,uA_{n-1},G_{n-1},G_n)$. If $n=L+1$, only $uA_LG_L$ survives and all factors are nonzero. If either batch is empty the joint polynomial is constant one.
+
+**From pairs to words.** At the center, for $B>0$ the run formula has numerator $H(R,B-1,B;z)$, since the term with $r$ occupied slots contributes $\binom Rr\binom{B-1}{B-r}z^{B-r}$. This too is zero-free in the upper half-plane. Multiply the diagonal pair factors, the center factor if present, and the single-gap monomial. The preceding product identity holds for real arguments and hence for all complex arguments by polynomial identity. The coefficients are real, so conjugation excludes lower half-plane roots as well. Positive real arguments give positive values. Each root $r$ is therefore nonpositive and contributes $(z-r)/(1-r)$ after normalization at one. This gives $p=1/(1-r)$ and proves the theorem, including the empty product.
+
+The independent Bernoulli variables describe the distribution of the total. The actual overlapping segments need not have independent indicators.
+
+**Failure at the very next distance.** Take $T=5$ and gaps $2,3,3,4$. All twelve distinct words satisfy the adjacent-sum condition. The only segments with sum six are the adjacent pair of threes and the pair consisting of two and four in either order. Each adjacency occurs in six words by merging it into a block. Both occur in four words, since either block can come first and the unequal pair has two orientations. Thus four words have each count zero, one and two. The [unnormalized polynomial](../../lean/Counting/Complements/StableNext.lean) is $4(1+z+z^2)$, with a root $(-1+i\sqrt{3})/2$ in the upper half-plane. Even the marginal law at $T+1$ need not be Poisson binomial.
+
+Lean verifies the [coefficient inequalities](../../lean/Counting/Complements/StableHyper.lean), [two-variable numerator](../../lean/Counting/Complements/StableRank.lean), [stage factors](../../lean/Counting/Complements/StableLaw.lean), [zeros for actual words](../../lean/Counting/Complements/StableWord.lean) and [Bernoulli factorization](../../lean/Counting/Complements/StableBernoulli.lean).
+
 ### Application to the greedy inventory
 
 Take the inventory from the beginning of this chapter and $T=K+2$. The single gaps saturate every capacity below $T$. Thus the constraints below $T$ are equivalent to adjacent sums at least $T$. The product above gives the exact distribution of the next distance, including its $t$ single gaps. Sum the coefficients through degree $K+1$ to obtain the fraction passing this test. For example, at $K=32$ the [integer calculation](../../tools/check_stages.py) gives fractions approximately $0.964707$, $0.101036$ and $2.40447\cdot10^{-9}$ for $t=0,16,32$ respectively. These are finite examples. Additional distance tests above $T$ are still necessary for the full ruler count.

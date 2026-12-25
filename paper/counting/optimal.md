@@ -608,6 +608,15 @@ Group the decompositions of all permutations of the inventory by $q=(u,A,v)$, wh
 
 On each arc check the token rule, the internal adjacency conditions of its source and the bond between the last gap of the source and the first of the target. Charge internal pairs and triples of the source plus this bond. At the sentinel the source uses $u$ and the target uses $v$. Check and charge the interior of $v$ once separately. A missing endpoint contributes no check or hit. On a single cycle this counts every pair once. No triple can straddle a block boundary, since each boundary has at least one late endpoint. Single-gap hits come from the fixed inventory. Apply the histogram test to these totals even on disconnected covers. The answer on each such cover is independent of its coloring and cancels exactly.
 
+**From cycles to matrix runs.** For a fixed labeled graph let $M_{ji}$ be the monomial of the arc $i\to j$, or zero for a forbidden arc or loop. Its exponent vector records the charges just described. This indexing matches the determinant expansion by columns. Transposing both blocks gives the outgoing-row convention above, since inversion of the indexing permutation preserves its sign. For root $r$ the polynomial before testing is
+
+$$
+ \sum_{S\subseteq V\setminus\{r\}}(-1)^{|S|}
+ \det M[S,S]\,\operatorname{per} M[V\setminus S,V\setminus S].
+$$
+
+Indeed a pair of permutations of the blocks joins uniquely to a permutation $p$ preserving $S$. Conversely such a permutation restricts uniquely to the two blocks. Any fixed point makes the product zero. The [invariant sets](../../lean/Counting/Complements/SignedColor.lean) are precisely unions of cycles avoiding the root. Each selected cycle of length $d$ contributes $(-1)^d(-1)^{d-1}=-1$. Both empty matrix values are one. Thus all covers with an extra cycle cancel and the [two matrix runs](../../lean/Counting/Complements/SignedMatrix.lean) compute the surviving polynomial. Add the fixed single-gap and $v$ charges to each exponent vector, discard all terms if the interior of $v$ is invalid, and sum the coefficients of accepted vectors. This [additive operation](../../lean/Counting/Complements/SignedPolynomial.lean) requires no factorization of the test over edges.
+
 Read a surviving cycle starting at the sentinel. This is a bijection with linear orders of the remaining labels, since their successors, including the last return to the sentinel, recover the permutation. The ordinary root used for cancellation can independently be the first labeled late occurrence. For a fixed token sequence the multiplicity at any one ordering of $b$ is $D(b)D(l)$, with $D(b)$ counting copies of identical whole blocks. There are $(k-1)!/D(b)$ distinct orderings of $b$. The $k$ choices of distinguished position therefore give exactly $k!D(l)$ labeled realizations. Consequently
 
 $$

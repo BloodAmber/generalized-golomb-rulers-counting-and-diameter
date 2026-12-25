@@ -2,6 +2,7 @@ import Counting.Complements.RunAdjacent
 import Counting.Complements.RunJoin
 import Counting.Complements.PieceSeparation
 import Counting.Complements.SignedRecursive
+import Counting.Complements.SignedPolynomial
 import Counting.Complements.SignedBlank
 import Counting.Complements.FrontPGF
 import Counting.Complements.MaskExample
@@ -216,6 +217,10 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms SignedCover.Future.aggregate_eq
 #check SignedCover.Future.recursive_sweep
 #print axioms SignedCover.Future.recursive_sweep
+#check SignedCover.matrix_runs
+#print axioms SignedCover.matrix_runs
+#check SignedCover.run_histogram
+#print axioms SignedCover.run_histogram
 #check SignedCover.Future.band_states
 #print axioms SignedCover.Future.band_states
 #check EarlyRank.test_rank

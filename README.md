@@ -91,6 +91,8 @@ These estimates use the [two-choice bound](paper/counting/relative-transfer.md#a
 [Lean guide](lean/README.md#reproduce-the-checks) · [Main declarations](lean/MainResults.lean)
 
 Run `python -B tools/check_transfer.py` with Python 3.10+ for small exhaustive comparisons.
+The [bidirectional factorization](paper/counting/optimal.md#7-exact-factorization-at-the-first-unsaturated-distance) gives the exact distribution of the first unsaturated distance under the adjacency restriction. [Integer checks](tools/check_stages.py) include both orientations and the center.
+
 Other checks cover [Euler tours](tools/check_tours.py), [tree counts](tools/check_tree.py), [complement counts](tools/check_complements.py) and [scaled weights](tools/check_scaling.py).
 
 The [formal verification guide](lean/README.md) distinguishes individual Lean statements from the surrounding mathematical exposition.

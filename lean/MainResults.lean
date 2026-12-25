@@ -1,3 +1,4 @@
+import Counting.Complements.StageGenerating
 import Counting.Relative.BlockRatios
 import Counting.Relative.EdgeTest
 import Counting.Relative.EdgeMaximum
@@ -149,6 +150,12 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #check RulerInterval.Relative.Fine.greedy_test
 #print axioms RulerInterval.Relative.Fine.greedy_test
 
+#check ComplementPairs.Stage.bidirectional
+#print axioms ComplementPairs.Stage.bidirectional
+#check ComplementPairs.Stage.evaluate
+#print axioms ComplementPairs.Stage.evaluate
+#check ComplementPairs.Stage.distance_product
+#print axioms ComplementPairs.Stage.distance_product
 #check RulerInterval.Relative.Fine.block_slope
 #print axioms RulerInterval.Relative.Fine.block_slope
 #check RulerInterval.Relative.Fine.wide_ratios

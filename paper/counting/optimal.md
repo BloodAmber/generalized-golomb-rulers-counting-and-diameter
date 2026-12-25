@@ -134,3 +134,53 @@ The reference chain has a two-step minorization of mass $1/4$. [Mixing](../../le
 For a start $i$ indexed from one, retain the prefix of length $\max(0,i-s)$. The two experiments give each start and prefix the same probability. On a positive-mass prefix, factor this common weight out of the absolute differences in the TV sum. The remaining sum is the conditional window TV against the rounded target. On a zero-mass prefix all continuation weights vanish by nonnegativity. For $i\le s$ the whole contribution at this start is at most $1/(m-r+1)$. [PastWindow](../../lean/Probability/Markov/PastWindow.lean) proves this bound for the joint law on triples of starts, prefixes and windows. [PastLimit](../../lean/Probability/Windows/PastLimit.lean) proves that its total variation distance to the comparison law tends to zero. $\square$
 
 The [earlier proof](https://github.com/BloodAmber/generalized-golomb-rulers-counting-and-diameter/blob/81ed003df724c1b5004f67525b6bc4318d4ba651/optimal.md) includes alternative arguments using regularity events and a stepwise coupling. The present proof uses the averaged determinant and the whole-path integral comparison.
+
+## 7. Exact factorization at the first unsaturated distance
+
+Consider any finite inventory of positive integer gaps with multiplicities $b_j$. Fix a positive integer $T$ and choose a word uniformly among distinct permutations whose adjacent sums are at least $T$. Assume this family is nonempty. No bound on the largest gap is needed. For $1\le i\le\lfloor T/2\rfloor$ put $h=T-i$. Let $P_i$ count adjacent pairs $(i,h)$ and $Q_i$ count $(h,i)$ in linear order. If $2i=T$ these are the same count.
+
+**Bidirectional independence theorem.** The vectors $(P_i,Q_i)$ are mutually independent over distinct $i$. More precisely, for any subset $I$ of the indices and arbitrary real functions $f_i$,
+
+$$
+ \mathbb E\prod_{i\in I} f_i(P_i,Q_i)
+ =\prod_{i\in I}\mathbb E f_i(P_i,Q_i).
+$$
+
+The [formal statement](../../lean/Counting/Complements/StageLaw.lean) uses a sorted list to specify the inventory. Within one vector, dependence matters. For the inventory consisting of one $1$ and one $2$ with $T=3$, the two possible vectors are $(1,0)$ and $(0,1)$, equally likely.
+
+Let $M_T$ count all nonempty contiguous segments of sum $T$. A segment of length at least three exceeds $T$ by positivity and the adjacency rule. Hence for every real $z$,
+
+$$
+ \mathbb E z^{M_T}
+ = z^{b_T}\prod_{1\le i\le\lfloor T/2\rfloor}
+ \mathbb E z^{P_i+\mathbf 1_{2i<T}Q_i}.
+$$
+
+See the [distance decomposition](../../lean/Counting/Complements/StageDistance.lean) and the [product with explicit factors](../../lean/Counting/Complements/StageGenerating.lean). We give a finite computation of each factor below.
+
+### Uniform insertion
+
+Label each copy separately. Start with the letters at least $T$ in any fixed insertion order. Process stages $i=1,\ldots,\lfloor T/2\rfloor$ in order. At stage $i$ insert all copies of $h=T-i$, then all copies of $i$ if $2i<T$. Fix the order of copies within each type. Call a letter high if twice its value is at least $T$. An insertion slot is a gap between letters or one of the ends, with one slot for the empty word.
+
+At each insertion the new letter is compatible with every high letter already present and incompatible with every low letter already present. Indeed, when inserting $h$ all previous low letters are smaller than $i$. When inserting a low $i$ all previous highs are at least $h$, and every pair of lows is incompatible. Thus the available slots are exactly those touching no low letter. Each low blocks two slots, and these blocked sets are disjoint. The number $D$ of available slots equals the current length plus one minus twice the number of lows. It depends only on the inventory inserted so far.
+
+Choose uniformly among the $D$ slots. Deleting the latest insertion from any admissible labelled word leaves an admissible word since its two neighbours, when present, are high. This gives a unique history for every admissible labelled word, all with the same probability. Erasing labels gives the uniform law since every ordinary word has exactly $\prod_j b_j!$ labellings. Lean verifies the [stage order](../../lean/Counting/Complements/StageOrder.lean) and [change of measure](../../lean/Counting/Complements/StageLabels.lean).
+
+### The local factors
+
+For a noncentral stage let $p,q$ be the current counts of $(i,h),(h,i)$ and let $s$ count $(h,h)$. Initially all three vanish. Write $B$ for the number of copies of $h$ already inserted. During this stage a low neighbour of an $h$ must equal $i$, by the adjacency bound and the insertion order. Among the available slots, $B-q$ have left neighbour $h$, $B-p$ have right neighbour $h$, and $s$ have both. End slots have a missing neighbour on one side. The numbers of slots with the four possible flags $(u,v)$ for left and right neighbours equal to $h$ are
+
+$$
+ c_{11}=s,\quad c_{10}=B-q-s,\quad c_{01}=B-p-s,\quad
+ c_{00}=D-2B+p+q+s.
+$$
+
+Select flags with probabilities $c_{uv}/D$. For a high insertion the updated state is $(p,q,s+u+v-uv)$. For a low insertion it is $(p+v,q+u,s-uv)$. In both cases the subtraction removes the old pair when both flags are set. The [local action](../../lean/Counting/Complements/StageAction.lean) and [branch average](../../lean/Counting/Complements/StageBranch.lean) count all four possibilities, including overlaps. For the central stage $h=i$ there are only high insertions. Every slot touching an $i$ is available, since a low next to $i$ would violate the bound. The common count $s$ increases by one with probability $(2B-s)/D$ and otherwise stays fixed. See [the central step](../../lean/Counting/Complements/StageCenter.lean).
+
+These probabilities depend only on the current stage state and deterministic counts. Therefore the conditional law of the final pair of counts given the entire past before this stage is constant. Each noncentral pair contains a low and can never be split by a later insertion. No later letter can create another pair of these types. The central stage is last. Iterated conditioning now proves independence. The auxiliary count of $(h,h)$ for $2i<T$ may change later and is excluded from the independence claim.
+
+Equivalently start with a terminal function $f_i(p,q)$ and, in reverse insertion order for this stage, replace its value at each state by the weighted mean at its successors. Evaluate at the zero state. For the center use $f_i(s,s)$. This is the [backward evaluation](../../lean/Counting/Complements/StageFactor.lean) used in Lean. Only one stage changes its test at each step. Multiplication of the resulting factors gives the joint expectation without enumerating full words.
+
+### Application to the greedy inventory
+
+Take the inventory from the beginning of this chapter and $T=K+2$. The single gaps saturate every capacity below $T$. Thus the constraints below $T$ are equivalent to adjacent sums at least $T$. The product above gives the exact distribution of the next distance, including its $t$ single gaps. Sum the coefficients through degree $K+1$ to obtain the fraction passing this test. For example, at $K=32$ the [integer calculation](../../tools/check_stages.py) gives fractions approximately $0.964707$, $0.101036$ and $2.40447\cdot10^{-9}$ for $t=0,16,32$ respectively. These are finite examples. Additional distance tests above $T$ are still necessary for the full ruler count.

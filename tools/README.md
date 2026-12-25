@@ -1,13 +1,14 @@
 # Build and verification tools
 
-Run commands from the repository root. The five numerical checks use only the Python standard library and test finite examples.
+Run commands from the repository root. The six numerical checks use only the Python standard library and test finite examples.
 
 | Command | Scope |
 | --- | --- |
 | `python -B tools/check_transfer.py` | Interval and optimal ruler counts, second differences, reflection classes and fixed points at spans 1 through 13, and the two-ended recurrence for every horizon from zero through the span at spans 0 through 20 |
 | `python -B tools/check_tours.py` | Euler tours and square pairings |
 | `python -B tools/check_tree.py` | Averaged tree formula |
-| `python -B tools/check_complements.py` | Joint complement counts |
+| `python -B tools/check_complements.py` | Joint directed complement counts |
+| `python -B tools/check_stages.py` | Bidirectional independence, center pairs and threshold-distance counts |
 | `python -B tools/check_scaling.py` | Nested neighborhoods and scaled weights |
 
 ## Rebuild the PDFs

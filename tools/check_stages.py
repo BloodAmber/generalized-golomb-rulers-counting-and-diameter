@@ -1,0 +1,116 @@
+"""Check the two-direction law and the entire threshold-distance product."""
+from collections import Counter
+from fractions import Fraction
+from functools import lru_cache
+from itertools import product
+from math import factorial, prod
+
+
+def histogram(T, stock):
+    left = [0, *stock]
+    hits = [[0, 0] for _ in range(T // 2)]
+    counts = Counter()
+
+    def visit(prev, n):
+        if not n:
+            counts[tuple(map(tuple, hits))] += 1
+            return
+        for x in range(max(1, T - prev), len(left)):
+            if not left[x]:
+                continue
+            matched = prev + x == T
+            if matched:
+                hits[min(prev, x) - 1][prev > x] += 1
+            left[x] -= 1
+            visit(x, n - 1)
+            left[x] += 1
+            if matched:
+                hits[min(prev, x) - 1][prev > x] -= 1
+
+    visit(T, sum(stock))
+    return counts
+
+
+@lru_cache(None)
+def factor(R, B, n, center):
+    """Labelled histories, divided by the number of ways to label copies."""
+    states = Counter({(0, 0, 0): 1})
+    D = R
+    for j in range(B):
+        nxt = Counter()
+        for (p, q, z), count in states.items():
+            touch = 2 * j - z
+            for h, slots in enumerate((D - touch, touch)):
+                assert slots >= 0
+                if slots:
+                    nxt[p, q, z + h] += count * slots
+        D += 1
+        states = nxt
+    for _ in range(n):
+        nxt = Counter()
+        for (p, q, z), count in states.items():
+            for a, b, slots in ((0, 0, D - 2*B + p + q + z), (1, 0, B - p - z),
+                                (0, 1, B - q - z), (1, 1, z)):
+                assert slots >= 0
+                if slots:
+                    nxt[p + a, q + b, z - a*b] += count * slots
+        D -= 1
+        states = nxt
+    out = Counter()
+    for (p, q, z), count in states.items():
+        out[(z, 0) if center else (p, q)] += count
+    labels = factorial(B) * factorial(n)
+    assert all(v % labels == 0 for v in out.values())
+    return {k: v // labels for k, v in out.items()}
+
+
+def factors(T, stock):
+    b = Counter(dict(enumerate(stock, 1)))
+    R = 1 + sum(stock[T-1:])
+    for i in range(1, T // 2 + 1):
+        B, n = b[T-i], b[i] if 2*i < T else 0
+        law = factor(R, B, n, 2*i == T)
+        yield law
+        if not law:
+            return
+        R += B - n
+
+
+def verify(T, stock):
+    hist = histogram(T, stock)
+    laws = list(factors(T, stock))
+    # Letters at least T form an unconstrained initial word.
+    initial = factorial(sum(stock[T-1:])) // prod(map(factorial, stock[T-1:]))
+    assert sum(hist.values()) == initial * prod(sum(law.values()) for law in laws)
+    for outcome, count in hist.items():
+        assert count == initial * prod(law[key] for law, key in zip(laws, outcome, strict=True))
+    return bool(hist), sum(hist.values())
+
+
+def first_test(K, t):
+    """Fraction meeting the first unsaturated capacity for the greedy LM inventory."""
+    hist = Counter({0: 1})
+    for law in factors(K + 2, [0, *range(1, K + 1), t]):
+        nxt = Counter()
+        for (p, q), weight in law.items():
+            for h, v in hist.items():
+                nxt[h + p + q] += weight * v
+        hist = nxt
+    return Fraction(sum(v for h, v in hist.items() if h + t < K + 2), sum(hist.values()))
+
+
+if __name__ == "__main__":
+    feasible = words = 0
+    for T in range(3, 9):
+        for stock in product(range(3), repeat=T-1):
+            if sum(stock) <= 9:
+                ok, count = verify(T, stock)
+                feasible += ok
+                words += count
+    print(f"Checked {feasible} feasible inventories and {words} words.")
+    for T in range(2, 6):
+        for stock in product(range(3), repeat=T+1):
+            if sum(stock) <= 8:
+                verify(T, stock)
+    for K in (4, 8, 16, 32):
+        print(K, *(float(first_test(K, t)) for t in (0, K // 2, K)))

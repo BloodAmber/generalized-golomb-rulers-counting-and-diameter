@@ -191,6 +191,22 @@ $$
 
 [英文证明](paper/counting/relative-transfer.md#one-adaptive-horizon-for-many-spans) · [区间与跨度的比较](lean/Counting/Relative/FineCompare.lean) · [反射等价类](lean/Counting/Relative/FineOrbits.lean) · [第三项系数](lean/Counting/Relative/FineSpanThird.lean)
 
+### 靠近区间端点时的计数比较
+
+对任意固定的 $\varepsilon>0$，当 $n$ 充分大，上述跨度范围内满足 $n-S\le\varepsilon W/192$ 的所有 $S$ 都有
+
+$$
+ V(S)\le C(n)\le V(S)\exp(\varepsilon K/\ell).
+$$
+
+特别地，取 $n=S+1$，对数差就缩小到 $o(K/\ell)$。这个上界仍允许两种计数相差很大的倍数。
+
+关键是选择刻度稀疏的位置。令 $a=n-S+J$，把区间从左到右分成长度为 $2a$ 的整块，忽略末尾不足一块的部分。因为总刻度数至多为 $K^2$，至少有一块的刻度数不超过 $12a/K$。删去这一块里的刻度，再把右侧整体左移 $a$。跨过切口的距离都大于 $J$，其余距离不变，所以各个短距离的出现次数都不会增加。
+
+得到的区间长度为 $S-J$。对非空标尺，在左边补一个大于 $J$ 的间隙就能达到跨度 $S$。记录切口、被删刻度和补间隙前的起点、间隙数、跨度，就能还原原集合。使用上面已经证明的 $V_J(S)\le 2V(S)$，总的倍数损失至多为 $(n+1)^{12a/K+5}$。结合 $J+1=o(W)$ 就得到所述上界。
+
+[英文证明](paper/counting/relative-transfer.md#a-sharper-comparison-near-the-endpoint) · [Lean 定理](lean/Counting/Relative/SparseBridge.lean)
+
 ### 同时指定跨度和刻度数
 
 上一节把所有刻度数的结果相加。现在同时指定跨度 $S$ 和刻度数 $k\ge2$。沿用上一节的区间参数和跨度范围，记 $V_k(S)$ 为只消除平移的计数，$U_k(S)$ 为同时消除平移和反射的计数。令

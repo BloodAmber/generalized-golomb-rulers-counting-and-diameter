@@ -481,6 +481,30 @@ In fact for each fixed $t>0$ the [mirror comparison](../../lean/Counting/Relativ
 
 Finally $V(S)/2\le U(S)\le V(S)$, so [the two log counts](../../lean/Counting/Relative/FineSpanLog.lean) differ from $\log C(n)$ by at most $W/2+\log 2\le W$ eventually. Divide by $B$ and use $W/B=1/\ell\to0$ together with the interval third term.
 
+### A sharper comparison near the endpoint
+
+For each fixed $\varepsilon>0$, for all sufficiently large $n$ and all spans in the preceding range with $n-S\le\varepsilon W/192$, we have
+
+$$
+ V(S)\le C(n)\le V(S)\exp(\varepsilon K/\ell).
+$$
+
+In particular $\log C(S+1)-\log V(S)=o(K/\ell)$ with $n=S+1$. This [comparison](../../lean/Counting/Relative/SparseBridge.lean) controls the logarithms. It does not determine an asymptotic equivalent for their underlying counts.
+
+**Proof.** Use the exact stopping test above, so $J+1=o(W)$ and $V_J(S)\le 2V(S)$ eventually. Put $\delta=\varepsilon/96$, $a=n-S+J$ and $p=n-a=S-J$. Then $0<a\le\delta W$ and $2a\le n$ eventually. Every admissible set has at most $K^2/2+4K\le K^2$ marks by the size bound. Put $q=\lfloor n/(2a)\rfloor$ and $b=\lfloor K^2/q\rfloor$. Among the first $q$ disjoint blocks of length $2a$, [one block](../../lean/Counting/Relative/SparsePick.lean) $[t,t+2a)$ contains at most $b$ marks.
+
+Delete its marks and shift every mark at or beyond $t+2a$ left by $a$. The remaining set lies in $[0,p)$. A pair crossing the cut now has distance at least $a+1>J$. Every other pair keeps its distance. Thus for each $d\le J$ the surviving pairs inject into the original pairs at distance $d$, even when pairs on both sides contribute to the same count. This proves [validity for the truncated test](../../lean/Counting/Relative/SparseCut.lean).
+
+Given $t$, move every remaining mark at or beyond $t$ right by $a$. Record the deleted marks in increasing order, padded to length $b$ with the symbol $n$. These data recover the input. Writing $C_J(p)$ for the count with only distances through $J$ tested, we [obtain](../../lean/Counting/Relative/SparseCount.lean)
+
+$$
+ C(n)\le n C_J(p)(n+1)^b.
+$$
+
+For a nonempty truncated set fix its start, gap count and span $D<p$. Prepend the gap $S-D>J$. This adds no tested distances and is reversible for fixed data. There are at most $p^3$ triples, and the empty set costs one more entry since the single gap $S$ passes the test. Hence [padding](../../lean/Counting/Relative/SparsePad.lean) gives $C_J(p)\le(p+1)^3 V_J(S)$ and therefore $C(n)\le(n+1)^{b+5}V(S)$.
+
+Finally $n<2a(q+1)\le4aq$ and $K^3\le3n$, so [the deletion cost](../../lean/Counting/Relative/SparseParameters.lean) satisfies $bK\le12a$. Thus $b\le12\delta K/\ell^2$. Since $\log(n+1)\le4\ell$ and $40/\varepsilon\le K/\ell^2$ eventually, $(b+5)\log(n+1)\le\varepsilon K/\ell$. Translation to start zero proves the lower bound.
+
 ## Prescribing both span and number of marks
 
 Retain $K,\ell,A,B,W,L$ and the range $n-\lfloor L/2\rfloor\le S<n$ from the simultaneous span theorem. Write $z=\pi^2/6$. Let $k\ge2$ be the number of marks, $m=k-1$ the number of gaps, and put

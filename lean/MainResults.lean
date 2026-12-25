@@ -1,3 +1,4 @@
+import Counting.Relative.SparseBridge
 import Counting.Relative.EdgeTest
 import Counting.Relative.EdgeMaximum
 import Counting.Relative.FineSharedRatio
@@ -148,6 +149,10 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #check RulerInterval.Relative.Fine.greedy_test
 #print axioms RulerInterval.Relative.Fine.greedy_test
 
+#check RulerInterval.Relative.Fine.sparse_comparison
+#print axioms RulerInterval.Relative.Fine.sparse_comparison
+#check RulerInterval.Relative.Fine.sparse_uniform
+#print axioms RulerInterval.Relative.Fine.sparse_uniform
 #check RulerInterval.Relative.Fine.max_count
 #print axioms RulerInterval.Relative.Fine.max_count
 

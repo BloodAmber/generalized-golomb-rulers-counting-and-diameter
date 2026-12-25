@@ -2,6 +2,7 @@ import Counting.Complements.RunAdjacent
 import Counting.Complements.RunJoin
 import Counting.Complements.PieceSeparation
 import Counting.Complements.SignedStep
+import Counting.Complements.SignedBlank
 import Counting.Complements.FrontPGF
 import Counting.Complements.MaskExample
 import Counting.Complements.MaskBlocks
@@ -187,6 +188,22 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms SignedCover.column_step
 #check SignedCover.reorder
 #print axioms SignedCover.reorder
+#check SignedCover.order_sum
+#print axioms SignedCover.order_sum
+#check SignedCover.word_count
+#print axioms SignedCover.word_count
+#check SignedCover.block_factor
+#print axioms SignedCover.block_factor
+#check SignedCover.contracted
+#print axioms SignedCover.contracted
+#check SignedCover.local_histogram
+#print axioms SignedCover.local_histogram
+#check SignedCover.graph_histogram
+#print axioms SignedCover.graph_histogram
+#check SignedCover.blank_factor
+#print axioms SignedCover.blank_factor
+#check SignedCover.capped_graph
+#print axioms SignedCover.capped_graph
 #check EarlyRank.test_rank
 #check ComplementPairs.Stage.folded_rank
 #print axioms EarlyRank.test_rank

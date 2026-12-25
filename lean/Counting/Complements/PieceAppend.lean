@@ -37,8 +37,8 @@ lemma tri_color {x y z : ℕ} (hk : k < c) (hxy : T ≤ x+y)
   simp only [color,stage,decide_eq_true_eq]
   omega
 
-lemma tri_join (u v : List ℕ) (hk : k < c) (ha : AdjOk T (u++v))
-    (hc : cross (fun x y => color T c x ≠ color T c y) u v) :
+lemma tri_boundary (u v : List ℕ) (hk : k < c) (ha : AdjOk T (u++v))
+    (hc : cross (fun x y => ¬ (color T c x = true ∧ color T c y = true)) u v) :
     triples (T+k) (u++v) = triples (T+k) u + triples (T+k) v := by
   match u with
   | [] => simp [triples]
@@ -49,7 +49,7 @@ lemma tri_join (u v : List ℕ) (hk : k < c) (ha : AdjOk T (u++v))
       have hn : x+y+z ≠ T+k := by
         intro h
         have ht := tri_color hk ha.1 ha.2.1 h
-        exact hc x y rfl rfl (ht.1.trans ht.2.1.symm)
+        exact hc x y rfl rfl ⟨ht.1,ht.2.1⟩
       simp [triples,hn]
   | [x,y] =>
     match v with
@@ -58,26 +58,38 @@ lemma tri_join (u v : List ℕ) (hk : k < c) (ha : AdjOk T (u++v))
       have hn : x+y+z ≠ T+k := by
         intro h
         have ht := tri_color hk ha.1 ha.2.1 h
-        exact hc y z rfl rfl (ht.2.1.trans ht.2.2.symm)
-      have ih := tri_join [y] (z::l) hk ha.2 (by simpa [cross] using hc)
+        exact hc y z rfl rfl ht.2
+      have ih := tri_boundary [y] (z::l) hk ha.2 (by simpa [cross] using hc)
       simpa [triples,hn] using ih
   | x::y::z::l =>
-    have ih := tri_join (y::z::l) v hk ha.2 (by simpa [cross,List.getLast?_cons_cons] using hc)
+    have ih := tri_boundary (y::z::l) v hk ha.2 (by simpa [cross,List.getLast?_cons_cons] using hc)
     simp only [List.cons_append,triples] at ih ⊢
     omega
+
+lemma tri_join (u v : List ℕ) (hk : k < c) (ha : AdjOk T (u++v))
+    (hc : cross (fun x y => color T c x ≠ color T c y) u v) :
+    triples (T+k) (u++v) = triples (T+k) u + triples (T+k) v :=
+  tri_boundary u v hk ha (fun x y hx hy h => hc x y hx hy (h.1.trans h.2.symm))
 
 def bond (T j k : ℕ) (a b : Option ℕ) :=
   ∑ x ∈ Ico 1 (T+k), if rowIndex T x (T+k-x) = j then
     (if a = some x ∧ b = some (T+k-x) then 1 else 0) else 0
 
-lemma row_join (hk : k < c) (ha : AdjOk T (u++v))
-    (hc : cross (fun x y => color T c x ≠ color T c y) u v) (j : ℕ) :
+lemma row_boundary (hk : k < c) (ha : AdjOk T (u++v))
+    (hc : cross (fun x y => ¬ (color T c x = true ∧ color T c y = true)) u v) (j : ℕ) :
     row T (u++v) j k = row T u j k + row T v j k +
       bond T j k u.getLast? v.head? := by
-  simp only [row,bond,tri_join u v hk ha hc,edges_join,ite_add_zero,
+  simp only [row,bond,tri_boundary u v hk ha hc,edges_join,ite_add_zero,
     ← ite_add_ite,Finset.sum_add_distrib]
   split <;> omega
 
+lemma row_join (hk : k < c) (ha : AdjOk T (u++v))
+    (hc : cross (fun x y => color T c x ≠ color T c y) u v) (j : ℕ) :
+    row T (u++v) j k = row T u j k + row T v j k +
+      bond T j k u.getLast? v.head? :=
+  row_boundary hk ha (fun x y hx hy h => hc x y hx hy (h.1.trans h.2.symm)) j
+
 end Pieces
 #print axioms Pieces.adj_join
+#print axioms Pieces.row_boundary
 #print axioms Pieces.row_join

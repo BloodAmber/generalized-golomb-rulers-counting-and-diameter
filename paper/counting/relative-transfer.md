@@ -2,7 +2,7 @@
 
 [Exact recurrence](exact-transfer.md) · [Lean formulas](../../lean/Counting/Relative/Transfer.lean) · [State bound](../../lean/Counting/Relative/StateBudget.lean)
 
-A linear-multiplicity ruler has fewer than $d$ pairs at each positive integer distance $d$. How far must a counting algorithm look to recover almost all of the constraints' effect? For both counts (fixing the number of marks in the second) in [Problem 5](https://arxiv.org/abs/2605.14229v2), a distance horizon of order $K^2/\log K$ suffices. Here $K$ is of the order of the square root of the typical number of marks. The approximants below are finite recurrences. The shorter recurrence gives a smaller state bound of $\exp(O(K^2/\log K))$ for interval and unrestricted-size counts. For minimizers of a prescribed size $n$, the fixed-size argument reduces the state bound to $\exp(O(n^{37/40}))$.
+A linear-multiplicity ruler has fewer than $d$ pairs at each positive integer distance $d$. How far must a counting algorithm look to recover almost all of the constraints' effect? For both counts (fixing the number of marks in the second) in [Problem 5](https://arxiv.org/abs/2605.14229v2), a distance horizon of order $K^2/\log K$ suffices. Here $K$ is of the order of the square root of the typical number of marks. The approximants below are finite recurrences. The shorter recurrence gives a smaller state bound of $\exp(O(K^2/\log K))$ for interval and unrestricted-size counts. For minimizers of a prescribed size $n$, the [joint sieve](#a-sieve-for-joint-distance-violations) reduces the state bound to $\exp(O(\sqrt n\log n))$.
 
 ## Two asymptotic equivalents
 
@@ -178,6 +178,75 @@ $$
 $$
 
 The relative excess is at most $\exp((40+10-60)R)$. Finally $(J+1)\log K\le122R$ and $J+1\le K^2$, giving the stated state bound. The argument requires the full cheapest inventory. We do not use this smaller horizon for the interval or unrestricted-size counts.
+
+## A sieve for joint distance violations
+
+**Theorem.** Let $n=m+1$, $m=K(K+1)/2+t$, $0\le t\le K$, and use the minimum span $S$ above. For $K\ge128$ and $\log K\ge12000000$ the integer $Z$ defined below satisfies
+
+$$
+ \left|\frac{Z}{2E(n)}-1\right|\le \exp(-10K^{37/20}).
+$$
+
+The recurrence uses at most $65K$ distance counters per subproblem. With memoization, all subproblems together take $\exp(O(K\log K))=\exp(O(\sqrt n\log n))$ bit operations and space. The estimate is uniform in the last layer $t$. It concerns the count with a prescribed number of marks. The large threshold comes from the lower bound for $E(n)$.
+
+**Construction.** Let $A$ be the oriented gap words at $(m,S)$ satisfying all restrictions through $64K$. They have inventory $G$ and adjacent sums at least $K+2$ by the shortest-span argument. Write $F=[64K+1,m]\cap\mathbb{Z}$ and let $A_D$ be the words in $A$ with $r_d\ge d$ for every $d\in D$. Other distances in $F$ are unrestricted. Set
+
+$$
+ Z=\sum_{j=0}^{K-1}\ \sum_{D\subseteq F,\ |D|=j}(-1)^j|A_D|.
+$$
+
+A word with no violations contributes one, and distances beyond $m$ cannot violate a capacity. For a word with nonempty violation set $B$, choose one element of $B$ and pair subsets by toggling it. All included terms cancel except subsets of size $K-1$ omitting that element. Inserting the element injects those subsets into the $K$-subsets of $B$. Since the exact oriented count is $N=2E(n)$ here, we have the [sieve bound](../../lean/Counting/Relative/JointSieve.lean)
+
+$$
+ |Z-N|\le\sum_{D\subseteq F,\ |D|=K}|A_D|.
+$$
+
+**Joint exponential estimate.** Fix a set $D$ of size $K$. Give a hit at $d\in D$ weight $w_d=K/(K+d)$ and put $L(g)=\sum_{d\in D} w_d r_d(g)$. Each word in $A_D$ has $L(g)\ge K^2/2$. Write $b_x=L(xg)-L(g)$ for the load of the new prefixes at an allowed step. Two different bounds are needed. For fixed $d$ at most two choices of $x$ can hit $d$, and each hits at most once. Since $w_d\le1/64$,
+
+$$
+ \sum_x b_x\le K/32.
+$$
+
+For fixed $x$ many distances may be hit together. Pair consecutive gaps of $xg$ starting at the left. If a pair has sum $s\ge K$ and starts at offset $a$, put $b=K+a$. Its two prefix endpoints contribute at most
+
+$$
+ 2K/b\le 4K/(b+K)\le 4\log((b+s)/b).
+$$
+
+The last inequality follows from $\log z\le z-1$ at $z=b/(b+K)$. Summing telescopes, with at most one unpaired endpoint. Every partial word has span at most $m(K+2)\le K^3$, so [each load](../../lean/Counting/Relative/JointRate.lean) satisfies $b_x\le2+4\log(K+K^3)$.
+
+Set $u=1/(64\log K)$ and $p(y)=y+1+uK/16$. Then $0\le ub_x\le1/2$ because $K+K^3\le K^4$. On this interval $e^z\le1/(1-z)\le1+2z$. With $y$ the first gap of $g$ or $K+2$ at the root, the [row sum](../../lean/Counting/Relative/JointRow.lean) satisfies
+
+$$
+ \sum_x e^{ub_x}\le y+1+\sum_x 2u b_x\le p(y).
+$$
+
+Use $P(g)=\prod_{a\in g}p(a)$ and assign weight $p(y)e^{uL(g)}/P(g)$ to the node $g$. A child has weight ratio $e^{ub_x}/p(y)$. Induction from the root bounds the sum at depth $m$ by $p(K+2)$. Each word in $A_D$ has the same denominator $P(G)$, so [simultaneous violations](../../lean/Counting/Relative/JointTail.lean) obey
+
+$$
+ |A_D|\le p(K+2)P(G)e^{-uK^2/2}.
+$$
+
+This argument only uses the row sum and the maximum individual load. It imposes no independence condition on the distances or on successive choices.
+
+**Relative error.** There are at most $(K^2)^K$ sets in the error sum. Apply the preceding price estimate with parameter $\log(uK/32)$ and the same entropy bound $\log Q-\log N\le40R$, where $R=K^{37/20}$. The [finite bound](../../lean/Counting/Relative/JointFinite.lean) gives
+
+$$
+ \frac{|Z-N|}{N}\le
+ \exp\left(2K\log K+2+(K+3)uK/16+40R-uK^2/2\right).
+$$
+
+For clarity, put $x=K^{1/120}$. At the stated threshold $x\ge(\log K)^2$ by the cubic term of the exponential series. Thus $K\log K\le R=x^{222}$ and $54\cdot256\log K\le x^{18}$, giving $54R\le uK^2/4$. Also $(K+3)uK/16\le uK^2/4$. Substitution proves the [claimed error](../../lean/Counting/Relative/JointLimit.lean).
+
+**Evaluating the intersections.** For each $D$ of size below $K$, use the [projected window](../../lean/Counting/Relative/JointWalk.lean) on inventory $G$. Track $[K+2,64K]$ and $D$. Use the ordinary upper bounds on the first set and require at least $d$ hits on each selected distance $d$ at exhaustion. Shorter distances are already correct by adjacency and inventory. Keeping the first $2K$ gaps of the suffix suffices since $64K\le m\le K^2$ and $(K+1)(K+2)>m$. Each transition adds the prefix hits in the tracked coordinates. Projection commutes with addition, proving the recurrence for $|A_D|$. The [integer sum and its limit](../../lean/Counting/Relative/JointTotal.lean) use subsets of each requested size directly.
+
+There are $K+1$ inventory entries, each at most $K+1$. Their sum determines the remaining depth. Pad the window with zeros and bound each counter by $m$, since a fixed start has at most one end for a given distance. The number of possible codes per set is at most
+
+$$
+ (K+2)^{K+1}(K+3)^{2K}(m+1)^{65K}.
+$$
+
+There are at most $K(K^2)^K$ choices of set, generated by increasing lists of distinct indices. The [total code bound](../../lean/Counting/Relative/JointBudget.lean) is at most $(K+3)^{2(69K+2)}$. The [state invariant and injection](../../lean/Counting/Relative/JointState.lean) give the same bound for the states. Indeed the unused gaps remain a sorted sublist, so multiplicities determine it. Every retained gap is positive, making zero padding unambiguous. Each counter plus the unused length is at most $m$, since each step consumes one gap and adds at most one hit at each distance. Store values by these codes within each set. A transition scans polynomially many gaps and counters, with at most $K+1$ choices. Every continuation count is at most $m!$, and even the sum of absolute terms is bounded by $m! K(K^2)^K$. The resulting bit lengths and the work per code are polynomial in $K$. This proves the complexity assertion. Lean verifies the recurrence, error, limit and bound on the number of states. The memoization and bit-cost analysis are given here in prose.
 
 ## A shorter recurrence without a prescribed inventory
 

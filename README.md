@@ -42,8 +42,10 @@ Put $B=K^2/\log K$ and $R=K^{37/20}$. In the interval problem $K=\lfloor(3n)^{1/
 | Count | Table size bound | Relative error bound | Lean |
 | --- | --- | --- | --- |
 | Interval | $\exp(O(n^{2/3}/\log n))$ | $e^{-B}$ | [IntervalTotal](lean/Counting/Relative/IntervalTotal.lean) |
-| Exactly $n$ marks at $L(n)$ | $\exp(O(n^{37/40}))$ | $e^{-10R}$ | [ShorterOptimal](lean/Counting/Relative/ShorterOptimal.lean) |
+| Exactly $n$ marks at $L(n)$ | $\exp(O(\sqrt n\log n))$ | $e^{-10R}$ | [JointTotal](lean/Counting/Relative/JointTotal.lean) |
 | All sizes at $L(n)$ | $\exp(O(n/\log n))$ | $e^{-B}$ | [SpanTotal](lean/Counting/Relative/SpanTotal.lean) |
+
+For fixed-size minimizers the [joint sieve](paper/counting/relative-transfer.md#a-sieve-for-joint-distance-violations) checks nearby distances and uses inclusion-exclusion through order $K-1$ for the remaining distances. A [joint tail estimate](lean/Counting/Relative/JointTail.lean) controls the error even when many distances are hit in one step. The [state bound](lean/Counting/Relative/JointState.lean) applies to memoized evaluation. The Lean recursion itself does not cache results.
 
 For intervals the [adaptive stopping rule](paper/counting/relative-transfer.md#adaptive-truncation-for-the-interval-count) reduces the table bound to $\exp(o(n^{2/3}/\log n))$ with relative error at most $\exp(-B/\log K)$. It tests the computed truncated count against an explicit upper bound on the excess. [Lean proof](lean/Counting/Relative/FineTables.lean)
 

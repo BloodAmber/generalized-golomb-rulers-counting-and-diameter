@@ -4,6 +4,7 @@ import Counting.Complements.PieceSeparation
 import Counting.Complements.SignedRecursive
 import Counting.Complements.SignedPolynomial
 import Counting.Complements.SignedOptimal
+import Counting.Relative.JointState
 import Counting.Complements.SignedBlank
 import Counting.Complements.FrontPGF
 import Counting.Complements.MaskExample
@@ -228,6 +229,18 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms SignedCover.Window.estimate_eq
 #check SignedCover.Window.estimate_limit
 #print axioms SignedCover.Window.estimate_limit
+#check RulerInterval.Relative.Joint.relative
+#print axioms RulerInterval.Relative.Joint.relative
+#check RulerInterval.Relative.Joint.total_eq
+#print axioms RulerInterval.Relative.Joint.total_eq
+#check RulerInterval.Relative.Joint.total_limit
+#print axioms RulerInterval.Relative.Joint.total_limit
+#check RulerInterval.Relative.Joint.budget_exp
+#print axioms RulerInterval.Relative.Joint.budget_exp
+#check RulerInterval.Relative.Joint.all_states
+#print axioms RulerInterval.Relative.Joint.all_states
+#check RulerInterval.Relative.Joint.total_error
+#print axioms RulerInterval.Relative.Joint.total_error
 #check SignedCover.Future.band_states
 #print axioms SignedCover.Future.band_states
 #check EarlyRank.test_rank

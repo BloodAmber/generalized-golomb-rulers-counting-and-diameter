@@ -109,6 +109,30 @@ $$
 
 [英文证明](paper/counting/relative-transfer.md#fixed-diameter-with-any-number-of-marks) · [点集和反射的 Lean 证明](lean/Counting/Relative/SpanOrbits.lean) · [回文计数上界](lean/Counting/Relative/MirrorHalf.lean)
 
+### 用容斥减少同时记录的距离数
+
+对固定刻度数的最短标尺，可以把上面的状态数上界进一步降到 $\exp(O(\sqrt n\log n))$。这个改进利用了多个距离同时超限时的计数上界。
+
+先检查所有不超过 $64K$ 的距离。对剩下的距离集合 $F=\{64K+1,\ldots,m\}$，令 $A_D$ 表示通过初筛、且在 $D$ 中每个距离都超限的有向排列集合。只算少于 $K$ 个远距离的交集，得到整数
+
+$$
+ Z=\sum_{j=0}^{K-1}\ \sum_{D\subseteq F,\ |D|=j}(-1)^j|A_D|.
+$$
+
+有超限距离的排列，任选其中一个超限距离，把包含它和不包含它的项配对抵消。截断后剩下的项数至多为该排列超限集合中大小为 $K$ 的子集数。因此只需控制任意指定的 $K$ 个远距离同时超限的排列数。
+
+给距离 $d$ 的每次命中赋权 $K/(K+d)$。一旦该距离超限，它贡献的总权重至少为 $K/2$。另一方面，每步添加一个间距时，新增的命中可能高度相关，但相邻间距之和至少为 $K+2$，把新前缀的端点两两分组就能证明这一步的总权重至多为 $2+4\log(K+K^3)$。再用每个距离至多有两种选择能命中的性质，控制所有选择的指数权重之和。
+
+由此对充分大的 $K$ 及全部 $0\le t\le K$ 得到
+
+$$
+ \left|\frac{Z}{2E(n)}-1\right|\le \exp(-10K^{37/20}).
+$$
+
+每个子问题只需保存剩余库存、最近的 $2K$ 个间距和至多 $65K$ 个距离计数器。记忆化后，全部子问题合计只需 $\exp(O(K\log K))$ 时间和空间。这里的误差可能有正有负。该结论尚未推广到区间计数和不限刻度数的情形，也仍然需要递推。
+
+[完整证明](paper/counting/relative-transfer.md#a-sieve-for-joint-distance-violations) · [联合超限界](lean/Counting/Relative/JointTail.lean) · [相对误差](lean/Counting/Relative/JointLimit.lean) · [整数递推](lean/Counting/Relative/JointTotal.lean) · [状态编码和总数](lean/Counting/Relative/JointState.lean)
+
 ### 三种计数的递推规模
 
 区间计数和固定直径但不限刻度数的计数也能缩短检查距离。令 $B=K^2/\log K$，将这两种公式里的 $H$ 换为 $D=\lceil2400B/\log K\rceil$。下表给出缩短后的结果，误差界对充分大的规模成立。第一行的 $n$ 是区间长度，后两行的 $n$ 用于确定最小直径 $L(n)$。
@@ -116,7 +140,7 @@ $$
 | 计数对象 | 递推表规模上界 | 相对误差上界 |
 | --- | --- | --- |
 | [区间中所有标尺](lean/Counting/Relative/IntervalTotal.lean) | $\exp(O(n^{2/3}/\log n))$ | $e^{-B}$ |
-| [直径为 $L(n)$ 且恰有 $n$ 个刻度](lean/Counting/Relative/ShorterOptimal.lean) | $\exp(O(n^{37/40}))$ | $e^{-10K^{37/20}}$ |
+| [直径为 $L(n)$ 且恰有 $n$ 个刻度](lean/Counting/Relative/JointTotal.lean) | $\exp(O(\sqrt n\log n))$ | $e^{-10K^{37/20}}$ |
 | [直径为 $L(n)$ 且允许任意刻度数](lean/Counting/Relative/SpanTotal.lean) | $\exp(O(n/\log n))$ | $e^{-B}$ |
 
 放宽刻度数后，前面的“两种选择”不再有保证。替代办法是在一段长度为 $6K$ 的区间里数候选配对点。间隙很小时，每种间隙的使用次数受到限制。间隙大时，它们要占据更多长度。两项合起来，候选点不超过 $16K^{2/3}$ 个。再对更远的配对点使用指数衰减的权重，就能控制整个递推中多算的数量。[完整证明](paper/counting/relative-transfer.md#a-shorter-recurrence-without-a-prescribed-inventory) · [局部计数](lean/Counting/Relative/TargetBound.lean) · [状态数上界](lean/Counting/Relative/IntervalDepth.lean)

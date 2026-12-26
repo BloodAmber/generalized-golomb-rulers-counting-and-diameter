@@ -13,7 +13,7 @@ import Counting.Complements.MaskBlocks
 import Counting.Complements.BandLaw
 import Counting.Complements.BandColors
 import Counting.Complements.BandShort
-import Counting.Complements.MatchExplicit
+import Counting.Complements.MatchJoint
 import Counting.Complements.BandPolynomial
 import Counting.Complements.BandSharp
 import Counting.Complements.StableBernoulli
@@ -407,6 +407,20 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms SlotMatch.Cut.two_relative
 #check SlotMatch.Cut.two_error
 #print axioms SlotMatch.Cut.two_error
+#check SlotMatch.Cut.joint_bound
+#print axioms SlotMatch.Cut.joint_bound
+#check SlotMatch.Cut.history_bound
+#print axioms SlotMatch.Cut.history_bound
+#check SlotMatch.Cut.history_limit
+#print axioms SlotMatch.Cut.history_limit
+#check SlotMatch.Cut.cross_bound
+#print axioms SlotMatch.Cut.cross_bound
+#check SlotMatch.Cut.multi_bound
+#print axioms SlotMatch.Cut.multi_bound
+#check SlotMatch.Cut.third_joint
+#print axioms SlotMatch.Cut.third_joint
+#check SlotMatch.Cut.third_pass
+#print axioms SlotMatch.Cut.third_pass
 #check ComplementPairs.Stage.boundary_covariance
 #print axioms ComplementPairs.Stage.boundary_covariance
 #check ComplementPairs.Stage.bidirectional

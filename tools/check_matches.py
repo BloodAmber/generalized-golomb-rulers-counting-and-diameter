@@ -144,6 +144,44 @@ def check_dominance(histogram):
                 assert both * total <= size * upper
 
 
+def check_watch(T, i, w, saved):
+    """Rotate the actual chunks and independently recount every stage and T+2."""
+    target = T+2
+    padded = (target,)+w+(target,)
+    anchors = [k for k, x in enumerate(padded) if not i <= x <= T-i]
+    edges = list(zip(anchors, anchors[1:]))
+    slots = [(a, b) for a, b in edges if min(padded[a], padded[b]) > T-i]
+    parts = [padded[a+1:b] for a, b in slots]
+    moved = dict(zip(slots, parts[1:]+parts[:1]))
+    rebuilt = []
+    predicted = 0
+    for a, b in edges:
+        block = moved.get((a, b), ())
+        x, y = padded[a], padded[b]
+        predicted += ((x+block[0] == target)+(block[-1]+y == target)
+                      if block else x+y == target)
+        rebuilt.extend((*block, y))
+    rebuilt.pop()
+    predicted += sum(x+y == target for block in parts for x, y in zip(block, block[1:]))
+    assert sorted(rebuilt) == sorted(w)
+    pairs = Counter(zip(rebuilt, rebuilt[1:]))
+    assert all(x+y >= T for x, y in pairs)
+    actual = 0
+    for k in range(len(rebuilt)):
+        length = 0
+        for x in rebuilt[k:]:
+            length += x
+            if length >= target:
+                actual += length == target
+                break
+    assert actual == predicted
+    for j, record in enumerate(saved, 1):
+        q = T-j
+        early = [x for x in rebuilt if x <= j or x >= q]
+        z = sum(a == b == q for a, b in zip(early, early[1:]))
+        assert (pairs[j, q], pairs[q, j], z) == record
+
+
 def verify(K, t):
     T = K+2
     stock = [0, 0, *range(1, K+1), t]
@@ -169,6 +207,7 @@ def verify(K, t):
         grouped[stages][scores, pair] += 1
         if pair[0] <= K+1:
             for i, hits in enumerate(scores, 2):
+                check_watch(T, i, w, saved)
                 slots = list(final_chunks(T, i, w))
                 assert sum((a & b).bit_count() for a, b in slots) == hits
                 rows = tuple(sorted(a for a, _ in slots))

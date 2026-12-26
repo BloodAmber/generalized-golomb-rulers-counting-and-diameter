@@ -844,6 +844,56 @@ $$
  \qquad r=e^{-2},\quad C=1+1/r,\quad E_K=10+8\log K.
 $$
 
+### Keeping the first-test history
+
+Work under $\Pr_*$ with $K\ge2$ and $0\le t\le K$. Write $W=M_{T+1}$ and let $H$ retain, for every $1\le j\le\lfloor T/2\rfloor$, the counts of $(j,T-j)$ and $(T-j,j)$ and the number of adjacent $(T-j,T-j)$ after deleting letters strictly between $j$ and $T-j$. Put $\epsilon_K=\delta_K-27/\sqrt m$. For an independent $P$ of Poisson law with mean $m$,
+
+$$
+ d_{\mathrm{TV}}(\mathcal{L}_*(H,W),\mathcal{L}_*(H,P))\le\epsilon_K.
+$$
+
+This equals a bound on the average conditional distance, since the two laws have the same first marginal and the absolute differences can be summed separately at each history. Individual rare histories may have much larger errors.
+
+**Proof.** First allow any observation $Z$ of the word. For cut $i$ and word $w$ write $Z_\sigma$ for its value after the block permutation $\sigma$, and $A$ for the second-test matrix with $N$ slots. Let $\sigma^{xy}$ force row $x$ to column $y$ by swapping its image with that of $\sigma^{-1}(y)$. Define
+
+$$
+ I(Z)=\sum_i\mathbb E_*\left[\frac1N\sum_{x,y} A_{xy}
+ \Pr_\sigma(Z_\sigma\ne Z_{\sigma^{xy}})\right].
+$$
+
+For any joint test $0\le h(z,k)\le1$, solve the preceding Stein equation separately for each $z$, centering at $\mathbb E h(z,P)$. The uniform bounds still apply. At each cut the rearrangement bijection permits averaging the whole test over $\sigma$, including its observation. Write $s=W-X_i$ for the unchanged offset and $S_\sigma$ for the score. The forced permutation is uniform subject to the forced cell, since each output has $N$ preimages. Thus the score-weighted term becomes a sum with weights $A_{xy}/N$ of expectations of
+
+$$
+ f_{Z_{\sigma^{xy}}}(s+S_{\sigma^{xy}}).
+$$
+
+Replace its subscript by $Z_\sigma$. This costs at most $14/\sqrt m$ times the probability of a change per cell. The remaining comparison to $f_{Z_\sigma}(s+S_\sigma+1)$ uses the same pointwise difference bound $2/m$ as before, even though the subscript depends on $\sigma$. The mean discrepancies and central contribution use only the uniform supremum bound. Summing and omitting the reflection step gives [the joint bound](../../lean/Counting/Complements/MatchWatch.lean)
+
+$$
+ d_{\mathrm{TV}}(\mathcal{L}_*(Z,W),\mathcal{L}_*(Z,P))
+ \le\epsilon_K+14 I(Z)/\sqrt m.
+$$
+
+For $Z=H$ all complementary counts are unchanged because movable seams have sum strictly above $T$. When $j<i$ the deletion removes every movable block. When $j\ge i$ it retains all anchors, and an open slot has both anchors strictly above $T-i\ge T-j$. No new equal pair of the required value can cross such a seam. Internal counts move with their blocks. Thus [every record is preserved](../../lean/Counting/Complements/MatchPreserve.lean), so $I(H)=0$. This proves the [uniform estimate and limit](../../lean/Counting/Complements/MatchHistory.lean).
+
+**Additional edge counts.** Append a sentinel $K+4$ at each end. For any nonnegative integer edge cost, the sum on the padded path is a constant plus a matching score with [matrix](../../lean/Counting/Complements/MatchRim.lean) $C$. The constant counts fixed edges and block interiors. Cell $C_{xy}$ charges the two seams of block $y$ in slot $x$, or the direct anchor edge for an empty block. Let $r,c$ be its row and column maxima and $\mu_i$ the mean score of $A$. Put
+
+$$
+ B(C)=\frac1N\sum_{x,y} A_{xy}C_{xy}
+       +\mu_i\left(\frac1N\sum_x r_x+\frac1N\sum_y c_y\right).
+$$
+
+If forcing changes the score, at least one affected entry is positive. Apart from the forced cell, all affected entries lie in row $\sigma^{-1}(y)$ or column $\sigma(x)$. Each index is uniform, so averaging the sum of these two maxima and $C_{xy}$ bounds the change probability. A union bound gives $I(Z)\le\sum_i\mathbb E_*\sum_C B(C)$ for $H$ together with any finite family of these costs. No independence between costs is required.
+
+For $U=M_{T+2}$ take the indicator of an edge sum $T+2$. Sentinel edges cannot hit. No single letter reaches this sum, and a triple would require both ends to be $2$ by the adjacent inequalities, although only one $2$ is available. Four letters already cost at least $2T$. Hence this [edge count equals $U$](../../lean/Counting/Complements/MatchThird.lean). Write $B_*=\sum_i\mathbb E_* B(C)$ for this cost. Testing both cutoffs and applying Poisson reflection gives the [finite comparison](../../lean/Counting/Complements/MatchJoint.lean)
+
+$$
+ \left|\Pr_*(W\le K+2,U\le K+3)-\tfrac12\Pr_*(U\le K+3)\right|
+ \le\delta_K+14 B_*/\sqrt m.
+$$
+
+To deduce a vanishing error from this estimate one still needs $B_*=o(\sqrt K)$. The third marginal also remains to be estimated.
+
 ## 9. Rank bounds for transition tables
 
 The rank-two formula in Section 7 need not persist across distances. For instance take $T=10$ and the multiset $2,3,7,8,12$. Both distances 10 and 11 arise only from adjacent pairs. Index the rows by the counts of increasing pairs of sums 10 and 11, and the columns by the analogous decreasing counts. In the order $(0,0),(0,1),(1,0),(2,0)$ on both axes, [direct enumeration](../../tools/check_orientation.py) gives the count matrix

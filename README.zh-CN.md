@@ -921,6 +921,56 @@ $$
 
 [均值与拥挤度](lean/Counting/Complements/MatchPoint.lean) · [泊松反射](lean/Counting/Complements/MatchHalf.lean) · [第二轮极限](lean/Counting/Complements/MatchRate.lean) · [两轮计数](lean/Counting/Complements/MatchTwo.lean) · [显式相对误差](lean/Counting/Complements/MatchExplicit.lean) · [数值脚本](tools/check_stages.py) 中的 `two_log_count(K, t)` 返回渐近计数公式的自然对数。
 
+### 保留首轮全部阶段记录的联合逼近
+
+仍取 $K\ge2$、$0\le t\le K$，在首轮通过后的均匀分布 $\Pr_*$ 下令 $W=M_{T+1}$。对每个 $1\le j\le\lfloor T/2\rfloor$，记录 $(j,T-j)$ 和 $(T-j,j)$ 的相邻次数，以及删去严格介于 $j$ 与 $T-j$ 之间的字母后 $(T-j,T-j)$ 的相邻次数。把全部三元组组成向量 $H$。令 $P$ 为独立的均值 $m$ 的泊松变量，$\epsilon_K=\delta_K-27/\sqrt m$，则
+
+$$
+ d_{\mathrm{TV}}(\mathcal{L}_*(H,W),\mathcal{L}_*(H,P))\le\epsilon_K.
+$$
+
+两边的首个分量分布相同。把总变差定义中的绝对差按记录分组，就得到给定记录后第二轮分布与泊松分布的总变差距离的加权平均，权重是记录出现的概率。个别罕见记录下的误差仍可能很大。
+
+**证明。** 先允许观察排列的任意统计量 $Z$。切口 $i$ 处有 $N$ 个槽，第二轮矩阵记为 $A$，均匀重排各段后的观察值记为 $Z_\sigma$。交换第 $x$ 行与第 $\sigma^{-1}(y)$ 行的像，得到强制匹配格子 $(x,y)$ 的置换 $\sigma^{xy}$。定义
+
+$$
+ I(Z)=\sum_i\mathbb E_*\left[\frac1N\sum_{x,y} A_{xy}
+ \Pr_\sigma(Z_\sigma\ne Z_{\sigma^{xy}})\right].
+$$
+
+任取联合测试函数 $0\le h(z,k)\le1$。对每个 $z$ 分别减去 $\mathbb E h(z,P)$，解前述 Stein 方程，所得 $f_z$ 的上界与差分界均与 $z$ 无关。利用重排双射，连同观察值一起对 $\sigma$ 取平均。记不变的偏移为 $s=W-X_i$，重排后的匹配得分为 $S_\sigma$。每个满足指定匹配的置换恰有 $N$ 个原像，故强制后的置换在该条件下均匀。将得分加权项按格子展开，得到以 $A_{xy}/N$ 为权重的下式的期望之和
+
+$$
+ f_{Z_{\sigma^{xy}}}(s+S_{\sigma^{xy}}).
+$$
+
+先把下标换回 $Z_\sigma$，由一致上界，每格所付误差至多为 $14/\sqrt m$ 乘观察值变化的概率。再与 $f_{Z_\sigma}(s+S_\sigma+1)$ 比较，两项下标相同，逐点使用差分界 $2/m$ 即可。均值偏差和中心项仍只用一致上界。对切口求和，略去泊松反射一步，就得到[联合估计](lean/Counting/Complements/MatchWatch.lean)
+
+$$
+ d_{\mathrm{TV}}(\mathcal{L}_*(Z,W),\mathcal{L}_*(Z,P))
+ \le\epsilon_K+14 I(Z)/\sqrt m.
+$$
+
+取 $Z=H$。可移动段的接缝两端之和严格大于 $T$，故互补对次数不变。当 $j<i$ 时，投影删去整段。当 $j\ge i$ 时，锚点全部保留，可用槽两端均严格大于 $T-i\ge T-j$，所计的等值对无法跨接缝形成。段内次数随段移动，故[所有记录不变](lean/Counting/Complements/MatchPreserve.lean)，$I(H)=0$，得证。[Lean 中的一致上界与极限](lean/Counting/Complements/MatchHistory.lean)允许测试函数随 $K$ 改变。
+
+**同时观察其他边统计量。** 两端各补一个哨兵 $K+4$。对任意非负整数边费用，路径总费用等于固定项加[矩阵](lean/Counting/Complements/MatchRim.lean) $C$ 的匹配得分。固定项包括固定边和所有段内费用。$C_{xy}$ 是第 $y$ 段放入第 $x$ 槽的两条接缝费用之和，空段只计锚点之间的一条边。设 $r,c$ 分别是行、列最大值，$\mu_i$ 是 $A$ 的匹配均值，令
+
+$$
+ B(C)=\frac1N\sum_{x,y} A_{xy}C_{xy}
+       +\mu_i\left(\frac1N\sum_x r_x+\frac1N\sum_y c_y\right).
+$$
+
+得分改变要求受影响的格子中至少一个为正。除指定格子外，其余格子都在第 $\sigma^{-1}(y)$ 行或第 $\sigma(x)$ 列。两个下标各自均匀，所以把这两个最大值与 $C_{xy}$ 相加再取平均即可控制变化概率。对任意有限组费用取并集界，连同 $H$ 一起观察时有 $I(Z)\le\sum_i\mathbb E_*\sum_C B(C)$，无需费用之间独立。
+
+对 $U=M_{T+2}$，取边和等于 $T+2$ 的指示函数。哨兵边与单个字母都不能命中。若三项命中，由相邻和条件两端只能都是 $2$，而库存只有一个 $2$。四项以上的和至少为 $2T$。因此[边计数恰为第三距离计数](lean/Counting/Complements/MatchThird.lean)。对这项费用记 $B_*=\sum_i\mathbb E_* B(C)$。取两个通过事件的联合指示函数，再用泊松反射，得到[有限估计](lean/Counting/Complements/MatchJoint.lean)
+
+$$
+ \left|\Pr_*(W\le K+2,U\le K+3)-\tfrac12\Pr_*(U\le K+3)\right|
+ \le\delta_K+14 B_*/\sqrt m.
+$$
+
+要从此式推出误差趋零，还需证明 $B_*=o(\sqrt K)$。第三轮自身的通过概率也仍需估计。
+
 ### 重叠三元组的联合计数
 
 只看一个距离时，两个方向的联合概率矩阵秩至多为二。把距离增加到两个，这个结论就可能失效。取 $T=10$，间距为 $2,3,7,8,12$，共有 36 个合法排列。行记录递增相邻对中和为 10 和 11 的个数，列记录递减方向的同样两个数。两轴都按 $(0,0),(0,1),(1,0),(2,0)$ 排列。[穷举](tools/check_orientation.py)得到

@@ -674,6 +674,29 @@ $$
 
 [英文证明](paper/counting/optimal.md#matching-exponential-bounds-for-the-first-test) · [零命中下界](lean/Counting/Complements/StableVoid.lean) · [系数不等式](lean/Counting/Complements/StableCoefficients.lean) · [双边界](lean/Counting/Complements/StablePoint.lean) · [伯努利参数界](lean/Counting/Complements/StableVariance.lean)
 
+### 第一条限制的统一相对误差
+
+上面的双边界只确定了指数规模。现在可以给出通过率本身的渐近等价式。在满足相邻和限制的候选集合上均匀抽样，允许 $0\le t\le K$。这个集合总是[非空](lean/Counting/Complements/SteinStock.lean)。对每层 $i$，把 $1\le j\le i$ 整体右移 $\max(0,K+1-i)$，所得各值都能与 $i$ 相邻，且库存量不减。因此相容的间距总数至少等于前 $i$ 层的库存总数，相邻和计数乘积中的每个因子都为正。令 $b=K+1-t$，$a=\min(K,b)$，$z=a/K$，$G(x)=\mathbb E x^Y$。用各组生成函数的乘积计算 $G(z)$，再把各组的对数导数相加，就能算出 $m=zG'(z)/G(z)$。无需展开整个乘积或求根。
+
+$$
+ A_{K,t}=\frac{G(z)}{z^b}
+ \sum_{k=0}^{b}z^{b-k}e^{-m}\frac{m^k}{k!}.
+$$
+
+写 $r=e^{-2}$、$C=1+1/r$、$E_K=10+8\log K$。当 $K\ge2$ 且 $8CE_K\le\sqrt K$ 时，
+
+$$
+ A_{K,t}>0,\qquad
+ \left|\frac{F_{K,t}}{A_{K,t}}-1\right|
+ \le\frac{16C^2E_K}{r\sqrt K}.
+$$
+
+关键是先改变抽样权重。即使 $t=K$ 时原通过率已经指数级地小，按 $z^Y/G(z)$ 加权后，新的均值也会靠近截点。各组的零命中概率至少为 $r$，因此在 $|x|<r$ 时，正次项的总绝对值小于常数项，$G(x)$ 没有实根。这迫使每个伯努利参数满足 $1-p_i\ge1/C$。加权后的参数 $q_i=zp_i/(1-p_i+zp_i)$ 满足 $\sum q_i^2\le4C^2z^2E_K$，且 $m\ge a/2$、$(m-a)^2\le m$。
+
+对加权分布应用泊松近似，有限和的绝对误差至多为 $2\sum q_i^2/m$。其中 $k=a$ 一项至少为 $r/\sqrt K$，因此相除后误差仍趋于零。这个估计同时覆盖 $t=0$ 和 $t=K$。后续距离的联合通过率仍需另证。
+
+[完整推导](paper/counting/optimal.md#uniform-relative-error-for-the-first-test) · [有限误差界](lean/Counting/Complements/SteinRelative.lean) · [极限](lean/Counting/Complements/SteinLimit.lean)
+
 ### 多个距离之间的有限依赖
 
 继续从相邻和至少为 $T$ 的合法排列中均匀抽样。考虑距离 $T+k$，其中 $k$ 是满足 $0\le 2k<T$ 的整数。连续四个间距的和至少为 $2T$，因此只需统计单个间距、相邻两项与连续三项。

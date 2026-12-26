@@ -16,6 +16,7 @@ import Counting.Complements.StableBernoulli
 import Counting.Complements.StableNext
 import Counting.Complements.StableRejection
 import Counting.Complements.StableVariance
+import Counting.Complements.SteinLimit
 import Counting.Relative.BlockRatios
 import Counting.Relative.EdgeTest
 import Counting.Relative.EdgeMaximum
@@ -342,6 +343,10 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms ComplementPairs.Stage.Threshold.matched
 #check ComplementPairs.Stage.Threshold.variance_budget
 #print axioms ComplementPairs.Stage.Threshold.variance_budget
+#check ComplementPairs.Stage.Threshold.first_relative
+#print axioms ComplementPairs.Stage.Threshold.first_relative
+#check ComplementPairs.Stage.Threshold.first_limit
+#print axioms ComplementPairs.Stage.Threshold.first_limit
 #check ComplementPairs.Stage.joint_rank_two
 #print axioms ComplementPairs.Stage.joint_rank_two
 #check ComplementPairs.Stage.distance_runs

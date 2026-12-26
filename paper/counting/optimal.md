@@ -396,6 +396,73 @@ $$
 
 The first inequality follows by expansion and the second from $1+x\le e^x$. Consequently $e^{-K}\le P_0\le e^{-\lambda-S/4}$, so $S\le4E_K$. Since each Bernoulli variance is $p_i-p_i^2$ and the auxiliary trials are independent, the variance of $N_T$ equals $\lambda-S$ and lies between $K-5E_K$ and $K$. The [Lean statement](../../lean/Counting/Complements/StableVariance.lean) gives the bounds on these parameter sums.
 
+### Uniform relative error for the first test
+
+Take $K\ge2$, $0\le t\le K$ and the uniform law on adjacency-valid words as above. This family is always [nonempty](../../lean/Counting/Complements/SteinStock.lean). Indeed, write $B_i$ for the inventory at $i$ and $P_i=\sum_{j\le i}B_j$ for the prefix count starting at one. At layer $i$ the number $R_i$ of letters compatible with $i$ is at least $P_i$. To see this, shift $1\le j\le i$ by $d=\max(0,K+1-i)$. The distinct images $j+d$ are compatible and $B_{j+d}\ge B_j$ since a positive shift stays within the increasing part. In the adjacency product the $B_i$ successive factors start at $R_i+1-P_{i-1}-\mathbf 1_{2i\ge K+2}\ge B_i$ and decrease by one. The product is positive, as is the count after dividing by the multiplicity factorials.
+
+Write $b=K+1-t$, $a=\min(K,b)$, $z=a/K$, and $G(x)=\mathbb E x^Y$. Set
+
+$$
+ m=\frac{zG'(z)}{G(z)},\qquad
+ H=\sum_{k=0}^b z^{b-k} e^{-m}\frac{m^k}{k!},\qquad
+ A_{K,t}=\frac{G(z)}{z^b}H.
+$$
+
+The diagonal group factors above give $G$ by multiplication, omitting the deterministic $x^t$. One can evaluate each finite group formula and its derivative at $z$ and add the logarithmic derivatives. This avoids computing the coefficients of the full product or finding its roots. Local binomial sums and the displayed finite Poisson sum remain.
+
+**Theorem.** Put $r=e^{-2}$, $C=1+1/r$ and $E_K=10+8\log K$. If $8CE_K\le\sqrt K$, then $A_{K,t}>0$ and
+
+$$
+ \left|\frac{F_{K,t}}{A_{K,t}}-1\right|
+ \le \frac{16 C^2 E_K}{r\sqrt K}.
+$$
+
+In particular the ratio tends to one uniformly, even for $b=1$. At $t=0$ we use $z=1$ and retain the cutoff $K+1$ in the sum. The result concerns only distance $K+2$ under the adjacency condition.
+
+**Separation and tilting.** Each group has mass at zero at least $r$ by the zero-hit calculation. For $|x|<r$ all its positive-degree terms together have absolute value at most $|x|$, so $G(x)>0$ there. Thus each residual Bernoulli parameter satisfies $rp_i\le1-p_i$ by considering the root $-(1-p_i)/p_i$ when $p_i>0$. In particular $1-p_i\ge1/C$.
+
+Weighting a word by $z^Y/G(z)$ gives the generating function $G(zx)/G(z)$, with Bernoulli parameters $q_i=zp_i/(1-p_i+zp_i)$ and mean $m=\sum_i q_i$. For $f(k)=z^{b-k}$ on $0\le k\le b$ and zero elsewhere, the tilted sum $W$ satisfies
+
+$$
+ z^b F_{K,t}=G(z)\mathbb E f(W).
+$$
+
+This identity uses the full distributional factorization. It makes no independence assumption on overlapping segments. Since $0\le q_i-zp_i\le Cz p_i^2$ and $q_i\le Cz p_i$, the previous estimates on $\lambda$ and $S$ give
+
+$$
+ m\ge z(K-E_K)\ge a/2,\qquad
+ |m-a|\le 4Cz E_K,\qquad
+ \sum_i q_i^2\le4 C^2 z^2 E_K.
+$$
+
+Indeed $8CE_K\le\sqrt K$ implies $2E_K\le K$ and $(m-a)^2\le z^2 K/4\le m$.
+
+**Poisson comparison.** Here is the Stein–Chen argument with the constant used in Lean. Write $\pi_k=e^{-m}m^k/k!$, $h(k)=f(k)-H$, $u(0)=0$ and
+
+$$
+ u(n)=\frac{\sum_{k<n}h(k)\pi_k}{n\pi_n}\quad(n\ge1).
+$$
+
+Then $m u(n+1)-n u(n)=h(n)$ by subtraction. Also $|(m-n)u(n)|\le1$. For $n\le m$ bound the absolute numerator after multiplication by $m-n$ by $\sum_{k<n}(m-k)\pi_k=n\pi_n$, using $|h|\le1$. For $n>m$ use the complementary sum since $h$ is centered, and bound by $\sum_{k\ge n}(k-m)\pi_k=n\pi_n$. Both sums telescope by $k\pi_k=m\pi_{k-1}$ for $k\ge1$. The equation now gives $|u(n+1)-u(n)|\le2/m$.
+
+Realize $W$ as the sum of independent auxiliary trials and let $W_i$ omit trial $i$. Conditioning on that trial yields
+
+$$
+ \mathbb E h(W)=\sum_i q_i^2\,\mathbb E[u(W_i+2)-u(W_i+1)].
+$$
+
+Consequently $|\mathbb E f(W)-H|\le 2\sum_i q_i^2/m\le16 C^2 E_K/K$.
+
+**A denominator bound.** The term $k=a$ has weight one since either $a=b$ or $z=1$. For $a\ge1$,
+
+$$
+ \log(a!)\le a\log a-a+1+\tfrac12\log a.
+$$
+
+Equality holds at one and the induction step follows from $(n+1/2)\log(1+1/n)\ge1$, obtained by differentiating $\log(1+x)-2x/(2+x)$ for $x\ge0$. Now $a\log(a/m)\le a(a/m-1)=a-m+(m-a)^2/m\le a-m+1$. Hence $H\ge\pi_a\ge r/\sqrt a\ge r/\sqrt K$. Dividing the absolute error by this lower bound proves the claim. Finally $E_K/\sqrt K\to0$, so the size condition holds eventually.
+
+[Finite bound](../../lean/Counting/Complements/SteinRelative.lean) · [Limit](../../lean/Counting/Complements/SteinLimit.lean) · [Tilt identity](../../lean/Counting/Complements/SteinTilt.lean) · [Poisson comparison](../../lean/Counting/Complements/SteinTest.lean)
+
 ## 8. Finite dependence for a band of distances
 
 Keep the uniform adjacency model of Section 7. Let $m_0=\lfloor T/2\rfloor$. We study all $M_{T+k}$ with $0\le 2k<T$ on the same random word. Here is a decomposition by rows $0\le j\le m_0$.

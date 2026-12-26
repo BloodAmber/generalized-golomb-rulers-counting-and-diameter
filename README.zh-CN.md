@@ -842,7 +842,29 @@ $$
  +\frac{7\mathbb E S}{\sqrt m}.
 $$
 
-Lean 已证明这一有限界。右侧是否趋于零仍需证明。
+**首轮筛选后的双侧重叠。** 记首轮通过后的期望为 $\mathbb E_*$。对 $K\ge2$ 和 $0\le t\le K+1$，把 $L_i$ 的第一项记为 $J_i$，即每个格子贡献 $A_{xy}|A_{xy}-1|/N$。我们有
+
+$$
+ \sum_i\mathbb E_*J_i\le4e^2(1+\log K),\qquad
+ \mathbb E_*S\le2e^2.
+$$
+
+在第 $j$ 阶段结束时，记下两个 $T-j$ 相邻的次数 $Z_j$。在最终排列中删去严格介于 $j$ 与 $T-j$ 之间的字母，恰好恢复这一阶段的排列。把 $Z_j$ 和该阶段两个方向的互补对次数一起保存。筛选前，各阶段保存的三元组相互独立。理由是每阶段这三个计数均从零开始，转移概率只依赖这三个计数和确定的库存、插入步数。给定任意此前历史，该阶段结束时三元组的分布都相同。后续插入可能拆开高值相邻对，所以这里必须使用保存的次数。
+
+设 $Y_j$ 是该阶段对 $M_T$ 的贡献，$R'=M_T-Y_j$，$F$ 是三元组的任意非负函数。筛选前 $R'$ 与整个三元组独立。于是 $\mathbb E[F\mathbf1_{M_T\le b}]\le\mathbb E F\Pr(R'\le b)$。只保留 $Y_j=0$ 的情况就有 $\Pr(M_T\le b)\ge\Pr(Y_j=0)\Pr(R'\le b)$。由单阶段零命中概率至少为 $e^{-2}$，相除得到 $\mathbb E_* F\le e^2\mathbb E F$。
+
+当 $2j<T$ 时，令 $B=K+1-j$、$n=j-1$、$R=1+t+n(B+1)$、$D=R+B$。将 $B$ 个高值分配到 $R$ 个槽，各弱组合等可能。指定槽非空的概率为 $B/(D-1)$，因为从该槽取走一个就得到总数为 $B-1$ 的弱组合。相邻高值对的期望为 $B-RB/(D-1)=B(B-1)/(D-1)$。再从 $D$ 个位置中均匀选取 $n$ 个插入低值，每个相邻对保留的概率是 $(D-n)/D$。由 $D-1\ge jB$ 得
+
+$$
+ \mathbb E Z_j=\frac{D-n}{D}\frac{B(B-1)}{D-1}\le K/j,\qquad
+ \mathbb E_*Z_j\le e^2K/j.
+$$
+
+若 $T$ 为奇数，最后阶段 $j=\lfloor T/2\rfloor$ 满足 $S=Z_j$，且 $K/j\le2$。若 $T$ 为偶数，$S=0$。
+
+在切口 $i=j+1$，两端都带标记的行数恰为 $Z_j$，因为去掉虚标记的锚点序列就是第 $j$ 阶段结束时的排列。两端带标记的列数至多为 $j$，因为每列至少用掉一个 $i$。按之前各阶段高值增加、低值消耗的槽数求和得 $N=1+t+j(K+1-j)\ge jK/2$。只有行列两侧都命中的格子对 $J_i$ 有贡献，每个贡献 $2/N$。所以 $J_{j+1}\le 2Z_jj/N\le4Z_j/K$。取条件期望再对 $j$ 作调和求和即得结论。
+
+乘上比较式中的系数后，重叠项和中心项的贡献都趋于零。还需控制行列拥挤度和匹配均值偏差。[三元组独立性](lean/Counting/Complements/MatchRecord.lean) · [条件期望界](lean/Counting/Complements/MatchGate.lean) · [重叠求和](lean/Counting/Complements/MatchOverlap.lean)
 
 [英文证明](paper/counting/optimal.md#hard-cutoffs-for-slot-matchings) · [匹配界](lean/Counting/Complements/MatchCutoff.lean) · [逐组比较](lean/Counting/Complements/MatchLocal.lean) · [实际计数分解](lean/Counting/Complements/MatchSecond.lean) · [整段重排与第二轮误差界](lean/Counting/Complements/MatchResample.lean) · [穷举核验](tools/check_matches.py)
 

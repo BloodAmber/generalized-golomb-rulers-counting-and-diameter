@@ -177,7 +177,9 @@ $$
 
 Select flags with probabilities $c_{uv}/D$. For a high insertion the updated state is $(p,q,s+u+v-uv)$. For a low insertion it is $(p+v,q+u,s-uv)$. In both cases the subtraction removes the old pair when both flags are set. The [local action](../../lean/Counting/Complements/StageAction.lean) and [branch average](../../lean/Counting/Complements/StageBranch.lean) count all four possibilities, including overlaps. For the central stage $h=i$ there are only high insertions. Every slot touching an $i$ is available, since a low next to $i$ would violate the bound. The common count $s$ increases by one with probability $(2B-s)/D$ and otherwise stays fixed. See [the central step](../../lean/Counting/Complements/StageCenter.lean).
 
-These probabilities depend only on the current stage state and deterministic counts. Therefore the conditional law of the final pair of counts given the entire past before this stage is constant. Each noncentral pair contains a low and can never be split by a later insertion. No later letter can create another pair of these types. The central stage is last. Iterated conditioning now proves independence. The auxiliary count of $(h,h)$ for $2i<T$ may change later and is excluded from the independence claim.
+These probabilities depend only on the current stage state and deterministic counts. Therefore the conditional law of the final pair of counts given the entire past before this stage is constant. Each noncentral pair contains a low and can never be split by a later insertion. No later letter can create another pair of these types. The central stage is last. Iterated conditioning now proves independence. The auxiliary count of $(h,h)$ for $2i<T$ may change later. To retain it, let $Z_i$ count these pairs immediately after stage $i$. Equivalently, delete all letters strictly between $i$ and $T-i$ in the final word before counting them. These are exactly the letters inserted after this stage.
+
+**Independence of stage records.** The triples $(P_i,Q_i,Z_i)$ are mutually independent over stages before screening. Indeed the same transition probabilities determine the entire triple given the preceding history. Each triple starts at zero, and the high and low insertion counts are deterministic. Save the third coordinate at stage completion. Later insertions leave this saved value unchanged, as deleting those insertions recovers the earlier word. The first two coordinates persist in the actual word as shown above. Thus the conditional expectation of any test of the last triple is its ordinary expectation. Removing one test at a time from a product proves the claim. At the central stage all three coordinates coincide. See the [insertion proof](../../lean/Counting/Complements/MatchFrozen.lean) and [joint law](../../lean/Counting/Complements/MatchRecord.lean).
 
 Equivalently start with a terminal function $f_i(p,q)$ and, in reverse insertion order for this stage, replace its value at each state by the weighted mean at its successors. Evaluate at the zero state. For the center use $f_i(s,s)$. This is the [backward evaluation](../../lean/Counting/Complements/StageFactor.lean) used in Lean. Only one stage changes its test at each step. Multiplication of the resulting factors gives the joint expectation without enumerating full words.
 
@@ -744,7 +746,42 @@ $$
 
 A high anchor is at least $q$, and two high anchors sum to at least $T+2$. Thus the only slot edges of sum $T+1$ join $q$ to $i$. Conversely every such pair crosses a slot boundary. Sentinels never contribute. The score after permutation is exactly $X'_i$, counting both ends even for a singleton list. Consequently $W$ changes to $W-X_i+X'_i$.
 
-For each fixed slot count, every fixed permutation acts bijectively on the words with that count. Average the test over these words, then over permutations, and finally over slot counts with their original probabilities. This proves the required identity separately for each cut, with no independence assumption between cuts. The [finite checks](../../tools/check_matches.py) also compare small examples with the matching model. Bounding the sum of the averaged errors asymptotically remains open.
+For each fixed slot count, every fixed permutation acts bijectively on the words with that count. Average the test over these words, then over permutations, and finally over slot counts with their original probabilities. This proves the required identity separately for each cut, with no independence assumption between cuts. The [finite checks](../../tools/check_matches.py) also compare small examples with the matching model. We next bound the overlap and central terms. The sum of the mean discrepancies and the contribution of $\mu_i C_i$ still require estimates.
+
+### Overlap after the first test
+
+Write $\mathbb E_*$ for expectation after the first test. For $K\ge2$ and $0\le t\le K+1$ we have
+
+$$
+ \sum_{i=2}^{\lfloor T/2\rfloor}\mathbb E_*J_i
+ \le 4e^2(1+\log K),\qquad \mathbb E_* S\le 2e^2.
+$$
+
+**Conditioning a stage record.** Fix stage $j$, write $Y_j$ for its contribution to $M_T$ and $R'=M_T-Y_j$. Let $F$ be any nonnegative function of its triple. Both $F$ and $\mathbf1_{Y_j=0}$ are independent of $R'$ before screening. Put $p=\Pr(Y_j=0)$. Whenever $p>0$ and the conditioning event has positive probability,
+
+$$
+ \mathbb E[F\mid M_T\le b]\le \mathbb E F/p.
+$$
+
+Indeed the numerator before normalization is at most $\mathbb E F\Pr(R'\le b)$ and the denominator is at least $p\Pr(R'\le b)$. Equivalently, if $\mathbb E F\le mp$ with $m\ge0$, bound $(F-m)\mathbf1_{M_T\le b}$ from above by $(F-m\mathbf1_{Y_j=0})\mathbf1_{R'\le b}$ and take expectations. This is the [finite screening lemma](../../lean/Counting/Complements/MatchGate.lean). In the greedy inventory the single-stage zero-hit estimate in Section 7 gives $p\ge e^{-2}$, including stage one where $p=1$.
+
+**Saved pairs.** Suppose $2j<T$. At stage $j$ put $B=K+1-j$, $n=j-1$, $R=1+t+n(B+1)$ and $D=R+B$. Just after the high insertions the expected number of high-high pairs of the new value is $B(B-1)/(D-1)$ by the occupied-slot computation in Section 7. Each such pair corresponds to one of the $D$ slots. Inserting the lows selects $n$ slots uniformly without replacement, so each pair survives with probability $(D-n)/D$. Equivalently, with $z$ pairs and $d$ slots left, one draw decreases the expected count by $z/d$. As $D-1=t+jB+j-1\ge jB$ and $B\le K$,
+
+$$
+ \mathbb E Z_j=\frac{D-n}{D}\frac{B(B-1)}{D-1}\le K/j,\qquad
+ \mathbb E_* Z_j\le e^2 K/j.
+$$
+
+For odd $T$, take $j=\lfloor T/2\rfloor$. No letters are deleted, so $S=Z_j$ and $K/j\le2$. Even $T$ gives $S=0$.
+
+**Counting double hits.** At cut $i=j+1$ the anchors are precisely the stage-$j$ word with two sentinels. A row has both flags exactly when its anchors are both $T-j$. Every such pair defines a slot, so the number of these rows is $Z_j$. Of the columns at most $j$ have both flags since each consumes at least one copy of $i$. The number of slots is $N=1+t+j(K+1-j)$ by the inventory calculation in Section 7. Indeed every earlier low blocks two distinct slots among all gaps between successive anchors. Thus $2N\ge jK$. A cell contributes to $J_i$ only when both flags occur on each side, and then its numerator contribution is two. Hence
+
+$$
+ J_{j+1}\le 2Z_j j/N\le4 Z_j/K,\qquad
+ \mathbb E_*J_{j+1}\le 4e^2/j.
+$$
+
+Sum over $1\le j\le\lfloor K/2\rfloor$ and use the harmonic sum bound. The factors $2/m$ and $7/\sqrt m$ in the comparison make these two contributions vanish. See the [saved-pair estimate](../../lean/Counting/Complements/MatchResidual.lean) and the [overlap sum](../../lean/Counting/Complements/MatchOverlap.lean).
 
 [Swap](../../lean/Counting/Complements/MatchSwap.lean) · [Matrix bound](../../lean/Counting/Complements/MatchOperator.lean) · [Cutoff](../../lean/Counting/Complements/MatchCutoff.lean) · [Endpoint marks](../../lean/Counting/Complements/MatchFlags.lean) · [Mixtures](../../lean/Counting/Complements/MatchMixture.lean) · [Local comparison](../../lean/Counting/Complements/MatchLocal.lean) · [Second distance](../../lean/Counting/Complements/MatchSecond.lean)
 

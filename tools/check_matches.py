@@ -113,6 +113,19 @@ def check_resampling(tables):
             assert actual[hits] * scale == ways * size
 
 
+def check_records(histogram):
+    """Verify the full joint law of the three coordinates saved at each stage."""
+    total = sum(histogram.values())
+    marginals = [Counter() for _ in next(iter(histogram))]
+    for records, count in histogram.items():
+        for marginal, record in zip(marginals, records):
+            marginal[record] += count
+    assert len(histogram) == prod(map(len, marginals))
+    for records, count in histogram.items():
+        assert count * total**(len(records)-1) == prod(
+            marginal[record] for marginal, record in zip(marginals, records))
+
+
 def check_dominance(histogram):
     """Test every stage subset and all distinct cutoffs by integer cross products."""
     total = sum(histogram.values())
@@ -136,6 +149,7 @@ def verify(K, t):
     stock = [0, 0, *range(1, K+1), t]
     grouped = defaultdict(Counter)
     histogram = Counter()
+    records = Counter()
     screened = defaultdict(Counter)
     total = 0
     for w in words(T, stock):
@@ -144,6 +158,14 @@ def verify(K, t):
         first = Counter(min(x, y) for x, y in zip(w, w[1:]) if x+y == T)
         assert t + sum(first.values()) == pair[0]
         histogram[tuple(first[j] for j in range(1, T//2+1))] += 1
+        pairs = Counter(zip(w, w[1:]))
+        saved = []
+        for j in range(1, T//2+1):
+            q = T-j
+            early = [x for x in w if x <= j or x >= q]
+            z = sum(a == b == q for a, b in zip(early, early[1:]))
+            saved.append((pairs[j, q], pairs[q, j], z))
+        records[tuple(saved)] += 1
         grouped[stages][scores, pair] += 1
         if pair[0] <= K+1:
             for i, hits in enumerate(scores, 2):
@@ -151,6 +173,9 @@ def verify(K, t):
                 assert sum((a & b).bit_count() for a, b in slots) == hits
                 rows = tuple(sorted(a for a, _ in slots))
                 cols = Counter(b for _, b in slots)
+                assert len(rows) == 1+t+(i-1)*(K+2-i)
+                assert rows.count(3) == saved[i-2][2]
+                assert cols[3] <= i-1
                 key = i, rows, tuple(cols[j] for j in range(4)), pair[1]-hits
                 screened[key][hits] += 1
         total += 1
@@ -178,6 +203,7 @@ def verify(K, t):
         for (scores, pair), count in joint.items():
             assert pair == (t+hits[T], hits[T+1]+sum(scores))
             assert count == size*prod(law[x] for law, x in zip(laws, scores))
+    check_records(records)
     check_dominance(histogram)
     check_resampling(screened)
     print(K, t, total, len(grouped), len(screened))

@@ -749,6 +749,45 @@ $$
 
 [英文证明](paper/counting/optimal.md#local-statistics-after-the-first-test) · [精确公式](lean/Counting/Complements/BandPolynomial.lean) · [接受率](lean/Counting/Complements/BandAccept.lean) · [联合上界](lean/Counting/Complements/BandTransfer.lean) · [重叠窗口](lean/Counting/Complements/BandColors.lean)
 
+### 保留跨界项的短窗口公式
+
+现在把距离 $T$ 到 $T+d-1$ 的所有项都计入，要求 $2(d-1)<T$。在上节的倾斜分布下，把连续 $d$ 行编成一组，末组可以不足 $d$ 行。对非负权重 $\theta_k$ 记
+
+$$
+ C_i=\sum_{\lfloor j/d\rfloor=i}\sum_{k=0}^{d-1}\theta_k Y_{j,k},
+ \qquad f_i=e^{-C_i}.
+$$
+
+前 $i$ 组只用到 $j<id$ 的行。跳过第 $i$ 组后，余下各组的行号满足 $j\ge id+d\ge id+1+k$。取切口 $c=id+1$，就能应用分离定理。相邻两组仍然可以相关。这样每一项都保留了，包括之前横跨切口的项。
+
+设共 $n$ 组，$Z(i,k)$ 是从第 $i$ 组起连续 $k$ 个因子之积的倾斜期望，$Z(i,0)=1$。整段期望等于联合拉普拉斯变换
+
+$$
+ Z(0,n)=\mathbb E_z\exp\left(-\sum_{k=0}^{d-1}
+ \theta_k(M_{T+k}-b_{T+k})\right).
+$$
+
+**窗口定理。** 只要 $0\le f_i\le1$，隔开一组的前后两段独立，且各组平均损失 $\mathbb E_z(1-f_i)\le\varepsilon\le q(1-q)$，$0<q\le1$，就有下式。取 $a_j=\max(0,j-2m)$，令
+
+$$
+ W(n,m)=\prod_{j=0}^{n-1}\frac{Z(a_j,j-a_j+1)}{Z(a_j,j-a_j)}.
+$$
+
+则
+
+$$
+ \left|\log\frac{Z(0,n)}{W(n,m)}\right|
+ \le\frac{n}{q}\left(\frac{2\varepsilon}{q^4}\right)^m.
+$$
+
+关键是比较保留全部历史和仅保留最近若干组时，下一个因子对期望的影响。把两个比值交叉相乘再相减，删去中间一个因子后，前后两段分离，差恰好为零。把该因子恢复时，差可以拆成两项，每项都含有一个损失因子。每向前推进两组，差的上界就多乘 $2\varepsilon$。同时每个条件比值都不低于 $q$，控制分母后就得到上式。英文正文给出了逐步证明。
+
+特别地，若每组 $\mathbb E_z C_i\le1/10$，可以取 $q=4/5$、$\varepsilon=1/10$、$m=\lceil4\log(n+1)\rceil$。每次只需连续至多 $2m+1$ 组的期望，对数误差至多 $5/[4(n+1)]$。组数趋于无穷时，变换值与窗口公式之比趋于一。
+
+**适用范围。** 这里逼近的是指数加权的联合变换。要得到所有距离都满足容量上限的概率，还需控制从变换恢复联合计数的误差。窗口本身的计算成本也需另行分析。
+
+[英文证明](paper/counting/optimal.md#a-short-window-for-the-entire-joint-transform) · [两步抵消](lean/Counting/Complements/BandContract.lean) · [窗口定理](lean/Counting/Complements/BandWindow.lean) · [完整距离带](lean/Counting/Complements/BandTransform.lean) · [显式界与极限](lean/Counting/Complements/BandShort.lean)
+
 ### 重叠三元组的联合计数
 
 只看一个距离时，两个方向的联合概率矩阵秩至多为二。把距离增加到两个，这个结论就可能失效。取 $T=10$，间距为 $2,3,7,8,12$，共有 36 个合法排列。行记录递增相邻对中和为 10 和 11 的个数，列记录递减方向的同样两个数。两轴都按 $(0,0),(0,1),(1,0),(2,0)$ 排列。[穷举](tools/check_orientation.py)得到

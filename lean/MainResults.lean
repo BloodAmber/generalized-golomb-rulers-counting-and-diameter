@@ -12,6 +12,7 @@ import Counting.Complements.MaskExample
 import Counting.Complements.MaskBlocks
 import Counting.Complements.BandLaw
 import Counting.Complements.BandColors
+import Counting.Complements.BandShort
 import Counting.Complements.BandPolynomial
 import Counting.Complements.BandSharp
 import Counting.Complements.StableBernoulli
@@ -323,6 +324,28 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms ComplementPairs.Stage.Threshold.marked_partition
 #check ComplementPairs.Stage.Threshold.screened_partition
 #print axioms ComplementPairs.Stage.Threshold.screened_partition
+#check LocalChain.Chain.contract
+#print axioms LocalChain.Chain.contract
+#check LocalChain.Chain.forget
+#print axioms LocalChain.Chain.forget
+#check LocalChain.Chain.window_prod
+#print axioms LocalChain.Chain.window_prod
+#check LocalChain.Chain.window_bound
+#print axioms LocalChain.Chain.window_bound
+#check LocalChain.Chain.window_limit
+#print axioms LocalChain.Chain.window_limit
+#check ComplementPairs.Stage.Threshold.BandData.whole
+#print axioms ComplementPairs.Stage.Threshold.BandData.whole
+#check ComplementPairs.Stage.Threshold.BandData.transform_bound
+#print axioms ComplementPairs.Stage.Threshold.BandData.transform_bound
+#check ComplementPairs.Stage.Threshold.BandData.transform_limit
+#print axioms ComplementPairs.Stage.Threshold.BandData.transform_limit
+#check ComplementPairs.Stage.Threshold.BandData.good_of_cost
+#print axioms ComplementPairs.Stage.Threshold.BandData.good_of_cost
+#check ComplementPairs.Stage.Threshold.BandData.short_bound
+#print axioms ComplementPairs.Stage.Threshold.BandData.short_bound
+#check ComplementPairs.Stage.Threshold.BandData.short_limit
+#print axioms ComplementPairs.Stage.Threshold.BandData.short_limit
 #check ComplementPairs.Stage.boundary_covariance
 #print axioms ComplementPairs.Stage.boundary_covariance
 #check ComplementPairs.Stage.bidirectional

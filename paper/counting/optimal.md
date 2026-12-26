@@ -563,6 +563,92 @@ Group indices by residue modulo $d$. Windows within a class are disjoint, so the
 
 [Weighted separation](../../lean/Counting/Complements/BandTilt.lean) · [Blocks](../../lean/Counting/Complements/BandBlocks.lean) · [Exact screening](../../lean/Counting/Complements/BandPolynomial.lean) · [Acceptance](../../lean/Counting/Complements/BandAccept.lean) · [Comparison](../../lean/Counting/Complements/BandTransfer.lean) · [Overlapping windows](../../lean/Counting/Complements/BandColors.lean)
 
+### A short window for the entire joint transform
+
+We now retain **all** cells, including those that cross a cut. We first give a relative estimate for products of one-dependent factors. The proof uses only a one-site separation identity, positivity and a uniform bound on the expected loss. It allows nonstationary laws and factors that can vanish.
+
+**Window theorem.** Let $0\le f_i\le1$ for $i\ge0$. Assume that tests of factors strictly before $i$ are independent of products of factors starting at $i+1$. It suffices to have this factorization for products of past factors and their complements on distinct sites. A finite chain can be extended by ones. Put
+
+$$
+ Z(i,k)=\mathbb E\prod_{j=i}^{i+k-1} f_j,\qquad Z(i,0)=1.
+$$
+
+Suppose $\mathbb E(1-f_i)\le\varepsilon$ for all $i$, with $0<q\le1$ and $0\le\varepsilon\le q(1-q)$. For a nonnegative integer $m$ let $a_j=\max(0,j-2m)$ and set
+
+$$
+ W(n,m)=\prod_{j=0}^{n-1}\frac{Z(a_j,j-a_j+1)}{Z(a_j,j-a_j)},\qquad
+ \rho=\frac{2\varepsilon}{q^4}.
+$$
+
+All denominators and numerators are positive, and
+
+$$
+ \left|\log\frac{Z(0,n)}{W(n,m)}\right|\le\frac{n}{q}\rho^m.
+$$
+
+For fixed $q,\varepsilon$ with $\rho<1$, choosing $m$ so that $n\rho^m\to0$ gives relative error tending to zero, also when the law varies with $n$. The longest window uses at most $2m+1$ factors.
+
+**One-step lower bound.** Write $P_{i,k}$ for the product in $Z(i,k)$. If $A\ge0$ depends on sites strictly before $i$, then
+
+$$
+ \mathbb E[A f_i(1-f_{i+1})]\le\mathbb E[A(1-f_{i+1})]\le\varepsilon\mathbb E A.
+$$
+
+Thus $Z(i,k+1)\ge qZ(i,k)$ by induction. The first step uses $1-\varepsilon\ge q$. Thereafter the loss at the next step is at most $\varepsilon Z(i,k)$, which is at most $(1-q)Z(i,k+1)$.
+
+**Cancellation across a missing site.** For nonnegative past tests $A,B$ at $i$ write $L_k(A)=\mathbb E[A P_{i,k}]$ and
+
+$$
+ D_{i,k}(A,B)=L_{k+1}(A)L_k(B)-L_k(A)L_{k+1}(B).
+$$
+
+The key estimate is
+
+$$
+ |D_{i,2m}(A,B)|\le (2\varepsilon)^m(\mathbb E A)\,\mathbb E B.
+$$
+
+At $m=0$ both products in the difference lie between zero and $\mathbb E A\,\mathbb E B$. For the induction write $U=A f_i$, $V=B f_i$, $g=f_{i+1}$ and $D=D_{i+2,k}$. Then $D(U,V)=0$ because the site $i+1$ is absent and each future product factors from both past tests. Bilinearity gives
+
+$$
+ D_{i,k+2}(A,B)=D(Ug,Vg)=-D(U(1-g),V)-D(Ug,V(1-g)).
+$$
+
+Each term carries one loss. The preceding one-step estimate bounds $\mathbb E[U(1-g)]$ by $\varepsilon\mathbb E A$ and $\mathbb E[V(1-g)]$ by $\varepsilon\mathbb E B$. The other test is bounded by its original value. Applying the induction hypothesis to the two terms proves the estimate. No separation of neighbouring sites has been used.
+
+**Passing to ratios.** For $j=i+2m$ take $A=P_{0,i}$ and $B=1$. The two products in the determinant are
+
+$$
+ Z(0,j+1)Z(i,2m),\qquad Z(0,j)Z(i,2m+1).
+$$
+
+Both are at least $q^{4m+1}Z(0,i)$. For positive $x,y$, the difference of their logarithms has absolute value at most $|x-y|/\min(x,y)$ by $\log u\le u-1$. Consequently the error in one log ratio is at most $\rho^m/q$. For $j<2m$ the ratio is exact. Sum and telescope to prove the theorem.
+
+**Application to the full band.** Under the tilted law $\mathbb E_z$ above take $d\ge1$, $2(d-1)<T$, and weights $\theta_k\ge0$. Partition rows by $i=\lfloor j/d\rfloor$ into $n=\lfloor\lfloor T/2\rfloor/d\rfloor+1$ groups and define
+
+$$
+ C_i=\sum_{\lfloor j/d\rfloor=i}\sum_{k=0}^{d-1}\theta_k Y_{j,k},
+ \qquad f_i=e^{-C_i}.
+$$
+
+Groups before $i$ use only rows $j<id$. Groups starting at $i+1$ have $j\ge id+d\ge id+1+k$ for each $k<d$. Thus the cut $c=id+1$ separates them. If the cut is out of range the future factors are one. This verifies the required independence even though consecutive groups can interact. Summing by columns now gives
+
+$$
+ Z(0,n)=\mathbb E_z\exp\left(-\sum_{k=0}^{d-1}
+ \theta_k(M_{T+k}-b_{T+k})\right).
+$$
+
+For example, if each $\mathbb E_z C_i\le1/10$, then $1-e^{-C_i}\le C_i$ permits $q=4/5$, $\varepsilon=1/10$. Here $\rho=125/256\le e^{-1/2}$ by $1+x\le e^x$. Taking $m=\lceil4\log(n+1)\rceil$ gives
+
+$$
+ \left|\log\frac{Z(0,n)}{W(n,m)}\right|
+ \le \frac{5}{4(n+1)}.
+$$
+
+This is a relative approximation to a joint Laplace transform under a specified change of measure. The small-cost condition concerns the chosen weights and inventory. The theorem does not bound the cost of computing a window expectation or justify extracting rare joint coefficients from a real-axis approximation.
+
+[Chain](../../lean/Counting/Complements/BandChain.lean) · [Cancellation](../../lean/Counting/Complements/BandContract.lean) · [Ratios](../../lean/Counting/Complements/BandRatios.lean) · [Window theorem](../../lean/Counting/Complements/BandWindow.lean) · [Grouping](../../lean/Counting/Complements/BandStripes.lean) · [Transform](../../lean/Counting/Complements/BandTransform.lean) · [Explicit bound](../../lean/Counting/Complements/BandShort.lean)
+
 ## 9. Rank bounds for transition tables
 
 The rank-two formula in Section 7 need not persist across distances. For instance take $T=10$ and the multiset $2,3,7,8,12$. Both distances 10 and 11 arise only from adjacent pairs. Index the rows by the counts of increasing pairs of sums 10 and 11, and the columns by the analogous decreasing counts. In the order $(0,0),(0,1),(1,0),(2,0)$ on both axes, [direct enumeration](../../tools/check_orientation.py) gives the count matrix

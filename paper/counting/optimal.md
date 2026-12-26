@@ -746,7 +746,7 @@ $$
 
 A high anchor is at least $q$, and two high anchors sum to at least $T+2$. Thus the only slot edges of sum $T+1$ join $q$ to $i$. Conversely every such pair crosses a slot boundary. Sentinels never contribute. The score after permutation is exactly $X'_i$, counting both ends even for a singleton list. Consequently $W$ changes to $W-X_i+X'_i$.
 
-For each fixed slot count, every fixed permutation acts bijectively on the words with that count. Average the test over these words, then over permutations, and finally over slot counts with their original probabilities. This proves the required identity separately for each cut, with no independence assumption between cuts. The [finite checks](../../tools/check_matches.py) also compare small examples with the matching model. We next bound the overlap and central terms. The sum of the mean discrepancies and the contribution of $\mu_i C_i$ still require estimates.
+For each fixed slot count, every fixed permutation acts bijectively on the words with that count. Average the test over these words, then over permutations, and finally over slot counts with their original probabilities. This proves the required identity separately for each cut, with no independence assumption between cuts. The [finite checks](../../tools/check_matches.py) also compare small examples with the matching model. We next bound the overlap and central terms. We then bound the crowding and mean discrepancies to obtain the two-test count.
 
 ### Overlap after the first test
 
@@ -784,6 +784,65 @@ $$
 Sum over $1\le j\le\lfloor K/2\rfloor$ and use the harmonic sum bound. The factors $2/m$ and $7/\sqrt m$ in the comparison make these two contributions vanish. See the [saved-pair estimate](../../lean/Counting/Complements/MatchResidual.lean) and the [overlap sum](../../lean/Counting/Complements/MatchOverlap.lean).
 
 [Swap](../../lean/Counting/Complements/MatchSwap.lean) · [Matrix bound](../../lean/Counting/Complements/MatchOperator.lean) · [Cutoff](../../lean/Counting/Complements/MatchCutoff.lean) · [Endpoint marks](../../lean/Counting/Complements/MatchFlags.lean) · [Mixtures](../../lean/Counting/Complements/MatchMixture.lean) · [Local comparison](../../lean/Counting/Complements/MatchLocal.lean) · [Second distance](../../lean/Counting/Complements/MatchSecond.lean)
+
+### Relative enumeration after two tests
+
+Let $V_{K,t}$ be the number of distinct adjacency-valid words in the greedy inventory. Let $D_{K,t}$ count those also satisfying $M_{K+2}\le K+1$ and $M_{K+3}\le K+2$. These words may still violate a later constraint. Uniformly for integers $0\le t\le K$,
+
+$$
+ D_{K,t}\sim \frac{1}{2} V_{K,t} A_{K,t}\qquad(K\to\infty).
+$$
+
+Here $A_{K,t}$ is the single-point approximation of Section 7. The [Lean count theorem](../../lean/Counting/Complements/MatchTwo.lean) uses the adjacency product divided by the multiplicity factorials for $V_{K,t}$. Equivalently, for each $0\le j\le\lfloor K/2\rfloor$ put $R=1+t+j(K+1-j)$ and $H=K-j$. Multiply $\binom{R+H-1}{H}$ over all stages and $\binom{R+H}{j}$ over noncentral stages. These factors distribute identical high letters into slots and select slots for the lows. Unique deletion in reverse stage order gives the same count.
+
+More precisely, let $m=2\lfloor K/2\rfloor$, $L=1+\log K$ and $p_*=\Pr_*(M_{K+3}\le K+2)$. For $K\ge2$,
+
+$$
+ |p_*-\frac{1}{2}|\le (4e^2+8)L\,\frac2m+
+ (14L+2e^2)\frac7{\sqrt m}+\frac{27}{\sqrt m}.
+$$
+
+**Row and column deficits.** Fix a cut $i=j+1$. Write $B=K+1-j$ for the multiplicity of $q=T-j$ and $N=jB+1+t$ for the number of slots. Let $a,b,u,v$ be the sums of the four flags $a_x,b_x,u_y,v_y$ respectively. Let $Y_l$ count the first-test pairs of stage $l$, counting an equal pair only once. Then
+
+$$
+ 0\le a,b\le B,\quad 2B-a-b\le2Y_j,\qquad
+ 0\le u,v\le j,\quad 2j-u-v\le2Y_i.
+$$
+
+Indeed each $q$ is a left anchor of a slot unless its next anchor is low. In that case no intervening list is possible. The next letter is at most $j$ and must be at least $T-q=j$. The loss thus counts pairs $(q,j)$. The reverse orientation gives the other row loss. Each copy of $i$ belongs to a list. Unless it starts the list, its predecessor lies in $[i,T-i]$ and must be at least $T-i$, forcing equality. The end flag works in reverse. At $2i=T$ the same equal pair can cause both losses, explaining the factor two.
+
+The mean is $\mu_i=(au+bv)/N$ and $C_i=(a+b+u+v)/N$. Since $j\le B$, $jB\le N\le jB+3B$, we get $\mu_i\le2$ and $C_i\le4/j$. Moreover
+
+$$
+ 2N-au-bv\le 2(N-jB)+j(2B-a-b)+B(2j-u-v)
+ \le B(6+2Y_j+2Y_i).
+$$
+
+The first inequality drops the nonnegative products $(B-a)(j-u)$ and $(B-b)(j-v)$. Divide by $N$ and use the earlier bound $\mathbb E_*Y_l\le2$. Harmonic summation gives the [two remaining estimates](../../lean/Counting/Complements/MatchPoint.lean)
+
+$$
+ \sum_i\mathbb E_*(\mu_i C_i)\le8L,\qquad
+ \sum_i\mathbb E_*|2-\mu_i|\le14L.
+$$
+
+**Poisson reflection at the cutoff.** For a general $m\ge1$ and an integer $m\le b\le m+3$, write $p_k=\Pr(P=k)$ for $P$ Poisson of mean $m$, $h(k)=\mathbf1_{k\le b}$ and $\alpha=\mathbb E h(P)$. Take the Stein solution $f$ above with $f(0)=0$, $m f(y+1)-y f(y)=h(y)-\alpha$, $|f|\le7/\sqrt m$ and first differences bounded by $2/m$. Define $U_k=kp_k f(2b+2-k)$, extending $f$ by zero at negative indices. For $k\le2b+1$ set $y=2b+1-k$. Since $h(y)=1-h(k)$ and $(k+1)p_{k+1}=mp_k$,
+
+$$
+ (1-h(k)-\alpha)p_k+U_{k+1}-U_k
+ =p_k\big[(m-k)(f(y+1)-f(y))+(2m-2b-1)f(y)\big].
+$$
+
+The absolute value is at most $p_k(2|m-k|/m+49/\sqrt m)$. For $k>2b+1$ both flux terms vanish, and the same bound holds since $k-m\ge m$. Summing cancels the differences as $U_0=0$ and $U_k$ eventually vanishes. Shifting the Poisson recurrence once and twice gives $\mathbb E P=m$ and $\mathbb E[P(P-1)]=m^2$. Thus $\mathbb E(P-m)^2=m$, and $|x|\le\sqrt m+x^2/\sqrt m$ gives $\mathbb E|P-m|\le2\sqrt m$. Consequently $|1-2\alpha|\le53/\sqrt m$, so $|\alpha-1/2|\le27/\sqrt m$. See the [pointwise identity and bound](../../lean/Counting/Complements/MatchReflect.lean) and [summation](../../lean/Counting/Complements/MatchHalf.lean).
+
+Apply this with $b=K+2$, hence $b-m$ is two or three. Combining the four error terms in the matching comparison proves the [displayed bound](../../lean/Counting/Complements/MatchSecondBound.lean). Its right side is $O((1+\log K)/\sqrt K)$, independently of $t$. Finally $D_{K,t}=V_{K,t}F_{K,t}p_*$. The [conditional limit](../../lean/Counting/Complements/MatchRate.lean) and the relative estimate for $F_{K,t}$ prove the claim even for exponentially small first-test probabilities.
+
+For an [explicit relative bound](../../lean/Counting/Complements/MatchExplicit.lean), denote the displayed upper bound for $|p_*-1/2|$ by $\delta_K$. Under the size condition in the first-test theorem, $V_{K,t}A_{K,t}/2>0$. Since $0\le p_*\le1$, expanding $2p_*(F_{K,t}/A_{K,t}-1)+2(p_*-1/2)$ gives
+
+$$
+ \left|\frac{D_{K,t}}{V_{K,t}A_{K,t}/2}-1\right|
+ \le 2\frac{16 C^2 E_K}{r\sqrt K}+2\delta_K,
+ \qquad r=e^{-2},\quad C=1+1/r,\quad E_K=10+8\log K.
+$$
 
 ## 9. Rank bounds for transition tables
 

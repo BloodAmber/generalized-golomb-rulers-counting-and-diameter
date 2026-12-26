@@ -176,6 +176,16 @@ def verify(K, t):
                 assert len(rows) == 1+t+(i-1)*(K+2-i)
                 assert rows.count(3) == saved[i-2][2]
                 assert cols[3] <= i-1
+                j, B = i-1, K+2-i
+                a = rows.count(1) + rows.count(3)
+                b = rows.count(2) + rows.count(3)
+                u, v = cols[1]+cols[3], cols[2]+cols[3]
+                assert (B-a, B-b) == (saved[j-1][1], saved[j-1][0])
+                assert (j-u, j-v) == (saved[i-1][1], saved[i-1][0])
+                mean_num = a*u + b*v
+                assert j * mean_num * (a+b+u+v) <= 8 * len(rows)**2
+                assert 0 <= j * (2*len(rows)-mean_num) <= (
+                    6+2*first[j]+2*first[i])*len(rows)
                 key = i, rows, tuple(cols[j] for j in range(4)), pair[1]-hits
                 screened[key][hits] += 1
         total += 1

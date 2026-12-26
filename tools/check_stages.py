@@ -154,6 +154,20 @@ def first_log_approx(K, t):
             + peak + log(fsum(exp(x-peak) for x in terms)))
 
 
+def two_log_count(K, t):
+    """Log of the asymptotic count after both tests, for K >= 2 and 0 <= t <= K."""
+    if K < 2 or not 0 <= t <= K:
+        raise ValueError("expected K >= 2 and 0 <= t <= K")
+    terms = [first_log_approx(K, t), -log(2)]
+    for j in range(K//2+1):
+        slots = 1+t+j*(K+1-j)
+        high = K-j
+        terms.append(log(comb(slots+high-1, high)))
+        if 2*j < K:
+            terms.append(log(comb(slots+high, j)))
+    return fsum(terms)
+
+
 def first_test(K, t):
     """Fraction meeting the first unsaturated capacity for the greedy LM inventory."""
     hist = Counter({0: 1})

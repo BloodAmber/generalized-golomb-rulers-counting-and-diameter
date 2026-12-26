@@ -864,9 +864,62 @@ $$
 
 在切口 $i=j+1$，两端都带标记的行数恰为 $Z_j$，因为去掉虚标记的锚点序列就是第 $j$ 阶段结束时的排列。两端带标记的列数至多为 $j$，因为每列至少用掉一个 $i$。按之前各阶段高值增加、低值消耗的槽数求和得 $N=1+t+j(K+1-j)\ge jK/2$。只有行列两侧都命中的格子对 $J_i$ 有贡献，每个贡献 $2/N$。所以 $J_{j+1}\le 2Z_jj/N\le4Z_j/K$。取条件期望再对 $j$ 作调和求和即得结论。
 
-乘上比较式中的系数后，重叠项和中心项的贡献都趋于零。还需控制行列拥挤度和匹配均值偏差。[三元组独立性](lean/Counting/Complements/MatchRecord.lean) · [条件期望界](lean/Counting/Complements/MatchGate.lean) · [重叠求和](lean/Counting/Complements/MatchOverlap.lean)
+乘上比较式中的系数后，重叠项和中心项的贡献都趋于零。下节控制行列拥挤度和匹配均值偏差。[三元组独立性](lean/Counting/Complements/MatchRecord.lean) · [条件期望界](lean/Counting/Complements/MatchGate.lean) · [重叠求和](lean/Counting/Complements/MatchOverlap.lean)
 
 [英文证明](paper/counting/optimal.md#hard-cutoffs-for-slot-matchings) · [匹配界](lean/Counting/Complements/MatchCutoff.lean) · [逐组比较](lean/Counting/Complements/MatchLocal.lean) · [实际计数分解](lean/Counting/Complements/MatchSecond.lean) · [整段重排与第二轮误差界](lean/Counting/Complements/MatchResample.lean) · [穷举核验](tools/check_matches.py)
+
+### 前两轮筛选的相对渐近枚举
+
+设 $K\ge2$，$0\le t\le K$，$T=K+2$。记贪心库存中满足相邻和限制的不同排列数为 $V_{K,t}$，其中同时满足 $M_T\le K+1$ 和 $M_{T+1}\le K+2$ 的排列数为 $D_{K,t}$。使用前文第一条限制的近似式 $A_{K,t}$，一致地有
+
+$$
+ D_{K,t}\sim \frac12 V_{K,t}A_{K,t}.
+$$
+
+计算 $V_{K,t}$ 时，对 $j=0,\ldots,\lfloor K/2\rfloor$ 取 $R=1+t+j(K+1-j)$、$H=K-j$。每阶段有 $\binom{R+H-1}{H}$ 种方式把相同高值放入各槽。若 $2j<K$，还需乘上 $\binom{R+H}{j}$，对应选取插入低值的位置。反向删除可唯一恢复历史，故各阶段因子相乘就是 $V_{K,t}$。这给出了无需枚举全部排列的两轮公式。通过两轮的排列仍可能违反后续距离限制。
+
+**第二轮条件通过率。** 令 $m=2\lfloor K/2\rfloor$、$L=1+\log K$，首轮通过后再通过第二轮的概率记为 $p_*$。我们证明
+
+$$
+ |p_*-\frac{1}{2}|\le\delta_K
+ =(4e^2+8)L\frac2m+(14L+2e^2)\frac7{\sqrt m}+\frac{27}{\sqrt m}.
+$$
+
+固定切口 $i=j+1$，令 $B=K+1-j$ 为 $q=T-j$ 的重数，$N=jB+1+t$ 为槽数。将左右锚点标记和首尾标记分别求和，记为 $a,b,u,v$。用 $Y_l$ 表示第 $l$ 阶段的首轮命中数。每个 $q$ 都可作左锚点，除非下一个锚点小于 $i$。此时两者直接相邻，后者至多为 $j$，由相邻和限制又至少为 $j$，故行标记的损失恰好来自 $(q,j)$。右锚点情形方向相反。类似地，每个 $i$ 都在某段中。若它不在段首，则前一项至多为 $T-i$，又至少为 $T-i$，所以列标记的损失来自互补对。段尾情形同理。中心阶段同一个相等对可损失两个标记。因此
+
+$$
+ 0\le a,b\le B,\quad 2B-a-b\le2Y_j,\qquad
+ 0\le u,v\le j,\quad 2j-u-v\le2Y_i.
+$$
+
+匹配均值为 $\mu_i=(au+bv)/N$，拥挤度为 $C_i=(a+b+u+v)/N$。因 $j\le B$ 且 $jB\le N\le jB+3B$，有 $\mu_i\le2$ 和 $C_i\le4/j$。利用 $(B-a)(j-u)$ 与 $(B-b)(j-v)$ 非负，得到
+
+$$
+ 2N-au-bv\le2(N-jB)+j(2B-a-b)+B(2j-u-v)
+ \le B(6+2Y_j+2Y_i).
+$$
+
+除以 $N$，用首轮筛选后各组均值至多为 $2$ 的结论，再作调和求和，得到 $\sum_i\mathbb E_*(\mu_i C_i)\le8L$ 和 $\sum_i\mathbb E_*|2-\mu_i|\le14L$。
+
+**泊松分布在阈值两侧的比较。** 设 $m\ge1$，整数 $b$ 满足 $m\le b\le m+3$。令 $P$ 服从均值为 $m$ 的泊松分布，$p_k=\Pr(P=k)$，$h(k)=\mathbf1_{k\le b}$，$\alpha=\mathbb E h(P)$。取前述方程 $mf(y+1)-yf(y)=h(y)-\alpha$ 的解，满足 $f(0)=0$、$|f|\le7/\sqrt m$、一阶差分绝对值至多为 $2/m$。负整数处令 $f=0$。记 $U_k=kp_k f(2b+2-k)$。当 $k\le2b+1$ 时，取 $y=2b+1-k$，利用 $h(y)=1-h(k)$ 和 $(k+1)p_{k+1}=mp_k$，得到
+
+$$
+ (1-h(k)-\alpha)p_k+U_{k+1}-U_k
+ =p_k[(m-k)(f(y+1)-f(y))+(2m-2b-1)f(y)].
+$$
+
+绝对值至多为 $p_k(2|m-k|/m+49/\sqrt m)$。当 $k>2b+1$ 时，两个 $U$ 项都为零，且 $k-m\ge m$，同一上界仍成立。求和时差分项抵消，因为 $U_0=0$ 且 $U_k$ 最终为零。由泊松递推式移项一次、两次分别得 $\mathbb E P=m$ 和 $\mathbb E[P(P-1)]=m^2$。所以方差为 $m$，由 $|x|\le\sqrt m+x^2/\sqrt m$ 得 $\mathbb E|P-m|\le2\sqrt m$。于是 $|1-2\alpha|\le53/\sqrt m$，故 $|\alpha-1/2|\le27/\sqrt m$。
+
+取 $b=K+2$，它与参考均值之差为 $2$ 或 $3$。把上式和四项匹配误差合并即得 $\delta_K$。记 $r=e^{-2}$、$C=1+1/r$、$E_K=10+8\log K$。当 $8CE_K\le\sqrt K$ 时，第一轮定理保证估计分母为正。由 $D_{K,t}=V_{K,t}F_{K,t}p_*$ 及 $0\le p_*\le1$，
+
+$$
+ \left|\frac{D_{K,t}}{V_{K,t}A_{K,t}/2}-1\right|
+ \le 2\frac{16 C^2 E_K}{r\sqrt K}+2\delta_K.
+$$
+
+右侧与 $t$ 无关，且为 $O((1+\log K)/\sqrt K)$。因此即使第一轮通过率指数级地小，前两轮计数的相对误差仍一致趋零。
+
+[均值与拥挤度](lean/Counting/Complements/MatchPoint.lean) · [泊松反射](lean/Counting/Complements/MatchHalf.lean) · [第二轮极限](lean/Counting/Complements/MatchRate.lean) · [两轮计数](lean/Counting/Complements/MatchTwo.lean) · [显式相对误差](lean/Counting/Complements/MatchExplicit.lean) · [数值脚本](tools/check_stages.py) 中的 `two_log_count(K, t)` 返回渐近计数公式的自然对数。
 
 ### 重叠三元组的联合计数
 

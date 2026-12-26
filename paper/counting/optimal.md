@@ -518,6 +518,26 @@ This result applies before conditioning on the remaining distance capacities. Fo
 
 Let $Y=M_T-b_T=\sum_j Y_{j,0}$. For $z>0$ write $\mathbb E_z$ for expectation after weighting words by $z^Y/G(z)$, where $G(z)=\mathbb E z^Y$. There are two ways to retain information about other distances when imposing a cutoff on $Y$.
 
+**Stochastic domination after screening.** Take any positive inventory as in Section 7 and any subset $I$ of the stages $1,\ldots,\lfloor T/2\rfloor$, possibly nonconsecutive. Put $X=\sum_{i\in I}Y_{i,0}$ and $R=b_T+Y-X$. Whenever the event $M_T\le b$ has positive probability, every nondecreasing real function $f$ on the nonnegative integers satisfies
+
+$$
+ \mathbb E[f(X)\mid M_T\le b]\le\mathbb E f(X).
+$$
+
+Indeed $X$ and $R$ are independent before screening. To see this directly from Section 7, assign the variable $x$ to stages in $I$ and $y$ to the others. The joint generating polynomial factors into the marginal polynomials, including the fixed factor $y^{b_T}$. Comparing coefficients proves independence for arbitrary functions of the two sums. This also counts a central equal pair only once.
+
+Let $a=\mathbb E f(X)$ and let $D$ be the event that $R\le b$ and $f(b-R)\ge a$, testing the second condition only when the first holds. Pointwise,
+
+$$
+ (f(X)-a)\mathbf1_{R+X\le b}\le(f(X)-a)\mathbf1_D.
+$$
+
+On passing outcomes outside $D$, monotonicity gives $f(X)\le f(b-R)<a$. On failing outcomes in $D$, it gives $f(X)\ge f(b-R)\ge a$. The two sides agree otherwise. The right side has expectation zero by independence, proving the claim after division by the passing probability.
+
+Taking $f(x)=\mathbf1_{x\ge d}$ controls every upper tail. In the greedy stock with $K\ge2$ and $0\le t\le K$, take $b=K+1$, $I=\{i\}$ and $f(x)=x$. The event is nonempty by the zero-hit bound of Section 7. Each conditional stage mean is at most $2$ by the formulas for $m_{i-1}$ there, even when passing is exponentially rare. This controls single-stage hit counts without asserting independence after screening. It does not by itself control the two-sided slot overlaps in the next test.
+
+See the [subtotal factorization](../../lean/Counting/Complements/MatchSubtotal.lean), [domination proof](../../lean/Counting/Complements/MatchDominance.lean) and [screened means](../../lean/Counting/Complements/MatchScreenMean.lean).
+
 **Independent blocks under tilting.** The separation theorem holds under $\mathbb E_z$. Indeed column zero splits exactly across every cut. Writing $Y=Y_L+Y_R$, both the numerator for a product of tests and the normalizer factor across the cut, since the weights are $z^{Y_L}$ and $z^{Y_R}$. This argument would fail for a general weight on the total.
 
 For a row interval $I=[l,i]$, keep the cells with $j\le i$, $2k<T$ and $j\ge l+k$, allowing all $j\le i$ when $l=0$. Set other entries to zero and call the resulting array $A_I$. For any family of disjoint intervals the arrays $A_I$ are mutually independent under the tilted law. Separate the last interval from the rest by cutting at its left endpoint, then induct. In particular each block knows $Y_I=\sum_{j\in I}Y_{j,0}$. At a positive left endpoint the omitted cells form a strip of width $k$ in column $k$.

@@ -113,15 +113,37 @@ def check_resampling(tables):
             assert actual[hits] * scale == ways * size
 
 
+def check_dominance(histogram):
+    """Test every stage subset and all distinct cutoffs by integer cross products."""
+    total = sum(histogram.values())
+    width = len(next(iter(histogram)))
+    for mask in range(1 << width):
+        joint = Counter()
+        for hits, count in histogram.items():
+            subtotal = sum(x for j, x in enumerate(hits) if mask & (1 << j))
+            joint[sum(hits), subtotal] += count
+        for cutoff in {n for n, _ in joint}:
+            size = sum(c for (n, _), c in joint.items() if n <= cutoff)
+            for threshold in {s for _, s in joint}:
+                upper = sum(c for (_, s), c in joint.items() if s >= threshold)
+                both = sum(c for (n, s), c in joint.items()
+                           if n <= cutoff and s >= threshold)
+                assert both * total <= size * upper
+
+
 def verify(K, t):
     T = K+2
     stock = [0, 0, *range(1, K+1), t]
     grouped = defaultdict(Counter)
+    histogram = Counter()
     screened = defaultdict(Counter)
     total = 0
     for w in words(T, stock):
         stages, scores = extract(T, w)
         pair = direct(T, w)
+        first = Counter(min(x, y) for x, y in zip(w, w[1:]) if x+y == T)
+        assert t + sum(first.values()) == pair[0]
+        histogram[tuple(first[j] for j in range(1, T//2+1))] += 1
         grouped[stages][scores, pair] += 1
         if pair[0] <= K+1:
             for i, hits in enumerate(scores, 2):
@@ -156,6 +178,7 @@ def verify(K, t):
         for (scores, pair), count in joint.items():
             assert pair == (t+hits[T], hits[T+1]+sum(scores))
             assert count == size*prod(law[x] for law, x in zip(laws, scores))
+    check_dominance(histogram)
     check_resampling(screened)
     print(K, t, total, len(grouped), len(screened))
 

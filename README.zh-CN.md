@@ -1028,7 +1028,7 @@ $$
  +O((1+\log K)/\sqrt K).
 $$
 
-由 $\sqrt K\le2\sqrt m$、$B_*\le(4e^2+306)E_K$ 和 $\delta_K\le(282+44e^2)E_K/\sqrt K$，[Lean](lean/Counting/Complements/MatchThirdRate.lean) 还给出总变差与通过概率绝对误差的共同上界 $(8850+156e^2)E_K/\sqrt K$。这是加性误差界。第三轮自身的通过概率仍需单独估计。
+由 $\sqrt K\le2\sqrt m$、$B_*\le(4e^2+306)E_K$ 和 $\delta_K\le(282+44e^2)E_K/\sqrt K$，[Lean](lean/Counting/Complements/MatchThirdRate.lean) 还给出总变差与通过概率绝对误差的共同上界 $(8850+156e^2)E_K/\sqrt K$。这是加性误差界。下面单独估计第三轮自身的通过概率。
 
 ### 允许其余计数随重排变化的比较定理
 
@@ -1063,6 +1063,62 @@ $$
 $$
 
 先保留 $(H,U)$ 替换 $W$，再对 $P$ 取平均，将所得关于 $(H,U)$ 的测试代入边际比较即可。这里仍须估计 $\mathcal E_3$。前面得到对数上界时使用的主矩阵和辅助矩阵与这里不同。
+
+### 前三轮筛选的相对渐近枚举
+
+令 $T=K+2$。记 $D^{(3)}_{K,t}$ 为满足相邻约束并通过 $T,T+1,T+2$ 三个距离容量检验的排列数。则对 $0\le t\le K$ 一致有
+
+$$
+ D^{(3)}_{K,t}\sim V_{K,t}A_{K,t}/4.
+$$
+
+更强地，$K\ge6$ 时，首轮通过后 $(H,U,W)$ 与 $(H,Q,P)$ 两个联合分布的总变差距离至多为 $(22898+356e^2)E_K/\sqrt K$。因此可以保留首轮全部记录，同时把后两个计数替换为独立泊松变量。这里尚未加入更远距离的约束。
+
+**均值与拥挤度。** 沿用前面允许余项变化的比较定理。记 $j=i-1$、$B=K+1-j$、$q=T-j$、$N=1+t+jB$。以 $a,b$ 表示标记锚点值 $q+1$ 的两个方向的行标记总数，以 $u,v$ 表示标记端点值 $i$ 的列标记总数。则 $j\le B$、$jB\le N\le jB+3B$、$a,b\le B+1$、$u,v\le j$。当 $j=1$ 时，标记的锚点值是 $T$，库存为 $t\le K$。当 $j\ge2$ 时，标记值出现 $B+1$ 次。此时丢失行标记意味着锚点紧邻一个低值字母，它至多为 $j$，由相邻和约束又至少为 $j-1$。这两种情况分别对应和为 $T+1$ 或 $T$ 的相邻对。令 $Y_l$ 为首轮第 $l$ 阶段的命中数，$X$ 为 $Y_{j-1}$ 加上较小端为 $j$ 的第二距离相邻对数。结合原有列估计，得到
+
+$$
+ 2B\le a+b+2X,\qquad 2j\le u+v+2Y_i.
+$$
+
+在首轮通过的条件下，$\mathbb E_* X\le4$。这是因为在切口 $j$ 用第二距离原矩阵重排，后一个加数的期望至多为二。现在 $\mu=(au+bv)/N\le4$，拥挤度至多为 $6/j$。展开非负乘积 $(B+1-a)(j-u)$ 和 $(B+1-b)(j-v)$ 得
+
+$$
+ 2N-au-bv\le6B+2jX+2(B+1)Y_i.
+$$
+
+另一方向有 $au+bv-2N\le2j$。故 $j\ge2$ 时 $|2-\mu|\le(8+2X+4Y_i)/j$，$j=1$ 时直接用 $|2-\mu|\le2$。于是[均值偏差的期望](lean/Counting/Complements/MatchLeadSum.lean)以及均值乘拥挤度均至多为 $24/j$。
+
+**重叠与余项。** 每个双标记列至少用掉一个 $i$，故重叠项至多是双标记行数乘 $2j/N\le4/K$。当 $j\ge2$ 时，双标记行对应第 $j$ 阶段投影中相邻的两个 $q+1$。删除第 $j$ 阶段的字母仍保留这些相邻对，因此前面的高值相邻次数估计给出期望上界 $e^2K/(j-1)$。当 $j=1$ 时，标记的槽端点至多有 $2(K+2)$ 个。因此[重叠项期望](lean/Counting/Complements/MatchLeadOverlap.lean)至多为 $(8e^2+16)/j$。
+
+[中心余项](lean/Counting/Complements/MatchLeftover.lean)的期望至多为 $4(e^2+64)$。偶数 $K$ 时投影到第 $K/2$ 阶段，保留所有中心等值对，得到上界 $2e^2$。奇数 $K$ 时投影到第 $(K+1)/2$ 阶段，保留中心混合对，由混合对估计得上界 $128$。
+
+**变化的接缝。** 去掉主矩阵命中只会降低辅助费用，故原端点上界 $R,S$ 仍适用。主矩阵和辅助矩阵同格命中必须发生于相反两端，按锚点在前的顺序，取值为 $(q+1,i)$ 和 $(q,i+1)$。因此乘积的支撑仍在由 $D,E$ 确定的矩形内。改用 $\mu\le4$ 得 $B(C)\le4D/K+96/j+4z_i$，[期望之和](lean/Counting/Complements/MatchLeadSum.lean)至多为 $(4e^2+352)(1+\log K)+4$。
+
+记 $L_0=1+\log K$。由以上四项估计及 $m\ge1$，
+
+$$
+ \mathcal E_3\le\frac{L_0}{\sqrt m}
+ [2(8e^2+40)+7\cdot24+14(4e^2+356)+28(e^2+64)]
+ \le (14048+200e^2)E_K/\sqrt K.
+$$
+
+这就证明了[边际误差界](lean/Counting/Complements/MatchMarginalRate.lean)和所述联合分布估计。
+
+**阈值与计数。** 在 $K+1$ 和 $K+2$ 两处应用泊松反射，两个累积概率与二分之一之差的绝对值均至多为 $27/\sqrt m$。相减得 $K+2$ 处单点质量至多为 $54/\sqrt m$。由泊松递推，下一点的质量不会更大。故即使 $K$ 为奇数，[第三轮通过概率](lean/Counting/Complements/MatchThirdHalf.lean)与二分之一之差的绝对值也至多为 $\mathcal E_3+81/\sqrt m$。令
+
+$$
+ b_K=(8850+156e^2)E_K/\sqrt K+
+ \tfrac12((14048+200e^2)E_K/\sqrt K+81/\sqrt m).
+$$
+
+由前面的解耦估计，首轮通过后两项检验同时通过的条件概率 $p$ 满足 $|p-1/4|\le b_K$。逐个排列乘以两个通过指示函数，得到 $D^{(3)}_{K,t}=V_{K,t}F_{K,t}p$。此处回到首轮估计的常数 $r=e^{-2}$ 和 $C=1+1/r$。当 $K\ge6$ 且 $8CE_K\le\sqrt K$ 时，分母为正。展开 $4p(F_{K,t}/A_{K,t}-1)+4(p-1/4)$ 并用 $p\le1$，得到
+
+$$
+ \left|\frac{D^{(3)}_{K,t}}{V_{K,t}A_{K,t}/4}-1\right|
+ \le 4\frac{16C^2E_K}{r\sqrt K}+4b_K.
+$$
+
+见[精确计数与极限](lean/Counting/Complements/MatchThree.lean)、[有限误差界](lean/Counting/Complements/MatchThreeError.lean)和[数值脚本](tools/check_stages.py)中的 `three_log_count(K, t)`。常数较宽松，主要用于证明渐近结论。
 
 ### 重叠三元组的联合计数
 

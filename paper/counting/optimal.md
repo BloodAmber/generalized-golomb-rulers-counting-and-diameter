@@ -951,7 +951,7 @@ $$
  +O((1+\log K)/\sqrt K).
 $$
 
-For both the total variation and the absolute cutoff error, [Lean](../../lean/Counting/Complements/MatchThirdRate.lean) also gives the looser common bound $(8850+156e^2)E_K/\sqrt K$ by using $\sqrt K\le2\sqrt m$, $B_*\le(4e^2+306)E_K$ and $\delta_K\le(282+44e^2)E_K/\sqrt K$. This is an additive estimate. Determining the third marginal is a separate problem.
+For both the total variation and the absolute cutoff error, [Lean](../../lean/Counting/Complements/MatchThirdRate.lean) also gives the looser common bound $(8850+156e^2)E_K/\sqrt K$ by using $\sqrt K\le2\sqrt m$, $B_*\le(4e^2+306)E_K$ and $\delta_K\le(282+44e^2)E_K/\sqrt K$. This is an additive estimate. We address the third marginal next.
 
 ### A comparison with a changing remainder
 
@@ -986,6 +986,62 @@ $$
 $$
 
 First replace $W$ while retaining $(H,U)$, then average the joint test over $P$ and apply the marginal comparison to the resulting test of $(H,U)$. This bound still requires control of $\mathcal E_3$. The preceding logarithmic estimate uses different primary and auxiliary matrices.
+
+### Relative enumeration after three tests
+
+Let $D^{(3)}_{K,t}$ count adjacency-valid words passing the capacities at $T,T+1,T+2$, where $T=K+2$. Then, uniformly for $0\le t\le K$,
+
+$$
+ D^{(3)}_{K,t}\sim V_{K,t}A_{K,t}/4.
+$$
+
+In fact, under the first-test conditioning the joint law of $(H,U,W)$ is within $(22898+356e^2)E_K/\sqrt K$ in total variation of $(H,Q,P)$ for $K\ge6$. Thus the full first-test history can be retained while replacing both subsequent counts by independent Poisson variables. Later capacities are not included.
+
+**Mean and crowding.** Use the changing-remainder comparison above. Put $j=i-1$, $B=K+1-j$, $q=T-j$ and $N=1+t+jB$. Write $a,b$ for the two row totals marking $q+1$, and $u,v$ for the column totals marking $i$. We have $j\le B$, $jB\le N\le jB+3B$, $a,b\le B+1$ and $u,v\le j$. At $j=1$ the marked anchor is $T$ with inventory $t\le K$. For $j\ge2$ its multiplicity is $B+1$. A missing row mark then puts the anchor next to a low letter at most $j$ and at least $j-1$ by the adjacency constraint. These two possibilities have sums $T$ and $T+1$. Thus, writing $Y_l$ for first-test hits at stage $l$ and $X$ for $Y_{j-1}$ plus the number of second-distance edges with smaller end $j$, we have
+
+$$
+ 2B\le a+b+2X,\qquad 2j\le u+v+2Y_i.
+$$
+
+The column bound is unchanged. Under the screened law $\mathbb E_* X\le4$, since the second-distance summand has mean at most two by resampling at cut $j$ with the original second-distance matrix. Now $\mu=(au+bv)/N\le4$ and the crowding is at most $6/j$. Expanding the two nonnegative products $(B+1-a)(j-u)$ and $(B+1-b)(j-v)$ yields
+
+$$
+ 2N-au-bv\le6B+2jX+2(B+1)Y_i.
+$$
+
+In the other direction $au+bv-2N\le2j$. Hence $|2-\mu|\le(8+2X+4Y_i)/j$ for $j\ge2$. At $j=1$ use $|2-\mu|\le2$. The [expected discrepancy](../../lean/Counting/Complements/MatchLeadSum.lean) and the mean times crowding are each at most $24/j$.
+
+**Overlap and remainder.** Each double column uses an $i$, so the overlap is at most $2j/N\le4/K$ times the number of double rows. For $j\ge2$ such rows are equal adjacent $q+1$ pairs in the projection after stage $j$. Deleting the letters of stage $j$ retains these pairs, giving the earlier high-high bound $e^2K/(j-1)$ on their expected number. For $j=1$ at most $2(K+2)$ slot ends are marked. Consequently the [expected overlap](../../lean/Counting/Complements/MatchLeadOverlap.lean) is at most $(8e^2+16)/j$.
+
+The [leftover](../../lean/Counting/Complements/MatchLeftover.lean) has mean at most $4(e^2+64)$. For even $K$ project through stage $K/2$ to retain every equal central pair, giving a bound $2e^2$. For odd $K$ project through stage $(K+1)/2$ to retain the central mixed pairs. The mixed estimate gives at most $128$.
+
+**Changing seams.** For the new auxiliary matrix the previous endpoint bounds $R,S$ still apply, since removing primary hits only decreases costs. A simultaneous primary and auxiliary hit uses opposite seams with values $(q+1,i)$ and $(q,i+1)$ in anchor-first order. Thus the same rectangle with counts $D,E$ contains the support of the product. Using $\mu\le4$ now gives $B(C)\le4D/K+96/j+4z_i$. The [sum of expectations](../../lean/Counting/Complements/MatchLeadSum.lean) is at most $(4e^2+352)(1+\log K)+4$.
+
+Putting $L_0=1+\log K$, the four estimates and $m\ge1$ give
+
+$$
+ \mathcal E_3\le\frac{L_0}{\sqrt m}
+ [2(8e^2+40)+7\cdot24+14(4e^2+356)+28(e^2+64)]
+ \le (14048+200e^2)E_K/\sqrt K.
+$$
+
+This [proves the marginal rate](../../lean/Counting/Complements/MatchMarginalRate.lean) and the stated product bound.
+
+**Cutoffs and count.** Poisson reflection at $K+1$ and $K+2$ bounds each cumulative probability's distance from one half by $27/\sqrt m$. Their difference bounds the mass at $K+2$ by $54/\sqrt m$. The next atom is no larger by the Poisson recurrence. Thus the [third passage probability](../../lean/Counting/Complements/MatchThirdHalf.lean) differs from one half by at most $\mathcal E_3+81/\sqrt m$, including odd $K$. Set
+
+$$
+ b_K=(8850+156e^2)E_K/\sqrt K+
+ \tfrac12((14048+200e^2)E_K/\sqrt K+81/\sqrt m).
+$$
+
+By the decoupling estimate the conditional probability $p$ of both subsequent tests passing satisfies $|p-1/4|\le b_K$. Counting each screened word with its two indicators gives $D^{(3)}_{K,t}=V_{K,t}F_{K,t}p$. Return to the first-test constants $r=e^{-2}$ and $C=1+1/r$. When $K\ge6$ and $8CE_K\le\sqrt K$ the first-test estimate has positive denominator. Expanding $4p(F_{K,t}/A_{K,t}-1)+4(p-1/4)$ and using $p\le1$ proves
+
+$$
+ \left|\frac{D^{(3)}_{K,t}}{V_{K,t}A_{K,t}/4}-1\right|
+ \le 4\frac{16C^2E_K}{r\sqrt K}+4b_K.
+$$
+
+See the [exact count and limit](../../lean/Counting/Complements/MatchThree.lean), [finite bound](../../lean/Counting/Complements/MatchThreeError.lean) and `three_log_count(K, t)` in [the numerical script](../../tools/check_stages.py). The constants are intended for asymptotic control.
 
 ## 9. Rank bounds for transition tables
 

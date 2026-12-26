@@ -13,7 +13,7 @@ import Counting.Complements.MaskBlocks
 import Counting.Complements.BandLaw
 import Counting.Complements.BandColors
 import Counting.Complements.BandShort
-import Counting.Complements.MatchProduct
+import Counting.Complements.MatchThreeError
 import Counting.Complements.BandPolynomial
 import Counting.Complements.BandSharp
 import Counting.Complements.StableBernoulli
@@ -449,6 +449,26 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms SlotMatch.Cut.marginal_bound
 #check SlotMatch.Cut.product_bound
 #print axioms SlotMatch.Cut.product_bound
+#check SlotMatch.Cut.lead_estimates
+#print axioms SlotMatch.Cut.lead_estimates
+#check SlotMatch.Cut.lead_overlap_sum
+#print axioms SlotMatch.Cut.lead_overlap_sum
+#check SlotMatch.Cut.leftover_bound
+#print axioms SlotMatch.Cut.leftover_bound
+#check SlotMatch.Cut.other_log
+#print axioms SlotMatch.Cut.other_log
+#check SlotMatch.Cut.marginal_rate
+#print axioms SlotMatch.Cut.marginal_rate
+#check SlotMatch.Cut.third_limit
+#print axioms SlotMatch.Cut.third_limit
+#check SlotMatch.Cut.pass_both_limit
+#print axioms SlotMatch.Cut.pass_both_limit
+#check SlotMatch.Cut.product_rate
+#print axioms SlotMatch.Cut.product_rate
+#check SlotMatch.Cut.three_relative
+#print axioms SlotMatch.Cut.three_relative
+#check SlotMatch.Cut.three_error
+#print axioms SlotMatch.Cut.three_error
 #check ComplementPairs.Stage.boundary_covariance
 #print axioms ComplementPairs.Stage.boundary_covariance
 #check ComplementPairs.Stage.bidirectional

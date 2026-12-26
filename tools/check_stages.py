@@ -168,6 +168,11 @@ def two_log_count(K, t):
     return fsum(terms)
 
 
+def three_log_count(K, t):
+    """Log of the three-test asymptotic equivalent, not a finite exact count."""
+    return two_log_count(K, t) - log(2)
+
+
 def first_test(K, t):
     """Fraction meeting the first unsaturated capacity for the greedy LM inventory."""
     hist = Counter({0: 1})
@@ -231,5 +236,6 @@ if __name__ == "__main__":
     for K in range(2, 14):
         for t in range(K+1):
             first_test(K, t)
+            assert abs(two_log_count(K, t) - three_log_count(K, t) - log(2)) < 1e-11
     for K in (4, 8, 16, 32):
         print(K, *(float(first_test(K, t)) for t in (0, K // 2, K)))

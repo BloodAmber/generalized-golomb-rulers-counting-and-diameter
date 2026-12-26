@@ -177,11 +177,14 @@ def check_watch(T, i, w, saved):
     moved = dict(zip(slots, parts[1:]+parts[:1]))
     rebuilt = []
     predicted = 0
+    primary = 0
     for a, b in edges:
         block = moved.get((a, b), ())
         x, y = padded[a], padded[b]
         predicted += ((x+block[0] == target)+(block[-1]+y == target)
                       if block else x+y == target)
+        if block:
+            primary += (x == q+1 and block[0] == i)+(y == q+1 and block[-1] == i)
         rebuilt.extend((*block, y))
     rebuilt.pop()
     predicted += sum(x+y == target for block in parts for x, y in zip(block, block[1:]))
@@ -197,6 +200,13 @@ def check_watch(T, i, w, saved):
                 actual += length == target
                 break
     assert actual == predicted
+    assert primary == pairs[i, q+1]+pairs[q+1, i]
+    center = target//2
+    rest = pairs[center, target-center]
+    if target % 2:
+        rest += pairs[target-center, center]
+    assert actual == rest + sum(pairs[j, target-j]+pairs[target-j, j]
+                                for j in range(2, T//2+1))
     for j, record in enumerate(saved, 1):
         q = T-j
         early = [x for x in rebuilt if x <= j or x >= q]

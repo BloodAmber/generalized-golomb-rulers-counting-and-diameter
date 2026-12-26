@@ -41,8 +41,8 @@ lemma hit_internal (d : ℕ) (w : Word) : inside (hit d) w = doubles d w := by
       rw [inside,trail,doubles]
       exact congrArg (_ + ·) ih
 
-theorem third_trail (hk : 2 ≤ K) (w : Population K t) :
-    third w = trail (hit (K+4)) (K+4) (w.val++[K+4]) := by
+lemma third_edges (hk : 2 ≤ K) (w : Population K t) :
+    (∀ x ∈ w.val, 2 ≤ x) ∧ third w = doubles (K+4) w.val := by
   obtain ⟨he,ha⟩ := (mem_validWords_iff _ (sorted K t) _).mp (valid w)
   have hp (x) (hx : x ∈ w.val) : 2 ≤ x := by
     have h := List.count_pos_iff.mpr (he.mem_iff.mp hx)
@@ -55,6 +55,13 @@ theorem third_trail (hk : 2 ≤ K) (w : Population K t) :
     rw [he.count_eq,gaps,greedyList_count]
     unfold greedyCount
     split_ifs <;> omega
+  refine ⟨hp,?_⟩
+  rw [third,short_band (by omega : K+4 < 2*(K+2)) (fun x hx => by have := hp x hx; omega) ha,
+    no_short_triples hp ha hc,hz,zero_add,add_zero]
+
+theorem third_trail (hk : 2 ≤ K) (w : Population K t) :
+    third w = trail (hit (K+4)) (K+4) (w.val++[K+4]) := by
+  obtain ⟨hp,he⟩ := third_edges hk w
   have hr : rim (hit (K+4)) (K+4) (K+4) w.val = 0 := by
     cases hw : w.val with
     | nil => rw [rim]; unfold hit; split <;> omega
@@ -64,11 +71,10 @@ theorem third_trail (hk : 2 ≤ K) (w : Population K t) :
       have h₂ := hp _ (List.getLast_mem (show x::l ≠ [] by simp))
       rw [rim]; unfold hit
       split_ifs <;> omega
-  rw [third,short_band (by omega : K+4 < 2*(K+2)) (fun x hx => by have := hp x hx; omega) ha,
-    no_short_triples hp ha hc,hz,trail_gap,hr,hit_internal,trail]
-  omega
+  rw [he,trail_gap,hr,hit_internal,trail,add_zero,add_zero]
 end Cut
 
 end
 end SlotMatch
+#print axioms SlotMatch.Cut.third_edges
 #print axioms SlotMatch.Cut.third_trail

@@ -953,6 +953,40 @@ $$
 
 For both the total variation and the absolute cutoff error, [Lean](../../lean/Counting/Complements/MatchThirdRate.lean) also gives the looser common bound $(8850+156e^2)E_K/\sqrt K$ by using $\sqrt K\le2\sqrt m$, $B_*\le(4e^2+306)E_K$ and $\delta_K\le(282+44e^2)E_K/\sqrt K$. This is an additive estimate. Determining the third marginal is a separate problem.
 
+### A comparison with a changing remainder
+
+We next give a finite reduction for the marginal law of $U$. The issue is that a permutation used to sample one contribution can also change other contributions to the same count.
+
+Let $Y=s+\sum_i X_i$ on a finite uniform space, with nonnegative integer terms, and retain an observation $Z$. Assign weights $u_i$ with sum $m\ge1$. For each $i$ suppose the joint law of $(Z,X_i,Y)$ can be sampled by drawing the original object, then a uniform matching $\sigma$, returning
+
+$$
+ (Z_\sigma,S_A(\sigma),d_\sigma+S_A(\sigma)).
+$$
+
+Here $A$ and an auxiliary matrix $C$ can depend on the object and on $i$. With these fixed, require $(Z_\sigma,d_\sigma)$ to be determined by the score $S_C(\sigma)$. Write $\mu$ for the matching mean of $A$ and $L$ for its loss, the overlap plus $\mu$ times the crowding. In $B(C)$ use $A$ as the primary matrix. Then the joint distance from replacing $Y$ by an independent Poisson variable of mean $m$ is at most
+
+$$
+ \mathcal E=\frac{7\mathbb E s}{\sqrt m}+
+ \sum_i\mathbb E\left[
+ \frac{2L}{m}+\frac{7|u_i-\mu|}{\sqrt m}+\frac{14 B(C)}{\sqrt m}
+ \right].
+$$
+
+**Proof.** In the Stein equation with test indexed by $Z$, split the operator into $u_i f_Z(Y+1)-X_i f_Z(Y)$ and the remaining term $-s f_Z(Y)$. In the $i$th expectation use the stated sampling identity. Treat $(Z_\sigma,d_\sigma)$ as the observation and use $k\mapsto f_z(d+k)$ at observation $(z,d)$. Both uniform bounds survive translation. Forcing a cell can change the observation only if it changes the auxiliary score, so the earlier influence estimate applies. The mean discrepancy costs $7|u_i-\mu|/\sqrt m$. Sum the bounds and use the supremum bound for the remainder. This proves the [comparison](../../lean/Counting/Complements/MatchMoving.lean) even when the separate resamplings have no common coupling.
+
+**Application.** Take $Y=U$, $Z=H$, $u_i=2$ at the usual cuts. Let $X_i$ count adjacent pairs with values $i,T+2-i$ in either order. Every edge of sum $T+2$ has smaller end at least two. The leftover $s$ counts just the equal central pair for even $T$, or the two orientations with smaller end $(T+1)/2$ for odd $T$. These cases follow by sorting the endpoints of each edge.
+
+At cut $i$ use the same endpoint flags as for the second distance, replacing the marked anchor by $T+2-i$. This gives $A$. A pair contributing to $X_i$ must lie on a seam because $i$ is in a block and its partner is an anchor. Charge all other edges of sum $T+2$ separately, using their seam matrix as $C$. Include direct edges across empty slots. The resulting $d_\sigma$ is the fixed and internal charge plus $S_C(\sigma)$, while $H$ is invariant. The whole-block bijection now proves the [sampling identity](../../lean/Counting/Complements/MatchLead.lean).
+
+Denote this instance of $\mathcal E$ by $\mathcal E_3$. For independent Poisson variables $P,Q$ of mean $m$, independent of $H$, the [marginal](../../lean/Counting/Complements/MatchMarginal.lean) and [product](../../lean/Counting/Complements/MatchProduct.lean) bounds give
+
+$$
+ d_{\mathrm{TV}}(\mathcal L_*(H,U,W),\mathcal L_*(H,Q,P))
+ \le (8850+156e^2)E_K/\sqrt K+\mathcal E_3.
+$$
+
+First replace $W$ while retaining $(H,U)$, then average the joint test over $P$ and apply the marginal comparison to the resulting test of $(H,U)$. This bound still requires control of $\mathcal E_3$. The preceding logarithmic estimate uses different primary and auxiliary matrices.
+
 ## 9. Rank bounds for transition tables
 
 The rank-two formula in Section 7 need not persist across distances. For instance take $T=10$ and the multiset $2,3,7,8,12$. Both distances 10 and 11 arise only from adjacent pairs. Index the rows by the counts of increasing pairs of sums 10 and 11, and the columns by the analogous decreasing counts. In the order $(0,0),(0,1),(1,0),(2,0)$ on both axes, [direct enumeration](../../tools/check_orientation.py) gives the count matrix

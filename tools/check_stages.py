@@ -119,11 +119,22 @@ def first_test(K, t):
             assert mean == Fraction(j*(j-1), j*j + 2*j + t)
         else:
             assert mean == Fraction(2*j*(K-j), 1 + t + K + j*(K-j))
+        B = K-j
+        R = 1+t+j*(B+1)
+        D = R+B
+        if 2*j == K:
+            void = Fraction(comb(R, B), comb(D-1, B))
+        else:
+            void = Fraction(comb(R, j)*comb(D-1-j, B), comb(D, j)*comb(D-1, B))
+        assert void == Fraction(law.get((0, 0), 0), sum(law.values()))
         nxt = Counter()
         for (p, q), weight in law.items():
             for h, v in hist.items():
                 nxt[h + p + q] += weight * v
         hist = nxt
+    mu = Fraction(sum(h*v for h, v in hist.items()), sum(hist.values()))
+    for j in range(1, int(mu)+1):
+        assert j*hist[j] >= mu*hist[j-1]
     return Fraction(sum(v for h, v in hist.items() if h + t < K + 2), sum(hist.values()))
 
 

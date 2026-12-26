@@ -339,6 +339,63 @@ Take $s=\log(K/b)$ and use the lower mean bound. For the second estimate retain 
 
 **Consequence for minimum rulers.** If $K\ge3$ and the greedy span is attained, each minimum ruler with $1+K(K+1)/2+t$ marks, modulo translation and reflection, contributes exactly two words by the reflection argument. Both belong to $W$ and pass the threshold test. Hence the minimum-ruler count is at most $|W|/2$ times the first exponential bound when $1\le t\le K$. This [counting inequality](../../lean/Counting/Complements/StableRejection.lean) imposes no independence assumption on later distances. It does not estimate the additional loss at those distances.
 
+### Matching exponential bounds for the first test
+
+Keep the same nonempty family $W$ and set $Y=N_T-t$, $\lambda=\mathbb E Y$, and $F_{K,t}=\Pr(Y\le b)$ with $b=K+1-t$. For $K\ge2$ and $1\le t\le K$, put $I=b\log(K/b)+b-K$. Then
+
+$$
+ I-12-9\log K\le \log F_{K,t}\le I+10+8\log K.
+$$
+
+In particular at $t=K$ the log probability is $-K+O(\log K)$. The estimate is uniform but allows polynomial factors in the probability. The lower bound concerns the first test alone. Words passing it may fail a later test.
+
+**No additional hits.** The key estimate is $\Pr(Y=0)\ge e^{-K}$, valid also at $t=0$. Recall $R=1+t+j(K-j+1)$, $B=K-j$, $D=R+B$. The group $j=0$ contributes no hits. For $0<2j<K$, put both arguments of the rank-two identity equal to zero. Since $H(a,b,k;0)=\binom ak$, the probability of zero hits is
+
+$$
+ \frac{\binom Rj}{\binom Dj}
+ \frac{\binom{D-1-j}B}{\binom{D-1}B}.
+$$
+
+At $2j=K$ it is $\binom RB/\binom{D-1}B$ by the center formula. For integers $0\le n\le M$ and $d\ge0$ with $nd+n\le M+1$, one has
+
+$$
+ \frac{\binom{M+d}n}{\binom Mn}
+ =\prod_{k=0}^{n-1}\left(1+\frac{d}{M-k}\right)\le e .
+$$
+
+Indeed for $n>0$ every term is at most $1+1/n$, and for $n=0$ the product is one. Use $(M,n,d)=(R,j,B)$ and $(D-1-j,B,j)$ in the two noncentral ratios. Both conditions follow from $R\ge1+j(B+1)$. At the center take $(R,B,B-1)$ with $B=j$. Every group after the first therefore contributes at least $e^{-2}$. Independence and $2\lfloor K/2\rfloor\le K$ give the [zero-hit bound](../../lean/Counting/Complements/StableVoid.lean).
+
+**A coefficient inequality.** For any finite sum of independent Bernoulli variables with parameters $p_i$ and mean $\lambda$, write $P_j$ for its mass at $j$ and $P_{-i,j}$ for the mass after removing trial $i$, with negative indices assigned zero. For every integer $1\le j\le\lambda$,
+
+$$
+ jP_j\ge\lambda P_{j-1}.
+$$
+
+Indeed differentiation of the product gives $jP_j=\sum_i p_iP_{-i,j-1}$. Conditioning on trial $i$ in $P_{j-1}$ gives
+
+$$
+ jP_j-\lambda P_{j-1}
+ =\sum_i p_i^2(P_{-i,j-1}-P_{-i,j-2}).
+$$
+
+Induct on $j$ simultaneously for all finite parameter lists. The summands are nonnegative at $j=1$. For $j>1$ the shortened mean is at least $j-1$, so induction gives $P_{-i,j-1}\ge P_{-i,j-2}$. Iteration gives $P_j\ge P_0\lambda^j/j!$ for $0\le j\le\lambda$. See the [coefficient argument](../../lean/Counting/Complements/StableCoefficients.lean) and the [residual polynomial for the actual words](../../lean/Counting/Complements/StableResidual.lean).
+
+**Matching the upper bound.** Apply the inequality to $Y$ with $j=\min(b,\lfloor\lambda\rfloor)$. If $j>0$, the bound $\log(j!)\le j\log j-j+1+\log j$ gives
+
+$$
+ \log F_{K,t}\ge -K+j\log(\lambda/j)+j-1-\log j.
+$$
+
+When $b\le\lambda$, replacing $\lambda$ by $K$ inside the logarithm costs at most $b\log(K/\lambda)\le K-\lambda\le E_K$. When $b>\lambda$, drop the nonnegative log term and use $j>\lambda-1\ge K-E_K-1$ together with $I\le0$. If $j=0$, then $K<E_K+1$ and the zero-hit estimate suffices. The preceding exponential upper bound gives the other direction. The [formal result](../../lean/Counting/Complements/StablePoint.lean) states the two inequalities after exponentiation.
+
+**Variance.** For the parameters of $Y$, let $S=\sum_i p_i^2$. For $0\le p\le1$,
+
+$$
+ 1-p\le(1-p/2)^2(1-p^2/4)\le e^{-p-p^2/4}.
+$$
+
+The first inequality follows by expansion and the second from $1+x\le e^x$. Consequently $e^{-K}\le P_0\le e^{-\lambda-S/4}$, so $S\le4E_K$. Since each Bernoulli variance is $p_i-p_i^2$ and the auxiliary trials are independent, the variance of $N_T$ equals $\lambda-S$ and lies between $K-5E_K$ and $K$. The [Lean statement](../../lean/Counting/Complements/StableVariance.lean) gives the bounds on these parameter sums.
+
 ## 8. Finite dependence for a band of distances
 
 Keep the uniform adjacency model of Section 7. Let $m_0=\lfloor T/2\rfloor$. We study all $M_{T+k}$ with $0\le 2k<T$ on the same random word. Here is a decomposition by rows $0\le j\le m_0$.

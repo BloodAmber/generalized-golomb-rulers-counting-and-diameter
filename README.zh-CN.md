@@ -658,6 +658,22 @@ $$
 
 [英文证明](paper/counting/optimal.md#loss-from-the-first-unsaturated-capacity) · [均值公式](lean/Counting/Complements/StableInventory.lean) · [指数界](lean/Counting/Complements/StablePoisson.lean) · [标尺计数上界](lean/Counting/Complements/StableRejection.lean)
 
+### 第一条限制的上下界在指数尺度上匹配
+
+仍在上述非空的候选排列族中均匀抽样。对 $K\ge2$ 和 $1\le t\le K$，记 $b=K+1-t$，$I=b\log(K/b)+b-K$。第一条未饱和距离的通过率 $F_{K,t}$ 满足
+
+$$
+ I-12-9\log K\le\log F_{K,t}\le I+10+8\log K.
+$$
+
+特别地，$t=K$ 时通过率为 $\exp(-K+O(\log K))$。这里的误差仍允许相差多项式倍数。通过第一条限制的排列可能在后面的距离上超限，因此这个下界不能直接用于全部最短标尺。
+
+令 $Y=N_T-t$，即只数额外命中，记其均值为 $\lambda$。把两方向生成函数的变量同时取零，得到每组零命中概率的二项式系数比。各组相乘给出 $\Pr(Y=0)\ge e^{-K}$。
+
+对于任意独立伯努利变量之和，若其均值为 $\lambda$，则在整数 $1\le j\le\lambda$ 上有 $j\Pr(Y=j)\ge\lambda\Pr(Y=j-1)$。把一个变量去掉后，均值最多降低一，所以可以对所有参数表同时归纳。取 $j=\min(b,\lfloor\lambda\rfloor)$，得到通过率下界 $e^{-K}\lambda^j/j!$。配合均值估计和阶乘界即得上式。零命中概率还给出了方差界 $K-5E_K\le\operatorname{Var}(N_T)\le K$。
+
+[英文证明](paper/counting/optimal.md#matching-exponential-bounds-for-the-first-test) · [零命中下界](lean/Counting/Complements/StableVoid.lean) · [系数不等式](lean/Counting/Complements/StableCoefficients.lean) · [双边界](lean/Counting/Complements/StablePoint.lean) · [伯努利参数界](lean/Counting/Complements/StableVariance.lean)
+
 ### 多个距离之间的有限依赖
 
 继续从相邻和至少为 $T$ 的合法排列中均匀抽样。考虑距离 $T+k$，其中 $k$ 是满足 $0\le 2k<T$ 的整数。连续四个间距的和至少为 $2T$，因此只需统计单个间距、相邻两项与连续三项。

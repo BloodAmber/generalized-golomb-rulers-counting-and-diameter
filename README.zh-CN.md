@@ -810,9 +810,25 @@ $$
 
 **与第二个距离的联系。** 对贪心库存，记 $T=K+2$。间距最小为 $2$，任意相邻和至少为 $T$，所以距离 $T+1$ 只能来自相邻对。把不等的相邻对按较小者 $i$ 分组，得到 $X_i$。若 $T$ 为奇数，还要加上两个 $(T+1)/2$ 相邻的次数。令总次数为 $W$。
 
-Lean 已证明一个不要求各组独立的版本。它要求逐组验证一个条件。给定原来的排列，用该组的矩阵重新随机匹配得到 $X'_i$，则 $(X_i,W)$ 与 $(X'_i,W-X_i+X'_i)$ 同分布。满足这一条件时，可以直接估计 $W\le K+2$ 的概率。这个条件在一般标尺上的证明和误差求和仍待完成。
+**整段重排。** 设 $K\ge2$，$0\le t\le K+1$。从满足相邻和限制、且首轮 $M_T\le K+1$ 的不同排列中均匀抽取一个。首轮没有额外命中的概率至少为 $e^{-K}$，此时 $M_T=t$，故可以这样抽样。
 
-[英文证明](paper/counting/optimal.md#hard-cutoffs-for-slot-matchings) · [匹配界](lean/Counting/Complements/MatchCutoff.lean) · [逐组比较](lean/Counting/Complements/MatchLocal.lean) · [实际计数分解](lean/Counting/Complements/MatchSecond.lean) · [带前提的应用](lean/Counting/Complements/MatchApplication.lean) · [穷举核验](tools/check_matches.py)
+固定 $2\le i\le\lfloor T/2\rfloor$。在两端补上虚标记 $T+2$，把区间 $[i,T-i]$ 外的字母都当作锚点。小于 $i$ 的锚点不能紧邻区间内的字母，否则相邻和小于 $T$。因此，只在两个连续锚点都大于 $T-i$ 时设置一个槽。把槽内的连续字母整段取出，空段也保留。由于 $i$ 出现 $i-1$ 次，至少有一个槽。
+
+任意重排这些段。段内相邻对随段移动，槽外固定的相邻对不变，新接缝的和严格大于 $T$，空槽两端直接相邻也满足这一点。因此相邻和限制和首轮计数都不变。再次分段得到相同的锚点和重排后的各段，用逆置换就能恢复原排列，重复段也不影响可逆性。
+
+记 $q=T+1-i$。第 $x$ 个槽的左右锚点是否为 $q$ 用 $a_x,b_x$ 表示，第 $y$ 段的首尾是否为 $i$ 用 $u_y,v_y$ 表示，空段两项均为零。矩阵取 $A_{xy}=a_xu_y+b_xv_y$，行列上界分别为 $a_x+b_x$ 和 $u_y+v_y$。两侧锚点都至少为 $q$，空槽的相邻和至少为 $T+2$。接缝和为 $T+1$ 当且仅当它连接 $q$ 和 $i$，而每个这样的相邻对一定在接缝上。故重排后的匹配得分恰为新的 $X'_i$，总次数变成 $W-X_i+X'_i$。
+
+按槽数分组，每个固定置换在组内都是双射。先对组内排列取平均，再对置换取平均，最后按各组原有概率加权，就得到 $(X_i,W)$ 与 $(X'_i,W-X_i+X'_i)$ 同分布。各切口之间无需独立。记 $S$ 为上述相等对的次数，偶数 $T$ 时置零。取 $m=2\lfloor K/2\rfloor$，逐组应用泊松方程并求和，得到
+
+$$
+ |\Pr(W\le K+2)-\Pr(\mathrm{Poisson}(m)\le K+2)|
+ \le \sum_i\mathbb E\left[\frac{2L_i}{m}+\frac{7|2-\mu_i|}{\sqrt m}\right]
+ +\frac{7\mathbb E S}{\sqrt m}.
+$$
+
+Lean 已证明这一有限界。右侧是否趋于零仍需证明。
+
+[英文证明](paper/counting/optimal.md#hard-cutoffs-for-slot-matchings) · [匹配界](lean/Counting/Complements/MatchCutoff.lean) · [逐组比较](lean/Counting/Complements/MatchLocal.lean) · [实际计数分解](lean/Counting/Complements/MatchSecond.lean) · [整段重排与第二轮误差界](lean/Counting/Complements/MatchResample.lean) · [穷举核验](tools/check_matches.py)
 
 ### 重叠三元组的联合计数
 

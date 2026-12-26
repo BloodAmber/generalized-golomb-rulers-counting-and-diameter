@@ -651,7 +651,7 @@ This is a relative approximation to a joint Laplace transform under a specified 
 
 ### Hard cutoffs for slot matchings
 
-A real Laplace estimate alone need not control a cumulative probability at an integer threshold. Here we give a direct comparison for permutation scores and a conditional reduction for the next distance. The resampling hypothesis in the reduction is explicit.
+A real Laplace estimate alone need not control a cumulative probability at an integer threshold. We compare permutation scores directly with Poisson counts and apply the comparison to the second test after conditioning on the first.
 
 **One matrix.** Let $A$ be a square matrix of nonnegative integers of order $N\ge1$. Let $r_x,c_y$ be nonnegative integer bounds with $A_{xy}\le r_x,c_y$. For a uniform permutation $\sigma$ set $X=\sum_x A_{x,\sigma(x)}$. Define
 
@@ -710,9 +710,21 @@ $$
 
 Indeed apply the identity to $H(x,w)=u_i u(w+1)-x u(w)$. Conditional on the original outcome, apply the single-matrix bound to $k\mapsto u(W-X_i+k)$, and bound the change from $\mu_i$ to $u_i$ using the supremum estimate. Sum and include the term $-S u(W)$.
 
-**Scope for rulers.** In the greedy stock with $T=K+2$, $K\ge2$, there are no gaps of size one or $T+1$. Every segment of at least three letters has sum at least $T+2$. Thus $W=M_{T+1}$ is exactly the sum of the counts $X_i$ of adjacent pairs $\{i,T+1-i\}$ in either orientation for $2\le i\le\lfloor T/2\rfloor$, plus $S$. Here $S=0$ for even $T$ and counts equal pairs of $(T+1)/2$ for odd $T$. This follows by partitioning unequal pairs by their smaller entry. With $u_i=2$ the reference mean is $2\lfloor K/2\rfloor$. The [conditional bound](../../lean/Counting/Complements/MatchApplication.lean) uses $b=K+2$ and assumes the displayed resampling identities.
+**Scope for rulers.** In the greedy stock with $T=K+2$, $K\ge2$, there are no gaps of size one or $T+1$. Every segment of at least three letters has sum at least $T+2$. Thus $W=M_{T+1}$ is exactly the sum of the counts $X_i$ of adjacent pairs $\{i,T+1-i\}$ in either orientation for $2\le i\le\lfloor T/2\rfloor$, plus $S$. Here $S=0$ for even $T$ and counts equal pairs of $(T+1)/2$ for odd $T$. This follows by partitioning unequal pairs by their smaller entry. With $u_i=2$ the reference mean is $2\lfloor K/2\rfloor$. Take $0\le t\le K+1$ and sample uniformly among valid words with $M_T\le K+1$. This set is nonempty since the probability of no additional hits in Section 7 is at least $e^{-K}$ and then $M_T=t$. The [second test bound](../../lean/Counting/Complements/MatchResample.lean) is the preceding inequality with $h(k)=\mathbf1_{k\le K+2}$ and the following matrices.
 
-The [finite checks](../../tools/check_matches.py) recover unordered insertion blocks from words. A row records whether the two sides of an available slot touch $T+1-i$. A column records whether the inserted block begins or ends with $i$. The checks compare the full vector of boundary counts and both distance totals against the matching model for each observed collection of blocks. These examples do not establish the resampling identities in general. Their proof and control of the averaged errors are still needed for a second-distance asymptotic.
+**Permuting whole runs.** Fix one cut $i$. Place a sentinel $T+2$ at either end. Keep as anchors all letters outside $[i,T-i]$, including the sentinels. Call an anchor high if it exceeds $T-i$. A lower anchor is less than $i$ and cannot touch a letter in the interval, since their sum would be less than $T$. Thus between consecutive anchors there is an available slot precisely when both are high. Record its entire intervening list as a column, even if empty. There is at least one slot since $i$ occurs $i-1$ times.
+
+Permute the lists among these slots. Internal edges travel with their lists. Each new edge at a slot has sum strictly greater than $T$, including the direct high-to-high edge for an empty list. The edges outside slots stay fixed. Hence legality and the number of pairs summing to $T$ are preserved. As $M_T$ is this number plus $t$, the first test is unchanged. Parsing again recovers exactly the same anchors and the permuted lists. Applying the inverse permutation therefore restores the original word even when several lists coincide.
+
+Write $q=T+1-i$. For slot $x$ let $a_x,b_x$ indicate that its left and right anchors equal $q$. For list $y$ let $u_y,v_y$ indicate that its first and last entries equal $i$, both zero for the empty list. Use
+
+$$
+ A_{xy}=a_xu_y+b_xv_y,\qquad r_x=a_x+b_x,\qquad c_y=u_y+v_y.
+$$
+
+A high anchor is at least $q$, and two high anchors sum to at least $T+2$. Thus the only slot edges of sum $T+1$ join $q$ to $i$. Conversely every such pair crosses a slot boundary. Sentinels never contribute. The score after permutation is exactly $X'_i$, counting both ends even for a singleton list. Consequently $W$ changes to $W-X_i+X'_i$.
+
+For each fixed slot count, every fixed permutation acts bijectively on the words with that count. Average the test over these words, then over permutations, and finally over slot counts with their original probabilities. This proves the required identity separately for each cut, with no independence assumption between cuts. The [finite checks](../../tools/check_matches.py) also compare small examples with the matching model. Bounding the sum of the averaged errors asymptotically remains open.
 
 [Swap](../../lean/Counting/Complements/MatchSwap.lean) · [Matrix bound](../../lean/Counting/Complements/MatchOperator.lean) · [Cutoff](../../lean/Counting/Complements/MatchCutoff.lean) · [Endpoint marks](../../lean/Counting/Complements/MatchFlags.lean) · [Mixtures](../../lean/Counting/Complements/MatchMixture.lean) · [Local comparison](../../lean/Counting/Complements/MatchLocal.lean) · [Second distance](../../lean/Counting/Complements/MatchSecond.lean)
 

@@ -57,8 +57,12 @@ def approx (K t : ℕ) : ℝ :=
   let G := extra (K+2) (gaps K t)
   G z * tail (z * deriv G z / G z) z c / z^c
 
-theorem first_relative {K t : ℕ} (hk : 2 ≤ K) (ht : t ≤ K)
+def biasPoint (K t : ℕ) : ℝ := (min K (K+1-t) : ℕ)/(K:ℝ)
+
+theorem relative_data {K t : ℕ} (hk : 2 ≤ K) (ht : t ≤ K)
     (hc : 8*amp*err K ≤ √(K:ℝ)) :
+    (radius / √(min K (K+1-t) : ℕ) ≤
+      approx K t * biasPoint K t ^ (K+1-t) / extra (K+2) (gaps K t) (biasPoint K t)) ∧
     0 < approx K t ∧
     |fraction K t / approx K t - 1| ≤ 16*amp^2*err K/(radius*√(K:ℝ)) := by
   have hn := proposals_pos K t
@@ -102,7 +106,11 @@ theorem first_relative {K t : ℕ} (hk : 2 ≤ K) (ht : t ≤ K)
     simp only [pg_eval]
     rfl
   rw [ea]
-  refine ⟨by positivity,?_⟩
+  refine ⟨?_,by positivity,?_⟩
+  · change radius / √(b:ℝ) ≤ gen P z * tail m z c / z^c * z^c / extra (K+2) (gaps K t) z
+    rw [div_mul_cancel₀ _ (pow_ne_zero c hz.ne'),eq]
+    simp only [pg_eval,mul_div_cancel_left₀ _ gp.ne']
+    exact tail_lower (min_le_right _ _) hbc hb hz mp md
   have ef := actual _ _ c _ hz hp he
   rw [show c+t = K+1 by unfold c; omega] at ef
   change fraction K t * z^c = _ at ef
@@ -118,6 +126,13 @@ theorem first_relative {K t : ℕ} (hk : 2 ≤ K) (ht : t ≤ K)
   simp [sq_sqrt kp.le]
   ring
 
+theorem first_relative {K t : ℕ} (hk : 2 ≤ K) (ht : t ≤ K)
+    (hc : 8*amp*err K ≤ √(K:ℝ)) :
+    0 < approx K t ∧
+    |fraction K t / approx K t - 1| ≤ 16*amp^2*err K/(radius*√(K:ℝ)) := by
+  exact (relative_data hk ht hc).2
+
 end
 end ComplementPairs.Stage.Threshold
+#print axioms ComplementPairs.Stage.Threshold.relative_data
 #print axioms ComplementPairs.Stage.Threshold.first_relative

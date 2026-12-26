@@ -716,6 +716,39 @@ $$
 
 [英文证明](paper/counting/optimal.md#8-finite-dependence-for-a-band-of-distances) · [分离定理](lean/Counting/Complements/BandLaw.lean) · [间隔的反例](lean/Counting/Complements/BandSharp.lean)
 
+### 通过第一条限制后，怎样研究其他距离
+
+记 $Y=M_T-b_T$ 为第一列总数。在原来的均匀分布上按 $z^Y/G(z)$ 重新加权，$z>0$，用 $\mathbb E_z$ 表示加权后的期望。每个切口都把第一列恰好分成两部分，因此幂权重也能拆成两侧的乘积。分离定理在这种加权下依然成立。
+
+对行区间 $I=[l,i]$，记 $A_I$ 为保留下来的局部数据。第 $k$ 列仅保留 $l+k\le j\le i$ 的项，若 $l=0$ 则保留所有 $j\le i$ 的项。这里始终要求 $2k<T$。把最右边的区间与其余区间逐次分开可知，互不相交的区间给出的局部数据相互独立。
+
+**精确公式。** 把所有行划分为连续区间，令 $Y_I$ 为区间内第一列之和。给每个区间任取一个实值函数 $f_I$。在原均匀分布下有
+
+$$
+ \mathbb E\left[\mathbf 1_{Y\le b}\prod_I f_I(A_I)\right]
+ =[x^{\le b}]\prod_I\mathbb E[f_I(A_I)x^{Y_I}].
+$$
+
+右边先乘多项式，再把零次至 $b$ 次的系数相加。证明只用到了筛选前的独立性和 $\sum_I Y_I=Y$。若通过率为正，两边再除以通过率即可得到条件期望。例如要研究第二列第 $j$ 行（$j\ge1$），可以把 $[j-1,j]$ 单独分成一块，其余各行各自成块。其他块只需提供已知的第一列生成函数。
+
+**联合上界。** 对贪心库存取上节的 $a,b,z,r$，且 $K$ 充分大。按倾斜分布抽取排列，若 $Y>b$ 就拒绝，否则以概率 $z^{b-Y}$ 接受。每个通过的排列最终获得相同权重。上节证明给出的接受率至少为 $r/(2\sqrt a)$，所以对任意多个不相交区间上的非负函数有
+
+$$
+ \mathbb E\left[\prod_I f_I(A_I)\mid Y\le b\right]
+ \le\frac{2\sqrt a}{r}\prod_I\mathbb E_z f_I(A_I).
+$$
+
+右边的放大因子只出现一次。对长度不超过 $d$、终点不同的重叠窗口，可以按终点除以 $d$ 的余数分组。若每个窗口的统计量 $X_i$ 都满足 $\mathbb E_z e^{X_i}\le1$，先在组内使用乘积上界，再对各组应用指数函数的凸性，即得
+
+$$
+ \mathbb E\left[\exp\left(\frac1d\sum_i X_i\right)\mid Y\le b\right]
+ \le\frac{2\sqrt a}{r}.
+$$
+
+这些结果保留了筛选引入的相关性。对 $k>0$，跨越区间左边界的项没有进入该区间的局部数据，所以精确公式不能直接分解后续整列。上界对常数量级的概率也可能没有信息。
+
+[英文证明](paper/counting/optimal.md#local-statistics-after-the-first-test) · [精确公式](lean/Counting/Complements/BandPolynomial.lean) · [接受率](lean/Counting/Complements/BandAccept.lean) · [联合上界](lean/Counting/Complements/BandTransfer.lean) · [重叠窗口](lean/Counting/Complements/BandColors.lean)
+
 ### 重叠三元组的联合计数
 
 只看一个距离时，两个方向的联合概率矩阵秩至多为二。把距离增加到两个，这个结论就可能失效。取 $T=10$，间距为 $2,3,7,8,12$，共有 36 个合法排列。行记录递增相邻对中和为 10 和 11 的个数，列记录递减方向的同样两个数。两轴都按 $(0,0),(0,1),(1,0),(2,0)$ 排列。[穷举](tools/check_orientation.py)得到

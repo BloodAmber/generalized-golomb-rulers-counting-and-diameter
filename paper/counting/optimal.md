@@ -514,6 +514,55 @@ The first two are low and compatible with both highs. The two high letters can b
 
 This result applies before conditioning on the remaining distance capacities. For the greedy inventory take $T=K+2$. A formula for the joint probability of satisfying all those capacities is still needed for a relative equivalent without the large transfer table.
 
+### Local statistics after the first test
+
+Let $Y=M_T-b_T=\sum_j Y_{j,0}$. For $z>0$ write $\mathbb E_z$ for expectation after weighting words by $z^Y/G(z)$, where $G(z)=\mathbb E z^Y$. There are two ways to retain information about other distances when imposing a cutoff on $Y$.
+
+**Independent blocks under tilting.** The separation theorem holds under $\mathbb E_z$. Indeed column zero splits exactly across every cut. Writing $Y=Y_L+Y_R$, both the numerator for a product of tests and the normalizer factor across the cut, since the weights are $z^{Y_L}$ and $z^{Y_R}$. This argument would fail for a general weight on the total.
+
+For a row interval $I=[l,i]$, keep the cells with $j\le i$, $2k<T$ and $j\ge l+k$, allowing all $j\le i$ when $l=0$. Set other entries to zero and call the resulting array $A_I$. For any family of disjoint intervals the arrays $A_I$ are mutually independent under the tilted law. Separate the last interval from the rest by cutting at its left endpoint, then induct. In particular each block knows $Y_I=\sum_{j\in I}Y_{j,0}$. At a positive left endpoint the omitted cells form a strip of width $k$ in column $k$.
+
+**Exact screening by coefficient sums.** Take a partition of all rows into consecutive intervals. For arbitrary real functions $f_I$ define
+
+$$
+ P_I(x)=\mathbb E[f_I(A_I)x^{Y_I}].
+$$
+
+Write $[x^{\le b}]$ for the sum of coefficients of degrees zero through $b$. Then
+
+$$
+ \mathbb E\left[\mathbf 1_{Y\le b}\prod_I f_I(A_I)\right]
+ = [x^{\le b}]\prod_I P_I(x).
+$$
+
+Indeed at $z=1$ the blocks are independent. Since $\sum_I Y_I=Y$, multiplying the local generating polynomials gives the polynomial for the product test marked by $Y$. Summing coefficients proves the formula. To get a conditional expectation divide by $\Pr(Y\le b)$ when positive. For one local test all other factors are ordinary first-column generating polynomials. For instance a cell $(j,1)$ with $j\ge1$ can be tested using just the block $[j-1,j]$ and singleton intervals outside it. This identity does not assert that the screened blocks are independent or give an efficient algorithm for all local laws.
+
+**A uniform comparison for the greedy inventory.** Return to the notation $a,b,z,r,C,E_K$ of Section 7, with $T=K+2$ and $0\le t\le K$. Require $8CE_K\le\sqrt K$ and $16C^2 E_K/(r\sqrt K)\le1/2$. Both hold for all sufficiently large $K$. Given a tilted word, accept it with probability $u(Y)=z^{b-Y}$ if $Y\le b$ and zero otherwise. For every word test $f$,
+
+$$
+ \mathbb E_z[u(Y) f]=\alpha\,\mathbb E[f\mid Y\le b],\qquad
+ \alpha=\frac{F_{K,t}z^b}{G(z)}\ge\frac{r}{2\sqrt a}.
+$$
+
+For the lower bound use $F_{K,t}\ge A_{K,t}/2$ and $H\ge r/\sqrt a$ from Section 7, which also prove positivity. For the identity, the two powers of $z$ multiply to the same $z^b$ for every passing word. Thus for any nonnegative $f$ the conditional expectation is at most $D\,\mathbb E_z f$ where $D=2\sqrt a/r$. In particular for nonnegative tests on disjoint blocks we obtain
+
+$$
+ \mathbb E\left[\prod_I f_I(A_I)\mid Y\le b\right]
+ \le D\prod_I\mathbb E_z f_I(A_I).
+$$
+
+There is just one factor $D$ for the entire family. This comparison is useful for rare events under the tilt. It can be vacuous for probabilities of constant order.
+
+**Overlapping windows.** Choose an integer $d\ge1$ and any set $S$ of row indices. For each $i\in S$ let $X_i$ be any real function of $A_{[\max(0,i+1-d),i]}$ with $\mathbb E_z e^{X_i}\le1$. In particular a test can use row $i$ in all columns $k<d$ with $2k<T$. Then
+
+$$
+ \mathbb E\left[\exp\left(\frac1d\sum_{i\in S} X_i\right)\,\middle|\,Y\le b\right]\le D.
+$$
+
+Group indices by residue modulo $d$. Windows within a class are disjoint, so the preceding product bound applies to the exponentials in each class. Pointwise the exponential of the average of the class sums is at most the average of their exponentials, by $e^x\ge 1+x$ applied after subtracting the average. Taking conditional expectations proves the bound. This controls a joint statistic without assuming independence between columns. It leaves the local exponential moments to be estimated.
+
+[Weighted separation](../../lean/Counting/Complements/BandTilt.lean) · [Blocks](../../lean/Counting/Complements/BandBlocks.lean) · [Exact screening](../../lean/Counting/Complements/BandPolynomial.lean) · [Acceptance](../../lean/Counting/Complements/BandAccept.lean) · [Comparison](../../lean/Counting/Complements/BandTransfer.lean) · [Overlapping windows](../../lean/Counting/Complements/BandColors.lean)
+
 ## 9. Rank bounds for transition tables
 
 The rank-two formula in Section 7 need not persist across distances. For instance take $T=10$ and the multiset $2,3,7,8,12$. Both distances 10 and 11 arise only from adjacent pairs. Index the rows by the counts of increasing pairs of sums 10 and 11, and the columns by the analogous decreasing counts. In the order $(0,0),(0,1),(1,0),(2,0)$ on both axes, [direct enumeration](../../tools/check_orientation.py) gives the count matrix

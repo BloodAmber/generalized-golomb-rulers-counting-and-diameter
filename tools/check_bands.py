@@ -17,6 +17,33 @@ def split(T, width, w):
     return rows
 
 
+def check_partition(counts, cuts):
+    """Test signed local observables, simultaneously at every first-column cutoff."""
+    n = sum(counts.values())
+    tables = [Counter() for _ in cuts]
+    direct = Counter()
+    for rows, weight in counts.items():
+        total, value, start = 0, 1, 0
+        for table, end in zip(tables, cuts):
+            hits = sum(rows[j][0] for j in range(start, end+1))
+            score = sum((j+1)*(k+2)*v for j in range(start, end+1)
+                        for k, v in enumerate(rows[j]) if not start or start+k <= j)
+            mark = 2 - score % 5
+            table[hits] += weight * mark
+            total += hits
+            value *= mark
+            start = end+1
+        direct[total] += weight * value
+    poly = Counter({0: 1})
+    for table in tables:
+        nxt = Counter()
+        for i, a in poly.items():
+            for j, b in table.items():
+                nxt[i+j] += a*b
+        poly = nxt
+    assert all(poly[k] == n**(len(cuts)-1) * direct[k] for k in poly.keys() | direct.keys())
+
+
 def verify(T, stock, width):
     assert 2 * width < T
     counts = Counter()
@@ -40,6 +67,25 @@ def verify(T, stock, width):
             second[b] += weight
         assert len(first) * len(second) == len(joint)
         assert all(first[a] * second[b] == n * v for (a, b), v in joint.items())
+        # Integer weights proportional to the change of measure with z=1/3.
+        top = max(sum(row[0] for row in rows) for rows in counts)
+        tilted = Counter()
+        for (a, b), v in joint.items():
+            hits = sum(row[0] for row in a)
+            # Recover right-side column zero from the joint array shape.
+            idx = 0
+            for j in range(c, T//2+1):
+                hits += b[idx]
+                idx += min(j-c, width)+1
+            tilted[a, b] = v * 3**(top-hits)
+        left, right = Counter(), Counter()
+        for (a, b), v in tilted.items():
+            left[a] += v
+            right[b] += v
+        mass = sum(tilted.values())
+        assert all(left[a]*right[b] == mass*v for (a, b), v in tilted.items())
+    for mask in range(1 << (T//2)):
+        check_partition(counts, [j for j in range(T//2) if mask >> j & 1] + [T//2])
     return n
 
 

@@ -11,6 +11,8 @@ import Counting.Complements.FrontPGF
 import Counting.Complements.MaskExample
 import Counting.Complements.MaskBlocks
 import Counting.Complements.BandLaw
+import Counting.Complements.BandColors
+import Counting.Complements.BandPolynomial
 import Counting.Complements.BandSharp
 import Counting.Complements.StableBernoulli
 import Counting.Complements.StableNext
@@ -301,6 +303,26 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms ComplementPairs.Stage.row_sum
 #check ComplementPairs.Stage.separated_rows
 #print axioms ComplementPairs.Stage.separated_rows
+#check ComplementPairs.Stage.Threshold.biased_separation
+#print axioms ComplementPairs.Stage.Threshold.biased_separation
+#check ComplementPairs.Stage.Threshold.biased_blocks
+#print axioms ComplementPairs.Stage.Threshold.biased_blocks
+#check ComplementPairs.Stage.Threshold.screened_identity
+#print axioms ComplementPairs.Stage.Threshold.screened_identity
+#check ComplementPairs.Stage.Threshold.acceptance_lower
+#print axioms ComplementPairs.Stage.Threshold.acceptance_lower
+#check ComplementPairs.Stage.Threshold.screened_bound
+#print axioms ComplementPairs.Stage.Threshold.screened_bound
+#check ComplementPairs.Stage.Threshold.eventually_regular
+#print axioms ComplementPairs.Stage.Threshold.eventually_regular
+#check ComplementPairs.Stage.Threshold.screened_blocks
+#print axioms ComplementPairs.Stage.Threshold.screened_blocks
+#check ComplementPairs.Stage.Threshold.color_bound
+#print axioms ComplementPairs.Stage.Threshold.color_bound
+#check ComplementPairs.Stage.Threshold.marked_partition
+#print axioms ComplementPairs.Stage.Threshold.marked_partition
+#check ComplementPairs.Stage.Threshold.screened_partition
+#print axioms ComplementPairs.Stage.Threshold.screened_partition
 #check ComplementPairs.Stage.boundary_covariance
 #print axioms ComplementPairs.Stage.boundary_covariance
 #check ComplementPairs.Stage.bidirectional

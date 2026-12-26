@@ -649,6 +649,73 @@ This is a relative approximation to a joint Laplace transform under a specified 
 
 [Chain](../../lean/Counting/Complements/BandChain.lean) · [Cancellation](../../lean/Counting/Complements/BandContract.lean) · [Ratios](../../lean/Counting/Complements/BandRatios.lean) · [Window theorem](../../lean/Counting/Complements/BandWindow.lean) · [Grouping](../../lean/Counting/Complements/BandStripes.lean) · [Transform](../../lean/Counting/Complements/BandTransform.lean) · [Explicit bound](../../lean/Counting/Complements/BandShort.lean)
 
+### Hard cutoffs for slot matchings
+
+A real Laplace estimate alone need not control a cumulative probability at an integer threshold. Here we give a direct comparison for permutation scores and a conditional reduction for the next distance. The resampling hypothesis in the reduction is explicit.
+
+**One matrix.** Let $A$ be a square matrix of nonnegative integers of order $N\ge1$. Let $r_x,c_y$ be nonnegative integer bounds with $A_{xy}\le r_x,c_y$. For a uniform permutation $\sigma$ set $X=\sum_x A_{x,\sigma(x)}$. Define
+
+$$
+ \mu=\frac{\sum_{x,y} A_{xy}}N,\qquad
+ C=\frac{\sum_x r_x+\sum_y c_y}N,\qquad
+ J=\frac1N\sum_{x,y}A_{xy}|A_{xy}-1|,\qquad
+ L=J+\mu C.
+$$
+
+Each image is uniform, so $\mathbb E X=\mu$. If a real function $f$ on the nonnegative integers satisfies $|f(k+1)-f(k)|\le D$, then
+
+$$
+ |\mathbb E[\mu f(X+1)-X f(X)]|\le LD.
+$$
+
+To prove this, force $\sigma(x)=y$ by swapping the images of $x$ and $v=\sigma^{-1}(y)$. Denote the resulting score by $X^{xy}$. The forced permutation is uniform subject to this constraint. Indeed each target permutation has exactly $N$ preimages, one for each original image of $x$. Thus $\mathbb E[X f(X)]=N^{-1}\sum_{x,y} A_{xy}\mathbb E f(X^{xy})$. The change is exactly
+
+$$
+ X^{xy}-X=A_{xy}+A_{v,\sigma(x)}-A_{x,\sigma(x)}-A_{vy}.
+$$
+
+This includes $v=x$. The two terms in column $\sigma(x)$ have opposite signs, so their difference in absolute value is at most $c_{\sigma(x)}$. Also $A_{vy}\le r_v$. Uniformity of the two marginals gives $\mathbb E|X+1-X^{xy}|\le |A_{xy}-1|+C$. Telescope the differences of $f$ and sum with weights $A_{xy}/N$.
+
+For two binary endpoint marks on each side, $A_{xy}=a_x u_y+b_x v_y$, take $r_x=a_x+b_x$, $c_y=u_y+v_y$. Then
+
+$$
+ N\mu=(\sum a_x)(\sum u_y)+(\sum b_x)(\sum v_y),\qquad
+ NJ=2(\sum a_x b_x)(\sum u_y v_y).
+$$
+
+These follow by expansion. The second expression counts the cells with two simultaneous hits, with multiplicity two.
+
+**A fixed Poisson reference.** For independent matrices with independent uniform matchings, let $X$ denote the sum of the scores, $\mu$ the sum of the means and $L$ the sum of the loss bounds. The same inequality holds by conditioning on the other matchings in each summand and translating $f$. For a deterministic shift $s\ge0$, an integer, and any $m\ge1$, we obtain for every $0\le h\le1$
+
+$$
+ |\mathbb E h(s+X)-\mathbb E h(P)|\le
+ \frac{2L}{m}+\frac{7}{\sqrt m}(|m-\mu|+s),\qquad P\sim\mathrm{Poisson}(m).
+$$
+
+Use the Stein solution $u$ of Section 7 with centered test $h-\mathbb E h(P)$. Besides the difference bound $2/m$, we have $|u(k)|\le7/\sqrt m$. In fact $|(m-k)u(k)|\le1$ suffices when $|m-k|\ge\sqrt m$. Otherwise advance $\lceil2\sqrt m\rceil\le3\sqrt m$ steps, use the far bound there and telescope back. Apply the matching inequality to $f(k)=u(s+k)$. The remaining terms are $(m-\mu)f(X+1)-s f(X)$, giving the claim. Taking $h(k)=\mathbf1_{k\le b}$ gives the hard cutoff. One may average the inequality over any finite mixture of records with different matrices and shifts, keeping $m$ fixed. If the physical row order at each step is a permutation determined by the previous history, composing a fresh uniform matching with the inverse row order is a bijection on the permutation group. Backward induction therefore gives the same sum law.
+
+**One cut at a time.** There is also a version without joint independence. On a finite uniform probability space suppose $W=S+\sum_i X_i$ with nonnegative integer summands. At each index $i$ let $B_i$ be a random matrix with bounds as above. Require the following identity for every real test $H$, separately at each index. Given the sampled outcome, form $X'_i$ using a fresh uniform permutation of $B_i$. Require
+
+$$
+ \mathbb E H(X_i,W)=\mathbb E H(X'_i,W-X_i+X'_i).
+$$
+
+Take real $u_i$ summing to $m\ge1$. Then for the same tests $h$,
+
+$$
+ |\mathbb E h(W)-\mathbb E h(P)|
+ \le \sum_i\mathbb E\left[\frac{2L_i}m+\frac{7|u_i-\mu_i|}{\sqrt m}\right]
+ +\frac{7\mathbb E S}{\sqrt m}.
+$$
+
+Indeed apply the identity to $H(x,w)=u_i u(w+1)-x u(w)$. Conditional on the original outcome, apply the single-matrix bound to $k\mapsto u(W-X_i+k)$, and bound the change from $\mu_i$ to $u_i$ using the supremum estimate. Sum and include the term $-S u(W)$.
+
+**Scope for rulers.** In the greedy stock with $T=K+2$, $K\ge2$, there are no gaps of size one or $T+1$. Every segment of at least three letters has sum at least $T+2$. Thus $W=M_{T+1}$ is exactly the sum of the counts $X_i$ of adjacent pairs $\{i,T+1-i\}$ in either orientation for $2\le i\le\lfloor T/2\rfloor$, plus $S$. Here $S=0$ for even $T$ and counts equal pairs of $(T+1)/2$ for odd $T$. This follows by partitioning unequal pairs by their smaller entry. With $u_i=2$ the reference mean is $2\lfloor K/2\rfloor$. The [conditional bound](../../lean/Counting/Complements/MatchApplication.lean) uses $b=K+2$ and assumes the displayed resampling identities.
+
+The [finite checks](../../tools/check_matches.py) recover unordered insertion blocks from words. A row records whether the two sides of an available slot touch $T+1-i$. A column records whether the inserted block begins or ends with $i$. The checks compare the full vector of boundary counts and both distance totals against the matching model for each observed collection of blocks. These examples do not establish the resampling identities in general. Their proof and control of the averaged errors are still needed for a second-distance asymptotic.
+
+[Swap](../../lean/Counting/Complements/MatchSwap.lean) · [Matrix bound](../../lean/Counting/Complements/MatchOperator.lean) · [Cutoff](../../lean/Counting/Complements/MatchCutoff.lean) · [Endpoint marks](../../lean/Counting/Complements/MatchFlags.lean) · [Mixtures](../../lean/Counting/Complements/MatchMixture.lean) · [Local comparison](../../lean/Counting/Complements/MatchLocal.lean) · [Second distance](../../lean/Counting/Complements/MatchSecond.lean)
+
 ## 9. Rank bounds for transition tables
 
 The rank-two formula in Section 7 need not persist across distances. For instance take $T=10$ and the multiset $2,3,7,8,12$. Both distances 10 and 11 arise only from adjacent pairs. Index the rows by the counts of increasing pairs of sums 10 and 11, and the columns by the analogous decreasing counts. In the order $(0,0),(0,1),(1,0),(2,0)$ on both axes, [direct enumeration](../../tools/check_orientation.py) gives the count matrix

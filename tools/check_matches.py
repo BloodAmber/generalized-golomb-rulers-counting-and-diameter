@@ -1,0 +1,166 @@
+"""Check conditional matching laws against distinct adjacency-valid words."""
+from collections import Counter, defaultdict
+from fractions import Fraction
+from functools import lru_cache
+from math import comb, factorial, prod
+
+
+def words(T, stock):
+    remaining = list(stock)
+
+    def visit(prev, left, w):
+        if not left:
+            yield w
+            return
+        for x in range(max(2, T-prev), len(remaining)):
+            if remaining[x]:
+                remaining[x] -= 1
+                yield from visit(x, left-1, w+(x,))
+                remaining[x] += 1
+
+    return visit(T, sum(stock), ())
+
+
+def extract(T, w):
+    """Recover the unordered blocks and the actual cross-stage hits."""
+    stages, scores = [], []
+    for i in range(1, T//2+1):
+        high = T-i
+        blocks = []
+        block = ()
+        prev = 0
+        hits = 0
+        for x in w+(0,):
+            if i < x < high:
+                continue
+            if x in (i, high):
+                block += (x,)
+                continue
+            if (not prev or 2*prev >= T) and (not x or 2*x >= T):
+                blocks.append(block)
+                if block:
+                    hits += int(prev == high+1 and block[0] == i)
+                    hits += int(x == high+1 and block[-1] == i)
+            else:
+                assert not block
+            prev, block = x, ()
+        stages.append(tuple(sorted(blocks)))
+        if i > 1:
+            scores.append(hits)
+    return tuple(stages), tuple(scores)
+
+
+def ports(T, i, blocks):
+    high = T-i
+    for block in blocks:
+        for x, y in zip((0,)+block, block+(0,)):
+            if (not x or x == high) and (not y or y == high):
+                yield (x == high) + 2*(y == high)
+
+
+@lru_cache(None)
+def match(rows, cols):
+    """All uniform bijections of indexed copies, grouped by score."""
+    if not rows:
+        assert sum(cols) == 0
+        return {0: 1}
+    out = Counter()
+    for y, count in enumerate(cols):
+        if count:
+            left = cols[:y]+(count-1,)+cols[y+1:]
+            gain = (rows[0] & y).bit_count()
+            for score, ways in match(rows[1:], left).items():
+                out[score+gain] += count*ways
+    return dict(out)
+
+
+def direct(T, w):
+    counts = Counter()
+    for i in range(len(w)):
+        s = 0
+        for x in w[i:]:
+            s += x
+            if s > T+1:
+                break
+            counts[s] += 1
+    return counts[T], counts[T+1]
+
+
+def final_chunks(T, i, w):
+    """Record all maximal late strings, including empty strings in open slots."""
+    high = T-i
+    prev = 0
+    block = ()
+    for x in w+(0,):
+        if i <= x <= high:
+            block += (x,)
+            continue
+        if (not prev or prev > high) and (not x or x > high):
+            yield ((prev == high+1) + 2*(x == high+1),
+                   0 if not block else (block[0] == i)+2*(block[-1] == i))
+        else:
+            assert not block
+        prev, block = x, ()
+
+
+def check_resampling(tables):
+    for (i, rows, cols, remainder), actual in tables.items():
+        law = match(rows, cols)
+        scale = factorial(len(rows))
+        size = sum(actual.values())
+        assert set(law) == set(actual)
+        for hits, ways in law.items():
+            assert actual[hits] * scale == ways * size
+
+
+def verify(K, t):
+    T = K+2
+    stock = [0, 0, *range(1, K+1), t]
+    grouped = defaultdict(Counter)
+    screened = defaultdict(Counter)
+    total = 0
+    for w in words(T, stock):
+        stages, scores = extract(T, w)
+        pair = direct(T, w)
+        grouped[stages][scores, pair] += 1
+        if pair[0] <= K+1:
+            for i, hits in enumerate(scores, 2):
+                slots = list(final_chunks(T, i, w))
+                assert sum((a & b).bit_count() for a, b in slots) == hits
+                rows = tuple(sorted(a for a, _ in slots))
+                cols = Counter(b for _, b in slots)
+                key = i, rows, tuple(cols[j] for j in range(4)), pair[1]-hits
+                screened[key][hits] += 1
+        total += 1
+    assert total == prod(comb(t+j*(K+1-j)+K-j, K-j) *
+                         comb(1+t+j*(K+1-j)+K-j, j if 2*j < K else 0)
+                         for j in range(K//2+1))
+    for stages, joint in grouped.items():
+        hits = Counter(x+y for stage in stages for block in stage
+                       for x, y in zip(block, block[1:]))
+        size = sum(joint.values())
+        assert size == prod(factorial(len(stage)) //
+                            prod(factorial(v) for v in Counter(stage).values())
+                            for stage in stages)
+        laws = []
+        for i in range(2, T//2+1):
+            rows = tuple(sorted(ports(T, i-1, stages[i-2])))
+            cols = Counter(0 if not block else (block[0] == i)+2*(block[-1] == i)
+                           for block in stages[i-1])
+            assert len(rows) == sum(cols.values()) == 1+t+(i-1)*(K+2-i)
+            law = match(rows, tuple(cols[j] for j in range(4)))
+            normalizer = factorial(len(rows))
+            assert sum(law.values()) == normalizer
+            laws.append({k: Fraction(v, normalizer) for k, v in law.items()})
+        assert len(joint) == prod(map(len, laws))
+        for (scores, pair), count in joint.items():
+            assert pair == (t+hits[T], hits[T+1]+sum(scores))
+            assert count == size*prod(law[x] for law, x in zip(laws, scores))
+    check_resampling(screened)
+    print(K, t, total, len(grouped), len(screened))
+
+
+if __name__ == "__main__":
+    for K in (2, 3, 4):
+        for t in range(K+1 if K < 4 else 2):
+            verify(K, t)

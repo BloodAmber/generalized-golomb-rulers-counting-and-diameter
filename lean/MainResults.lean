@@ -13,6 +13,7 @@ import Counting.Complements.MaskBlocks
 import Counting.Complements.BandLaw
 import Counting.Complements.BandColors
 import Counting.Complements.BandShort
+import Counting.Complements.MatchApplication
 import Counting.Complements.BandPolynomial
 import Counting.Complements.BandSharp
 import Counting.Complements.StableBernoulli
@@ -346,6 +347,32 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms ComplementPairs.Stage.Threshold.BandData.short_bound
 #check ComplementPairs.Stage.Threshold.BandData.short_limit
 #print axioms ComplementPairs.Stage.Threshold.BandData.short_limit
+#check SlotMatch.exchange
+#print axioms SlotMatch.exchange
+#check SlotMatch.Board.score_mean
+#print axioms SlotMatch.Board.score_mean
+#check SlotMatch.Board.board_bound
+#print axioms SlotMatch.Board.board_bound
+#check SlotMatch.sum_bound
+#print axioms SlotMatch.sum_bound
+#check SlotMatch.sup_solution
+#print axioms SlotMatch.sup_solution
+#check SlotMatch.compare
+#print axioms SlotMatch.compare
+#check SlotMatch.cutoff
+#print axioms SlotMatch.cutoff
+#check SlotMatch.Flags.formulas
+#print axioms SlotMatch.Flags.formulas
+#check SlotMatch.relabel
+#print axioms SlotMatch.relabel
+#check SlotMatch.mixture
+#print axioms SlotMatch.mixture
+#check SlotMatch.local_compare
+#print axioms SlotMatch.local_compare
+#check SlotMatch.second_count
+#print axioms SlotMatch.second_count
+#check SlotMatch.second_if_resampled
+#print axioms SlotMatch.second_if_resampled
 #check ComplementPairs.Stage.boundary_covariance
 #print axioms ComplementPairs.Stage.boundary_covariance
 #check ComplementPairs.Stage.bidirectional

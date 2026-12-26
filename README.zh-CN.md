@@ -788,6 +788,32 @@ $$
 
 [英文证明](paper/counting/optimal.md#a-short-window-for-the-entire-joint-transform) · [两步抵消](lean/Counting/Complements/BandContract.lean) · [窗口定理](lean/Counting/Complements/BandWindow.lean) · [完整距离带](lean/Counting/Complements/BandTransform.lean) · [显式界与极限](lean/Counting/Complements/BandShort.lean)
 
+### 用随机匹配直接估计硬性上限
+
+对实数参数的生成函数有很好的近似，并不自动保证某个整数阈值以下的概率也能得到好的近似。这里直接处理阈值事件。
+
+设 $A$ 是非负整数方阵，阶数为 $N$，且 $A_{xy}\le r_x,c_y$。均匀随机选取一个置换 $\sigma$，得分为 $X=\sum_x A_{x,\sigma(x)}$。记
+
+$$
+ \mu=\frac{\sum_{x,y}A_{xy}}N,\qquad
+ L=\frac{\sum_{x,y}A_{xy}|A_{xy}-1|+\mu(\sum_x r_x+\sum_y c_y)}N.
+$$
+
+对若干独立匹配，把得分、均值和 $L$ 分别相加，仍用相同符号表示。给定非负整数偏移 $s$ 和参考均值 $m\ge1$，对每个整数阈值 $b\ge0$ 都有
+
+$$
+ \left|\Pr(s+X\le b)-\Pr(\mathrm{Poisson}(m)\le b)\right|
+ \le \frac{2L}m+\frac{7(|m-\mu|+s)}{\sqrt m}.
+$$
+
+证明用一次交换强制选中格子 $(x,y)$。只有两行受影响，其中同一列的两项符号相反，差的绝对值至多为该列上界。把这个估计代入泊松方程即可。一个格子同时命中两次时，它在第一项的分子中贡献 $2$，所以没有把共享同一间距的两侧命中当作独立事件。
+
+**与第二个距离的联系。** 对贪心库存，记 $T=K+2$。间距最小为 $2$，任意相邻和至少为 $T$，所以距离 $T+1$ 只能来自相邻对。把不等的相邻对按较小者 $i$ 分组，得到 $X_i$。若 $T$ 为奇数，还要加上两个 $(T+1)/2$ 相邻的次数。令总次数为 $W$。
+
+Lean 已证明一个不要求各组独立的版本。它要求逐组验证一个条件。给定原来的排列，用该组的矩阵重新随机匹配得到 $X'_i$，则 $(X_i,W)$ 与 $(X'_i,W-X_i+X'_i)$ 同分布。满足这一条件时，可以直接估计 $W\le K+2$ 的概率。这个条件在一般标尺上的证明和误差求和仍待完成。
+
+[英文证明](paper/counting/optimal.md#hard-cutoffs-for-slot-matchings) · [匹配界](lean/Counting/Complements/MatchCutoff.lean) · [逐组比较](lean/Counting/Complements/MatchLocal.lean) · [实际计数分解](lean/Counting/Complements/MatchSecond.lean) · [带前提的应用](lean/Counting/Complements/MatchApplication.lean) · [穷举核验](tools/check_matches.py)
+
 ### 重叠三元组的联合计数
 
 只看一个距离时，两个方向的联合概率矩阵秩至多为二。把距离增加到两个，这个结论就可能失效。取 $T=10$，间距为 $2,3,7,8,12$，共有 36 个合法排列。行记录递增相邻对中和为 10 和 11 的个数，列记录递减方向的同样两个数。两轴都按 $(0,0),(0,1),(1,0),(2,0)$ 排列。[穷举](tools/check_orientation.py)得到

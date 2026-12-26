@@ -894,6 +894,16 @@ $$
 
 To deduce a vanishing error from this estimate one still needs $B_*=o(\sqrt K)$. The third marginal also remains to be estimated.
 
+**Which cells contribute to both tests?** Set $q=T+1-i$. Let $D$ count slots with anchor values $(q,q)$, $(q,q+1)$ or $(q+1,q)$, and $E$ count nonempty blocks having $i$ at either end. Count with multiplicity the slot ends of value at most $q+1$ and the nonempty block ends of value at most $i+1$, obtaining $R$ and $S$ respectively. A singleton has two ends. Add one to $S$ per empty block when $2i=T$. Then
+
+$$
+ B(C)\le DE/N+\mu_i(R+S)/N.
+$$
+
+Indeed a nonempty seam at the third distance has anchor at least $q$ and block end at least $i$, with sum $q+i+1$. This bounds both endpoints as required. An empty block can hit only when $2i=T$ and both anchors equal $q$, and never hits the second distance. A simultaneous hit needs opposite seams, one with values $q,i$ and the other with $q,i+1$ or $q+1,i$ in anchor-first order. Both scores then equal one. Thus the product is supported on the indicated [rectangle](../../lean/Counting/Complements/MatchRectangle.lean), and summing gives the inequality.
+
+For the mixed anchor pairs the relevant word is the projection retaining letters at most $j=i-1$ or at least $T-j$. Its adjacent pairs can also be counted under rearrangement at cut $j$. All anchors of that cut survive the projection. Filter each block before charging its internal edges and its seams, treating a block that disappears as empty. Concatenation commutes with filtering, so the same fixed part plus matching score argument gives an [exact projected edge identity](../../lean/Counting/Complements/MatchProjected.lean).
+
 ## 9. Rank bounds for transition tables
 
 The rank-two formula in Section 7 need not persist across distances. For instance take $T=10$ and the multiset $2,3,7,8,12$. Both distances 10 and 11 arise only from adjacent pairs. Index the rows by the counts of increasing pairs of sums 10 and 11, and the columns by the analogous decreasing counts. In the order $(0,0),(0,1),(1,0),(2,0)$ on both axes, [direct enumeration](../../tools/check_orientation.py) gives the count matrix

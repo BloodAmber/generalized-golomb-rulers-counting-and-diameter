@@ -152,6 +152,18 @@ def check_watch(T, i, w, saved):
     edges = list(zip(anchors, anchors[1:]))
     slots = [(a, b) for a, b in edges if min(padded[a], padded[b]) > T-i]
     parts = [padded[a+1:b] for a, b in slots]
+    q = T+1-i
+    for a, b in slots:
+        x, y = padded[a], padded[b]
+        close = (x == q and y <= q+1) or (y == q and x <= q+1)
+        for block in set(parts):
+            seams = (x+block[0], block[-1]+y) if block else (x+y,)
+            cost = seams.count(target)
+            assert cost <= (x <= q+1)+(y <= q+1)
+            cap = ((block[0] <= i+1)+(block[-1] <= i+1) if block else int(2*i == T))
+            assert cost <= cap
+            assert seams.count(T+1)*cost <= int(close and bool(block)
+                                                and i in (block[0], block[-1]))
     moved = dict(zip(slots, parts[1:]+parts[:1]))
     rebuilt = []
     predicted = 0

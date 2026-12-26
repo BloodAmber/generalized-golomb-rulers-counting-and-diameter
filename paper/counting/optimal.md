@@ -297,6 +297,48 @@ Lean verifies the [coefficient inequalities](../../lean/Counting/Complements/Sta
 
 Take the inventory from the beginning of this chapter and $T=K+2$. The single gaps saturate every capacity below $T$. Thus the constraints below $T$ are equivalent to adjacent sums at least $T$. The product above gives the exact distribution of the next distance, including its $t$ single gaps. Sum the coefficients through degree $K+1$ to obtain the fraction passing this test. For example, at $K=32$ the [integer calculation](../../tools/check_stages.py) gives fractions approximately $0.964707$, $0.101036$ and $2.40447\cdot10^{-9}$ for $t=0,16,32$ respectively. These are finite examples. Additional distance tests above $T$ are still necessary for the full ruler count.
 
+### Loss from the first unsaturated capacity
+
+**Theorem.** Let $K\ge2$, $0\le t\le K$ and $T=K+2$. Use $d-1$ copies of each gap $1\le d\le K+1$ and $t$ copies of $T$. Write $W$ for the nonempty family of distinct permutations with adjacent sums at least $T$, and $\mu$ for the mean of $N_T$ under the uniform law on $W$. Put $E_K=2+8(1+\log K)$. Then
+
+$$
+ K+t-E_K\le\mu\le K+t.
+$$
+
+For $1\le t\le K$ put $b=K+1-t$. The fraction passing the capacity at $T$ satisfies
+
+$$
+ \Pr(N_T\le K+1)\le
+ \exp\left(b\log(K/b)+b-K+(1-b/K)E_K\right).
+$$
+
+If $t\ge 6+16(1+\log K)$, another bound is $\exp(-t^2/(32K))$. In particular the passing fraction tends to zero if $t/\sqrt K$ tends to infinity. At $t=K$ the first bound is $\exp(-K+O(\log K))$. These are one-sided estimates.
+
+**Mean.** In a noncentral stage, each direction is marked at exactly $B$ of the $D$ positions after inserting the high batch. Sampling $n$ positions without replacement gives mean $2nB/D$ for the total. Equivalently, after $k$ draws with total $s$, the next expected increment is $(2B-s)/(D-k)$, giving the same result by induction. In the center the number of hits is $B-r$ where $r$ counts occupied original slots. For $B>0$ the uniform composition law gives each of the $R$ slots probability $B/(R+B-1)$ of being occupied. This follows by removing one item from that slot. The expected hit count is $B(B-1)/(R+B-1)$. Equivalently the expected increment of $r$ after $k$ high insertions is $(R-r)/(R+k)$, which yields the same mean starting with zero occupied slots.
+
+Write $j=i-1$. The low and high multiplicities are $j$ and $K-j$ respectively, with a single batch in the center. Initially $R_0=1+t$. Each preceding stage $l$ adds $K-l$ positions and uses $l$, so $R_j=1+t+j(K-j+1)$. Thus
+
+$$
+ \mu=t+\sum_{j=0}^{\lfloor K/2\rfloor}m_j,\qquad
+ m_j=\begin{cases}
+ 2j(K-j)/(1+t+K+j(K-j)) & 2j<K,\\
+ j(j-1)/(j^2+2j+t) & 2j=K.
+ \end{cases}
+$$
+
+The term $m_0$ is zero and every term lies in $[0,2]$. For $2j<K$ put $A=1+t+K$. Then $2-m_j=2A/(A+j(K-j))\le8/(j+1)$, since $A(j-3)\le4j(K-j)$ by $A\le2K+1$ and $2j\le K-1$. Summing just the terms $1\le j\le\lfloor(K-1)/2\rfloor$ and bounding the harmonic sum by $1+\log K$ proves the estimates. See the [stage expectations](../../lean/Counting/Complements/StableMean.lean), [inventory calculation](../../lean/Counting/Complements/StableInventory.lean) and [bounds](../../lean/Counting/Complements/StableBounds.lean).
+
+**Lower tail.** The Bernoulli parameters sum to $\mu$ by differentiation at one. Every word has at least $t$ hits, so the generating polynomial is divisible by $z^t$. In the Bernoulli product only parameters equal to one can supply a zero at zero. Remove $t$ of them. Equivalently, for $0<x\le1$ the product is at most $x^t$. If $t>0$ and all parameters were below one, the product would be bounded below by its strictly positive value at zero. Removing a unit parameter divides by $x$ and the argument repeats. For $s\ge0$ use $1+y\le e^y$ on the remaining factors. Markov's inequality gives
+
+$$
+ \Pr(N_T\le K+1)\le
+ \exp\left(sb+(e^{-s}-1)(\mu-t)\right).
+$$
+
+Take $s=\log(K/b)$ and use the lower mean bound. For the second estimate retain all parameters. Since $e^{-s}\le 1/(1+s)\le1-s+s^2$, the exponent is at most $s(K+1-\mu)+s^2\mu$. The stated condition gives $\mu\ge K+1+t/2$, while $\mu\le2K$. Set $s=t/(8K)$. See the [generating function bound](../../lean/Counting/Complements/StableMGF.lean) and [shifted estimate](../../lean/Counting/Complements/StablePoisson.lean).
+
+**Consequence for minimum rulers.** If $K\ge3$ and the greedy span is attained, each minimum ruler with $1+K(K+1)/2+t$ marks, modulo translation and reflection, contributes exactly two words by the reflection argument. Both belong to $W$ and pass the threshold test. Hence the minimum-ruler count is at most $|W|/2$ times the first exponential bound when $1\le t\le K$. This [counting inequality](../../lean/Counting/Complements/StableRejection.lean) imposes no independence assumption on later distances. It does not estimate the additional loss at those distances.
+
 ## 8. Finite dependence for a band of distances
 
 Keep the uniform adjacency model of Section 7. Let $m_0=\lfloor T/2\rfloor$. We study all $M_{T+k}$ with $0\le 2k<T$ on the same random word. Here is a decomposition by rows $0\le j\le m_0$.

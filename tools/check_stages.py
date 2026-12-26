@@ -112,7 +112,13 @@ def verify(T, stock):
 def first_test(K, t):
     """Fraction meeting the first unsaturated capacity for the greedy LM inventory."""
     hist = Counter({0: 1})
-    for law in factors(K + 2, [0, *range(1, K + 1), t]):
+    for j, law in enumerate(factors(K + 2, [0, *range(1, K + 1), t])):
+        mean = Fraction(sum((p+q)*weight for (p, q), weight in law.items()),
+                        sum(law.values()))
+        if 2*j == K:
+            assert mean == Fraction(j*(j-1), j*j + 2*j + t)
+        else:
+            assert mean == Fraction(2*j*(K-j), 1 + t + K + j*(K-j))
         nxt = Counter()
         for (p, q), weight in law.items():
             for h, v in hist.items():
@@ -134,5 +140,8 @@ if __name__ == "__main__":
         for stock in product(range(3), repeat=T+1):
             if sum(stock) <= 8:
                 verify(T, stock)
+    for K in range(2, 14):
+        for t in range(K+1):
+            first_test(K, t)
     for K in (4, 8, 16, 32):
         print(K, *(float(first_test(K, t)) for t in (0, K // 2, K)))

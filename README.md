@@ -97,6 +97,8 @@ These estimates use the [two-choice bound](paper/counting/relative-transfer.md#a
 [Lean guide](lean/README.md#reproduce-the-checks) · [Main declarations](lean/MainResults.lean)
 
 Run `python -B tools/check_transfer.py` with Python 3.10+ for small exhaustive comparisons.
+The [first unsaturated capacity](paper/counting/optimal.md#loss-from-the-first-unsaturated-capacity) alone reduces the fraction of admissible permutations to at most $\exp(-K+O(\log K))$ when $t=K$. [Minimum-ruler bound](lean/Counting/Complements/StableRejection.lean)
+
 The [threshold count has a Poisson binomial law](paper/counting/optimal.md#real-stability-and-a-poisson-binomial-law) for every feasible positive gap inventory under the adjacent-sum constraint. [Lean factorization](lean/Counting/Complements/StableBernoulli.lean)
 
 The [bidirectional factorization](paper/counting/optimal.md#7-exact-factorization-at-the-first-unsaturated-distance) gives the exact distribution of the first unsaturated distance under the adjacency restriction. The [run formula](lean/Counting/Complements/RunFormula.lean) replaces the local recursion by a finite sum of polynomial coefficients. For distinct complementary letters the [joint law](lean/Counting/Complements/RunRank.lean) reduces to two products of univariate polynomials. [Integer checks](tools/check_stages.py) include both orientations and the center.

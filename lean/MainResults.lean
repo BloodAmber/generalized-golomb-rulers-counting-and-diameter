@@ -14,6 +14,7 @@ import Counting.Complements.BandLaw
 import Counting.Complements.BandSharp
 import Counting.Complements.StableBernoulli
 import Counting.Complements.StableNext
+import Counting.Complements.StableRejection
 import Counting.Relative.BlockRatios
 import Counting.Relative.EdgeTest
 import Counting.Relative.EdgeMaximum
@@ -314,6 +315,18 @@ declarations below expose the hypotheses at the main proof boundaries. -/
 #print axioms ComplementPairs.Stage.Stable.bernoulli
 #check ComplementPairs.Stage.Stable.next_nonreal
 #print axioms ComplementPairs.Stage.Stable.next_nonreal
+#check ComplementPairs.Stage.Threshold.greedy_mean
+#print axioms ComplementPairs.Stage.Threshold.greedy_mean
+#check ComplementPairs.Stage.Threshold.estimate
+#print axioms ComplementPairs.Stage.Threshold.estimate
+#check ComplementPairs.Stage.Threshold.greedy_tail
+#print axioms ComplementPairs.Stage.Threshold.greedy_tail
+#check ComplementPairs.Stage.Threshold.shifted
+#print axioms ComplementPairs.Stage.Threshold.shifted
+#check ComplementPairs.Stage.Threshold.poisson_tail
+#print axioms ComplementPairs.Stage.Threshold.poisson_tail
+#check ComplementPairs.Stage.Threshold.ruler_loss
+#print axioms ComplementPairs.Stage.Threshold.ruler_loss
 #check ComplementPairs.Stage.joint_rank_two
 #print axioms ComplementPairs.Stage.joint_rank_two
 #check ComplementPairs.Stage.distance_runs

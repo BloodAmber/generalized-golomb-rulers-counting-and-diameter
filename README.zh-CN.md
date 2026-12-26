@@ -637,6 +637,27 @@ $$
 
 [英文证明](paper/counting/optimal.md#real-stability-and-a-poisson-binomial-law) · [实际排列的零点定理](lean/Counting/Complements/StableWord.lean) · [伯努利分解](lean/Counting/Complements/StableBernoulli.lean)
 
+### 第一条未饱和限制会筛掉多少排列
+
+固定 $K\ge2$，每种间距 $1\le d\le K+1$ 用 $d-1$ 次，间距 $T=K+2$ 用 $t$ 次，其中 $0\le t\le K$。在所有相邻和至少为 $T$ 的可行排列中均匀抽样。记 $N_T$ 为距离 $T$ 的总次数。它的均值满足
+
+$$
+ K+t-E_K\le\mathbb E[N_T]\le K+t,\qquad E_K=2+8(1+\log K).
+$$
+
+距离 $T$ 的容量只有 $K+1$。当 $1\le t\le K$ 时，令 $b=K+1-t$，则
+
+$$
+ \Pr(N_T\le K+1)\le
+ \exp\big(b\log(K/b)+b-K+(1-b/K)E_K\big).
+$$
+
+每个排列里都有 $t$ 个单独的间距贡献距离 $T$，所以伯努利分解中至少有 $t$ 个参数等于一。先去掉这些确定项，再对随机部分使用指数矩估计，就能得到上界。
+
+特别地，$t=K$ 时通过率至多为 $\exp(-K+O(\log K))$。另一个界表明，只要 $t/\sqrt K$ 趋于无穷，通过率就趋于零。这还没有确定 $t$ 与 $\sqrt K$ 同阶时的极限通过率。对于 $K\ge3$ 且贪心跨度可达的情形，把候选排列数乘以上述通过率上界再除以二，就得到按平移和镜像去重的最短标尺数量上界。更大距离还可能继续筛掉排列。
+
+[英文证明](paper/counting/optimal.md#loss-from-the-first-unsaturated-capacity) · [均值公式](lean/Counting/Complements/StableInventory.lean) · [指数界](lean/Counting/Complements/StablePoisson.lean) · [标尺计数上界](lean/Counting/Complements/StableRejection.lean)
+
 ### 多个距离之间的有限依赖
 
 继续从相邻和至少为 $T$ 的合法排列中均匀抽样。考虑距离 $T+k$，其中 $k$ 是满足 $0\le 2k<T$ 的整数。连续四个间距的和至少为 $2T$，因此只需统计单个间距、相邻两项与连续三项。

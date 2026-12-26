@@ -892,7 +892,7 @@ $$
  \le\delta_K+14 B_*/\sqrt m.
 $$
 
-To deduce a vanishing error from this estimate one still needs $B_*=o(\sqrt K)$. The third marginal also remains to be estimated.
+We now prove $B_*=O(1+\log K)$, so the right side tends to zero uniformly.
 
 **Which cells contribute to both tests?** Set $q=T+1-i$. Let $D$ count slots with anchor values $(q,q)$, $(q,q+1)$ or $(q+1,q)$, and $E$ count nonempty blocks having $i$ at either end. Count with multiplicity the slot ends of value at most $q+1$ and the nonempty block ends of value at most $i+1$, obtaining $R$ and $S$ respectively. A singleton has two ends. Add one to $S$ per empty block when $2i=T$. Then
 
@@ -903,6 +903,55 @@ $$
 Indeed a nonempty seam at the third distance has anchor at least $q$ and block end at least $i$, with sum $q+i+1$. This bounds both endpoints as required. An empty block can hit only when $2i=T$ and both anchors equal $q$, and never hits the second distance. A simultaneous hit needs opposite seams, one with values $q,i$ and the other with $q,i+1$ or $q+1,i$ in anchor-first order. Both scores then equal one. Thus the product is supported on the indicated [rectangle](../../lean/Counting/Complements/MatchRectangle.lean), and summing gives the inequality.
 
 For the mixed anchor pairs the relevant word is the projection retaining letters at most $j=i-1$ or at least $T-j$. Its adjacent pairs can also be counted under rearrangement at cut $j$. All anchors of that cut survive the projection. Filter each block before charging its internal edges and its seams, treating a block that disappears as empty. Concatenation commutes with filtering, so the same fixed part plus matching score argument gives an [exact projected edge identity](../../lean/Counting/Complements/MatchProjected.lean).
+
+### Decoupling the second and third distances
+
+Under the same first-test conditioning, uniformly for $0\le t\le K$ and $K\ge2$,
+
+$$
+ B_*\le(4e^2+304)(1+\log K)+2.
+$$
+
+In particular, with $P$ independent of $(H,U)$,
+
+$$
+ d_{\mathrm{TV}}(\mathcal L_*(H,U,W),\mathcal L_*(H,U,P))
+ \le\epsilon_K+14 B_*/\sqrt m=O((1+\log K)/\sqrt K).
+$$
+
+Thus even after retaining the **exact** value of the third count we may replace the second count by an independent Poisson variable in arbitrary bounded tests, with the stated error for tests in $[0,1]$. The law of $(H,U)$ is left unchanged.
+
+**Proof.** Put $j=i-1$, $q=T-j$ and denote the width at cut $i$ by $N_i$. The [row](../../lean/Counting/Complements/MatchCapRows.lean) and [column](../../lean/Counting/Complements/MatchCapCols.lean) bounds are
+
+$$
+ R\le4(K+2),\qquad E\le i,\qquad S\le4i+z_iN_i,
+ \qquad z_i=\mathbf1_{2i=T}.
+$$
+
+Indeed an eligible anchor is $q$ or $q+1$, never a sentinel, and each occurrence borders at most two slots. Each value occurs at most $K+2$ times. Each block counted by $E$ uses at least one $i$. The two possible low values $i,i+1$ have multiplicities $i-1,i$, and each occurrence supplies at most two ends. Empty blocks account for the extra term at the central cut.
+
+For $j\ge2$, split $D$ into equal and mixed pairs. The expected equal count is at most $e^2 K/j$ by the high-high estimate above. Every mixed slot gives a distinct adjacent pair of values $q,q+1$ in either order in the projection after stage $j$. To estimate their count, rearrange at **cut $j$**. The filtered blocks contain only $j$ and $q$, and the anchors exclude $q$. Thus no mixed pair is fixed or internal. A mixed seam requires a slot end $q+1$ and a block end $q$. The number of eligible slot ends is bounded by the row estimate at cut $j$. For each such end a uniformly assigned block has the required end with probability at most the total number of occurrences of $q$ in all blocks divided by $N_j$. This remains true for singletons and repeated blocks because the permutation acts on indices. Averaging over the original word preserves the screened law. Hence the [mixed count](../../lean/Counting/Complements/MatchMixed.lean) has expectation at most
+
+$$
+ \frac{4(K+2)^2}{N_j}\le\frac{64K}{j},
+ \qquad N_j\ge(j-1)K/2.
+$$
+
+For $j=1$ simply use $D\le R\le4(K+2)$. Consequently [in all cases](../../lean/Counting/Complements/MatchCloseBound.lean) we have $\mathbb E_*D\le(e^2+64)K/j$. Since $N_i\ge jK/2$, $i\le2j$, $2j\le K$ and $\mu_i\le2$, the rectangle inequality gives
+
+$$
+ B(C)\le 4D/K+48/j+2z_i,\qquad
+ \mathbb E_*B(C)\le(4e^2+304)/j+2z_i.
+$$
+
+Here $R+S\le12K+z_iN_i$. The central term occurs at most once, so [summing](../../lean/Counting/Complements/MatchCrossLog.lean) proves the claim. In particular
+
+$$
+ \Pr_*(W\le K+2,U\le K+3)=\tfrac12\Pr_*(U\le K+3)
+ +O((1+\log K)/\sqrt K).
+$$
+
+For both the total variation and the absolute cutoff error, [Lean](../../lean/Counting/Complements/MatchThirdRate.lean) also gives the looser common bound $(8850+156e^2)E_K/\sqrt K$ by using $\sqrt K\le2\sqrt m$, $B_*\le(4e^2+306)E_K$ and $\delta_K\le(282+44e^2)E_K/\sqrt K$. This is an additive estimate. Determining the third marginal is a separate problem.
 
 ## 9. Rank bounds for transition tables
 

@@ -153,6 +153,16 @@ def check_watch(T, i, w, saved):
     slots = [(a, b) for a, b in edges if min(padded[a], padded[b]) > T-i]
     parts = [padded[a+1:b] for a, b in slots]
     q = T+1-i
+    # Project after stage i. Compare a direct mixed-pair count with
+    # its exact expectation over a uniform reassignment of whole blocks.
+    high = T-i
+    projected = [x for x in w if x <= i or x >= high]
+    mixed = sum({a, b} == {high, q} for a, b in zip(projected, projected[1:]))
+    left = sum(padded[a] == q for a, _ in slots)
+    right = sum(padded[b] == q for _, b in slots)
+    filtered = [tuple(x for x in part if x in (i, high)) for part in parts]
+    numerator = (left * sum(l[0] == high for l in filtered if l)
+                 + right * sum(l[-1] == high for l in filtered if l))
     for a, b in slots:
         x, y = padded[a], padded[b]
         close = (x == q and y <= q+1) or (y == q and x <= q+1)
@@ -192,6 +202,7 @@ def check_watch(T, i, w, saved):
         early = [x for x in rebuilt if x <= j or x >= q]
         z = sum(a == b == q for a, b in zip(early, early[1:]))
         assert (pairs[j, q], pairs[q, j], z) == record
+    return mixed * len(slots) - numerator
 
 
 def verify(K, t):
@@ -201,6 +212,7 @@ def verify(K, t):
     histogram = Counter()
     records = Counter()
     screened = defaultdict(Counter)
+    mixed_difference = Counter()
     total = 0
     for w in words(T, stock):
         stages, scores = extract(T, w)
@@ -219,7 +231,7 @@ def verify(K, t):
         grouped[stages][scores, pair] += 1
         if pair[0] <= K+1:
             for i, hits in enumerate(scores, 2):
-                check_watch(T, i, w, saved)
+                mixed_difference[i] += check_watch(T, i, w, saved)
                 slots = list(final_chunks(T, i, w))
                 assert sum((a & b).bit_count() for a, b in slots) == hits
                 rows = tuple(sorted(a for a, _ in slots))
@@ -267,6 +279,7 @@ def verify(K, t):
     check_records(records)
     check_dominance(histogram)
     check_resampling(screened)
+    assert all(v == 0 for v in mixed_difference.values())
     print(K, t, total, len(grouped), len(screened))
 
 
